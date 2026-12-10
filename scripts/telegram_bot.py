@@ -9,6 +9,7 @@
 """
 import json
 import mimetypes
+import re
 import os
 import ssl
 import sys
@@ -47,9 +48,18 @@ CTX = ssl_ctx()
 
 class Bot:
     def __init__(self):
-        self.token = env("TELEGRAM_BOT_TOKEN")
-        if not self.token:
+        raw = env("TELEGRAM_BOT_TOKEN")
+        # 붙여넣을 때 흔히 딸려오는 것들을 걷어낸다: 앞뒤 공백·줄바꿈, 'TELEGRAM_BOT_TOKEN=' 접두어, 따옴표, 'bot' 접두어
+        token = "".join(raw.split())
+        token = re.sub(r"^TELEGRAM_BOT_TOKEN=", "", token).strip("\"'")
+        token = re.sub(r"^bot(?=\d)", "", token)
+        if not token:
             sys.exit("TELEGRAM_BOT_TOKEN이 없습니다 (.env 또는 환경변수).")
+        if not re.fullmatch(r"\d+:[A-Za-z0-9_-]{30,}", token):
+            # 값은 보여 주지 않고 모양만 알려 준다
+            sys.exit(f"TELEGRAM_BOT_TOKEN 모양이 이상합니다: 길이 {len(token)}, 콜론 {token.count(':')}개, "
+                     f"앞부분이 숫자인지 {token.split(':')[0].isdigit()}. BotFather가 준 '숫자:영문' 한 줄만 넣어 주세요.")
+        self.token = token
 
     def call(self, method, fields=None, files=None, timeout=120):
         url = f"https://api.telegram.org/bot{self.token}/{method}"

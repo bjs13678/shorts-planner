@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼츠 기획 비서</title>
+<meta name="claude:search" content="매일 아침 쇼츠·릴스 기획을 만드는 AI 에이전트 흐름을 n8n 같은 노드 캔버스로 보여주는 실행 보드입니다. 리서치, 훅, 전략, 대본, 팩트체크 단계가 진행되면 노드에 불이 들어오고, 노드를 누르면 그 단계의 결과가 아래에 나옵니다. 검은 점 격자 캔버스 위 노드와 민트색 진행 표시로 된 워크플로 모니터, 파이프라인 대시보드입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm operations monitor with newspaper-graphics precision
+   IDEA an n8n-style workflow canvas, the same board the reel showed, wired to real runs
+   PICTURE the node graph itself, each agent lighting up live as it runs
+   COLOUR white page, black dotted canvas band, mint #b8f5d0 for live and done, coral only for failure
+   TYPE Space Grotesk 700 + Inter, Noto Sans KR for Hangul
+   LAYOUT title, progress and run chips on top; full-width canvas band; detail panel below. Phone: vertical node chain */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070807);--ink:light-dark(#0b0c0c,#f2f4f3);--mute:light-dark(#59605c,#9aa39f);--line:light-dark(#e2e5e3,#222724);--panel:light-dark(#f5f7f6,#101311);--mint:#b8f5d0;--mintd:light-dark(#0e7a45,#b8f5d0);--bad:#ff6f59;--cv:#0b0d0c;--node:#161a18;--nodeb:#2c332f;--cvink:#f2f4f3;--cvmute:#8f9994}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{padding-top:28px;padding-bottom:18px}
+.top .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px}
+h1{font-size:clamp(32px,5vw,46px);font-weight:700;text-wrap:balance}
+#line{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:70ch}
+.meter{display:flex;align-items:center;gap:12px;min-width:220px;flex:0 1 360px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mintd);transition:width .5s}
+#pct{font:700 22px/1 "Space Grotesk",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px}
+.chip{flex:none;font:500 14px/1 Inter,"Noto Sans KR",sans-serif;padding:0 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.follow:focus-visible{outline:2px solid var(--mintd);outline-offset:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.dot.done{background:#2fbf71}
+.dot.running{background:var(--mint);box-shadow:0 0 0 3px rgba(184,245,208,.35)}
+.dot.failed{background:var(--bad)}
+.note{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.note:empty{display:none}
+.band{background-color:var(--cv);background-image:radial-gradient(#252b28 1px,transparent 1px);background-size:20px 20px;color:var(--cvink);padding:22px 0 10px}
+.band h2{font:500 14px/1.4 Inter,"Noto Sans KR",sans-serif;letter-spacing:0;color:var(--cvmute);display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid #3c4541;background:var(--node)}
+.legend .l-done{border-color:var(--mint)}
+.legend .l-run{border-color:var(--mint);box-shadow:0 0 0 3px rgba(184,245,208,.25)}
+.legend .l-fut{border-style:dashed;opacity:.6}
+.cv{position:relative;margin:8px 0 22px}
+.cv svg.ed{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ed path{fill:none;stroke:#3c4541;stroke-width:2}
+.ed path.done{stroke:var(--mint)}
+.ed path.active{stroke:var(--mint);stroke-dasharray:6 6;animation:flow .8s linear infinite}
+.ed path.loop{stroke-dasharray:4 5;stroke:#55605a}
+.ed path.loop.done{stroke:var(--mint)}
+.ed path.fut{stroke:#2a302d;stroke-dasharray:4 6}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.nd{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--node);border:1.5px solid var(--nodeb);border-radius:12px;color:var(--cvink);text-align:left;font:inherit;cursor:pointer}
+.nd:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.nd .ic{flex:none;width:38px;height:38px;border-radius:9px;background:#f2f4f3;display:grid;place-items:center}
+.nd .ic svg{width:20px;height:20px;fill:none;stroke:#0b0d0c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nd.gate .ic{background:#183526}
+.nd.gate .ic svg{stroke:var(--mint)}
+.nd.trigger .ic{border-radius:50%}
+.nd .tx{display:flex;flex-direction:column;flex:1}
+.nd b{font:600 14px/1.3 Inter,"Noto Sans KR",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd small{font-size:13px;line-height:1.35;color:var(--cvmute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd .st{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;display:none;place-items:center;font:700 13px/1 Inter,sans-serif;color:#0b0d0c}
+.nd .st svg{width:14px;height:14px;fill:none;stroke:#0b0d0c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.s-done{border-color:var(--mint)}
+.s-done .st{display:grid;background:var(--mint)}
+.s-running{border-color:var(--mint);animation:pulse 1.6s ease-out infinite}
+.s-running .st{display:grid;background:var(--cv);border:2px solid var(--mint);border-top-color:transparent;animation:spin 1s linear infinite}
+.s-running small{color:var(--mint)}
+.s-failed{border-color:var(--bad)}
+.s-failed .st{display:grid;background:var(--bad)}
+.s-skipped{border-style:dashed;opacity:.65}
+.s-future{opacity:.42;border-style:dashed;cursor:default}
+.nd.sel{outline:2px solid #ffffff;outline-offset:3px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,245,208,.45)}70%,100%{box-shadow:0 0 0 12px rgba(184,245,208,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.s-running,.s-running .st,.ed path.active{animation:none}}
+.det{padding-top:30px;padding-bottom:56px}
+.det .hd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.det h3{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+.pill{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pill.done{background:var(--mint);border-color:var(--mint);color:#0b0c0c}
+.pill.running{border-color:var(--mintd);color:var(--mintd)}
+.pill.failed{background:var(--bad);border-color:var(--bad);color:#0b0c0c}
+.tm{color:var(--mute);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.follow{margin-left:auto;font:500 14px Inter,"Noto Sans KR",sans-serif;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.sum{font-size:17px;margin:14px 0 0;max-width:70ch}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0 0;max-width:760px;font-size:16px}
+.items{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line);max-width:960px}
+.items li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.items li.nb{grid-template-columns:minmax(0,1fr)}
+.bd{font:700 13px/1 "Space Grotesk",Inter,"Noto Sans KR",sans-serif;padding:6px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);white-space:nowrap;text-align:center;min-width:3.4em}
+.items a,.items .t{color:var(--ink);overflow-wrap:anywhere}
+.items a{text-decoration-color:var(--mute);text-underline-offset:3px}
+.items small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.empty{color:var(--mute);margin:14px 0 0}
+@media(max-width:600px){.follow{margin-left:0}.meter{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="row">
+    <div>
+      <h1>쇼츠 기획 비서</h1>
+      <p id="line">실행 기록을 불러오는 중이에요.</p>
+    </div>
+    <div class="meter" aria-label="오늘 실행 진행률"><div class="bar"><i id="barfill"></i></div><span id="pct">0/10</span></div>
+  </div>
+  <div class="chips" id="chips" aria-label="최근 실행"></div>
+  <p class="note" id="note"></p>
+</header>
+<section class="band" aria-label="워크플로 캔버스">
+  <div class="wrap">
+    <h2><span>지금 돌아가는 흐름 · 매일 아침 기획안 1편</span>
+      <span class="legend"><span><i></i>대기</span><span><i class="l-run"></i>진행 중</span><span><i class="l-done"></i>완료</span><span><i class="l-fut"></i>다음 단계</span></span></h2>
+    <div class="cv" id="cvMain"></div>
+    <h2><span>다음 단계 · 아직 만들지 않은 노드 (영상 제작부터 게시, 학습까지)</span></h2>
+    <div class="cv" id="cvNext"></div>
+  </div>
+</section>
+<section class="wrap det" id="det" aria-live="polite"></section>
+<script>
+{
+const MAIN=[
+  {id:'trigger',t:'매일 06:00',s:'예약 실행으로 시작',k:'trigger',i:'clock'},
+  {id:'research',t:'리서치 에이전트',s:'쇼츠 아웃라이어 수집',i:'search'},
+  {id:'outlier',t:'평소의 5배 이상?',s:'못 넘으면 웹 트렌드로 대체',k:'gate',i:'filter'},
+  {id:'hooks',t:'훅 에이전트',s:'잘된 첫 문장 저장',i:'hook'},
+  {id:'strategy',t:'전략 에이전트',s:'오늘의 주제 선택',i:'compass'},
+  {id:'script',t:'대본 에이전트',s:'45초 대본 작성',i:'pen'},
+  {id:'factcheck',t:'팩트체크',s:'출처 없는 주장 표시',i:'shield'},
+  {id:'passes',t:'통과?',s:'아니면 대본 재작성',k:'gate',i:'branch'},
+  {id:'caption',t:'캡션·해시태그',s:'릴스·쇼츠용 각각',i:'hash'},
+  {id:'save',t:'브리프 저장',s:'파일 저장과 알림',i:'inbox'}];
+const NEXT=[
+  {id:'video',t:'영상 제작',s:'음성·그림·자막',i:'film'},
+  {id:'framecheck',t:'프레임 검사',s:'깨진 장면 다시 그리기',i:'eye'},
+  {id:'approve',t:'폰으로 승인',s:'올릴지 한 번 확인',i:'phone'},
+  {id:'post',t:'19:00 게시',s:'인스타 릴스·유튜브 쇼츠',i:'send'},
+  {id:'reply',t:'댓글·DM 응답',s:'키워드 댓글에 가이드 발송',i:'chat'},
+  {id:'analytics',t:'3일 후 분석',s:'조회·저장·팔로우 비교',i:'chart'},
+  {id:'learn',t:'교훈 기록',s:'다음 기획에 반영',i:'book'}];
+const ICON={clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',filter:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',hook:'<path d="M9 4v9a4 4 0 0 0 8 0v-2"/><path d="m14 13 3-2 3 2"/>',compass:'<circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',branch:'<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M6 14c0-3 4-5 10-5"/>',hash:'<path d="M5 9h15M4 15h15M10 4 8 20M16 4l-2 16"/>',inbox:'<path d="M4 13 6 5h12l2 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/>',film:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'};
+const STATUS={pending:'대기',running:'진행 중',done:'완료',failed:'실패',skipped:'건너뜀'};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,runs=[],runId=null,nodes={},picked=null,follow=true,unsubNodes=null,loaded=false;
+const st=id=>nodes[id]?.status||'pending';
+const dt=v=>{const d=v?new Date(v):null;return d&&!isNaN(d)?d:null};
+const hm=d=>d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});
+const dur=s=>s<60?`${s}초`:`${Math.floor(s/60)}분 ${s%60}초`;
+const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const day=d=>`${d.getMonth()+1}/${d.getDate()} (${'일월화수목금토'[d.getDay()]})`;
+const note=t=>{$('#note').textContent=t};
+
+function place(list,W){
+  const phone=W<600,pad=phone?8:24,gx=56,gy=58,NH=70;
+  const cols=phone?1:Math.max(2,Math.min(5,Math.floor((W-pad*2+gx)/(200+gx))));
+  const NW=phone?Math.min(360,W-pad*2-44):Math.min(220,(W-pad*2-gx*(cols-1))/cols);
+  const used=cols*NW+gx*(cols-1),x0=phone?pad:(W-used)/2;
+  const pos=list.map((n,i)=>{const r=Math.floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;return{x:x0+cc*(NW+gx),y:pad+r*(NH+gy),w:NW,h:NH,r}});
+  return{pos,H:pad*2+Math.ceil(list.length/cols)*(NH+gy)-gy,cols};
+}
+function link(a,b){
+  if(a.r===b.r){const ltr=b.x>a.x,x1=ltr?a.x+a.w:a.x,x2=ltr?b.x:b.x+b.w,y=a.y+a.h/2,dx=(x2-x1)/2;return`M${x1},${y} C${x1+dx},${y} ${x2-dx},${y} ${x2},${y}`}
+  const x1=a.x+a.w/2,y1=a.y+a.h,x2=b.x+b.w/2,y2=b.y,dy=(y2-y1)/2;return`M${x1},${y1} C${x1},${y1+dy} ${x2},${y2-dy} ${x2},${y2}`;
+}
+function loop(a,b,cols){
+  if(a.r===b.r){const x1=a.x+a.w/2,x2=b.x+b.w/2;return`M${x1},${a.y} C${x1},${a.y-46} ${x2},${b.y-46} ${x2},${b.y}`}
+  if(cols===1){const x=a.x+a.w,y1=a.y+a.h/2,y2=b.y+b.h/2;return`M${x},${y1} C${x+40},${y1} ${x+40},${y2} ${x},${y2}`}
+  const x1=a.x+a.w/2,x2=b.x+b.w/2,y2=b.y+b.h;return`M${x1},${a.y} C${x1},${a.y-30} ${x2},${y2+30} ${x2},${y2}`;
+}
+const marks=`<defs>${[['m0','#3c4541'],['m1','#b8f5d0'],['m2','#2a302d']].map(([id,c])=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')}</defs>`;
+function edgeState(a,b){const sa=st(a),sb=st(b);if(sb==='running')return'active';if(sa==='done'&&sb!=='pending')return'done';return''}
+function nodeHTML(n,p,future,running){
+  const d=nodes[n.id]||{},s=future?'future':(d.status||'pending');
+  let sub=future?n.s:(d.summary||n.s);
+  if(s==='running')sub='진행 중 · '+clock(Math.max(0,Math.round((Date.now()-(dt(d.started_at)?.getTime()||Date.now()))/1000)));
+  const badge=s==='done'?'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>':s==='failed'?'!':'';
+  const sel=!future&&n.id===shownId()?' sel':'';
+  return`<button class="nd ${n.k||''} s-${s}${sel}" data-id="${n.id}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px" ${future?'disabled':''} title="${esc(n.t)}"><span class="ic"><svg viewBox="0 0 24 24">${ICON[n.i]}</svg></span><span class="tx"><b>${esc(n.t)}</b><small>${esc(sub)}</small></span><span class="st">${badge}</span></button>`;
+}
+function drawCanvas(el,list,future){
+  const W=el.clientWidth;if(!W)return;
+  const{pos,H,cols}=place(list,W);el.style.height=H+'px';
+  let paths='';
+  for(let i=1;i<list.length;i++){const s=future?'fut':edgeState(list[i-1].id,list[i].id);paths+=`<path class="${s}" d="${link(pos[i-1],pos[i])}" marker-end="url(#${future?'m2':s?'m1':'m0'})"/>`}
+  if(!future){const a=pos[7],b=pos[5],redo=(nodes.script?.attempt||1)>1;paths+=`<path class="loop${redo?' done':''}" d="${loop(a,b,cols)}" marker-end="url(#${redo?'m1':'m0'})"/>`}
+  el.innerHTML=`<svg class="ed" aria-hidden="true">${marks}${paths}</svg>`+list.map((n,i)=>nodeHTML(n,pos[i],future)).join('');
+}
+function currentId(){const r=MAIN.find(n=>st(n.id)==='running');if(r)return r.id;const done=MAIN.filter(n=>['done','failed','skipped'].includes(st(n.id)));return done.length?done[done.length-1].id:'trigger'}
+function shownId(){return picked||currentId()}
+function draw(){drawCanvas($('#cvMain'),MAIN,false);drawCanvas($('#cvNext'),NEXT,true)}
+function head(){
+  const r=runs.find(x=>x.id===runId),done=MAIN.filter(n=>st(n.id)==='done'||st(n.id)==='skipped').length;
+  $('#barfill').style.width=(done/MAIN.length*100)+'%';$('#pct').textContent=`${done}/${MAIN.length}`;
+  if(!r){$('#line').textContent=db?'아직 실행 기록이 없어요. 첫 실행이 시작되면 이 캔버스에 실시간으로 불이 들어와요.':'아래는 기획 비서의 전체 흐름이에요.';return}
+  const s=dt(r.started_at),cur=MAIN.find(n=>st(n.id)==='running');
+  let t=`${s?day(s)+' '+hm(s):r.id} 실행 · `;
+  if(r.status==='running')t+=cur?`지금 ${cur.t} 단계를 처리하고 있어요`:'진행 중이에요';
+  else if(r.status==='done')t+=r.topic?`완료 · 오늘의 주제: ${r.topic}`:'완료';
+  else if(r.status==='failed')t+='중단됨'+(r.note?` · ${r.note}`:'');
+  $('#line').textContent=t;
+}
+function chips(){
+  $('#chips').innerHTML=runs.map(r=>{const s=dt(r.started_at);return`<button class="chip" data-run="${esc(r.id)}" aria-pressed="${r.id===runId}"><span class="dot ${esc(r.status)}"></span>${esc(s?day(s)+' '+hm(s):r.id)}</button>`}).join('');
+}
+function detail(){
+  const id=shownId(),n=MAIN.find(x=>x.id===id),d=nodes[id]||{},s=d.status||'pending';
+  const a=dt(d.started_at),b=dt(d.finished_at);
+  let tm='';if(a)tm=hm(a)+(b?` – ${hm(b)} · ${dur(Math.max(0,Math.round((b-a)/1000)))}`:' 시작');
+  let h=`<div class="hd"><h3>${esc(n.t)}</h3><span class="pill ${s}">${STATUS[s]||esc(s)}</span>${tm?`<span class="tm">${esc(tm)}</span>`:''}${picked?'<button class="follow" id="follow">진행 중인 단계 따라가기</button>':''}</div>`;
+  h+=`<p class="sum">${esc(d.summary||n.s)}</p>`;
+  if(d.text)h+=`<div class="txt">${esc(d.text)}</div>`;
+  const items=Array.isArray(d.items)?d.items:[];
+  if(items.length)h+=`<ul class="items">${items.map(it=>{const u=typeof it.url==='string'&&it.url.startsWith('https://')?it.url:'';const t=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:`<span class="t">${esc(it.title)}</span>`;return`<li class="${it.badge?'':'nb'}">${it.badge?`<span class="bd">${esc(it.badge)}</span>`:''}<div>${t}${it.meta?`<small>${esc(it.meta)}</small>`:''}</div></li>`}).join('')}</ul>`;
+  if(s==='pending'&&!d.text&&!items.length)h+=`<p class="empty">${runId?'이 단계는 아직 실행 전이에요.':'실행이 시작되면 이 단계의 결과가 여기에 나와요.'}</p>`;
+  $('#det').innerHTML=h;
+}
+function refresh(){draw();head();detail()}
+function pickRun(id){
+  if(id===runId)return;runId=id;nodes={};picked=null;
+  if(unsubNodes)unsubNodes();
+  unsubNodes=db.collection('runs/'+id+'/nodes').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]=d.data()});nodes=m;refresh()},()=>note('이 실행의 단계 기록을 불러오지 못했어요.'));
+  chips();refresh();
+}
+document.addEventListener('click',e=>{
+  const nd=e.target.closest('.nd:not([disabled])');if(nd){picked=nd.dataset.id===currentId()?null:nd.dataset.id;draw();detail();$('#det').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  const ch=e.target.closest('.chip');if(ch){follow=ch.dataset.run===runs[0]?.id;pickRun(ch.dataset.run);return}
+  if(e.target.id==='follow'){picked=null;draw();detail()}
+});
+const ro=new ResizeObserver(()=>draw());ro.observe($('#cvMain'));
+setInterval(()=>{if(MAIN.some(n=>st(n.id)==='running'))draw()},1000);
+refresh();
+const wait=setTimeout(()=>{if(!loaded)note('실행 기록에 아직 연결되지 않았어요. 잠시 뒤에 다시 확인해 주세요.')},10000);
+(async()=>{
+  await new Promise(r=>setTimeout(r,0));
+  try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+  if(!db){clearTimeout(wait);note('실행 기록을 불러올 수 없어요. claude.ai에 로그인한 상태로 열어 주세요.');head();return}
+  db.collection('runs').orderBy('started_at','desc').limit(14).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){loaded=true;clearTimeout(wait);note('')}
+    runs=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(runs.length&&(!runId||(follow&&runs[0].id!==runId)))pickRun(runs[0].id);else{chips();head()}
+  },()=>{clearTimeout(wait);note('실행 기록을 불러오지 못했어요.')});
+})();
+}
+</script>
+</body>
+</html>

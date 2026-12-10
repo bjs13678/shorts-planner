@@ -1,0 +1,61 @@
+{
+  "language": "ko",
+  "timezone": "Asia/Seoul",
+  "target_platforms": ["instagram_reels", "youtube_shorts"],
+  "research": {
+    "window_days": 7,
+    "outlier_threshold": 5,
+    "baseline_videos": 30,
+    "min_baseline_shorts": 5,
+    "max_short_seconds": 180,
+    "results_per_query": 25,
+    "top_per_niche": 8,
+    "min_views": 20000,
+    "exclude_channel_keywords": ["news", "뉴스", "MBC", "KBS", "SBS", "JTBC", "YTN", "MBN", "TV조선", "채널A", "연합", "서울경제", "한국경제", "매일경제", "머니투데이"],
+    "default_region": "KR",
+    "default_lang": "ko"
+  },
+  "niches": [
+    {
+      "id": "ai",
+      "name": "AI",
+      "queries": [
+        {"q": "AI 활용법"},
+        {"q": "챗GPT 꿀팁"},
+        {"q": "AI tools", "region": "US", "lang": "en"}
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "테크",
+      "queries": [
+        {"q": "IT 꿀팁"},
+        {"q": "테크 리뷰"}
+      ]
+    },
+    {
+      "id": "market",
+      "name": "금융·주식 시황",
+      "queries": [
+        {"q": "주식 시황"},
+        {"q": "미국 주식"},
+        {"q": "경제 뉴스"}
+      ]
+    },
+    {
+      "id": "leisure",
+      "name": "여가 생활",
+      "queries": [
+        {"q": "주말 가볼만한곳"},
+        {"q": "여행 꿀팁"}
+      ]
+    }
+  ],
+  "script": {
+    "target_seconds": 45,
+    "max_chars": 320
+  },
+  "balance": {
+    "max_same_niche_in_7_days": 3
+  }
+}

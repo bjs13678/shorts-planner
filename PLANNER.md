@@ -1,0 +1,140 @@
+# 쇼츠 기획 비서: 매일 아침 실행 지침
+
+이 문서는 매일 아침 예약 실행되는 Claude가 따르는 작업 순서다. 목표는 **오늘 올릴 쇼츠·릴스 1편의 기획안**(주제, 훅, 45초 대본, 팩트체크, 캡션)을 만들어 `briefs/YYYY-MM-DD.md`에 저장하고, 진행 과정을 실행 보드에 실시간으로 남기는 것이다.
+
+- 프로젝트 폴더: 이 파일이 있는 폴더. 모든 경로는 여기 기준이다.
+- 콘텐츠 언어: 한국어. 대상: 인스타그램 릴스 + 유튜브 쇼츠 (세로 9:16, 45초 안팎).
+- 분야: `config.json`의 niches (AI, 테크, 금융·주식 시황, 여가 생활).
+- 시간대: 한국 시간(KST, +09:00).
+
+## 0. 시작 준비
+
+0. 실행 환경을 확인한다: `uname -s`.
+   - `Darwin`(사용자의 Mac): Python 3.10에 인증서가 따로 설정돼 있지 않다. 모든 셸 명령 앞에 `export PATH="$HOME/Library/Python/3.10/bin:$PATH" SSL_CERT_FILE=/etc/ssl/cert.pem;`를 붙인다.
+   - `Linux`(클라우드 예약 실행): 붙일 것 없다. YouTube API 키는 환경 변수 `YOUTUBE_API_KEY`로 들어와 있다. watch 스킬, 보드 기록 도구, PushNotification이 없을 수 있는데, 없으면 해당 부분만 건너뛰고 브리프의 "실행 메모"에 적는다.
+1. 오늘 날짜와 현재 시각(KST)을 확인한다: `TZ=Asia/Seoul date '+%Y-%m-%d %H%M %Y-%m-%dT%H:%M:%S+09:00'`
+2. 실행 id = `YYYY-MM-DD-HHMM` (시작 시각). 같은 날 다시 돌려도 새 id라서 기록이 겹치지 않는다.
+3. 읽기: `config.json`, `data/content_map.json`, `data/hook_bank.json`, `data/lessons.md`, 그리고 `briefs/`의 최근 7일 파일 목록.
+4. 실행 보드에 시작을 기록한다 (아래 "실행 보드 기록 규칙" 참고).
+
+## 실행 보드 기록 규칙
+
+진행 상황은 claude.ai 페이지 "쇼츠 기획 비서"에 실시간으로 보인다. `mcp__claude-artifacts__db_write` 도구로 기록한다 (도구가 안 보이면 ToolSearch로 `db_write`를 찾아 불러온다). ToolSearch로도 없으면 이번 실행은 보드 기록을 통째로 건너뛰고, 브리프 "실행 메모"에 "보드 기록 도구 없음"이라고 적는다.
+
+- slug: `d3a5a77b-4cdd-4c62-84ef-f488f831cd8d`
+- 실행 문서: `runs/{실행id}` = `{date, started_at, status, finished_at?, topic?, brief?, note?}`
+- 단계 문서: `runs/{실행id}/nodes/{단계id}` = `{status, started_at, finished_at?, summary, text?, items?, attempt?}`
+  - status: `running` | `done` | `failed` | `skipped`
+  - summary: 노드에 보이는 한 줄 (40자 이내)
+  - text: 긴 결과(대본 등), 4000자 이내
+  - items: 목록 결과, 최대 12개. 각 항목 `{title, meta?, badge?, url?}` (url은 https만)
+- 단계 id 순서: `trigger` → `research` → `outlier` → `hooks` → `strategy` → `script` → `factcheck` → `passes` → `caption` → `save`
+- 시각은 모두 `2026-12-10T06:00:12+09:00` 형식.
+
+쓰는 방법:
+- 새 문서는 `op: "set"`, ifVersion 없이 쓴다.
+- 이미 쓴 문서를 바꿀 때는 `op: "update"`와 **직전 쓰기 결과의 version**을 ifVersion으로 넣는다. 결과의 `results` 배열은 ops 순서대로 version을 돌려준다. 단계 문서는 보통 running 기록(version 1) 다음에 done 기록(ifVersion 1)이다.
+- 단계가 넘어갈 때는 한 번의 db_write에 두 ops를 함께 보낸다: 끝난 단계 `update`(done) + 다음 단계 `set`(running).
+- db_write는 한 번에 하나씩 보내고, 실패해도 기획 작업은 계속한다 (보드는 보조 수단이다). 실패하면 마지막에 브리프의 "실행 메모"에 한 줄 남긴다.
+
+시작할 때 한 번에 보낼 ops 예시:
+```json
+[
+ {"op":"set","path":"runs/2026-12-10-0600","data":{"date":"2026-12-10","started_at":"2026-12-10T06:00:12+09:00","status":"running"}},
+ {"op":"set","path":"runs/2026-12-10-0600/nodes/trigger","data":{"status":"done","started_at":"2026-12-10T06:00:12+09:00","finished_at":"2026-12-10T06:00:12+09:00","summary":"예약 실행 시작"}},
+ {"op":"set","path":"runs/2026-12-10-0600/nodes/research","data":{"status":"running","started_at":"2026-12-10T06:00:13+09:00"}}
+]
+```
+수동으로 돌린 경우 trigger summary는 "수동 실행"으로 쓴다.
+
+## 1. 리서치 에이전트 (`research`)
+
+`python3 scripts/research_youtube.py` 를 실행한다.
+- 성공하면 `data/research/오늘.json`이 생긴다. done 기록: summary `후보 N개·채널 M개 확인`, items = 분야별 상위 아웃라이어 최대 12개 `{title: 영상 제목, meta: "채널 · 조회수 · 평소 중앙값", badge: "12.3x", url}`.
+- 키가 없거나 API 오류면 status `failed`, summary에 이유. 그래도 멈추지 말고 웹 검색만으로 2~6단계를 진행한다 (outlier 단계는 `skipped`).
+
+추가로 **금융·주식 시황**은 날마다 내용이 바뀌므로, 웹 검색으로 전날 미국·한국 증시 마감과 주요 이슈를 확인해 둔다.
+
+## 2. 아웃라이어 판정 (`outlier`)
+
+평소의 5배(config의 outlier_threshold) 이상인 영상이 몇 개인지 센다.
+- 있으면 done, summary `아웃라이어 N개`.
+- 하나도 없으면 done, summary `기준 넘는 영상 없음 → 웹 트렌드로 대체`. 이 경우 훅과 주제는 웹 검색 트렌드와 훅 뱅크에서 고른다.
+
+## 3. 훅 에이전트 (`hooks`)
+
+아웃라이어 상위(분야별 최대 3개)의 **첫 문장(훅)** 을 뽑는다.
+- 가능하면 상위 3개는 watch 스킬로 자막을 받아 실제 첫 문장을 확인한다: `python3 ~/.claude/plugins/cache/claude-video/watch/*/skills/watch/scripts/watch.py "<url>" --engine local --detail transcript --no-whisper --sub-lang ko --out-dir /tmp/shorts-hooks` (자막이 없으면 건너뛰고 제목·설명으로 추정했다고 표시).
+  - 반드시 `--sub-lang`을 영상 언어에 맞춰 넣는다 (한국어 `ko`, 영어 `en`). 빼면 엉뚱한 언어의 자동 번역 자막이 잡힌다.
+  - 출력에서 `## Transcript` 아래 처음 몇 줄만 보면 된다.
+  - `HTTP Error 429`(유튜브가 잠시 요청을 막음)가 나오면 나머지 영상은 자막을 시도하지 말고 제목으로 대신한다.
+  - watch.py 경로가 없으면(클라우드 실행) 자막 확인은 통째로 건너뛰고 모두 제목·설명 기준으로 쓴다 (`verified: false`).
+- 각 훅의 유형을 분류한다: 질문형 / 스토리형 / 통념깨기형 / 숫자형 / 경고형 / 비교형 / 결과먼저형.
+- `data/hook_bank.json`에 추가한다 (같은 url은 넣지 않음). 항목: `{saved_at, niche, hook, hook_type, source_title, url, views, ratio, verified: 자막확인여부}`.
+- 다른 사람의 문장을 그대로 쓰지 않는다. 저장하는 것은 **구조와 유형**이고, 대본에서는 새 문장으로 쓴다.
+- done 기록: summary `훅 N개 저장`, items `{title: 훅 문장, meta: "출처 채널 · 분야", badge: 유형, url}`.
+
+## 4. 전략 에이전트 (`strategy`)
+
+오늘의 주제 1개와 대안 2개를 고른다.
+- 기준: 남들에게 통했고(아웃라이어·트렌드), 내가 아직 안 만들었고(`content_map.json`), 교훈(`lessons.md`)에 맞는 것.
+- 균형: 최근 7일 같은 분야가 3회(config의 max_same_niche_in_7_days) 이상이면 그 분야는 피한다. 계정 초기이므로 분야를 고르게 돌린다.
+- 금융·주식 시황은 평일에는 전날 마감 기준 시황, 주말에는 한 주 정리로 잡는다.
+- done 기록: summary `오늘: {주제}`, items 3개 `{title: 주제, meta: 고른 이유, badge: "선택" 또는 "대안"}`.
+
+## 5. 대본 에이전트 (`script`)
+
+- 45초 안팎, 한국어 구어체, 320자 이내 (config의 script).
+- 구조: 0~3초 훅 (검증된 유형을 새 문장으로) → 핵심 2~3개 → 마무리 한 줄 (저장·팔로우 유도는 자연스럽게).
+- 장면별로 `[장면 1] 화면: ... / 자막: ... / 내레이션: ...` 형식을 쓴다. 다음 단계(영상 제작)에서 그대로 쓸 수 있게 한다.
+- 추천 그림체 하나를 고른다: 블록 3D / 손그림 막대인간 / 판화풍 / 고양이 캐릭터 / 실사 자료화면.
+- running으로 시작할 때 `attempt: 1`을 넣는다. 팩트체크에서 다시 쓰게 되면 script 문서를 update로 `{"status": "running", "attempt": 2, "started_at": 지금, "finished_at": {"__delete__": true}}`로 바꾼다 (보드의 되돌아가는 화살표가 켜진다). 이때 passes 문서는 running으로 두고 summary에 `수정 N개 → 대본 재작성`을 쓴다.
+- done 기록: summary `{유형} 훅 · {글자수}자`, text = 대본 전체.
+
+## 6. 팩트체크 (`factcheck`) → 통과 판정 (`passes`)
+
+- 대본의 모든 수치·사실 주장을 웹 검색으로 확인하고, 출처 URL과 기준 날짜를 붙인다.
+- 근거가 없거나 틀리면 고치거나 뺀다. 고쳐야 하면 5단계로 돌아가 다시 쓴다 (최대 2번).
+- **금융 콘텐츠 원칙**: 특정 종목의 매수·매도 권유 금지, 수익 보장·확정 표현 금지, 수치에 기준 시점 명시, 대본 끝이나 캡션에 "투자 권유가 아닌 정보 제공 목적" 고지.
+- factcheck done 기록: summary `주장 N개 확인 · 수정 M개`, items `{title: 주장, meta: 출처·날짜 또는 수정 내용, badge: "확인"|"수정"|"삭제", url}`.
+- passes done 기록: summary `바로 통과` 또는 `1회 재작성 후 통과`.
+
+## 7. 캡션·해시태그 (`caption`)
+
+- 인스타그램 릴스용: 첫 줄 훅 + 2~3줄 요약 + 해시태그 5~8개.
+- 유튜브 쇼츠용: 제목 (40자 이내) + 설명 2줄 + 해시태그 3개 (#shorts 포함).
+- done 기록: items 2개 `{title: 캡션 본문, badge: "릴스"|"쇼츠"}`.
+
+## 8. 저장 (`save`)
+
+1. `briefs/YYYY-MM-DD.md`에 아래 형식으로 저장한다. 같은 날 파일이 있으면 `-2`를 붙인다.
+2. `data/content_map.json`에 추가: `{date, niche, topic, hook, hook_type, status: "planned", brief: 파일경로}`.
+3. 실행 문서를 update: `{status: "done", finished_at, topic, brief}`. save 단계 done: summary `briefs/... 저장`.
+4. PushNotification 도구가 있으면 한 줄 알림: `오늘의 기획: {주제} ({분야}) · 대본 준비 완료`.
+
+실패로 멈출 때는 해당 단계를 `failed`로, 실행 문서를 `{status: "failed", note: 이유}`로 기록한다.
+
+## 브리프 형식
+
+```markdown
+# {날짜} 기획 브리프: {주제}
+
+- 분야: {분야} · 훅 유형: {유형} · 그림체: {추천 그림체}
+- 대안 주제: {대안 1}, {대안 2}
+
+## 왜 이 주제인가
+{아웃라이어/트렌드 근거 2~3줄, 참고 영상 링크}
+
+## 대본 (45초)
+{장면별 대본}
+
+## 팩트체크
+| 주장 | 결과 | 출처 (기준일) |
+
+## 캡션
+### 인스타그램 릴스
+### 유튜브 쇼츠
+
+## 실행 메모
+{리서치 쿼터 사용량, 건너뛴 단계, 오류 등}
+```

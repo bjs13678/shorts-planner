@@ -6,7 +6,7 @@ import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.j
 import {back, clamp, easeIn, easeOut, EXIT, lerp, prog, rand, sceneAt, sceneRange, spring} from "../anim";
 import {Theme, trendColor3 as trendColor} from "../theme";
 import type {Scene, ShortProps} from "../types";
-import {Bar, Coin, defaultProp, Glow, Phone, Prop, useRoundedBox} from "./props";
+import {Bar, Coin, defaultProp, Glow, Phone, Prop, resolveProps, useRoundedBox} from "./props";
 import {cardTexture, drawChat, glowTexture, textTexture} from "./textures";
 
 export const STAGE_Y = 1.25; // 화면 위쪽 무대 중심 (월드 좌표, 화면 y≈680px)
@@ -332,7 +332,8 @@ const STAGES: Record<string, React.FC<SP>> = {
 export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
   const i = sceneAt(p.scenes, t, p.duration);
   const {start, end} = sceneRange(p.scenes, i, p.duration);
-  const scene = p.scenes[i];
+  const props = useMemo(() => resolveProps(p.scenes, p.niche), [p.scenes, p.niche]);
+  const scene = props[i] ? {...p.scenes[i], visual: {...p.scenes[i].visual, prop: props[i]}} : p.scenes[i];
   const lt = t - start;
   const dur = end - start;
   const out = i === p.scenes.length - 1 ? 0 : easeIn(prog(t, end - EXIT, EXIT));

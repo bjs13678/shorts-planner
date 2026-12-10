@@ -4,7 +4,7 @@ import * as THREE from "three";
 import {RoundedBoxGeometry} from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import {rand} from "../anim";
 import {DOWN3 as DOWN, Theme, UP3 as UP} from "../theme";
-import {glowTexture, textTexture} from "./textures";
+import {glowTexture, lockTexture, textTexture} from "./textures";
 import {useFontsReady} from "../fonts";
 
 type P = {theme: Theme; t: number};
@@ -160,6 +160,7 @@ export const Neural: React.FC<P> = ({theme, t}) => {
 // ---------- 휴대폰 ----------
 export const Phone: React.FC<P & {screen?: THREE.Texture | null}> = ({theme, screen}) => {
   const body = useRoundedBox(1.6, 3.2, 0.18, 0.22);
+  const lock = useMemo(() => (screen ? null : lockTexture(theme.accent)), [screen, theme.accent]);
   return (
     <group>
       <mesh geometry={body} castShadow>
@@ -167,11 +168,7 @@ export const Phone: React.FC<P & {screen?: THREE.Texture | null}> = ({theme, scr
       </mesh>
       <mesh position={[0, 0, 0.092]}>
         <planeGeometry args={[1.46, 3.04]} />
-        {screen ? (
-          <meshBasicMaterial map={screen} toneMapped={false} />
-        ) : (
-          <meshPhysicalMaterial color={theme.accent} emissive={theme.accent} emissiveIntensity={0.5} roughness={0.15} />
-        )}
+        <meshBasicMaterial map={screen ?? lock} toneMapped={false} />
       </mesh>
       <mesh position={[0, 1.43, 0.1]} rotation={[0, 0, Math.PI / 2]}>
         <capsuleGeometry args={[0.04, 0.26, 6, 12]} />
@@ -413,12 +410,67 @@ export const Plane: React.FC<P> = ({theme, t}) => (
   </group>
 );
 
+// ---------- 배터리 (점점 닳는다) ----------
+export const Battery: React.FC<P> = ({theme, t}) => {
+  const shell = useRoundedBox(1.15, 2.1, 0.62, 0.16);
+  const level = Math.max(0.16, 0.92 - t * 0.18);
+  const col = level < 0.35 ? UP : "#0FB35C";
+  const h = 1.8 * level;
+  const frame = theme.dark ? "#C9D1E3" : "#4A5268";
+  return (
+    <group rotation={[0.12, -0.5 + Math.sin(t * 0.9) * 0.25, 0]}>
+      <Glow color={col} size={4} opacity={0.3} z={-0.8} />
+      <mesh position={[0, -0.9 + h / 2, 0]} castShadow>
+        <boxGeometry args={[0.92, h, 0.42]} />
+        <meshStandardMaterial color={col} emissive={col} emissiveIntensity={0.25} roughness={0.5} />
+      </mesh>
+      <mesh geometry={shell} scale={1.045}>
+        <meshBasicMaterial color={frame} side={THREE.BackSide} />
+      </mesh>
+      <mesh position={[0, 1.15, 0]}>
+        <boxGeometry args={[0.42, 0.2, 0.32]} />
+        <meshPhysicalMaterial color={frame} metalness={0.6} roughness={0.3} />
+      </mesh>
+    </group>
+  );
+};
+
 // 분야·유형에 맞는 기본 소품
 export function defaultProp(niche: string, type: string, trend?: string) {
   if (type === "chat") return "phone";
   if (type === "message") return niche === "ai" ? "neural" : niche === "leisure" ? "pin" : "bulb";
-  if (type === "stat") return trend === "up" || trend === "down" ? "arrow" : niche === "market" ? "coins" : "bulb";
+  if (type === "stat") {
+    if (trend === "up" || trend === "down") return "arrow";
+    return {market: "coins", ai: "neural", tech: "battery", leisure: "pin"}[niche] ?? "bulb";
+  }
   return {market: "candles", ai: "chip", tech: "phone", leisure: "globe"}[niche] ?? "bulb";
+}
+
+// 한 영상 안에서 같은 소품이 두 번 나오지 않게 장면별 소품을 정한다 (훅·수치·마무리 장면)
+const ALT: Record<string, string[]> = {
+  market: ["candles", "coins", "arrow_up", "globe"],
+  ai: ["chip", "neural", "laptop", "phone"],
+  tech: ["phone", "laptop", "battery", "chip"],
+  leisure: ["globe", "plane", "pin"],
+};
+const propKey = (n: string) => (n.startsWith("arrow") ? "arrow" : n);
+export function resolveProps(scenes: {visual: {type: string; prop?: string; trend?: string}}[], niche: string) {
+  const used = new Set<string>();
+  return scenes.map((sc) => {
+    const v = sc.visual;
+    if (!["hook", "stat", "message"].includes(v.type)) return v.prop;
+    if (v.type === "stat" && !v.prop && (v.trend === "up" || v.trend === "down")) {
+      used.add("arrow");
+      return undefined; // 받침대에서 화살표가 솟는 기본 연출
+    }
+    let name = v.prop ?? defaultProp(niche, v.type, v.trend);
+    if (used.has(propKey(name))) {
+      const pool = v.type === "message" ? ["bulb", "check", ...(ALT[niche] ?? [])] : [...(ALT[niche] ?? []), "bulb", "check"];
+      name = pool.find((n) => !used.has(propKey(n)) && !(v.type === "message" && n.startsWith("arrow"))) ?? name;
+    }
+    used.add(propKey(name));
+    return name;
+  });
 }
 
 export const Prop: React.FC<P & {name: string; trend?: string; grow?: number}> = ({name, theme, t, trend, grow = 1}) => {
@@ -461,12 +513,18 @@ export const Prop: React.FC<P & {name: string; trend?: string; grow?: number}> =
       return <Neural theme={theme} t={t} />;
     case "phone":
       return (
-        <group rotation={[-0.1, -0.45 + Math.sin(t * 0.9) * 0.2, 0.05]} scale={0.82}>
+        <group rotation={[-0.1, -0.45 + Math.sin(t * 0.9) * 0.2, 0.05]} scale={0.6}>
           <Phone theme={theme} t={t} />
         </group>
       );
     case "globe":
       return <Globe theme={theme} t={t} />;
+    case "battery":
+      return (
+        <group scale={0.75} position={[0, -0.1, 0]}>
+          <Battery theme={theme} t={t} />
+        </group>
+      );
     case "laptop":
       return (
         <group scale={0.7} position={[0, -0.15, 0]}>

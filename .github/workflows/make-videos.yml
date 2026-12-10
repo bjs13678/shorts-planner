@@ -62,7 +62,7 @@ jobs:
           cache: npm
           cache-dependency-path: video/package-lock.json
 
-      - name: 설치 (3D 렌더러: Remotion + Three.js, 크롬)
+      - name: "설치 (3D 렌더러 = Remotion + Three.js, 크롬)"
         working-directory: video
         run: |
           npm ci --no-audit --no-fund

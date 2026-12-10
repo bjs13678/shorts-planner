@@ -1,0 +1,44 @@
+# 텔레그램에서 누른 승인 버튼과 남긴 의견을 한 시간마다 읽어 claude/daily-briefs 브랜치에 기록한다.
+name: 텔레그램 승인 확인
+
+on:
+  schedule:
+    - cron: "5 22,23,0-14 * * *"  # 한국 시간 07:05 ~ 23:05, 매시
+  workflow_dispatch:
+
+concurrency:
+  group: daily-briefs-write
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/daily-briefs
+
+      - name: 승인·의견 읽기
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "텔레그램 비밀값 없음"; exit 0; fi
+          python3 scripts/telegram_bot.py poll
+
+      - name: 기록 올리기
+        run: |
+          git add data/
+          if git diff --cached --quiet; then echo "새 기록 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "telegram: 승인·피드백 기록"
+          for i in 1 2 3; do
+            git pull -q --rebase origin claude/daily-briefs && git push -q origin HEAD:claude/daily-briefs && exit 0
+            sleep 5
+          done
+          exit 1

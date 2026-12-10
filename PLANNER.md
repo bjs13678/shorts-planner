@@ -14,7 +14,7 @@
    - `Linux`(클라우드 예약 실행): 붙일 것 없다. YouTube API 키는 클라우드 환경의 네트워크 비밀값이라 세션 안에서는 보이지 않는다. 스크립트는 키 없이 요청하고, 프록시가 `www.googleapis.com` 요청에 키 헤더를 붙인다. 403이 나오면 비밀값 설정 문제로 보고 research를 failed로 기록한다. watch 스킬, 보드 기록 도구, PushNotification이 없을 수 있는데, 없으면 해당 부분만 건너뛰고 브리프의 "실행 메모"에 적는다.
 1. 오늘 날짜와 현재 시각(KST)을 확인한다: `TZ=Asia/Seoul date '+%Y-%m-%d %H%M %Y-%m-%dT%H:%M:%S+09:00'`
 2. 실행 id = `YYYY-MM-DD-HHMM` (시작 시각). 같은 날 다시 돌려도 새 id라서 기록이 겹치지 않는다.
-3. 읽기: `config.json`, `data/content_map.json`, `data/hook_bank.json`, `data/lessons.md`, 그리고 `briefs/`의 최근 7일 파일 목록.
+3. 읽기: `config.json`, `data/content_map.json`, `data/hook_bank.json`, `data/lessons.md`, 그리고 `briefs/`의 최근 7일 파일 목록. 있으면 `data/feedback.md`(사용자가 텔레그램에 남긴 의견)와 `data/approvals.json`(어떤 예시안을 승인했는지)도 읽는다. 피드백은 교훈보다 우선한다.
 4. 실행 보드에 시작을 기록한다 (아래 "실행 보드 기록 규칙" 참고).
 
 ## 실행 보드 기록 규칙
@@ -110,9 +110,10 @@
 ## 8. 저장 (`save`)
 
 1. `briefs/YYYY-MM-DD.md`에 아래 형식으로 저장한다. 같은 날 파일이 있으면 `-2`를 붙인다.
-2. `data/content_map.json`에 추가: `{date, niche, topic, hook, hook_type, status: "planned", brief: 파일경로}`.
-3. 실행 문서를 update: `{status: "done", finished_at, topic, brief}`. save 단계 done: summary `briefs/... 저장`.
-4. PushNotification 도구가 있으면 한 줄 알림: `오늘의 기획: {주제} ({분야}) · 대본 준비 완료`.
+2. 같은 이름으로 **영상 스펙** `briefs/YYYY-MM-DD.video.json`(또는 `-2.video.json`)을 저장한다. 아래 "영상 스펙 형식"을 따른다. 이 파일이 푸시되면 GitHub Actions가 예시안 영상을 만들어 사용자 텔레그램으로 보낸다. 저장 뒤 `python3 -c "import json;json.load(open('경로'))"`로 JSON이 깨지지 않았는지 확인한다.
+3. `data/content_map.json`에 추가: `{date, niche, topic, hook, hook_type, status: "planned", brief: 파일경로}`.
+4. 실행 문서를 update: `{status: "done", finished_at, topic, brief}`. save 단계 done: summary `briefs/... 저장`.
+5. PushNotification 도구가 있으면 한 줄 알림: `오늘의 기획: {주제} ({분야}) · 대본 준비 완료`.
 
 실패로 멈출 때는 해당 단계를 `failed`로, 실행 문서를 `{status: "failed", note: 이유}`로 기록한다.
 
@@ -140,3 +141,32 @@
 ## 실행 메모
 {리서치 쿼터 사용량, 건너뛴 단계, 오류 등}
 ```
+
+## 영상 스펙 형식
+
+예시: `examples/kospi.video.json`. 영상은 코드가 그리므로(그림 생성 없음) 화면 요소를 아래 다섯 유형으로만 쓴다. 장면 수와 순서는 대본과 같게 한다.
+
+```json
+{
+  "date": "YYYY-MM-DD",
+  "slug": "브리프 파일 이름 (예: 2026-12-11 또는 2026-12-11-2)",
+  "topic": "주제",
+  "niche": "ai | tech | market | leisure",
+  "label": "화면 위 작은 꼬리표 (예: 오늘의 시황, AI 꿀팁)",
+  "title_bar": "화면 위에 계속 떠 있는 제목. 줄바꿈 \n 포함 2줄, 한 줄 12자 이내",
+  "footnote": "작은 고지 문구 (금융이면 'YYYY.MM.DD 마감 기준 · 투자 권유가 아닌 정보 제공 목적', 아니면 빈 문자열)",
+  "scenes": [
+    {"say": "TTS가 읽을 문장", "caption": "화면 자막", "visual": {"type": "...", ...}}
+  ]
+}
+```
+
+- `say`: 대본의 내레이션. **숫자·기호를 전부 한글 읽기로** 쓴다 (`1.71%` → `일 점 칠일 퍼센트`, `5,351` → `오천삼백오십일`, `10일` → `십일`, `AI` → `에이아이`, `GPT` → `지피티`). 영어 단어도 한국어 발음으로 쓴다.
+- `caption`: `say`와 같은 문장을 숫자·영문 그대로 쓴 것. 자막은 이걸 짧게 끊어 보여 준다.
+- `visual` 유형 (글자 수를 지켜야 화면에 들어간다):
+  - `hook`: `{"type":"hook","lines":["줄1","줄2"],"highlight":"강조할 부분"}`. 한 줄 9자 이내, 2~3줄. 첫 장면에 쓴다.
+  - `stat`: `{"type":"stat","label":"무엇의 수치","value":"+0.25","unit":"%p","delta":"+1.71%","trend":"up|down","note":"기준 시점·한 줄 설명"}`. value는 숫자만 (콤마·소수점·부호 가능), unit·delta·trend·note는 선택. 금융은 상승 up(빨강), 하락 down(파랑).
+  - `compare`: `{"type":"compare","title":"제목","trend":"up","items":[{"label":"항목","value":3.0,"text":"+3%대"}],"note":"한 줄"}`. 항목 2~3개, value는 막대 길이용 숫자.
+  - `points`: `{"type":"points","title":"제목","items":["항목1","항목2","항목3"]}`. 항목 2~4개, 각 20자 이내. 꿀팁·순서 설명에 쓴다.
+  - `message`: `{"type":"message","lines":["줄1","줄2","줄3"],"highlight":"강조할 부분"}`. 마무리 장면에 쓴다. 한 줄 10자 이내.
+- 브리프 대본과 내용이 달라지면 안 된다. 팩트체크에서 고친 최종 대본 기준으로 쓴다.

@@ -1,0 +1,83 @@
+# 기획 비서가 영상 스펙(briefs/*.video.json)을 올리면 예시안 영상을 만들어 텔레그램으로 보낸다.
+name: 영상 예시안 만들기
+
+on:
+  push:
+    branches: [claude/daily-briefs]
+    paths: ["briefs/*.video.json"]
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "영상 스펙 경로 (비우면 가장 최근 것)"
+        required: false
+
+concurrency:
+  group: make-videos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: 영상 스펙 찾기
+        id: spec
+        env:
+          INPUT_SPEC: ${{ inputs.spec }}
+        run: |
+          s="$INPUT_SPEC"
+          if [ -z "$s" ]; then s=$(git diff --name-only HEAD~1 HEAD -- 'briefs/*.video.json' | sort | tail -1); fi
+          if [ -z "$s" ]; then s=$(ls briefs/*.video.json | sort | tail -1); fi
+          test -f "$s" || { echo "영상 스펙이 없습니다: $s"; exit 1; }
+          echo "path=$s" >> "$GITHUB_OUTPUT"
+          echo "영상 스펙: $s"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 음성 모델·패키지 캐시
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/pip
+          key: tts-${{ runner.os }}-omnivoice-v1
+
+      - name: 설치 (CPU용 torch + VoiceStudio 음성 엔진 OmniVoice)
+        run: |
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q omnivoice soundfile pillow numpy imageio-ffmpeg
+
+      - name: 예시안 만들기
+        env:
+          OMNIVOICE_PYTHON: python
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: python scripts/video/make_variants.py "${{ steps.spec.outputs.path }}"
+
+      - name: 텔레그램으로 보내기
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "텔레그램 비밀값이 아직 없어 전송을 건너뜁니다 (영상은 아래 보관 파일에 있음)."
+            exit 0
+          fi
+          python scripts/telegram_bot.py send "$(cat output/LAST)"
+
+      - name: 영상 보관 (14일)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: output/
+          retention-days: 14
+          if-no-files-found: ignore

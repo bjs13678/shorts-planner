@@ -4,6 +4,8 @@
 
 결과: output/<slug>/A.mp4, A_sheet.jpg … 그리고 manifest.json
 음성은 (엔진, 목소리, 속도) 조합마다 한 번만 만들어 예시안끼리 같이 쓴다.
+예시안에 "renderer": "3d"가 있으면 3D 렌더러(video/, Remotion + Three.js)로 만들고,
+실패하면 그 예시안의 template로 기존 2D 렌더러가 대신 만든다.
 엔진별 파이썬은 환경변수 OMNIVOICE_PYTHON, MELOTTS_PYTHON으로 바꿀 수 있다.
 """
 import hashlib
@@ -16,6 +18,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from render import render  # noqa: E402
+import render3d  # noqa: E402
+import traceback  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PY = {
@@ -56,10 +60,21 @@ def main():
     results = []
     for v in variants:
         t = time.time()
-        r = render(spec, voices[v["engine"], v["voice"], v.get("speed", 1.0)], v["template"],
-                   out_dir / f"{v['id']}.mp4", out_dir / f"{v['id']}_sheet.jpg")
-        print(f"{v['id']} ({v['name']}): {r['duration']}초 영상, 렌더 {time.time() - t:.0f}초")
-        results.append({**v, "file": f"{v['id']}.mp4", "sheet": f"{v['id']}_sheet.jpg", "duration": r["duration"]})
+        audio = voices[v["engine"], v["voice"], v.get("speed", 1.0)]
+        mp4, sheet = out_dir / f"{v['id']}.mp4", out_dir / f"{v['id']}_sheet.jpg"
+        name = v["name"]
+        r = None
+        if v.get("renderer") == "3d":
+            try:
+                r = render3d.render(spec, audio, v.get("theme", "neon"), mp4, sheet, slug)
+            except Exception:  # noqa: BLE001 — 3D가 실패해도 예시안은 보낸다
+                traceback.print_exc()
+                print(f"::warning::{v['id']}안 3D 렌더 실패 → 기존 렌더러로 대신 만듭니다")
+                name = f"{v['name']} (3D 실패, 기본형)"
+        if r is None:
+            r = render(spec, audio, v["template"], mp4, sheet)
+        print(f"{v['id']} ({name}): {r['duration']}초 영상, 렌더 {time.time() - t:.0f}초")
+        results.append({**v, "name": name, "file": mp4.name, "sheet": sheet.name, "duration": r["duration"]})
 
     manifest = {"slug": slug, "topic": spec.get("topic"), "variants": results}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")

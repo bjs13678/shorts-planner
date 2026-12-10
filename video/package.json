@@ -1,0 +1,24 @@
+{
+  "name": "shorts-video",
+  "private": true,
+  "description": "3D 애니메이션 쇼츠 렌더러 (Remotion + Three.js)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Short"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.549",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

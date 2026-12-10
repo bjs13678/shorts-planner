@@ -56,10 +56,23 @@ jobs:
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q omnivoice soundfile pillow numpy imageio-ffmpeg
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: 설치 (3D 렌더러: Remotion + Three.js, 크롬)
+        working-directory: video
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
       - name: 예시안 만들기
         env:
           OMNIVOICE_PYTHON: python
           HF_HUB_DISABLE_TELEMETRY: "1"
+          RENDER_CONCURRENCY: "4"
         run: python scripts/video/make_variants.py "${{ steps.spec.outputs.path }}"
 
       - name: 텔레그램으로 보내기

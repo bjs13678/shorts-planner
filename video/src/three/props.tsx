@@ -173,8 +173,8 @@ export const Phone: React.FC<P & {screen?: THREE.Texture | null}> = ({theme, scr
           <meshPhysicalMaterial color={theme.accent} emissive={theme.accent} emissiveIntensity={0.5} roughness={0.15} />
         )}
       </mesh>
-      <mesh position={[0, 1.38, 0.1]}>
-        <capsuleGeometry args={[0.045, 0.3, 6, 12]} />
+      <mesh position={[0, 1.43, 0.1]} rotation={[0, 0, Math.PI / 2]}>
+        <capsuleGeometry args={[0.04, 0.26, 6, 12]} />
         <meshBasicMaterial color="#000" />
       </mesh>
     </group>

@@ -57,7 +57,7 @@ const Lights: React.FC<{theme: Theme}> = ({theme}) => (
 );
 
 const Floor: React.FC<{theme: Theme}> = ({theme}) => {
-  const y = STAGE_Y - 1.45;
+  const y = STAGE_Y - 2.0;
   const grid = useMemo(() => {
     const g = new THREE.GridHelper(40, 60, theme.accent, theme.accent);
     const m = g.material as THREE.Material;

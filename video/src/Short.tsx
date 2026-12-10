@@ -35,6 +35,33 @@ function cues(p: ShortProps): Cue[] {
   return out.filter((c) => c.at >= 0);
 }
 
+// 3D 뒤에서 천천히 움직이는 빛 (배경이 멈춰 보이지 않게)
+const Backdrop: React.FC<{t: number; accent: string; id: string}> = ({t, accent, id}) => {
+  const x1 = 50 + Math.sin(t * 0.35) * 18;
+  const y1 = 32 + Math.cos(t * 0.27) * 8;
+  const x2 = 50 + Math.cos(t * 0.22) * 30;
+  const y2 = 70 + Math.sin(t * 0.31) * 10;
+  if (id === "clay") {
+    return (
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(40% 25% at ${x1}% ${y1}%, rgba(255,255,255,0.75), transparent 70%), radial-gradient(45% 30% at ${x2}% ${y2}%, ${accent}22, transparent 70%)`,
+        }}
+      />
+    );
+  }
+  const streak = ((t * 0.18) % 1.6) - 0.3;
+  return (
+    <AbsoluteFill
+      style={{
+        background:
+          `radial-gradient(45% 28% at ${x1}% ${y1}%, ${accent}38, transparent 70%), radial-gradient(50% 30% at ${x2}% ${y2}%, ${id === "news" ? "#2B6BFF33" : "#6A3CFF2E"}, transparent 70%)` +
+          (id === "news" ? `, linear-gradient(115deg, transparent ${streak * 100 - 8}%, rgba(255,255,255,0.06) ${streak * 100}%, transparent ${streak * 100 + 8}%)` : ""),
+      }}
+    />
+  );
+};
+
 export const Short: React.FC<ShortProps> = (p) => {
   const frame = useCurrentFrame();
   const {fps, width, height, durationInFrames} = useVideoConfig();
@@ -50,6 +77,7 @@ export const Short: React.FC<ShortProps> = (p) => {
   };
   return (
     <AbsoluteFill style={{background: theme.background}}>
+      <Backdrop t={t} accent={theme.accent} id={theme.id} />
       {ready && (
         <ThreeCanvas width={width} height={height} shadows camera={{fov: 35, position: [0, 1.6, 10], near: 0.1, far: 100}} gl={{antialias: true}}>
           <World p={p} theme={theme} t={t} />

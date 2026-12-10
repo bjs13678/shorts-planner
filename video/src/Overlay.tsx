@@ -244,6 +244,17 @@ const Ticker: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t
   );
 };
 
+// 장면이 바뀌는 순간 짧게 번쩍
+const Flash: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
+  let a = 0;
+  for (let i = 1; i < p.scenes.length; i++) {
+    const b = sceneRange(p.scenes, i, p.duration).start;
+    a = Math.max(a, Math.exp(-Math.abs(t - b) * 22));
+  }
+  if (a < 0.02) return null;
+  return <AbsoluteFill style={{background: theme.dark ? `radial-gradient(circle at 50% 38%, ${theme.accent}, transparent 70%)` : "#ffffff", opacity: a * (theme.dark ? 0.28 : 0.45), pointerEvents: "none"}} />;
+};
+
 export const Overlay: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
   const i = sceneAt(p.scenes, t, p.duration);
   const {start, end} = sceneRange(p.scenes, i, p.duration);
@@ -258,6 +269,7 @@ export const Overlay: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, 
         <div style={{...base, left: 60, width: W - 120, top: 1548, textAlign: "center", fontWeight: 500, fontSize: 28, color: theme.sub, opacity: 0.9}}>{p.footnote}</div>
       )}
       {theme.id === "news" && <Ticker p={p} theme={theme} t={t} />}
+      <Flash p={p} theme={theme} t={t} />
       <div style={{position: "absolute", left: 0, top: 0, height: 9, width: `${(100 * t) / p.duration}%`, background: theme.accent, boxShadow: `0 0 16px ${theme.accent}`}} />
     </AbsoluteFill>
   );

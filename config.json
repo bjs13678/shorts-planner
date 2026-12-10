@@ -57,5 +57,12 @@
   },
   "balance": {
     "max_same_niche_in_7_days": 3
+  },
+  "video": {
+    "variants": [
+      {"id": "A", "name": "다크 키네틱 · 여성", "template": "dark", "engine": "omnivoice", "voice": "female", "speed": 1.05},
+      {"id": "B", "name": "카드뉴스 · 남성", "template": "card", "engine": "omnivoice", "voice": "male", "speed": 1.05},
+      {"id": "C", "name": "뉴스 브리핑 · 여성", "template": "news", "engine": "omnivoice", "voice": "female", "speed": 1.05}
+    ]
   }
 }

@@ -26,12 +26,13 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/telegram_bot.py poll
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "텔레그램 비밀값 없음"; exit 0; fi
+          python3 scripts/telegram_bot.py poll
 
       - name: 기록 올리기
         run: |
-          git add data/approvals.json
-          [ -f data/feedback.md ] && git add data/feedback.md
+          git add data/
           if git diff --cached --quiet; then echo "새 기록 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

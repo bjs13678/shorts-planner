@@ -66,7 +66,12 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/telegram_bot.py send "$(cat output/LAST)"
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "텔레그램 비밀값이 아직 없어 전송을 건너뜁니다 (영상은 아래 보관 파일에 있음)."
+            exit 0
+          fi
+          python scripts/telegram_bot.py send "$(cat output/LAST)"
 
       - name: 영상 보관 (14일)
         if: always()

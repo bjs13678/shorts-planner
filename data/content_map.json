@@ -7,5 +7,14 @@
     "hook_type": "경고형",
     "status": "planned",
     "brief": "briefs/2026-12-10.md"
+  },
+  {
+    "date": "2026-12-10",
+    "niche": "ai",
+    "topic": "AI한테 먼저 나한테 질문하라고 시키기",
+    "hook": "AI한테 질문 길게 쓰느라 고생하셨죠? 오히려 반대로 하면 됩니다.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-10-2.md"
   }
 ]

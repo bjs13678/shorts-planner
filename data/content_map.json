@@ -16,5 +16,14 @@
     "hook_type": "통념깨기형",
     "status": "planned",
     "brief": "briefs/2026-12-10-2.md"
+  },
+  {
+    "date": "2026-12-10",
+    "niche": "market",
+    "topic": "금리 올렸는데 코스피는 왜 올랐나 (12/10 마감 시황)",
+    "hook": "금리 오르면 주식은 떨어진다? 이번엔 반대였습니다.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-10-3.md"
   }
 ]

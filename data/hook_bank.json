@@ -86,5 +86,82 @@
     "views": 47358,
     "ratio": 13.8,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-10T21:46:00+09:00",
+    "niche": "ai",
+    "hook": "Bill Gates 같은 거물이 'AI는 인터넷과 다르다'고 정면 반박하는 구조 (권위자 반론)",
+    "hook_type": "통념깨기형",
+    "source_title": "Bill Gates challenges comparisons between AI and the internet",
+    "url": "https://www.youtube.com/shorts/7W5n82MJx3k",
+    "views": 134306,
+    "ratio": 674.9,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-10T21:46:00+09:00",
+    "niche": "ai",
+    "hook": "아이용 AI 장난감, 정말 안전할까? (안전성 질문 + 직접 테스트)",
+    "hook_type": "질문형",
+    "source_title": "Are AI powered toys safe for kids?",
+    "url": "https://www.youtube.com/shorts/UjXxWtYbz3c",
+    "views": 1092552,
+    "ratio": 422.4,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-10T21:46:00+09:00",
+    "niche": "market",
+    "hook": "거물 CEO 발언 한 줄을 따옴표로 제목에 박고 청문회 핵심만 요약하는 구조",
+    "hook_type": "결과먼저형",
+    "source_title": "젠슨 황 \"칩 밀반입되고 있다고 본다\"…美 상원 청문회 핵심",
+    "url": "https://www.youtube.com/shorts/PW90sTB6D9w",
+    "views": 45797,
+    "ratio": 32.3,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-10T21:46:00+09:00",
+    "niche": "market",
+    "hook": "가격이 올랐다 내렸다 하는 숫자를 나열하고 '이게 내린 거야 오른 거야?'로 묻는 구조",
+    "hook_type": "숫자형",
+    "source_title": "압구정 현대 APT 30억이 120억 갔다가 다시 90억, 이게 내린 거야 오른 거야?",
+    "url": "https://www.youtube.com/shorts/_PJofSxJcVQ",
+    "views": 92915,
+    "ratio": 8.5,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-10T21:46:00+09:00",
+    "niche": "leisure",
+    "hook": "나라별 여행 꿀팁을 순위로 매겨 TOP N으로 보여주는 구조",
+    "hook_type": "숫자형",
+    "source_title": "이탈리아 여행 꿀팁 모음집 랭킹 TOP6",
+    "url": "https://www.youtube.com/shorts/24AaOOA2JmM",
+    "views": 1779254,
+    "ratio": 20.8,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-10T21:46:00+09:00",
+    "niche": "leisure",
+    "hook": "여행지 가기 전 꼭 알아야 할 예절 N가지 (실수 방지)",
+    "hook_type": "경고형",
+    "source_title": "일본 신사 여행 전 기본 예절 5가지",
+    "url": "https://www.youtube.com/shorts/9uEzFaO3jQY",
+    "views": 231639,
+    "ratio": 6.0,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-10T21:46:00+09:00",
+    "niche": "tech",
+    "hook": "이렇게 하면 절대 ~ 안 한다 (보관·관리 생활 팁, 단정형 약속) — 테크 검색어로 걸렸지만 실제는 요리 팁",
+    "hook_type": "결과먼저형",
+    "source_title": "김치 이렇게 보관하면 절대 안 셔요",
+    "url": "https://www.youtube.com/shorts/qsPCVz9zUes",
+    "views": 36920,
+    "ratio": 7.8,
+    "verified": false
   }
 ]

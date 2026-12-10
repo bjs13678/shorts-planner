@@ -108,6 +108,36 @@ export function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: 
   g.closePath();
 }
 
+// 휴대폰 잠금화면 (소품용 기본 화면)
+export function lockTexture(accent: string) {
+  const c = document.createElement("canvas");
+  c.width = 384;
+  c.height = 800;
+  const g = c.getContext("2d")!;
+  const grd = g.createLinearGradient(0, 0, 384, 800);
+  grd.addColorStop(0, accent);
+  grd.addColorStop(1, "#141826");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 384, 800);
+  g.fillStyle = "rgba(255,255,255,0.18)";
+  g.beginPath();
+  g.arc(310, 520, 190, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = "#ffffff";
+  g.textAlign = "center";
+  g.font = `800 124px ${FONT}`;
+  g.fillText("9:41", 192, 250);
+  g.fillStyle = "rgba(255,255,255,0.22)";
+  roundRect(g, 28, 664, 328, 96, 36);
+  g.fill();
+  for (let i = 0; i < 4; i++) {
+    g.fillStyle = "rgba(255,255,255,0.88)";
+    roundRect(g, 44 + i * 80, 680, 64, 64, 18);
+    g.fill();
+  }
+  return tex(c);
+}
+
 // 휴대폰 화면: 채팅 말풍선 (매 프레임 다시 그림, 밝은 화면)
 export function drawChat(
   g: CanvasRenderingContext2D,

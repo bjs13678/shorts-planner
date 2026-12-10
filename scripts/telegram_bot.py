@@ -13,6 +13,8 @@ import re
 import os
 import ssl
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -76,11 +78,19 @@ class Bot:
             req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
         else:
             req = urllib.request.Request(url, data=urllib.parse.urlencode(fields or {}).encode())
-        try:
-            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
-                data = json.load(r)
-        except urllib.error.HTTPError as e:
-            data = json.loads(e.read() or b"{}")
+        for attempt in range(4):  # 네트워크가 잠깐 끊기면(연결 재설정·시간 초과) 쉬었다가 다시 보낸다
+            try:
+                with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
+                    data = json.load(r)
+                break
+            except urllib.error.HTTPError as e:
+                data = json.loads(e.read() or b"{}")
+                break
+            except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+                if attempt == 3:
+                    raise
+                print(f"텔레그램 {method} 연결 실패({e.__class__.__name__}), {10 * (attempt + 1)}초 뒤 다시 시도", file=sys.stderr)
+                time.sleep(10 * (attempt + 1))
         if not data.get("ok"):
             raise RuntimeError(f"텔레그램 {method} 실패: {data.get('description', '알 수 없는 오류')}")
         return data["result"]

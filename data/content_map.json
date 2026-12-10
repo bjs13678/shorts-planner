@@ -25,5 +25,14 @@
     "hook_type": "통념깨기형",
     "status": "planned",
     "brief": "briefs/2026-12-10-3.md"
+  },
+  {
+    "date": "2026-12-11",
+    "niche": "tech",
+    "topic": "추운 날 배터리 남았는데 폰이 꺼지는 이유",
+    "hook": "배터리 30% 남았는데 밖에서 폰이 갑자기 꺼진 적 있죠? 고장이 아닐 수도 있어요.",
+    "hook_type": "질문형",
+    "status": "planned",
+    "brief": "briefs/2026-12-11.md"
   }
 ]

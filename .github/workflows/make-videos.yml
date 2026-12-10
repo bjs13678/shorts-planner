@@ -43,6 +43,18 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: 음성 캐시 키 (대본 내레이션이 같으면 음성을 다시 만들지 않음)
+        id: voicekey
+        run: |
+          k=$(python -c "import json,hashlib,sys;s=json.load(open(sys.argv[1]));print(hashlib.sha1('\n'.join(x['say'] for x in s['scenes']).encode()).hexdigest()[:16])" "${{ steps.spec.outputs.path }}")
+          echo "key=$k" >> "$GITHUB_OUTPUT"
+
+      - name: 음성 캐시
+        uses: actions/cache@v4
+        with:
+          path: work/
+          key: voice-${{ steps.voicekey.outputs.key }}
+
       - name: 음성 모델·패키지 캐시
         uses: actions/cache@v4
         with:
@@ -72,7 +84,7 @@ jobs:
         env:
           OMNIVOICE_PYTHON: python
           HF_HUB_DISABLE_TELEMETRY: "1"
-          RENDER_CONCURRENCY: "4"
+          RENDER_CONCURRENCY: "2"
         run: python scripts/video/make_variants.py "${{ steps.spec.outputs.path }}"
 
       - name: 텔레그램으로 보내기

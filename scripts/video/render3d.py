@@ -66,7 +66,7 @@ def render(spec, audio_dir, theme, out, sheet=None, slug=None):
     cmd = ["npx", "remotion", "render", "src/index.ts", "Short", str(raw), f"--props={props_file}",
            "--codec=h264", "--crf=18", "--log=error",
            f"--gl={'swangle' if linux else 'angle'}",
-           f"--concurrency={os.environ.get('RENDER_CONCURRENCY', '4' if linux else '6')}"]
+           f"--concurrency={min(int(os.environ.get('RENDER_CONCURRENCY', '6')), os.cpu_count() or 2)}"]
     subprocess.run(cmd, cwd=VIDEO, check=True)
     # 소리 크기를 쇼츠 표준(-14 LUFS)으로
     subprocess.run([ffmpeg(), "-loglevel", "error", "-y", "-i", str(raw), "-c:v", "copy",

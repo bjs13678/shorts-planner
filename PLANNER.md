@@ -11,7 +11,7 @@
 
 0. 실행 환경을 확인한다: `uname -s`.
    - `Darwin`(사용자의 Mac): Python 3.10에 인증서가 따로 설정돼 있지 않다. 모든 셸 명령 앞에 `export PATH="$HOME/Library/Python/3.10/bin:$PATH" SSL_CERT_FILE=/etc/ssl/cert.pem;`를 붙인다.
-   - `Linux`(클라우드 예약 실행): 붙일 것 없다. YouTube API 키는 환경 변수 `YOUTUBE_API_KEY`로 들어와 있다. watch 스킬, 보드 기록 도구, PushNotification이 없을 수 있는데, 없으면 해당 부분만 건너뛰고 브리프의 "실행 메모"에 적는다.
+   - `Linux`(클라우드 예약 실행): 붙일 것 없다. YouTube API 키는 클라우드 환경의 네트워크 비밀값이라 세션 안에서는 보이지 않는다. 스크립트는 키 없이 요청하고, 프록시가 `www.googleapis.com` 요청에 키 헤더를 붙인다. 403이 나오면 비밀값 설정 문제로 보고 research를 failed로 기록한다. watch 스킬, 보드 기록 도구, PushNotification이 없을 수 있는데, 없으면 해당 부분만 건너뛰고 브리프의 "실행 메모"에 적는다.
 1. 오늘 날짜와 현재 시각(KST)을 확인한다: `TZ=Asia/Seoul date '+%Y-%m-%d %H%M %Y-%m-%dT%H:%M:%S+09:00'`
 2. 실행 id = `YYYY-MM-DD-HHMM` (시작 시각). 같은 날 다시 돌려도 새 id라서 기록이 겹치지 않는다.
 3. 읽기: `config.json`, `data/content_map.json`, `data/hook_bank.json`, `data/lessons.md`, 그리고 `briefs/`의 최근 7일 파일 목록.

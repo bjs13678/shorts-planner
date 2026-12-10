@@ -65,10 +65,11 @@ class ApiError(Exception):
 
 def call(endpoint, key, **params):
     global quota_used
-    params["key"] = key
     url = API + endpoint + "?" + urllib.parse.urlencode(params)
+    # 키는 URL이 아니라 헤더로 보낸다. 클라우드에서는 키 없이 보내고, 네트워크 비밀값이 이 헤더를 붙인다.
+    req = urllib.request.Request(url, headers={"X-goog-api-key": key} if key else {})
     try:
-        with urllib.request.urlopen(url, timeout=30, context=CTX) as r:
+        with urllib.request.urlopen(req, timeout=30, context=CTX) as r:
             data = json.load(r)
     except urllib.error.HTTPError as e:
         try:
@@ -142,7 +143,7 @@ def main():
     max_s = rc["max_short_seconds"]
 
     key = load_key()
-    if not key:
+    if not key and os.environ.get("CLAUDE_CODE_REMOTE") != "true":
         print("YOUTUBE_API_KEY가 없습니다. 프로젝트의 .env 파일에 키를 넣어 주세요.", file=sys.stderr)
         return 2
 

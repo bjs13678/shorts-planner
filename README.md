@@ -18,7 +18,7 @@
 ## 비밀값
 
 YouTube API 키는 저장소에 넣지 않는다.
-- 클라우드에서는 환경 변수 `YOUTUBE_API_KEY`로 준다.
+- 클라우드에서는 환경 "Default"의 네트워크 비밀값으로 준다 (호스트 `www.googleapis.com`, 헤더 `X-goog-api-key`, 접두어 없음). 키는 세션 안으로 들어가지 않는다.
 - 로컬에서는 `.env`에 `YOUTUBE_API_KEY=...` 한 줄로 둔다. `.env`는 `.gitignore`에 있어 올라가지 않는다.
 
 ## 직접 돌려보기

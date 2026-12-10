@@ -60,9 +60,9 @@
   },
   "video": {
     "variants": [
-      {"id": "A", "name": "다크 키네틱 · 여성", "template": "dark", "engine": "omnivoice", "voice": "female", "speed": 1.05},
-      {"id": "B", "name": "카드뉴스 · 여성", "template": "card", "engine": "omnivoice", "voice": "female", "speed": 1.05},
-      {"id": "C", "name": "뉴스 브리핑 · 여성", "template": "news", "engine": "omnivoice", "voice": "female", "speed": 1.05}
+      {"id": "A", "name": "3D 네온 · 여성", "renderer": "3d", "theme": "neon", "template": "dark", "engine": "omnivoice", "voice": "female", "speed": 1.05},
+      {"id": "B", "name": "3D 파스텔 클레이 · 여성", "renderer": "3d", "theme": "clay", "template": "card", "engine": "omnivoice", "voice": "female", "speed": 1.05},
+      {"id": "C", "name": "3D 뉴스룸 · 여성", "renderer": "3d", "theme": "news", "template": "news", "engine": "omnivoice", "voice": "female", "speed": 1.05}
     ]
   }
 }

@@ -124,7 +124,7 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
   }
   if (v.type === "stat") {
     const col = trendColor(v.trend, theme);
-    const p = easeOut(prog(lt, 0.3, 1.0));
+    const p = easeOut(prog(lt, 0.1, 0.9));
     const pill = back(prog(lt, 1.1, 0.4));
     return (
       <div style={{...base, left: 0, width: W, top: 960, textAlign: "center", opacity: fade}}>

@@ -5,7 +5,7 @@
 - **실행:** 클라우드 예약 작업이 매일 06:00 (Asia/Seoul)에 `PLANNER.md`를 따라 돈다.
 - **결과:** `claude/daily-briefs` 브랜치의 `briefs/YYYY-MM-DD.md`에 쌓인다. 주제 기록은 `data/content_map.json`, 훅 기록은 `data/hook_bank.json`, 교훈은 `data/lessons.md`에 남는다.
 - **실행 보드:** claude.ai 페이지 "쇼츠 기획 비서"에서 진행 과정을 볼 수 있다 (`board/index.html`). 로컬 실행 때만 갱신된다.
-- **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 config의 예시안(A·B·C)을 만들어 텔레그램으로 보낸다. 승인 버튼과 의견은 매시(07~23시) `telegram-poll.yml`이 `data/approvals.json`, `data/feedback.md`에 기록하고, 다음 기획이 이를 읽는다.
+- **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 config의 예시안(A·B·C)을 만들어 텔레그램으로 보낸다. 승인 버튼과 의견은 두 시간마다(07~23시) `telegram-poll.yml`이 `data/approvals.json`, `data/feedback.md`에 기록하고, 다음 기획이 이를 읽는다.
 
 ## 구성
 
@@ -16,10 +16,13 @@
 | `scripts/research_youtube.py` | YouTube Data API로 최근 7일 쇼츠 중 평소보다 크게 터진 영상을 찾는다 (표준 라이브러리만 사용) |
 | `board/index.html` | 실행 보드 페이지 원본 |
 | `scripts/video/tts.py` | 장면별 내레이션 (VoiceStudio 기본 엔진 OmniVoice). `assets/voices/`의 기준 목소리를 복제해 매일 같은 목소리를 낸다 |
-| `scripts/video/render.py` | 영상 스펙 + 내레이션 → 1080×1920 mp4. 템플릿 `dark`, `card`, `news` |
+| `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하는 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |
+| `scripts/video/render3d.py` | 영상 스펙 + 내레이션 → 3D 렌더러 실행 → 소리 크기 맞춤(-14 LUFS) → mp4 |
+| `scripts/video/words.py` | 단어 단위 자막 타이밍. 음성의 쉼 구간에 구절 경계를 맞추고, 구절 안은 음절 수 비율로 나눈다 |
+| `scripts/video/render.py` | 기존 2D 렌더러 (Pillow). 3D 렌더가 실패하면 이걸로 대신 만든다. 템플릿 `dark`, `card`, `news` |
 | `scripts/video/make_variants.py` | config의 예시안을 한 번에 만든다 → `output/<slug>/` |
 | `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록(`poll`), 채팅 ID 찾기(`chat-id`) |
-| `examples/kospi.video.json` | 영상 스펙 예시 |
+| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁) |
 
 ## 비밀값
 
@@ -43,9 +46,17 @@ python3 scripts/research_youtube.py --niche ai # 한 분야만
 
 한 번 돌리면 API 사용량이 약 1,100 unit 든다. 하루 무료 한도는 10,000 unit이다.
 
-영상 예시안 (Mac, 음성 엔진은 `~/.cache/shorts-tts/omni`의 가상환경):
+영상 예시안 (Mac, 음성 엔진은 `~/.cache/shorts-tts/omni`의 가상환경, 3D 렌더러는 Node 22 이상이 PATH에 있어야 한다. 처음 한 번 `cd video && npm ci`):
 
 ```bash
+export PATH=~/.local/node24/bin:$PATH
 ~/.cache/shorts-tts/render/bin/python scripts/video/make_variants.py examples/kospi.video.json
 python3 scripts/telegram_bot.py send output/2026-12-10-3
+```
+
+3D 장면을 고칠 때는 미리보기 화면에서 보면서 고친다 (`video/src/sample.json`이 기본 데이터):
+
+```bash
+~/.cache/shorts-tts/render/bin/python scripts/video/render3d.py --spec examples/kospi.video.json --audio work/2026-12-10-3/omnivoice-female-1.05 --sample
+cd video && npm run studio
 ```

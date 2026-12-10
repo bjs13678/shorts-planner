@@ -144,7 +144,7 @@
 
 ## 영상 스펙 형식
 
-예시: `examples/kospi.video.json`. 영상은 코드가 그리므로(그림 생성 없음) 화면 요소를 아래 다섯 유형으로만 쓴다. 장면 수와 순서는 대본과 같게 한다.
+예시: `examples/kospi.video.json`(시황), `examples/ai-tip.video.json`(AI 꿀팁). 영상은 코드가 3D 애니메이션으로 그리므로(그림·영상 생성 없음) 화면 요소를 아래 여섯 유형으로만 쓴다. 장면 수와 순서는 대본과 같게 한다.
 
 ```json
 {
@@ -169,4 +169,7 @@
   - `compare`: `{"type":"compare","title":"제목","trend":"up","items":[{"label":"항목","value":3.0,"text":"+3%대"}],"note":"한 줄"}`. 항목 2~3개, value는 막대 길이용 숫자.
   - `points`: `{"type":"points","title":"제목","items":["항목1","항목2","항목3"]}`. 항목 2~4개, 각 20자 이내. 꿀팁·순서 설명에 쓴다.
   - `message`: `{"type":"message","lines":["줄1","줄2","줄3"],"highlight":"강조할 부분"}`. 마무리 장면에 쓴다. 한 줄 10자 이내.
+  - `chat`: `{"type":"chat","app":"ChatGPT","messages":[{"from":"me","text":"질문"},{"from":"ai","text":"답"}]}`. 휴대폰 화면에 채팅이 뜨는 장면. AI·테크 분야에서 "이렇게 물어보세요" 같은 예시를 보여 줄 때만 쓴다. 메시지 2~3개, 각 30자 이내. 실제 서비스가 그렇게 답했다고 주장하지 말고 누가 봐도 예시인 짧은 문장으로 쓴다.
+- `prop` (선택, 모든 유형): 장면에 띄울 3D 소품. `coins`(동전 3개), `coin`, `arrow_up`, `arrow_down`, `candles`(캔들 차트), `chip`(AI 칩), `neural`(신경망 공), `phone`, `globe`(지구본), `pin`(지도 핀), `bulb`(전구), `check`(체크 배지) 중 하나. 비우면 분야·유형에 맞는 기본값을 쓴다 (시황 훅: 캔들, AI: 칩, 테크: 휴대폰, 여가: 지구본, 상승·하락 수치: 화살표, 마무리: 전구). `stat`에 trend가 up/down이면 화살표가 솟는 연출이 기본이다.
+- 글자 길이 한도: stat의 label 14자·note 22자, compare의 title 14자·note 22자·항목 label 8자·text 6자, points의 title 12자. 넘치면 화면에서 겹친다.
 - 브리프 대본과 내용이 달라지면 안 된다. 팩트체크에서 고친 최종 대본 기준으로 쓴다.

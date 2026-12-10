@@ -283,7 +283,7 @@ export const Candles: React.FC<P & {trend?: string; grow?: number}> = ({theme, t
         const x = -1.35 + i * 0.45;
         const mid = (d.o + d.c) / 2;
         return (
-          <group key={i} position={[x, 0, 0]} scale={[1, k > 0 ? 1 : 0.0001, 1]}>
+          <group key={i} position={[x, 0, 0]} visible={k > 0}>
             <mesh position={[0, (d.lo + d.hi) / 2, 0]}>
               <boxGeometry args={[0.04, (d.hi - d.lo) * k, 0.04]} />
               <meshStandardMaterial color={col} />

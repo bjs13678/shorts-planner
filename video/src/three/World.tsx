@@ -69,7 +69,7 @@ const Floor: React.FC<{theme: Theme}> = ({theme}) => {
     return (
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow>
         <planeGeometry args={[30, 30]} />
-        <shadowMaterial opacity={0.16} />
+        <shadowMaterial opacity={0.12} />
       </mesh>
     );
   }
@@ -94,7 +94,7 @@ const Particles: React.FC<{theme: Theme; t: number; burst: number}> = ({theme, t
       const rot: [number, number, number] = [t * 0.4 + i, t * 0.3 + i * 2, 0];
       const s = 0.18 + rand(i + 60) * 0.16;
       shapes.push(
-        <mesh key={i} position={[x, y, z]} rotation={rot} scale={s} castShadow>
+        <mesh key={i} position={[x, y, z]} rotation={rot} scale={s}>
           {i % 4 === 0 ? <torusGeometry args={[1, 0.42, 16, 40]} /> : i % 4 === 1 ? <sphereGeometry args={[1, 32, 32]} /> : i % 4 === 2 ? <boxGeometry args={[1.5, 1.5, 1.5]} /> : <coneGeometry args={[1, 1.8, 32]} />}
           <meshPhysicalMaterial color={col} roughness={0.5} clearcoat={0.4} />
         </mesh>,

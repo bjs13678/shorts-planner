@@ -337,6 +337,82 @@ export const Bar: React.FC<{h: number; color: string; w?: number; theme: Theme}>
   );
 };
 
+
+// ---------- 노트북 ----------
+export const Laptop: React.FC<P> = ({theme, t}) => {
+  const base = useRoundedBox(2.5, 0.1, 1.7, 0.05);
+  const lid = useRoundedBox(2.5, 1.62, 0.07, 0.05);
+  const screen = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = 640;
+    c.height = 400;
+    const g = c.getContext("2d")!;
+    const grd = g.createLinearGradient(0, 0, 640, 400);
+    grd.addColorStop(0, "#0E1222");
+    grd.addColorStop(1, "#1C2342");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 640, 400);
+    g.fillStyle = theme.accent;
+    [[40, 60, 300], [40, 110, 420], [40, 160, 220], [40, 250, 520], [40, 300, 380]].forEach(([x, y, w], i) => {
+      g.globalAlpha = i === 0 ? 1 : 0.55;
+      g.fillRect(x, y, w, 22);
+    });
+    g.globalAlpha = 1;
+    const tx = new THREE.CanvasTexture(c);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    return tx;
+  }, [theme.accent]);
+  return (
+    <group rotation={[0.35, -0.5 + Math.sin(t * 0.7) * 0.25, 0]} position={[0, -0.4, 0]}>
+      <Glow color={theme.accent} size={4.5} opacity={0.3} z={-1.2} />
+      <mesh geometry={base} castShadow>
+        <meshPhysicalMaterial color="#C9CDD6" metalness={0.9} roughness={0.3} />
+      </mesh>
+      <group position={[0, 0.05, -0.83]} rotation={[-0.25, 0, 0]}>
+        <mesh geometry={lid} position={[0, 0.81, 0]} castShadow>
+          <meshPhysicalMaterial color="#C9CDD6" metalness={0.9} roughness={0.3} />
+        </mesh>
+        <mesh position={[0, 0.81, 0.04]}>
+          <planeGeometry args={[2.32, 1.46]} />
+          <meshBasicMaterial map={screen} toneMapped={false} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
+// ---------- 비행기 ----------
+export const Plane: React.FC<P> = ({theme, t}) => (
+  <group rotation={[0.25, -0.6 + Math.sin(t * 0.8) * 0.2, Math.sin(t * 1.3) * 0.18]} position={[0, Math.sin(t * 1.6) * 0.1, 0]}>
+    <mesh rotation={[0, 0, Math.PI / 2]} castShadow>
+      <capsuleGeometry args={[0.24, 2.0, 12, 32]} />
+      <meshPhysicalMaterial color="#F7F8FB" roughness={0.3} clearcoat={1} />
+    </mesh>
+    <mesh position={[0.1, -0.05, 0]} castShadow>
+      <boxGeometry args={[0.55, 0.05, 2.7]} />
+      <meshPhysicalMaterial color="#E8EBF2" roughness={0.35} clearcoat={0.6} />
+    </mesh>
+    <mesh position={[-1.05, 0.3, 0]} rotation={[0, 0, 0.35]}>
+      <boxGeometry args={[0.4, 0.55, 0.05]} />
+      <meshPhysicalMaterial color={theme.accent} roughness={0.3} clearcoat={1} />
+    </mesh>
+    <mesh position={[-1.05, 0.02, 0]}>
+      <boxGeometry args={[0.3, 0.04, 0.9]} />
+      <meshPhysicalMaterial color="#E8EBF2" roughness={0.35} />
+    </mesh>
+    <mesh position={[0, 0.0, 0.0]} rotation={[0, 0, Math.PI / 2]}>
+      <cylinderGeometry args={[0.245, 0.245, 0.12, 32]} />
+      <meshPhysicalMaterial color={theme.accent} roughness={0.3} clearcoat={1} />
+    </mesh>
+    {[-0.75, 0.75].map((z) => (
+      <mesh key={z} position={[0.2, -0.2, z]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.1, 0.1, 0.4, 20]} />
+        <meshPhysicalMaterial color="#AEB4C2" metalness={0.8} roughness={0.3} />
+      </mesh>
+    ))}
+  </group>
+);
+
 // 분야·유형에 맞는 기본 소품
 export function defaultProp(niche: string, type: string, trend?: string) {
   if (type === "chat") return "phone";
@@ -391,6 +467,18 @@ export const Prop: React.FC<P & {name: string; trend?: string; grow?: number}> =
       );
     case "globe":
       return <Globe theme={theme} t={t} />;
+    case "laptop":
+      return (
+        <group scale={0.7} position={[0, -0.15, 0]}>
+          <Laptop theme={theme} t={t} />
+        </group>
+      );
+    case "plane":
+      return (
+        <group scale={1.3}>
+          <Plane theme={theme} t={t} />
+        </group>
+      );
     case "pin":
       return (
         <group rotation={[0, t * 1.2, 0]} position={[0, Math.abs(Math.sin(t * 2.4)) * 0.2, 0]}>

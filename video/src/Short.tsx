@@ -68,6 +68,7 @@ export const Short: React.FC<ShortProps> = (p) => {
   const t = frame / fps;
   const theme = makeTheme(p.theme, p.niche);
   const ready = useFontsReady();
+  const gs = p.glScale ?? 1;
   const speaking = (sec: number) => p.scenes.some((s) => sec >= s.start - 0.1 && sec <= s.speech_end + 0.15);
   const music = (f: number) => {
     const sec = f / fps;
@@ -79,9 +80,11 @@ export const Short: React.FC<ShortProps> = (p) => {
     <AbsoluteFill style={{background: theme.background}}>
       <Backdrop t={t} accent={theme.accent} id={theme.id} />
       {ready && (
-        <ThreeCanvas width={width} height={height} shadows camera={{fov: 35, position: [0, 1.6, 10], near: 0.1, far: 100}} gl={{antialias: true}}>
-          <World p={p} theme={theme} t={t} />
-        </ThreeCanvas>
+        <div style={{position: "absolute", left: 0, top: 0, width: Math.round(width * gs), height: Math.round(height * gs), transform: `scale(${1 / gs})`, transformOrigin: "0 0"}}>
+          <ThreeCanvas width={Math.round(width * gs)} height={Math.round(height * gs)} shadows={theme.floor === "shadow"} camera={{fov: 35, position: [0, 1.6, 10], near: 0.1, far: 100}} gl={{antialias: true}}>
+            <World p={p} theme={theme} t={t} />
+          </ThreeCanvas>
+        </div>
       )}
       {ready && <Overlay p={p} theme={theme} t={t} />}
       <Audio src={staticFile(p.voice)} />

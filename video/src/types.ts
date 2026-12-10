@@ -40,4 +40,5 @@ export type ShortProps = {
   voice: string;
   music: string | null;
   scenes: Scene[];
+  glScale?: number; // 3D 층을 이 비율로 그린 뒤 키운다 (느린 서버에서 시간 절약)
 };

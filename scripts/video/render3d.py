@@ -50,6 +50,7 @@ def build_props(spec, audio_dir, theme, slug):
         "voice": f"runs/{slug}/voice.wav",
         "music": MUSIC.get(spec.get("niche"), "music/warm.flac"),
         "scenes": scenes,
+        "glScale": float(os.environ.get("GL_SCALE", "1")),
     }
 
 

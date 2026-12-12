@@ -3,5 +3,10 @@
   "status": "approved",
   "variant": "A",
   "at": "2026-12-11 02:29"
+ },
+ "2026-12-11": {
+  "status": "approved",
+  "variant": "B",
+  "at": "2026-12-12 11:21"
  }
 }

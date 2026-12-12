@@ -1,0 +1,154 @@
+"""인스타·유튜브 계정을 연결한다 (Mac에서 한 번씩). 토큰은 화면에 보여 주지 않고 GitHub 비밀값에 바로 넣는다.
+
+    python3 scripts/connect.py ig            # .env의 IG_TOKEN_<ID>들이 어느 인스타 계정인지 확인하고 GitHub에 저장
+    python3 scripts/connect.py yt <계정id>   # 구글 로그인 창을 열어 유튜브 채널을 고르면 그 채널 토큰을 GitHub에 저장
+    python3 scripts/connect.py status        # GitHub에 어떤 비밀값이 들어 있는지 (이름만)
+
+필요한 것: .env에 YT_CLIENT_ID, YT_CLIENT_SECRET (유튜브), IG_TOKEN_AITECH 등 (인스타),
+          선택으로 GH_SECRETS_TOKEN. GitHub 명령줄 도구 gh가 로그인돼 있어야 한다.
+"""
+import base64
+import hashlib
+import json
+import secrets
+import sys
+import urllib.parse
+import webbrowser
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from http.server import BaseHTTPRequestHandler, HTTPServer  # noqa: E402
+from publish import PublishError, cfg, env, gh, ig_me, pub_cfg, repo  # noqa: E402
+from publish import http as request  # noqa: E402
+
+SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
+
+
+def put_secret(name, value):
+    """값을 표준입력으로 넘겨 GitHub 비밀값에 넣는다 (명령줄·화면에 값이 남지 않음)."""
+    r = gh("secret", "set", name, "-R", repo(), inp=value, check=False)
+    if r.returncode:
+        sys.exit(f"GitHub 비밀값 {name} 저장 실패: {r.stderr.strip()[:200]}")
+
+
+def secret_names():
+    r = gh("secret", "list", "-R", repo(), "--json", "name", "-q", ".[].name", check=False)
+    return set(r.stdout.split())
+
+
+def accounts():
+    return {a["id"]: a for a in cfg().get("accounts", [])}
+
+
+def connect_ig():
+    pc = pub_cfg(cfg())
+    found = 0
+    for aid, a in accounts().items():
+        token = env(f"IG_TOKEN_{aid.upper()}")
+        if not token:
+            print(f"- {a['name']}: .env에 IG_TOKEN_{aid.upper()}가 없어 건너뜀")
+            continue
+        try:
+            me = ig_me(token, pc)
+        except PublishError as e:
+            print(f"- {a['name']}: 토큰 확인 실패 → {e}")
+            continue
+        put_secret(f"IG_TOKEN_{aid.upper()}", token)
+        print(f"- {a['name']} ← 인스타 @{me.get('username', '?')} 연결, GitHub에 저장했어요")
+        found += 1
+    if env("GH_SECRETS_TOKEN"):
+        put_secret("GH_SECRETS_TOKEN", env("GH_SECRETS_TOKEN"))
+        print("- GH_SECRETS_TOKEN도 GitHub에 저장했어요 (인스타 토큰 자동 연장용)")
+    if not found:
+        sys.exit("연결한 인스타 계정이 없어요.")
+    print("계정 이름이 맞는지 확인해 주세요. 틀렸으면 .env에서 토큰 자리를 바꾸고 다시 실행하면 돼요.")
+
+
+def connect_yt(aid):
+    accs = accounts()
+    if aid not in accs:
+        sys.exit(f"계정 id는 {', '.join(accs)} 중 하나예요.")
+    cid, csec = env("YT_CLIENT_ID"), env("YT_CLIENT_SECRET")
+    if not cid or not csec:
+        sys.exit(".env에 YT_CLIENT_ID와 YT_CLIENT_SECRET을 먼저 넣어 주세요.")
+    verifier = secrets.token_urlsafe(48)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    state = secrets.token_urlsafe(16)
+    got = {}
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(self.path).query))
+            if "code" in q or "error" in q:
+                got.update(q)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            msg = "연결됐어요. 이 창을 닫고 돌아가세요." if "code" in q else "연결하지 못했어요. 다시 실행해 주세요."
+            self.wfile.write(f"<h2 style='font-family:sans-serif'>{msg}</h2>".encode())
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), Handler)
+    srv.timeout = 600
+    srv.handle_timeout = lambda: got.setdefault("error", "10분 안에 응답 없음")
+    redirect = f"http://127.0.0.1:{srv.server_port}"
+    url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
+        "client_id": cid, "redirect_uri": redirect, "response_type": "code", "scope": SCOPES,
+        "access_type": "offline", "prompt": "consent select_account", "state": state,
+        "code_challenge": challenge, "code_challenge_method": "S256"})
+    print(f"브라우저에서 구글 로그인 창이 열려요. '{accs[aid]['name']}' 계정으로 올릴 유튜브 채널을 골라 주세요.")
+    webbrowser.open(url)
+    for _ in range(5):   # 브라우저가 아이콘 등을 먼저 물어볼 수 있어 몇 번 받는다 (최대 10분씩)
+        srv.handle_request()
+        if got or not srv.socket:
+            break
+    srv.server_close()
+    if got.get("state") != state or "code" not in got:
+        sys.exit(f"구글 연결이 안 됐어요 ({got.get('error', '10분 안에 응답 없음')}). 다시 실행해 주세요.")
+    try:
+        _, tok = request("POST", "https://oauth2.googleapis.com/token", data={
+            "code": got["code"], "client_id": cid, "client_secret": csec, "redirect_uri": redirect,
+            "grant_type": "authorization_code", "code_verifier": verifier})
+    except PublishError as e:
+        sys.exit(f"토큰 받기 실패: {e}")
+    if not tok.get("refresh_token"):
+        sys.exit("구글이 오래 쓰는 토큰을 주지 않았어요. myaccount.google.com/permissions에서 이 앱 연결을 지우고 다시 실행해 주세요.")
+    try:
+        _, ch = request("GET", "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                     headers={"Authorization": f"Bearer {tok['access_token']}"})
+        names = [c["snippet"]["title"] for c in ch.get("items", [])]
+    except PublishError:
+        names = []
+    if not names:
+        sys.exit("이 구글 계정에는 유튜브 채널이 없어요. 채널을 먼저 만들거나, 로그인 때 채널(브랜드 계정)을 골라 주세요.")
+    have = secret_names()
+    if "YT_CLIENT_ID" not in have:
+        put_secret("YT_CLIENT_ID", cid)
+    if "YT_CLIENT_SECRET" not in have:
+        put_secret("YT_CLIENT_SECRET", csec)
+    put_secret(f"YT_REFRESH_TOKEN_{aid.upper()}", tok["refresh_token"])
+    print(f"{accs[aid]['name']} ← 유튜브 채널 '{names[0]}' 연결, GitHub에 저장했어요.")
+    print("채널이 틀렸으면 이 명령을 다시 실행해서 맞는 채널을 고르면 덮어써요.")
+
+
+def status():
+    have = secret_names()
+    ids = [a["id"].upper() for a in cfg().get("accounts", [])]
+    rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "GH_SECRETS_TOKEN"] + \
+        [f"{k}_{i}" for i in ids for k in ("IG_TOKEN", "YT_REFRESH_TOKEN")]
+    for n in rows:
+        print(f"{'✅' if n in have else '⬜'} {n}")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "ig":
+        connect_ig()
+    elif cmd == "yt" and len(sys.argv) > 2:
+        connect_yt(sys.argv[2])
+    elif cmd == "status":
+        status()
+    else:
+        sys.exit(__doc__)

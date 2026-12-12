@@ -2,7 +2,7 @@
 
     python scripts/telegram_bot.py chat-id                 # 봇에게 /start 보낸 내 채팅 ID 찾기
     python scripts/telegram_bot.py send output/<slug>      # 예시안 영상 + 승인 버튼 보내기
-    python scripts/telegram_bot.py poll                    # 버튼·답장 읽어서 data/에 기록 (승인하면 올리기 꾸러미도 보냄)
+    python scripts/telegram_bot.py poll                    # 버튼·답장 읽어서 data/에 기록 (승인하면 꾸러미도 보냄, 게시는 publish.py)
     python scripts/telegram_bot.py kit <slug> <안> [--video 파일] [--brief 기획안.md]   # 올리기 꾸러미만 따로 보내기
 
 토큰과 채팅 ID는 환경변수 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (없으면 .env)에서 읽는다.
@@ -169,11 +169,35 @@ def account_name(slug):
     return ""
 
 
+def auto_post(slug):
+    """이 기획을 자동으로 올릴 플랫폼, 언제 올리는지, 전부 자동인지. 게시가 꺼졌거나 연결 전이면 ([], "", False)."""
+    try:
+        import publish
+        c = publish.cfg()
+        pc, a = publish.pub_cfg(c), publish.acc_of(slug, c)
+        if not a or not pc["enabled"]:
+            return [], "", False
+        r = publish.ready(a["id"], pc)
+        return r, (publish.when_text(slug, a) if r else ""), set(r) >= set(pc["platforms"])
+    except Exception as e:  # 게시 설정이 이상해도 꾸러미는 보낸다
+        print(f"자동 게시 확인 실패: {e}", file=sys.stderr)
+        return [], "", False
+
+
 def kit(bot, slug, vid, video_msg=None, video_path=None, brief=None):
-    """승인한 안의 올리기 꾸러미: 최종 영상 + 인스타·유튜브에 붙여 넣을 문구."""
+    """승인한 안의 올리기 꾸러미: 최종 영상 + 인스타·유튜브 문구. 자동 게시가 연결된 계정이면 언제 올리는지 알려 준다."""
     cid = env("TELEGRAM_CHAT_ID")
     acc = account_name(slug)
-    head = f"📦 {'[' + acc + '] ' if acc else ''}{slug} · {vid}안 올리기 꾸러미" + (f"\n{acc} 계정에 올려 주세요." if acc else "")
+    auto, when, all_auto = auto_post(slug)
+    label = {"ig": "인스타", "yt": "유튜브"}
+    if auto:
+        line = f"\n{when} {'·'.join(label[p] for p in auto)}에 자동으로 올려요."
+        rest = [n for p, n in label.items() if p not in auto]
+        if rest:
+            line += f" {'·'.join(rest)}는 아직 연결 전이라 손으로 올려 주세요."
+    else:
+        line = f"\n{acc} 계정에 올려 주세요." if acc else ""
+    head = f"📦 {'[' + acc + '] ' if acc else ''}{slug} · {vid}안 올리기 꾸러미" + line
     if video_msg:
         bot.call("copyMessage", {"chat_id": cid, "from_chat_id": cid, "message_id": video_msg, "caption": head})
     elif video_path:
@@ -194,7 +218,8 @@ def kit(bot, slug, vid, video_msg=None, video_path=None, brief=None):
         bot.call("sendMessage", {"chat_id": cid, "parse_mode": "HTML", "text": "\n\n".join(parts)})
     if not t:
         bot.call("sendMessage", {"chat_id": cid, "text": f"기획안(briefs/{slug}.md)에서 캡션을 찾지 못했어요. 문구는 기획안에서 직접 복사해 주세요."})
-    bot.call("sendMessage", {"chat_id": cid, "text": "올리는 법: 영상을 길게 눌러 저장 → 인스타·유튜브 앱에서 새 릴스/쇼츠로 올리기 → 위 회색 칸을 눌러 복사해 붙여넣기"})
+    if not all_auto:
+        bot.call("sendMessage", {"chat_id": cid, "text": "올리는 법: 영상을 길게 눌러 저장 → 인스타·유튜브 앱에서 새 릴스/쇼츠로 올리기 → 위 회색 칸을 눌러 복사해 붙여넣기"})
     print(f"꾸러미 보냄: {slug} {vid}안")
 
 

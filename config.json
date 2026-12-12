@@ -48,7 +48,8 @@
       ],
       "variants": [
         "B"
-      ]
+      ],
+      "yt_category": 28
     },
     {
       "id": "econ",
@@ -59,7 +60,8 @@
       ],
       "variants": [
         "A"
-      ]
+      ],
+      "yt_category": 25
     },
     {
       "id": "sports",
@@ -69,9 +71,22 @@
       ],
       "variants": [
         "A"
-      ]
+      ],
+      "yt_category": 17
     }
   ],
+  "publish": {
+    "enabled": true,
+    "post_time": "18:00",
+    "ai_label": true,
+    "max_age_days": 2,
+    "platforms": [
+      "ig",
+      "yt"
+    ],
+    "ig_api_version": "v27.0",
+    "note": "승인한 영상을 기획 날짜의 post_time(한국 시간) 이후 첫 확인 때 인스타·유튜브에 올린다. 계정별 post_time이 있으면 그것을 쓴다. ai_label은 인스타 'AI 정보'·유튜브 '변경되거나 합성된 콘텐츠' 표시. 비밀값이 없는 플랫폼은 건너뛴다."
+  },
   "niches": [
     {
       "id": "ai",

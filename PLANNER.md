@@ -31,6 +31,7 @@
   - text: 긴 결과(대본 등), 4000자 이내
   - items: 목록 결과, 최대 12개. 각 항목 `{title, meta?, badge?, url?}` (url은 https만)
 - 단계 id 순서: `trigger` → `research` → `outlier` → `hooks` → `strategy` → `script` → `factcheck` → `passes` → `caption` → `save`
+  - 4~8단계(`strategy`~`save`)는 계정마다 하므로 단계 id 앞에 계정 id를 붙인다: `aitech-strategy`, `econ-script`, `sports-save`처럼. 실행 문서의 `topic`·`brief`에는 계정별 값을 `AI·테크: … / 경제·시사: … / 스포츠: …`처럼 한 줄로 적는다.
 - 시각은 모두 `2026-12-10T06:00:12+09:00` 형식.
 
 쓰는 방법:

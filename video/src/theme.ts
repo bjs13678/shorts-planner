@@ -11,6 +11,7 @@ const ACCENT_DARK: Record<string, string> = {
   tech: "#38BDF8",
   market: "#FFC53D",
   politics: "#2DD4BF", // 정당 색(빨강·파랑·노랑·주황)을 피한 청록
+  sports: "#FB923C",
   leisure: "#4ADE80",
 };
 const ACCENT_LIGHT: Record<string, string> = {
@@ -18,6 +19,7 @@ const ACCENT_LIGHT: Record<string, string> = {
   tech: "#2F80ED",
   market: "#F59E0B",
   politics: "#0D9488",
+  sports: "#EA580C",
   leisure: "#16A34A",
 };
 

@@ -6,7 +6,7 @@ import {useFontsReady} from "./fonts";
 import {Overlay} from "./Overlay";
 import {makeTheme} from "./theme";
 import {flashTimes} from "./three/ActStage";
-import {GAVEL_HITS} from "./three/acting";
+import {GAVEL_HITS, KICK_AT, SWING_AT, THROW_AT} from "./three/acting";
 import {pointsReveal, World} from "./three/World";
 import type {ShortProps} from "./types";
 
@@ -33,13 +33,16 @@ function cues(p: ShortProps): Cue[] {
     } else if (v.type === "chat") {
       (v.messages ?? []).forEach((_, k) => out.push({at: start + 0.3 + (k * (s.speech_end - s.start) * 0.8) / Math.max(1, v.messages!.length), sfx: "pop", vol: 0.4}));
     } else if (v.type === "act") {
-      // 재연 장면: 걸어 들어오는 발소리, 단상 카메라 셔터, 박수·환호, 의사봉
+      // 재연 장면: 걸어 들어오는 발소리, 단상 카메라 셔터, 박수·환호, 의사봉, 공 차기·타격·투구
       const acts = [v.do, v.with?.do];
       if (acts.includes("walk_in")) out.push({at: start + 0.05, sfx: "steps", vol: 0.55, len: 1.4});
       if (acts.includes("clap")) out.push({at: start + 0.1, sfx: "clap", vol: 0.45, len: 2.1});
       if (acts.includes("cheer")) out.push({at: start + 0.05, sfx: "cheer", vol: 0.35, len: 2.5});
       flashTimes(s).forEach((f) => out.push({at: start + f - 0.04, sfx: "shutter", vol: 0.3, len: 0.5}));
       if (acts.includes("gavel")) GAVEL_HITS.forEach((h) => out.push({at: start + h - 0.03, sfx: "gavel", vol: 0.6, len: 0.4}));
+      if (acts.includes("kick")) out.push({at: start + KICK_AT - 0.02, sfx: "kick", vol: 0.7, len: 0.4});
+      if (acts.includes("swing")) out.push({at: start + SWING_AT - 0.01, sfx: "bat", vol: 0.6, len: 0.5});
+      if (acts.includes("throw")) out.push({at: start + THROW_AT - 0.05, sfx: "whoosh_soft", vol: 0.45});
     }
   });
   return out.filter((c) => c.at >= 0);

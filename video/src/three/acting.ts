@@ -1,5 +1,5 @@
 // 블록 캐릭터의 외모(직업별)와 동작 묶음. 동작은 장면 안 시간(lt)으로 자세를 만든다.
-import {back, clamp, easeInOut, easeOut, lerp, prog} from "../anim";
+import {back, clamp, easeIn, easeInOut, easeOut, lerp, prog} from "../anim";
 import type {ActorSpec} from "../types";
 import {blend, Hold, idle, Look, Pose, talkMouth, walk} from "./Blocky";
 
@@ -19,6 +19,10 @@ export const LOOKS: Record<string, Look> = {
   reporter: {skin: SKIN, hair: "#2A1E17", hairStyle: "long", jacket: "#C8A876", shirt: "#FFFFFF", pants: "#3A3F4A", shoes: "#2A2A2A"},
   traveler: {skin: "#E9BC94", hair: "#2A1E17", hairStyle: "cap", cap: "#2F80ED", jacket: "#F28C38", shirt: "#F28C38", pants: "#D9C7A6", shoes: "#FFFFFF"},
   host: {skin: SKIN, hair: "#3A2A20", hairStyle: "short", jacket: "#6C5CE7", shirt: "#6C5CE7", pants: "#2B3446", shoes: "#FFFFFF"},
+  // 스포츠: 특정 구단 유니폼·로고를 따라 하지 않는다 (기본은 테마 색)
+  athlete: {skin: SKIN, hair: "#17120F", hairStyle: "short", jacket: "#6C5CE7", shirt: "#6C5CE7", pants: "#F4F6FA", shoes: "#151515"},
+  athlete_cap: {skin: SKIN, hair: "#17120F", hairStyle: "cap", cap: "#6C5CE7", jacket: "#F4F6FA", shirt: "#F4F6FA", pants: "#F4F6FA", shoes: "#151515"},
+  coach: {skin: "#EBC09B", hair: "#3A3530", hairStyle: "side", jacket: "#22283A", shirt: "#E9ECF2", pants: "#22283A", shoes: "#F2F2F2"},
 };
 
 export type Mood = "calm" | "happy" | "serious" | "worried" | "angry" | "surprised";
@@ -35,8 +39,14 @@ export type Actor = ActorSpec;
 
 export function lookOf(a: Actor, accent: string): Look {
   const base = LOOKS[a.who ?? "host"] ?? LOOKS.host;
-  const look = a.who === "host" || !LOOKS[a.who ?? ""] ? {...base, jacket: accent, shirt: accent} : {...base};
-  if (a.colors?.jacket) look.jacket = a.colors.jacket;
+  const look = a.who === "host" || a.who === "athlete" || !LOOKS[a.who ?? ""] ? {...base, jacket: accent, shirt: accent} : {...base};
+  if (a.who === "athlete_cap") look.cap = accent;
+  if (a.number) look.number = a.number.slice(0, 2);
+  if (a.colors?.cap) look.cap = a.colors.cap;
+  if (a.colors?.jacket) {
+    look.jacket = a.colors.jacket;
+    if (a.who === "athlete") look.shirt = a.colors.jacket;
+  }
   if (a.colors?.tie) look.tie = a.colors.tie;
   if (a.colors?.hair) look.hair = a.colors.hair;
   return look;
@@ -48,6 +58,10 @@ type Ctx = {lt: number; span: number; toward: 1 | -1; seed: number};
 
 export const WALK = 1.3; // walk_in: 걸어 들어오는 시간
 export const GAVEL_HITS = [0.55, 0.95, 1.35]; // gavel: 의사봉이 받침에 닿는 때 (효과음도 같은 때)
+export const KICK_AT = 0.75; // kick: 발이 공에 닿는 때
+export const SWING_AT = 0.85; // swing: 방망이가 공을 맞히는 때
+export const THROW_AT = 0.8; // throw: 공이 손을 떠나는 때
+const SPORT_END = 1.9; // 스포츠 동작이 끝나고 정면으로 돌아서 말하기 시작하는 때
 const TURN = 0.35;
 
 const arm = (p: Partial<Pose>, side: 1 | -1, a: [number, number]): Partial<Pose> => (side === 1 ? {...p, rArm: a} : {...p, lArm: a});
@@ -127,6 +141,61 @@ const ACTIONS: Record<string, (c: Ctx) => {p: Partial<Pose>; k?: number; talk?: 
     const ga = toward === 1 ? g.rArm! : g.lArm!;
     return {p: arm({...g, brow: 0.4, smile: 0.05}, toward, [lerp(-0.75, ga[0], k), lerp(-0.05, ga[1], k)]), talk: true};
   },
+  kick: ({lt, seed, toward}) => {
+    // 옆으로 서서 공을 뒤로 뺐다가 힘껏 찬다 (몸을 옆으로 돌려 차는 다리가 보이게)
+    if (lt < SPORT_END) {
+      const leg =
+        lt < 0.35 ? 0
+        : lt < KICK_AT - 0.12 ? 0.85 * easeOut(prog(lt, 0.35, KICK_AT - 0.47))
+        : lt < KICK_AT + 0.1 ? lerp(0.85, -1.45, easeOut(prog(lt, KICK_AT - 0.12, 0.22)))
+        : lerp(-1.45, 0, easeInOut(prog(lt, KICK_AT + 0.1, 0.7)));
+      const swing = clamp(-leg / 1.45);
+      return {
+        p: {rLeg: leg, lLeg: 0.12 * swing, hip: -0.12 * swing, lArm: [-1.1, 0.55], rArm: [0.55, 0.35], brow: 0.5, smile: 0.2, mouth: 0.3 * swing, head: [0.15, 0, 0]},
+        k: easeOut(prog(lt, 0, 0.3)),
+        yaw: toward * 1.2,
+        y: 0.06 * Math.sin(Math.PI * prog(lt, KICK_AT - 0.05, 0.4)),
+      };
+    }
+    const k = easeInOut(prog(lt, SPORT_END, TURN));
+    return {p: gesture(lt, seed), yaw: lerp(toward * 1.2, 0, k), talk: lt > SPORT_END + TURN};
+  },
+  throw: ({lt, seed, toward}) => {
+    // 투구: 다리 들기 → 팔을 뒤로 → 앞으로 뿌리기. 던지는 팔은 카메라 쪽 팔
+    const side = -toward as 1 | -1;
+    if (lt < SPORT_END) {
+      const wind = easeInOut(prog(lt, 0.25, 0.4));
+      const whip = easeIn(prog(lt, 0.62, THROW_AT - 0.62));
+      const follow = easeOut(prog(lt, THROW_AT, 0.35));
+      const a0 = lt < 0.62 ? lerp(-0.2, 2.5, wind) : lt < THROW_AT ? lerp(2.5, -1.5, whip) : lerp(-1.5, -0.5, follow);
+      const a1 = lt < THROW_AT ? 0.35 : lerp(0.35, -0.35, follow);
+      const knee = Math.sin(Math.PI * prog(lt, 0.25, 0.5));
+      const lean = lt < THROW_AT ? 0.35 * whip : lerp(0.35, 0.45, follow) * (1 - prog(lt, 1.3, 0.5));
+      const p: Partial<Pose> = {lLeg: -1.1 * knee * (side === 1 ? 1 : 0), rLeg: -1.1 * knee * (side === -1 ? 1 : 0), hip: lean, brow: 0.6, smile: 0.05, head: [-0.1, 0, 0]};
+      const other: [number, number] = [-1.3 * wind * (1 - follow), 0.3];
+      return {p: side === 1 ? {...p, rArm: [a0, a1], lArm: other} : {...p, lArm: [a0, a1], rArm: other}, k: easeOut(prog(lt, 0, 0.25)), yaw: toward * 1.15};
+    }
+    const k = easeInOut(prog(lt, SPORT_END, TURN));
+    return {p: gesture(lt, seed), yaw: lerp(toward * 1.15, 0, k), talk: lt > SPORT_END + TURN};
+  },
+  swing: ({lt, toward}) => {
+    // 타격: 방망이를 어깨에 메고 기다리다가 몸을 돌리며 수평으로 휘두른다
+    const load = easeInOut(prog(lt, 0.3, 0.3));
+    const sw = easeIn(prog(lt, 0.6, SWING_AT - 0.6));
+    const fol = easeOut(prog(lt, SWING_AT, 0.45));
+    const ret = easeInOut(prog(lt, SPORT_END, 0.5));
+    const yaw = lt < 0.6 ? -toward * 0.35 * load : lt < SWING_AT ? lerp(-toward * 0.35, toward * 0.8, sw) : lerp(toward * 0.8, toward * 1.25, fol) * (1 - ret);
+    const arms: [number, number] = lt < 0.6 ? [-1.75, -0.35] : lt < SWING_AT ? [lerp(-1.75, -1.4, sw), lerp(-0.35, -0.15, sw)] : [lerp(-1.4, -2.2, fol), lerp(-0.15, -0.45, fol)];
+    const tool = lt < 0.6 ? 0 : lt < SWING_AT ? sw : 1 + fol * (1 - ret);
+    const rest: [number, number] = [-1.2, -0.3];
+    const arm2 = ret > 0 ? ([lerp(arms[0], rest[0], ret), lerp(arms[1], rest[1], ret)] as [number, number]) : arms;
+    return {
+      p: {lArm: arm2, rArm: arm2, tool: ret > 0 ? lerp(tool, 0, ret) : tool, lLeg: -0.3 * Math.sin(Math.PI * prog(lt, 0.3, 0.45)), hip: 0.1 * load * (1 - ret), brow: 0.7 * (1 - ret), smile: 0.1 + 0.6 * ret, head: [0.05, -toward * 0.35 * (1 - fol), 0]},
+      k: easeOut(prog(lt, 0, 0.25)),
+      yaw,
+      talk: lt > SPORT_END + 0.4,
+    };
+  },
   handshake: ({lt, toward}) => ({p: arm({smile: 0.9}, toward, [-1.2 + 0.1 * Math.sin(lt * 10) * (lt > 0.6 ? 1 : 0), -0.3]), k: easeOut(prog(lt, 0.05, 0.5))}),
 };
 
@@ -138,8 +207,50 @@ export function defaultHold(a: Actor): Hold | undefined {
   if (a.do === "phone") return "phone";
   if (a.do === "hold_up") return "phone";
   if (a.do === "gavel") return "gavel";
+  if (a.do === "swing") return "bat";
+  if (a.do === "throw") return "baseball";
   if (a.who === "reporter") return "mic";
   return undefined;
+}
+
+// 물건을 드는 손: 투구는 카메라 쪽 팔
+export function holdSideOf(a: Actor, toward: 1 | -1): 1 | -1 {
+  return a.do === "throw" ? (-toward as 1 | -1) : toward;
+}
+
+// 차거나 던지거나 맞힌 공의 위치 (캐릭터 자리 기준, 공이 없으면 null)
+export function ballOf(a: Actor, lt: number, toward: 1 | -1): {kind: "soccer" | "baseball"; pos: [number, number, number]; spin: number} | null {
+  if (a.do === "kick") {
+    const yaw = toward * 1.2;
+    const fx = Math.sin(yaw), fz = Math.cos(yaw);
+    // 차는 오른발 앞
+    const x0 = 0.25 * Math.cos(yaw) + 0.75 * fx, z0 = -0.25 * Math.sin(yaw) + 0.75 * fz;
+    if (lt < KICK_AT) return {kind: "soccer", pos: [x0, 0.28, z0], spin: 0};
+    const u = lt - KICK_AT;
+    if (u > 1.2) return null;
+    return {kind: "soccer", pos: [x0 + fx * 4.5 * u, 0.28 + 4.2 * u - 2.2 * u * u, z0 + fz * 4.5 * u], spin: u * 14};
+  }
+  if (a.do === "throw") {
+    if (lt < THROW_AT) return null; // 손에 들고 있다
+    const u = lt - THROW_AT;
+    if (u > 0.8) return null;
+    const yaw = toward * 1.15;
+    const fx = Math.sin(yaw), fz = Math.cos(yaw);
+    const sx = -toward * 0.6 * Math.cos(yaw), sz = toward * 0.6 * Math.sin(yaw);
+    return {kind: "baseball", pos: [sx + fx * (1.1 + 5.5 * u), 2.05 - 0.6 * u, sz + fz * (1.1 + 5.5 * u)], spin: u * 30};
+  }
+  if (a.do === "swing") {
+    const hit: [number, number, number] = [toward * 1.05, 1.75, 0.75];
+    if (lt < SWING_AT - 0.45) return null;
+    if (lt < SWING_AT) {
+      const u = SWING_AT - lt;
+      return {kind: "baseball", pos: [hit[0] + toward * 10 * u, hit[1] + 0.5 * u, hit[2] + 1.5 * u], spin: u * 25};
+    }
+    const u = lt - SWING_AT;
+    if (u > 1.0) return null;
+    return {kind: "baseball", pos: [hit[0] + toward * 6 * u, hit[1] + 7 * u - 3 * u * u, hit[2] - 2.5 * u], spin: u * 30};
+  }
+  return null;
 }
 
 export function act(a: Actor, c: Ctx, t: number): Acted {

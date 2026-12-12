@@ -2,12 +2,13 @@ export type Word = {t: string; s: number; e: number};
 
 // 재연 장면에 나오는 캐릭터 한 명
 export type ActorSpec = {
-  who?: string; // 외모: politician, politician_f, elder, official, ceo, tech_ceo, engineer, worker, student, investor, reporter, traveler, host
+  who?: string; // 외모: politician, politician_f, elder, official, ceo, tech_ceo, engineer, worker, student, investor, reporter, traveler, host, athlete, athlete_cap, coach
   name?: string; // 이름표 (직함이나 이름)
   do?: string; // 동작 (three/acting.ts의 ACTIONS)
   mood?: string; // calm | happy | serious | worried | angry | surprised
-  hold?: "phone" | "paper" | "mic" | "gavel";
-  colors?: {jacket?: string; tie?: string; hair?: string};
+  hold?: "phone" | "paper" | "mic" | "gavel" | "bat" | "trophy" | "ball";
+  number?: string; // 선수 등번호 (가슴에 표시, 2자리 이내)
+  colors?: {jacket?: string; tie?: string; hair?: string; cap?: string};
 };
 
 export type Visual = ActorSpec & {

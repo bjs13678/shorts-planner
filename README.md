@@ -1,6 +1,6 @@
 # 쇼츠 기획 비서
 
-인스타그램 릴스·유튜브 쇼츠에 올릴 영상 1편의 기획안을 매일 아침 자동으로 만든다. 분야는 AI, 테크, 금융·주식 시황, 정치, 여가 생활이다. 기획안에는 주제, 훅, 45초 대본, 팩트체크, 캡션이 들어간다.
+인스타그램 릴스·유튜브 쇼츠에 올릴 영상 1편의 기획안을 매일 아침 자동으로 만든다. 분야는 AI, 테크, 금융·주식 시황, 정치, 스포츠, 여가 생활이다. 기획안에는 주제, 훅, 45초 대본, 팩트체크, 캡션이 들어간다.
 
 - **실행:** 클라우드 예약 작업이 매일 06:00 (Asia/Seoul)에 `PLANNER.md`를 따라 돈다.
 - **결과:** `claude/daily-briefs` 브랜치의 `briefs/YYYY-MM-DD.md`에 쌓인다. 주제 기록은 `data/content_map.json`, 훅 기록은 `data/hook_bank.json`, 교훈은 `data/lessons.md`에 남는다.
@@ -23,7 +23,7 @@
 | `scripts/video/render.py` | 기존 2D 렌더러 (Pillow). 3D 렌더가 실패하면 이걸로 대신 만든다. 템플릿 `dark`, `card`, `news` |
 | `scripts/video/make_variants.py` | config의 예시안을 한 번에 만든다 → `output/<slug>/` |
 | `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록과 올리기 꾸러미(`poll`), 꾸러미만 다시 보내기(`kit <slug> <안> [--video 파일]`), 채팅 ID 찾기(`chat-id`) |
-| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁, 정치 제도 설명) |
+| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명) |
 
 ## 비밀값
 

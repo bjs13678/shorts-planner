@@ -580,15 +580,123 @@ export const Gavel: React.FC<P> = ({t}) => {
   );
 };
 
+// ---------- 트로피 (금색 우승컵, 특정 대회 트로피가 아닌 일반 모양) ----------
+export const Trophy: React.FC<{small?: boolean}> = ({small}) => {
+  const cup = useMemo(() => {
+    const pts = [
+      [0.0, 0.0], [0.12, 0.0], [0.16, 0.05], [0.2, 0.2], [0.34, 0.42], [0.5, 0.72], [0.58, 1.02], [0.6, 1.12], [0.55, 1.12], [0.5, 1.0], [0.0, 0.98],
+    ].map(([x, y]) => new THREE.Vector2(x, y));
+    return new THREE.LatheGeometry(pts, 48);
+  }, []);
+  return (
+    <group position={[0, small ? 0 : -0.75, 0]}>
+      {!small && (
+        <>
+          <mesh position={[0, 0.16, 0]} castShadow receiveShadow>
+            <boxGeometry args={[0.95, 0.32, 0.95]} />
+            <meshPhysicalMaterial color="#1E1F25" roughness={0.35} clearcoat={0.8} />
+          </mesh>
+          <mesh position={[0, 0.2, 0.481]}>
+            <planeGeometry args={[0.6, 0.12]} />
+            <meshStandardMaterial color={GOLD} metalness={1} roughness={0.3} />
+          </mesh>
+        </>
+      )}
+      <group position={[0, small ? 0 : 0.32, 0]}>
+        <mesh position={[0, 0.06, 0]} castShadow>
+          <cylinderGeometry args={[0.3, 0.36, 0.12, 40]} />
+          <meshPhysicalMaterial color={GOLD} metalness={1} roughness={0.22} clearcoat={0.6} />
+        </mesh>
+        <mesh position={[0, 0.34, 0]} castShadow>
+          <cylinderGeometry args={[0.07, 0.11, 0.48, 24]} />
+          <meshPhysicalMaterial color={GOLD} metalness={1} roughness={0.22} clearcoat={0.6} />
+        </mesh>
+        <mesh position={[0, 0.56, 0]}>
+          <sphereGeometry args={[0.12, 24, 16]} />
+          <meshPhysicalMaterial color={GOLD} metalness={1} roughness={0.22} clearcoat={0.6} />
+        </mesh>
+        <mesh geometry={cup} position={[0, 0.6, 0]} castShadow>
+          <meshPhysicalMaterial color={GOLD} metalness={1} roughness={0.18} clearcoat={0.8} side={THREE.DoubleSide} />
+        </mesh>
+        {[1, -1].map((sd) => (
+          <mesh key={sd} position={[sd * 0.6, 1.08, 0]} rotation={[0, 0, sd === 1 ? -0.55 * Math.PI : 0.45 * Math.PI]}>
+            <torusGeometry args={[0.2, 0.045, 12, 32, Math.PI * 1.1]} />
+            <meshPhysicalMaterial color={GOLD} metalness={1} roughness={0.22} clearcoat={0.6} />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+};
+
+// 정이십면체 꼭짓점 12개 (축구공 오각형 자리)
+const ICO = (() => {
+  const g = (1 + Math.sqrt(5)) / 2;
+  const v: [number, number, number][] = [];
+  for (const a of [-1, 1]) for (const b of [-g, g]) v.push([0, a, b], [a, b, 0], [b, 0, a]);
+  return v.map((p) => new THREE.Vector3(...p).normalize());
+})();
+
+// ---------- 축구공 (흰 공 + 검은 오각형 12개) ----------
+export const SoccerBall: React.FC<{r?: number}> = ({r = 0.85}) => {
+  const patches = useMemo(
+    () =>
+      ICO.map((n) => {
+        const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+        return {q};
+      }),
+    [r],
+  );
+  return (
+    <group>
+      <mesh castShadow>
+        <sphereGeometry args={[r, 48, 32]} />
+        <meshPhysicalMaterial color="#F7F7F4" roughness={0.45} clearcoat={0.5} />
+      </mesh>
+      {patches.map((p, i) => (
+        <mesh key={i} quaternion={p.q}>
+          {/* 공 표면을 덮는 오각형 조각 (가로 분할 5개 = 오각형 테두리) */}
+          <sphereGeometry args={[r * 1.03, 5, 2, 0, Math.PI * 2, 0, 0.37]} />
+          <meshStandardMaterial color="#17181C" roughness={0.5} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+// ---------- 야구공 (흰 공 + 빨간 실밥 곡선) ----------
+export const Baseball: React.FC<{r?: number}> = ({r = 0.8}) => {
+  const seam = useMemo(() => {
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i < 96; i++) {
+      const t = (i / 96) * Math.PI * 2;
+      const p = new THREE.Vector3(0.75 * Math.cos(t) + 0.25 * Math.cos(3 * t), 0.75 * Math.sin(t) - 0.25 * Math.sin(3 * t), 0.866 * Math.sin(2 * t));
+      pts.push(p.normalize().multiplyScalar(r * 1.01));
+    }
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 192, r * 0.035, 6, true);
+  }, [r]);
+  return (
+    <group>
+      <mesh castShadow>
+        <sphereGeometry args={[r, 48, 32]} />
+        <meshPhysicalMaterial color="#F6F3EA" roughness={0.6} clearcoat={0.2} />
+      </mesh>
+      <mesh geometry={seam}>
+        <meshStandardMaterial color="#D2322D" roughness={0.6} />
+      </mesh>
+    </group>
+  );
+};
+
 // 분야·유형에 맞는 기본 소품
 export function defaultProp(niche: string, type: string, trend?: string) {
   if (type === "chat") return "phone";
   if (type === "message") return niche === "ai" ? "neural" : niche === "leisure" ? "pin" : "bulb";
   if (type === "stat") {
     if (trend === "up" || trend === "down") return "arrow";
-    return {market: "coins", ai: "neural", tech: "battery", leisure: "pin", politics: "ballot"}[niche] ?? "bulb";
+    return {market: "coins", ai: "neural", tech: "battery", leisure: "pin", politics: "ballot", sports: "trophy"}[niche] ?? "bulb";
   }
-  return {market: "candles", ai: "chip", tech: "phone", leisure: "globe", politics: "dome"}[niche] ?? "bulb";
+  return {market: "candles", ai: "chip", tech: "phone", leisure: "globe", politics: "dome", sports: "trophy"}[niche] ?? "bulb";
 }
 
 // 한 영상 안에서 같은 소품이 두 번 나오지 않게 장면별 소품을 정한다 (훅·수치·마무리 장면)
@@ -598,6 +706,7 @@ const ALT: Record<string, string[]> = {
   tech: ["phone", "laptop", "battery", "chip"],
   leisure: ["globe", "plane", "pin"],
   politics: ["dome", "ballot", "gavel", "globe"],
+  sports: ["trophy", "check"], // 종목이 다른 공으로 바뀌지 않게 공은 넣지 않는다
 };
 const propKey = (n: string) => (n.startsWith("arrow") ? "arrow" : n);
 export function resolveProps(scenes: {visual: {type: string; prop?: string; trend?: string}}[], niche: string) {
@@ -715,6 +824,24 @@ export const Prop: React.FC<P & {name: string; trend?: string; grow?: number}> =
       );
     case "gavel":
       return <Gavel theme={theme} t={t} />;
+    case "trophy":
+      return (
+        <group position={[0, -0.05, 0]} rotation={[0.08, t * 0.8, 0]} scale={0.75}>
+          <Trophy />
+        </group>
+      );
+    case "soccer":
+      return (
+        <group position={[0, Math.abs(Math.sin(t * 3.2)) * 0.35 - 0.15, 0]} rotation={[t * 1.3, t * 0.7, 0]}>
+          <SoccerBall />
+        </group>
+      );
+    case "baseball":
+      return (
+        <group rotation={[0.3, t * 1.5, 0.4]}>
+          <Baseball />
+        </group>
+      );
     case "candles":
     default:
       return (

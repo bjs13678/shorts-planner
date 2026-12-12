@@ -2,11 +2,13 @@
 
     python scripts/telegram_bot.py chat-id                 # 봇에게 /start 보낸 내 채팅 ID 찾기
     python scripts/telegram_bot.py send output/<slug>      # 예시안 영상 + 승인 버튼 보내기
-    python scripts/telegram_bot.py poll                    # 버튼·답장 읽어서 data/에 기록
+    python scripts/telegram_bot.py poll                    # 버튼·답장 읽어서 data/에 기록 (승인하면 올리기 꾸러미도 보냄)
+    python scripts/telegram_bot.py kit <slug> <안> [--video 파일] [--brief 기획안.md]   # 올리기 꾸러미만 따로 보내기
 
 토큰과 채팅 ID는 환경변수 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (없으면 .env)에서 읽는다.
 토큰은 출력하지 않는다.
 """
+import html
 import json
 import mimetypes
 import re
@@ -112,23 +114,81 @@ def send(bot, out_dir):
     cid = env("TELEGRAM_CHAT_ID")
     slug = m["slug"]
     bot.call("sendMessage", {"chat_id": cid, "text": f"🎬 {slug} 영상 예시안\n주제: {m.get('topic', '')}\n\n아래 {len(m['variants'])}개 중 마음에 드는 안을 골라 주세요."})
+    mids = {}
     for v in m["variants"]:
-        bot.call("sendVideo", {"chat_id": cid, "caption": f"{v['id']}안 · {v['name']} · {v['duration']}초",
-                               "supports_streaming": "true", "width": 1080, "height": 1920,
-                               "duration": int(v["duration"])},
-                 {"video": out_dir / v["file"]}, timeout=600)
-    rows = [[{"text": f"✅ {v['id']}안 승인", "callback_data": f"ok|{slug}|{v['id']}"}] for v in m["variants"]]
+        r = bot.call("sendVideo", {"chat_id": cid, "caption": f"{v['id']}안 · {v['name']} · {v['duration']}초",
+                                   "supports_streaming": "true", "width": 1080, "height": 1920,
+                                   "duration": int(v["duration"])},
+                     {"video": out_dir / v["file"]}, timeout=600)
+        mids[v["id"]] = r["message_id"]
+    # 버튼에 영상 메시지 번호를 담아 두면, 승인했을 때 그 영상을 다시 올리지 않고 바로 꾸러미로 복사할 수 있다
+    rows = [[{"text": f"✅ {v['id']}안 승인", "callback_data": f"ok|{slug}|{v['id']}|{mids[v['id']]}"}] for v in m["variants"]]
     rows.append([{"text": "🔁 전부 별로 (다시)", "callback_data": f"no|{slug}|-"}])
     bot.call("sendMessage", {"chat_id": cid, "text": "어떤 안으로 갈까요? 고칠 점은 이 채팅에 글로 남겨 주시면 다음 기획에 반영해요.",
                              "reply_markup": json.dumps({"inline_keyboard": rows})})
     print(f"보냄: {slug} 예시안 {len(m['variants'])}개")
 
 
+def post_texts(brief):
+    """기획안의 '## 캡션' 칸에서 인스타 캡션, 유튜브 제목·설명을 꺼낸다."""
+    brief = Path(brief)
+    if not brief.exists():
+        return {}
+    text = brief.read_text(encoding="utf-8")
+    sec = re.search(r"^## 캡션[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not sec:
+        return {}
+    sec = sec.group(1)
+    out = {}
+    ig = re.search(r"^### 인스타그램[^\n]*\n(.*?)(?=^### |\Z)", sec, re.M | re.S)
+    if ig and ig.group(1).strip():
+        out["ig"] = ig.group(1).strip()
+    yt = re.search(r"^### 유튜브[^\n]*\n(.*?)(?=^### |\Z)", sec, re.M | re.S)
+    if yt:
+        body = yt.group(1).strip()
+        t = re.search(r"^제목\s*[:：]\s*(.+)$", body, re.M)
+        if t:
+            out["yt_title"] = t.group(1).strip()
+            body = body[t.end():].strip()
+        body = re.sub(r"^설명\s*[:：]\s*", "", body, count=1, flags=re.M).strip()
+        if body:
+            out["yt_desc"] = body
+    return out
+
+
+def kit(bot, slug, vid, video_msg=None, video_path=None, brief=None):
+    """승인한 안의 올리기 꾸러미: 최종 영상 + 인스타·유튜브에 붙여 넣을 문구."""
+    cid = env("TELEGRAM_CHAT_ID")
+    head = f"📦 {slug} · {vid}안 올리기 꾸러미"
+    if video_msg:
+        bot.call("copyMessage", {"chat_id": cid, "from_chat_id": cid, "message_id": video_msg, "caption": head})
+    elif video_path:
+        bot.call("sendVideo", {"chat_id": cid, "caption": head, "supports_streaming": "true",
+                               "width": 1080, "height": 1920}, {"video": video_path}, timeout=600)
+    else:
+        bot.call("sendMessage", {"chat_id": cid, "text": f"{head}\n영상은 위 {vid}안 메시지를 길게 눌러 저장해 주세요."})
+    t = post_texts(brief or ROOT / "briefs" / f"{slug}.md")
+    pre = lambda label, body: f"{label}\n<pre>{html.escape(body)}</pre>"
+    if t.get("ig"):
+        bot.call("sendMessage", {"chat_id": cid, "parse_mode": "HTML", "text": pre("📸 <b>인스타 릴스 캡션</b>", t["ig"])})
+    if t.get("yt_title") or t.get("yt_desc"):
+        parts = []
+        if t.get("yt_title"):
+            parts.append(pre("▶️ <b>유튜브 쇼츠 제목</b>", t["yt_title"]))
+        if t.get("yt_desc"):
+            parts.append(pre("<b>유튜브 설명</b>", t["yt_desc"]))
+        bot.call("sendMessage", {"chat_id": cid, "parse_mode": "HTML", "text": "\n\n".join(parts)})
+    if not t:
+        bot.call("sendMessage", {"chat_id": cid, "text": f"기획안(briefs/{slug}.md)에서 캡션을 찾지 못했어요. 문구는 기획안에서 직접 복사해 주세요."})
+    bot.call("sendMessage", {"chat_id": cid, "text": "올리는 법: 영상을 길게 눌러 저장 → 인스타·유튜브 앱에서 새 릴스/쇼츠로 올리기 → 위 회색 칸을 눌러 복사해 붙여넣기"})
+    print(f"꾸러미 보냄: {slug} {vid}안")
+
+
 def poll(bot):
     cid = str(env("TELEGRAM_CHAT_ID"))
     approvals = json.loads(APPROVALS.read_text(encoding="utf-8")) if APPROVALS.exists() else {}
     ups = bot.call("getUpdates", {"timeout": 0, "allowed_updates": json.dumps(["message", "callback_query"])})
-    notes, last = [], None
+    notes, kits, last = [], [], None
     for u in ups:
         last = u["update_id"]
         now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
@@ -136,9 +196,12 @@ def poll(bot):
             q = u["callback_query"]
             if str(q["message"]["chat"]["id"]) != cid:
                 continue
-            kind, slug, vid = q["data"].split("|")
+            kind, slug, vid, *rest = q["data"].split("|")
+            before = approvals.get(slug, {})
             approvals[slug] = {"status": "approved" if kind == "ok" else "rejected",
                                "variant": vid if kind == "ok" else None, "at": now}
+            if kind == "ok" and not (before.get("status") == "approved" and before.get("variant") == vid):
+                kits.append((slug, vid, rest[0] if rest else None))
             reply = f"✅ {slug}: {vid}안 승인 기록했어요." if kind == "ok" else f"🔁 {slug}: 전부 별로로 기록했어요. 이유를 글로 남겨 주시면 반영할게요."
             try:
                 bot.call("answerCallbackQuery", {"callback_query_id": q["id"], "text": "기록했어요"})
@@ -149,6 +212,11 @@ def poll(bot):
             text = u["message"].get("text", "").strip()
             if text and not text.startswith("/"):
                 notes.append(f"- {now} {text}")
+    for slug, vid, mid in kits:
+        try:
+            kit(bot, slug, vid, video_msg=mid)
+        except Exception as e:  # 꾸러미가 실패해도 승인 기록은 남긴다
+            print(f"꾸러미 실패 {slug} {vid}안: {e}", file=sys.stderr)
     if last is not None:
         bot.call("getUpdates", {"offset": last + 1, "timeout": 0})  # 처리한 업데이트 확인 처리
     APPROVALS.parent.mkdir(exist_ok=True)
@@ -170,5 +238,8 @@ if __name__ == "__main__":
         send(b, sys.argv[2])
     elif cmd == "poll":
         poll(b)
+    elif cmd == "kit" and len(sys.argv) >= 4:
+        opt = dict(zip(sys.argv[4::2], sys.argv[5::2]))
+        kit(b, sys.argv[2], sys.argv[3], video_path=opt.get("--video"), brief=opt.get("--brief"))
     else:
         sys.exit(__doc__)

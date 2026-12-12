@@ -5,7 +5,8 @@
 - **실행:** 클라우드 예약 작업이 매일 06:00 (Asia/Seoul)에 `PLANNER.md`를 따라 돈다.
 - **결과:** `claude/daily-briefs` 브랜치의 `briefs/YYYY-MM-DD.md`에 쌓인다. 주제 기록은 `data/content_map.json`, 훅 기록은 `data/hook_bank.json`, 교훈은 `data/lessons.md`에 남는다.
 - **실행 보드:** claude.ai 페이지 "쇼츠 기획 비서"에서 진행 과정을 볼 수 있다 (`board/index.html`). 로컬 실행 때만 갱신된다.
-- **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 config의 예시안(A·B·C)을 만들어 텔레그램으로 보낸다. 승인 버튼과 의견은 두 시간마다(07~23시) `telegram-poll.yml`이 `data/approvals.json`, `data/feedback.md`에 기록하고, 다음 기획이 이를 읽는다.
+- **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 config의 예시안(A·B·C)을 만들어 텔레그램으로 보낸다. 승인 버튼과 의견은 두 시간마다(07~23시, GitHub가 예약을 건너뛰어도 영상 실행 때 한 번 더) `telegram-poll.yml`이 `data/approvals.json`, `data/feedback.md`에 기록하고, 다음 기획이 이를 읽는다.
+- **올리기 꾸러미:** 승인이 기록되면 봇이 승인한 영상과 함께 기획안 `## 캡션` 칸의 인스타 캡션, 유튜브 제목·설명을 눌러서 복사할 수 있게 보낸다. 폰에서 영상을 저장하고 문구를 붙여 넣어 직접 올린다.
 
 ## 구성
 
@@ -21,7 +22,7 @@
 | `scripts/video/words.py` | 단어 단위 자막 타이밍. 음성의 쉼 구간에 구절 경계를 맞추고, 구절 안은 음절 수 비율로 나눈다 |
 | `scripts/video/render.py` | 기존 2D 렌더러 (Pillow). 3D 렌더가 실패하면 이걸로 대신 만든다. 템플릿 `dark`, `card`, `news` |
 | `scripts/video/make_variants.py` | config의 예시안을 한 번에 만든다 → `output/<slug>/` |
-| `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록(`poll`), 채팅 ID 찾기(`chat-id`) |
+| `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록과 올리기 꾸러미(`poll`), 꾸러미만 다시 보내기(`kit <slug> <안> [--video 파일]`), 채팅 ID 찾기(`chat-id`) |
 | `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁) |
 
 ## 비밀값

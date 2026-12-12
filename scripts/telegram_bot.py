@@ -113,10 +113,13 @@ def send(bot, out_dir):
     m = json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))
     cid = env("TELEGRAM_CHAT_ID")
     slug = m["slug"]
-    bot.call("sendMessage", {"chat_id": cid, "text": f"🎬 {slug} 영상 예시안\n주제: {m.get('topic', '')}\n\n아래 {len(m['variants'])}개 중 마음에 드는 안을 골라 주세요."})
+    acc = f"[{m['account_name']}] " if m.get("account_name") else ""
+    n = len(m["variants"])
+    ask = "아래 영상이 괜찮으면 승인해 주세요." if n == 1 else f"아래 {n}개 중 마음에 드는 안을 골라 주세요."
+    bot.call("sendMessage", {"chat_id": cid, "text": f"🎬 {acc}{slug} 영상\n주제: {m.get('topic', '')}\n\n{ask}"})
     mids = {}
     for v in m["variants"]:
-        r = bot.call("sendVideo", {"chat_id": cid, "caption": f"{v['id']}안 · {v['name']} · {v['duration']}초",
+        r = bot.call("sendVideo", {"chat_id": cid, "caption": f"{acc}{v['id']}안 · {v['name']} · {v['duration']}초",
                                    "supports_streaming": "true", "width": 1080, "height": 1920,
                                    "duration": int(v["duration"])},
                      {"video": out_dir / v["file"]}, timeout=600)
@@ -124,7 +127,7 @@ def send(bot, out_dir):
     # 버튼에 영상 메시지 번호를 담아 두면, 승인했을 때 그 영상을 다시 올리지 않고 바로 꾸러미로 복사할 수 있다
     rows = [[{"text": f"✅ {v['id']}안 승인", "callback_data": f"ok|{slug}|{v['id']}|{mids[v['id']]}"}] for v in m["variants"]]
     rows.append([{"text": "🔁 전부 별로 (다시)", "callback_data": f"no|{slug}|-"}])
-    bot.call("sendMessage", {"chat_id": cid, "text": "어떤 안으로 갈까요? 고칠 점은 이 채팅에 글로 남겨 주시면 다음 기획에 반영해요.",
+    bot.call("sendMessage", {"chat_id": cid, "text": f"{acc}어떤 안으로 갈까요? 고칠 점은 이 채팅에 글로 남겨 주시면 다음 기획에 반영해요.",
                              "reply_markup": json.dumps({"inline_keyboard": rows})})
     print(f"보냄: {slug} 예시안 {len(m['variants'])}개")
 
@@ -156,10 +159,21 @@ def post_texts(brief):
     return out
 
 
+def account_name(slug):
+    """slug(예: 2026-12-13-aitech, 2026-12-13-aitech-2)에서 계정 이름을 찾는다. 계정 없는 예전 slug면 빈 문자열."""
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    parts = slug.split("-")
+    for a in cfg.get("accounts", []):
+        if a["id"] in parts[3:]:
+            return a["name"]
+    return ""
+
+
 def kit(bot, slug, vid, video_msg=None, video_path=None, brief=None):
     """승인한 안의 올리기 꾸러미: 최종 영상 + 인스타·유튜브에 붙여 넣을 문구."""
     cid = env("TELEGRAM_CHAT_ID")
-    head = f"📦 {slug} · {vid}안 올리기 꾸러미"
+    acc = account_name(slug)
+    head = f"📦 {'[' + acc + '] ' if acc else ''}{slug} · {vid}안 올리기 꾸러미" + (f"\n{acc} 계정에 올려 주세요." if acc else "")
     if video_msg:
         bot.call("copyMessage", {"chat_id": cid, "from_chat_id": cid, "message_id": video_msg, "caption": head})
     elif video_path:
@@ -211,7 +225,10 @@ def poll(bot):
         elif "message" in u and str(u["message"]["chat"]["id"]) == cid:
             text = u["message"].get("text", "").strip()
             if text and not text.startswith("/"):
-                notes.append(f"- {now} {text}")
+                # 특정 영상 메시지에 답장으로 쓴 의견이면 그 계정 이름([AI·테크] 등)을 붙인다
+                ref = u["message"].get("reply_to_message") or {}
+                m = re.search(r"\[([^\]]+)\]", ref.get("text") or ref.get("caption") or "")
+                notes.append(f"- {now} {'(' + m.group(1) + ') ' if m else ''}{text}")
     for slug, vid, mid in kits:
         try:
             kit(bot, slug, vid, video_msg=mid)

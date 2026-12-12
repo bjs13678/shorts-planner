@@ -38,6 +38,40 @@
     "default_region": "KR",
     "default_lang": "ko"
   },
+  "accounts": [
+    {
+      "id": "aitech",
+      "name": "AI·테크",
+      "niches": [
+        "ai",
+        "tech"
+      ],
+      "variants": [
+        "B"
+      ]
+    },
+    {
+      "id": "econ",
+      "name": "경제·시사",
+      "niches": [
+        "market",
+        "politics"
+      ],
+      "variants": [
+        "A"
+      ]
+    },
+    {
+      "id": "sports",
+      "name": "스포츠",
+      "niches": [
+        "sports"
+      ],
+      "variants": [
+        "A"
+      ]
+    }
+  ],
   "niches": [
     {
       "id": "ai",
@@ -126,7 +160,8 @@
         {
           "q": "여행 꿀팁"
         }
-      ]
+      ],
+      "enabled": false
     }
   ],
   "script": {
@@ -134,7 +169,7 @@
     "max_chars": 320
   },
   "balance": {
-    "max_same_niche_in_7_days": 3
+    "max_same_niche_in_7_days": 5
   },
   "video": {
     "variants": [

@@ -1,10 +1,12 @@
 # 쇼츠 기획 비서: 매일 아침 실행 지침
 
-이 문서는 매일 아침 예약 실행되는 Claude가 따르는 작업 순서다. 목표는 **오늘 올릴 쇼츠·릴스 1편의 기획안**(주제, 훅, 45초 대본, 팩트체크, 캡션)을 만들어 `briefs/YYYY-MM-DD.md`에 저장하고, 진행 과정을 실행 보드에 실시간으로 남기는 것이다.
+이 문서는 매일 아침 예약 실행되는 Claude가 따르는 작업 순서다. 목표는 **계정마다 오늘 올릴 쇼츠·릴스 1편의 기획안**(주제, 훅, 45초 대본, 팩트체크, 캡션)을 만들어 `briefs/YYYY-MM-DD-{계정id}.md`에 저장하고, 진행 과정을 실행 보드에 실시간으로 남기는 것이다.
 
 - 프로젝트 폴더: 이 파일이 있는 폴더. 모든 경로는 여기 기준이다.
 - 콘텐츠 언어: 한국어. 대상: 인스타그램 릴스 + 유튜브 쇼츠 (세로 9:16, 45초 안팎).
-- 분야: `config.json`의 niches (AI, 테크, 금융·주식 시황, 정치, 스포츠, 여가 생활).
+- 계정: `config.json`의 accounts. 계정마다 다루는 분야(niches)가 정해져 있다. 지금은 `aitech`(AI·테크: ai, tech), `econ`(경제·시사: market, politics), `sports`(스포츠: sports) 세 개다. 한 계정에는 그 계정 분야의 주제만 올린다 (팔로워가 기대하는 주제가 섞이지 않게).
+- 분야: `config.json`의 niches (AI, 테크, 금융·주식 시황, 정치, 스포츠, 여가 생활). `"enabled": false`인 분야(지금은 여가 생활)는 쉬는 중이다.
+- 진행 순서: 1~3단계(리서치·아웃라이어·훅)는 모든 분야를 한 번에 하고, 4~8단계(전략·대본·팩트체크·캡션·저장)는 **config의 accounts 순서대로 계정마다 한 번씩** 반복한다. 계정 하나를 8단계까지 끝낸 뒤 다음 계정으로 넘어간다.
 - 시간대: 한국 시간(KST, +09:00).
 
 ## 0. 시작 준비
@@ -14,7 +16,7 @@
    - `Linux`(클라우드 예약 실행): 붙일 것 없다. YouTube API 키는 클라우드 환경의 네트워크 비밀값이라 세션 안에서는 보이지 않는다. 스크립트는 키 없이 요청하고, 프록시가 `www.googleapis.com` 요청에 키 헤더를 붙인다. 403이 나오면 비밀값 설정 문제로 보고 research를 failed로 기록한다. watch 스킬, 보드 기록 도구, PushNotification이 없을 수 있는데, 없으면 해당 부분만 건너뛰고 브리프의 "실행 메모"에 적는다.
 1. 오늘 날짜와 현재 시각(KST)을 확인한다: `TZ=Asia/Seoul date '+%Y-%m-%d %H%M %Y-%m-%dT%H:%M:%S+09:00'`
 2. 실행 id = `YYYY-MM-DD-HHMM` (시작 시각). 같은 날 다시 돌려도 새 id라서 기록이 겹치지 않는다.
-3. 읽기: `config.json`, `data/content_map.json`, `data/hook_bank.json`, `data/lessons.md`, 그리고 `briefs/`의 최근 7일 파일 목록. 있으면 `data/feedback.md`(사용자가 텔레그램에 남긴 의견)와 `data/approvals.json`(어떤 예시안을 승인했는지)도 읽는다. 피드백은 교훈보다 우선한다.
+3. 읽기: `config.json`(accounts 포함), `data/content_map.json`, `data/hook_bank.json`, `data/lessons.md`, 그리고 `briefs/`의 최근 7일 파일 목록. 있으면 `data/feedback.md`(사용자가 텔레그램에 남긴 의견)와 `data/approvals.json`(어떤 예시안을 승인했는지)도 읽는다. 피드백은 교훈보다 우선한다. 피드백 줄 앞에 `(AI·테크)`처럼 계정 이름이 붙어 있으면 그 계정에만, 없으면 모든 계정에 적용한다. `approvals.json`의 키(slug) 끝에 계정 id가 있다.
 4. 실행 보드에 시작을 기록한다 (아래 "실행 보드 기록 규칙" 참고).
 
 ## 실행 보드 기록 규칙
@@ -76,11 +78,11 @@
 - 다른 사람의 문장을 그대로 쓰지 않는다. 저장하는 것은 **구조와 유형**이고, 대본에서는 새 문장으로 쓴다.
 - done 기록: summary `훅 N개 저장`, items `{title: 훅 문장, meta: "출처 채널 · 분야", badge: 유형, url}`.
 
-## 4. 전략 에이전트 (`strategy`)
+## 4. 전략 에이전트 (`strategy`) — 여기서부터 계정마다
 
-오늘의 주제 1개와 대안 2개를 고른다.
+지금 계정의 분야 안에서 오늘의 주제 1개와 대안 2개를 고른다. 다른 계정 분야의 주제는 고르지 않는다.
 - 기준: 남들에게 통했고(아웃라이어·트렌드), 내가 아직 안 만들었고(`content_map.json`), 교훈(`lessons.md`)에 맞는 것.
-- 균형: 최근 7일 같은 분야가 3회(config의 max_same_niche_in_7_days) 이상이면 그 분야는 피한다. 계정 초기이므로 분야를 고르게 돌린다.
+- 균형: 계정 안에 분야가 둘 이상이면, 그 계정의 최근 7일(`content_map.json`에서 같은 account) 동안 같은 분야가 config의 max_same_niche_in_7_days(5회)에 이르면 다른 분야를 고른다. 분야가 하나뿐인 계정(스포츠)은 해당 없다. 같은 날 다른 계정과 같은 소재(예: 같은 선수, 같은 뉴스)를 겹치게 고르지 않는다.
 - config에서 `"enabled": false`인 분야는 리서치하지 않으므로 주제로도 고르지 않는다.
 - 금융·주식 시황은 평일에는 전날 마감 기준 시황, 주말에는 한 주 정리로 잡는다.
 - 정치는 전날 실제로 있었던 일(무엇이 통과·발표·합의됐나)을 쉽게 풀거나, 국회·예산·선거처럼 제도가 돌아가는 방식을 설명하는 주제로 잡는다. 사람에 대한 평가나 진영 싸움 자체를 주제로 삼지 않는다.
@@ -116,11 +118,12 @@
 
 ## 8. 저장 (`save`)
 
-1. `briefs/YYYY-MM-DD.md`에 아래 형식으로 저장한다. 같은 날 파일이 있으면 `-2`를 붙인다.
-2. 같은 이름으로 **영상 스펙** `briefs/YYYY-MM-DD.video.json`(또는 `-2.video.json`)을 저장한다. 아래 "영상 스펙 형식"을 따른다. 이 파일이 푸시되면 GitHub Actions가 예시안 영상을 만들어 사용자 텔레그램으로 보낸다. 저장 뒤 `python3 -c "import json;json.load(open('경로'))"`로 JSON이 깨지지 않았는지 확인한다.
-3. `data/content_map.json`에 추가: `{date, niche, topic, hook, hook_type, status: "planned", brief: 파일경로}`.
+1. `briefs/YYYY-MM-DD-{계정id}.md`에 아래 형식으로 저장한다 (예: `briefs/2026-12-13-aitech.md`). 같은 날 같은 계정 파일이 있으면 `-2`를 붙인다 (`2026-12-13-aitech-2.md`).
+2. 같은 이름으로 **영상 스펙** `briefs/YYYY-MM-DD-{계정id}.video.json`(또는 `-2.video.json`)을 저장한다. `account`에 계정 id를 꼭 넣는다 (계정마다 만들 예시안이 다르다). 아래 "영상 스펙 형식"을 따른다. 이 파일이 푸시되면 GitHub Actions가 예시안 영상을 만들어 사용자 텔레그램으로 보낸다. 저장 뒤 `python3 -c "import json;json.load(open('경로'))"`로 JSON이 깨지지 않았는지 확인한다.
+3. `data/content_map.json`에 추가: `{date, account, niche, topic, hook, hook_type, status: "planned", brief: 파일경로}`.
 4. 실행 문서를 update: `{status: "done", finished_at, topic, brief}`. save 단계 done: summary `briefs/... 저장`.
-5. PushNotification 도구가 있으면 한 줄 알림: `오늘의 기획: {주제} ({분야}) · 대본 준비 완료`.
+5. PushNotification 도구가 있으면 한 줄 알림: `{계정 이름} 기획: {주제} ({분야}) · 대본 준비 완료`.
+6. 예약 실행 지시에 따라 이 계정의 결과를 커밋·푸시한 다음, 다음 계정의 4단계로 돌아간다. 계정마다 따로 푸시해야 영상도 계정마다 따로 만들어진다.
 
 실패로 멈출 때는 해당 단계를 `failed`로, 실행 문서를 `{status: "failed", note: 이유}`로 기록한다.
 
@@ -129,7 +132,7 @@
 ```markdown
 # {날짜} 기획 브리프: {주제}
 
-- 분야: {분야} · 훅 유형: {유형} · 그림체: {추천 그림체}
+- 계정: {계정 이름} ({계정id}) · 분야: {분야} · 훅 유형: {유형} · 그림체: {추천 그림체}
 - 대안 주제: {대안 1}, {대안 2}
 
 ## 왜 이 주제인가
@@ -156,7 +159,8 @@
 ```json
 {
   "date": "YYYY-MM-DD",
-  "slug": "브리프 파일 이름 (예: 2026-12-11 또는 2026-12-11-2)",
+  "slug": "브리프 파일 이름 (예: 2026-12-13-aitech 또는 2026-12-13-aitech-2)",
+  "account": "aitech | econ | sports",
   "topic": "주제",
   "niche": "ai | tech | market | politics | sports | leisure",
   "label": "화면 위 작은 꼬리표 (예: 오늘의 시황, AI 꿀팁)",

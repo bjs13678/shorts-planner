@@ -1,11 +1,11 @@
 # 쇼츠 기획 비서
 
-인스타그램 릴스·유튜브 쇼츠에 올릴 영상 1편의 기획안을 매일 아침 자동으로 만든다. 분야는 AI, 테크, 금융·주식 시황, 정치, 스포츠, 여가 생활이다. 기획안에는 주제, 훅, 45초 대본, 팩트체크, 캡션이 들어간다.
+인스타그램 릴스·유튜브 쇼츠 계정 3개에 올릴 영상의 기획안을 계정마다 하루 1편씩 매일 아침 자동으로 만든다. 계정은 **AI·테크**(AI, 테크), **경제·시사**(금융·주식 시황, 정치), **스포츠**이고 `config.json`의 accounts에 있다. 여가 생활 분야는 쉬는 중이다(`enabled: false`). 기획안에는 주제, 훅, 45초 대본, 팩트체크, 캡션이 들어간다.
 
 - **실행:** 클라우드 예약 작업이 매일 06:00 (Asia/Seoul)에 `PLANNER.md`를 따라 돈다.
-- **결과:** `claude/daily-briefs` 브랜치의 `briefs/YYYY-MM-DD.md`에 쌓인다. 주제 기록은 `data/content_map.json`, 훅 기록은 `data/hook_bank.json`, 교훈은 `data/lessons.md`에 남는다.
+- **결과:** `claude/daily-briefs` 브랜치의 `briefs/YYYY-MM-DD-{계정id}.md`에 쌓인다 (계정마다 따로 커밋·푸시). 주제 기록은 `data/content_map.json`, 훅 기록은 `data/hook_bank.json`, 교훈은 `data/lessons.md`에 남는다.
 - **실행 보드:** claude.ai 페이지 "쇼츠 기획 비서"에서 진행 과정을 볼 수 있다 (`board/index.html`). 로컬 실행 때만 갱신된다.
-- **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 config의 예시안(A·B·C)을 만들어 텔레그램으로 보낸다. 승인 버튼과 의견은 두 시간마다(07~23시, GitHub가 예약을 건너뛰어도 영상 실행 때 한 번 더) `telegram-poll.yml`이 `data/approvals.json`, `data/feedback.md`에 기록하고, 다음 기획이 이를 읽는다.
+- **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 그 계정에 정해진 예시안(config accounts의 variants, 지금은 계정마다 1개)을 만들어 텔레그램으로 보낸다. 메시지 앞에 [계정 이름]이 붙는다. 영상 메시지에 답장으로 의견을 쓰면 그 계정 의견으로 기록된다. 승인 버튼과 의견은 두 시간마다(07~23시, GitHub가 예약을 건너뛰어도 영상 실행 때 한 번 더) `telegram-poll.yml`이 `data/approvals.json`, `data/feedback.md`에 기록하고, 다음 기획이 이를 읽는다.
 - **올리기 꾸러미:** 승인이 기록되면 봇이 승인한 영상과 함께 기획안 `## 캡션` 칸의 인스타 캡션, 유튜브 제목·설명을 눌러서 복사할 수 있게 보낸다. 폰에서 영상을 저장하고 문구를 붙여 넣어 직접 올린다.
 
 ## 구성
@@ -13,7 +13,7 @@
 | 파일 | 역할 |
 |---|---|
 | `PLANNER.md` | 매일 실행하는 에이전트의 작업 순서 |
-| `config.json` | 분야, 검색어, 아웃라이어 기준, 대본 길이 |
+| `config.json` | 계정(accounts: 분야 묶음·예시안), 분야, 검색어, 아웃라이어 기준, 대본 길이 |
 | `scripts/research_youtube.py` | YouTube Data API로 최근 7일 쇼츠 중 평소보다 크게 터진 영상을 찾는다 (표준 라이브러리만 사용) |
 | `board/index.html` | 실행 보드 페이지 원본 |
 | `scripts/video/tts.py` | 장면별 내레이션 (VoiceStudio 기본 엔진 OmniVoice). `assets/voices/`의 기준 목소리를 복제해 매일 같은 목소리를 낸다 |

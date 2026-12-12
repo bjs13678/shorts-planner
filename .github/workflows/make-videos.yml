@@ -1,4 +1,5 @@
-# 기획 비서가 영상 스펙(briefs/*.video.json)을 올리면 예시안 영상을 만들어 텔레그램으로 보낸다.
+# 기획 비서가 영상 스펙(briefs/*.video.json)을 올리면 그 계정에 정해진 예시안 영상을 만들어 텔레그램으로 보낸다.
+# 계정마다 따로 푸시되므로 하루 실행이 계정 수만큼 생긴다.
 name: 영상 예시안 만들기
 
 on:
@@ -11,8 +12,9 @@ on:
         description: "영상 스펙 경로 (비우면 가장 최근 것)"
         required: false
 
+# 계정마다 따로 푸시되므로 실행끼리 기다리거나 취소하지 않는다 (같은 그룹에 대기가 둘이면 GitHub이 앞의 것을 취소함)
 concurrency:
-  group: make-videos
+  group: make-videos-${{ github.sha }}-${{ inputs.spec }}
   cancel-in-progress: false
 
 permissions:
@@ -22,7 +24,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 150
     steps:
       # GitHub 예약 실행은 바쁠 때 자주 건너뛴다. 하루 한 번은 확실히 어제 승인·의견을 기록하도록 여기서 깨운다.
       - name: 승인 확인 한 번 깨우기
@@ -33,18 +35,22 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
-      - name: 영상 스펙 찾기
+      - name: 영상 스펙 찾기 (이번 푸시에서 새로 생긴 것 전부)
         id: spec
         env:
           INPUT_SPEC: ${{ inputs.spec }}
+          BEFORE: ${{ github.event.before }}
         run: |
           s="$INPUT_SPEC"
-          if [ -z "$s" ]; then s=$(git diff --name-only HEAD~1 HEAD -- 'briefs/*.video.json' | sort | tail -1); fi
-          if [ -z "$s" ]; then s=$(ls briefs/*.video.json | sort | tail -1); fi
-          test -f "$s" || { echo "영상 스펙이 없습니다: $s"; exit 1; }
-          echo "path=$s" >> "$GITHUB_OUTPUT"
+          if [ -z "$s" ] && [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            s=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'briefs/*.video.json' | sort | tr '\n' ' ')
+          fi
+          if [ -z "${s// }" ]; then s=$(git diff --name-only HEAD~1 HEAD -- 'briefs/*.video.json' | sort | tr '\n' ' '); fi
+          if [ -z "${s// }" ]; then s=$(ls briefs/*.video.json | sort | tail -1); fi
+          for f in $s; do test -f "$f" || { echo "영상 스펙이 없습니다: $f"; exit 1; }; done
+          echo "paths=$s" >> "$GITHUB_OUTPUT"
           echo "영상 스펙: $s"
 
       - uses: actions/setup-python@v5
@@ -54,7 +60,7 @@ jobs:
       - name: 음성 캐시 키 (대본 내레이션이 같으면 음성을 다시 만들지 않음)
         id: voicekey
         run: |
-          k=$(python -c "import json,hashlib,sys;s=json.load(open(sys.argv[1]));print(hashlib.sha1('\n'.join(x['say'] for x in s['scenes']).encode()).hexdigest()[:16])" "${{ steps.spec.outputs.path }}")
+          k=$(python -c "import json,hashlib,sys;print(hashlib.sha1('\n'.join(x['say'] for p in sys.argv[1:] for x in json.load(open(p))['scenes']).encode()).hexdigest()[:16])" ${{ steps.spec.outputs.paths }})
           echo "key=$k" >> "$GITHUB_OUTPUT"
 
       - name: 음성 캐시
@@ -88,14 +94,22 @@ jobs:
           npm ci --no-audit --no-fund
           npx remotion browser ensure
 
-      - name: 예시안 만들기
+      - name: 예시안 만들기 (스펙마다, 계정에 정해진 안만)
         env:
           OMNIVOICE_PYTHON: python
           HF_HUB_DISABLE_TELEMETRY: "1"
           RENDER_CONCURRENCY: "2"
-        run: python scripts/video/make_variants.py "${{ steps.spec.outputs.path }}"
+        run: |
+          : > output/DONE 2>/dev/null || { mkdir -p output; : > output/DONE; }
+          fail=0
+          for s in ${{ steps.spec.outputs.paths }}; do
+            if python scripts/video/make_variants.py "$s"; then cat output/LAST >> output/DONE; echo >> output/DONE
+            else echo "::error::$s 영상 만들기 실패"; fail=1; fi
+          done
+          exit $fail
 
       - name: 텔레그램으로 보내기
+        if: always()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -104,7 +118,8 @@ jobs:
             echo "텔레그램 비밀값이 아직 없어 전송을 건너뜁니다 (영상은 아래 보관 파일에 있음)."
             exit 0
           fi
-          python scripts/telegram_bot.py send "$(cat output/LAST)"
+          test -s output/DONE || { echo "보낼 영상이 없습니다."; exit 0; }
+          while read -r d; do [ -n "$d" ] && python scripts/telegram_bot.py send "$d"; done < output/DONE
 
       - name: 영상 보관 (14일)
         if: always()

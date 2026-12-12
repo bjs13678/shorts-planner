@@ -25,7 +25,7 @@
     {
       "say": "같은 질문도 조건이 붙으면, 바로 쓸 수 있는 답이 나옵니다.",
       "caption": "같은 질문도 조건이 붙으면, 바로 쓸 수 있는 답이 나옵니다.",
-      "visual": {"type": "compare", "title": "답의 구체성", "items": [{"label": "그냥 질문", "value": 1, "text": "뻔한 답"}, {"label": "조건 넣은 질문", "value": 3, "text": "바로 쓸 답"}], "note": "역할·조건·형식을 넣었을 때"}
+      "visual": {"type": "act", "who": "worker", "do": "hold_up", "mood": "happy", "hold": "phone"}
     },
     {
       "say": "역할, 조건, 형식. 이 세 가지만 기억하세요.",

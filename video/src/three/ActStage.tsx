@@ -1,0 +1,189 @@
+// 재연 장면(act): 블록 캐릭터 1~2명이 단상·책상 앞에서 실제 있었던 행동을 따라 하거나, 소품을 가리키며 설명한다
+import React, {useMemo} from "react";
+import * as THREE from "three";
+import {prog} from "../anim";
+import {Theme} from "../theme";
+import type {Scene} from "../types";
+import {Blocky} from "./Blocky";
+import {act, Actor, defaultHold, lookOf} from "./acting";
+import {Prop} from "./props";
+import {glowTexture} from "./textures";
+
+export type Slot = {actor: Actor; x: number; toward: 1 | -1; yaw: number};
+
+// 캐릭터 자리: 혼자면 가운데(소품이 있으면 왼쪽), 둘이면 양쪽에서 서로를 향한다
+export function actSlots(v: Scene["visual"]): Slot[] {
+  const main: Actor = {who: v.who, name: v.name, do: v.do, mood: v.mood, hold: v.hold, colors: v.colors};
+  if (v.with) {
+    const close = v.do === "handshake" || v.with.do === "handshake";
+    const x = close ? 0.78 : 1.0;
+    return [
+      {actor: main, x: -x, toward: 1, yaw: close ? 0.62 : 0.3},
+      {actor: v.with, x, toward: -1, yaw: close ? -0.62 : -0.3},
+    ];
+  }
+  return [{actor: main, x: v.prop ? -0.7 : 0, toward: 1, yaw: v.prop ? 0.16 : 0}];
+}
+
+// 단상 장면에서 카메라 플래시가 터지는 때 (장면 안 시간, 효과음도 같은 때)
+export function flashTimes(scene: Scene): number[] {
+  if (scene.visual.set !== "podium") return [];
+  const span = scene.speech_end - scene.start;
+  return [0.25, 0.42, 1.0, 1.6, 1.78, 2.6, 3.4, 3.55].filter((x) => x < span);
+}
+
+function panelTexture(accent: string) {
+  const c = document.createElement("canvas");
+  c.width = 600;
+  c.height = 480;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#F4F1EA";
+  g.fillRect(0, 0, 600, 480);
+  g.fillStyle = accent;
+  g.beginPath();
+  g.roundRect(40, 40, 520, 400, 24);
+  g.fill();
+  g.strokeStyle = "#ffffff";
+  g.lineWidth = 14;
+  g.beginPath();
+  g.arc(300, 240, 100, 0, Math.PI * 2);
+  g.stroke();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const WOOD = "#8A5A36";
+const WOOD_TOP = "#6E4528";
+const MIC_COLORS = ["#E23B3B", "#2F6DF6", "#19A36B", "#F2A516"];
+
+const Podium: React.FC<{accent: string}> = ({accent}) => {
+  const panel = useMemo(() => panelTexture(accent), [accent]);
+  return (
+    <group position={[0, 0, 0.78]}>
+      <mesh position={[0, 0.62, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.6, 1.24, 0.72]} />
+        <meshStandardMaterial color={WOOD} roughness={0.45} />
+      </mesh>
+      <mesh position={[0, 1.27, 0.02]} castShadow>
+        <boxGeometry args={[1.8, 0.07, 0.86]} />
+        <meshStandardMaterial color={WOOD_TOP} roughness={0.4} />
+      </mesh>
+      <mesh position={[0, 0.66, 0.362]}>
+        <planeGeometry args={[1.25, 1.0]} />
+        <meshStandardMaterial map={panel} roughness={0.5} />
+      </mesh>
+      {[-0.32, -0.1, 0.12, 0.33].map((x, i) => (
+        <group key={i} position={[x, 1.3, 0.22]} rotation={[-0.55 - i * 0.04, x * -0.6, 0]}>
+          <mesh position={[0, 0.25, 0]}>
+            <cylinderGeometry args={[0.018, 0.018, 0.5, 8]} />
+            <meshStandardMaterial color="#2A2A2E" roughness={0.4} metalness={0.6} />
+          </mesh>
+          <mesh position={[0, 0.52, 0]}>
+            <sphereGeometry args={[0.065, 16, 16]} />
+            <meshStandardMaterial color="#1E1E22" roughness={0.9} />
+          </mesh>
+          <mesh position={[0, 0.38, 0]}>
+            <boxGeometry args={[0.1, 0.09, 0.1]} />
+            <meshStandardMaterial color={MIC_COLORS[i]} roughness={0.5} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+const Desk: React.FC<{w: number; x?: number}> = ({w, x = 0}) => (
+  <group position={[x, 0, 0.78]}>
+    <mesh position={[0, 1.16, 0]} castShadow receiveShadow>
+      <boxGeometry args={[w, 0.08, 0.9]} />
+      <meshStandardMaterial color={WOOD_TOP} roughness={0.4} />
+    </mesh>
+    <mesh position={[0, 0.58, 0.4]} castShadow>
+      <boxGeometry args={[w - 0.1, 1.12, 0.06]} />
+      <meshStandardMaterial color={WOOD} roughness={0.5} />
+    </mesh>
+  </group>
+);
+
+// 책상 위 소품: 타자 칠 때 노트북, 서명할 때 서류
+const DeskThing: React.FC<{what: string}> = ({what}) => {
+  if (what === "type") {
+    return (
+      <group position={[0, 1.2, 0.62]}>
+        <mesh position={[0, 0.015, 0]}>
+          <boxGeometry args={[0.72, 0.03, 0.46]} />
+          <meshStandardMaterial color="#C9CDD6" roughness={0.35} metalness={0.6} />
+        </mesh>
+        <mesh position={[0, 0.24, 0.2]} rotation={[0.25, 0, 0]}>
+          <boxGeometry args={[0.72, 0.46, 0.025]} />
+          <meshStandardMaterial color="#C9CDD6" roughness={0.35} metalness={0.6} />
+        </mesh>
+      </group>
+    );
+  }
+  if (what === "sign") {
+    return (
+      <group position={[0.08, 1.205, 0.55]} rotation={[-Math.PI / 2, 0, 0.12]}>
+        <mesh>
+          <planeGeometry args={[0.52, 0.7]} />
+          <meshStandardMaterial color="#FAFAF7" roughness={0.8} />
+        </mesh>
+      </group>
+    );
+  }
+  return null;
+};
+
+export const ActStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: number}> = ({scene, theme, lt, t}) => {
+  const v = scene.visual;
+  const slots = actSlots(v);
+  const span = scene.speech_end - scene.start;
+  const shadow = useMemo(() => glowTexture("#000000"), []);
+  const glow = useMemo(() => glowTexture("#ffffff"), []);
+  const flashes = flashTimes(scene);
+  const fl = flashes.map((f) => (lt >= f ? Math.exp(-(lt - f) * 22) : 0));
+  const flash = Math.max(0, ...fl);
+  return (
+    <group>
+      {slots.map((s, i) => {
+        const a = act(s.actor, {lt, span, toward: s.toward, seed: i * 1.7}, t);
+        const hold = defaultHold(s.actor);
+        return (
+          <group key={i} position={[s.x, 0, 0]}>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[a.x, 0.01, 0.05]}>
+              <planeGeometry args={[1.9, 1.3]} />
+              <meshBasicMaterial map={shadow} transparent opacity={theme.dark ? 0.55 : 0.32} depthWrite={false} />
+            </mesh>
+            <group position={[a.x, a.y, 0]} rotation={[0, a.yaw + s.yaw * a.settle, 0]}>
+              <Blocky look={lookOf(s.actor, theme.accent)} pose={a.pose} hold={hold} holdSide={s.toward} />
+            </group>
+            {v.set === "podium" && (
+              <group rotation={[0, s.yaw * 0.5, 0]}>
+                <Podium accent={theme.accent} />
+              </group>
+            )}
+            {v.set === "desk" && slots.length === 1 && <Desk w={2.0} />}
+            {v.set === "desk" && <DeskThing what={s.actor.do ?? ""} />}
+          </group>
+        );
+      })}
+      {v.set === "desk" && slots.length === 2 && <Desk w={4.1} />}
+      {v.prop && slots.length === 1 && (
+        <group position={[1.32, 2.3 + Math.sin(lt * 1.6) * 0.06, 0.1]} scale={0.5 * Math.min(1, prog(lt, 0.2, 0.5) * 1.15)}>
+          <Prop name={v.prop} theme={theme} t={lt} trend={v.trend} />
+        </group>
+      )}
+      {flashes.length > 0 && (
+        <>
+          <pointLight position={[-1.0, 1.6, 4.5]} intensity={flash * 60} distance={12} color="#ffffff" />
+          {flashes.map((f, i) => (
+            <sprite key={i} position={[i % 2 ? 1.6 : -1.6, 0.6 + (i % 3) * 0.2, 3.2]} scale={[1.3, 1.3, 1]}>
+              <spriteMaterial map={glow} transparent opacity={fl[i] * 0.9} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+            </sprite>
+          ))}
+        </>
+      )}
+    </group>
+  );
+};

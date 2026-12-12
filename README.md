@@ -17,7 +17,7 @@
 | `scripts/research_youtube.py` | YouTube Data API로 최근 7일 쇼츠 중 평소보다 크게 터진 영상을 찾는다 (표준 라이브러리만 사용) |
 | `board/index.html` | 실행 보드 페이지 원본 |
 | `scripts/video/tts.py` | 장면별 내레이션 (VoiceStudio 기본 엔진 OmniVoice). `assets/voices/`의 기준 목소리를 복제해 매일 같은 목소리를 낸다 |
-| `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하는 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |
+| `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하고, 블록 캐릭터가 실제 있었던 행동을 재연하는(`act` 장면: 단상 인사·악수·서명 등, 동작은 `video/src/three/acting.ts`) 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |
 | `scripts/video/render3d.py` | 영상 스펙 + 내레이션 → 3D 렌더러 실행 → 소리 크기 맞춤(-14 LUFS) → mp4 |
 | `scripts/video/words.py` | 단어 단위 자막 타이밍. 음성의 쉼 구간에 구절 경계를 맞추고, 구절 안은 음절 수 비율로 나눈다 |
 | `scripts/video/render.py` | 기존 2D 렌더러 (Pillow). 3D 렌더가 실패하면 이걸로 대신 만든다. 템플릿 `dark`, `card`, `news` |

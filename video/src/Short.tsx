@@ -5,10 +5,11 @@ import {sceneRange} from "./anim";
 import {useFontsReady} from "./fonts";
 import {Overlay} from "./Overlay";
 import {makeTheme} from "./theme";
+import {flashTimes} from "./three/ActStage";
 import {pointsReveal, World} from "./three/World";
 import type {ShortProps} from "./types";
 
-type Cue = {at: number; sfx: string; vol: number};
+type Cue = {at: number; sfx: string; vol: number; len?: number};
 
 // 효과음 자리: 장면 전환 휙, 글자·카드 등장 톡, 강조 쿵
 function cues(p: ShortProps): Cue[] {
@@ -30,6 +31,13 @@ function cues(p: ShortProps): Cue[] {
       pointsReveal(s, v.items?.length ?? 0).forEach((r) => out.push({at: start + r, sfx: "whoosh_soft", vol: 0.32}));
     } else if (v.type === "chat") {
       (v.messages ?? []).forEach((_, k) => out.push({at: start + 0.3 + (k * (s.speech_end - s.start) * 0.8) / Math.max(1, v.messages!.length), sfx: "pop", vol: 0.4}));
+    } else if (v.type === "act") {
+      // 재연 장면: 걸어 들어오는 발소리, 단상 카메라 셔터, 박수·환호
+      const acts = [v.do, v.with?.do];
+      if (acts.includes("walk_in")) out.push({at: start + 0.05, sfx: "steps", vol: 0.55, len: 1.4});
+      if (acts.includes("clap")) out.push({at: start + 0.1, sfx: "clap", vol: 0.45, len: 2.1});
+      if (acts.includes("cheer")) out.push({at: start + 0.05, sfx: "cheer", vol: 0.35, len: 2.5});
+      flashTimes(s).forEach((f) => out.push({at: start + f - 0.04, sfx: "shutter", vol: 0.3, len: 0.5}));
     }
   });
   return out.filter((c) => c.at >= 0);
@@ -90,7 +98,7 @@ export const Short: React.FC<ShortProps> = (p) => {
       <Audio src={staticFile(p.voice)} />
       {p.music && <Audio src={staticFile(p.music)} loop volume={music} />}
       {cues(p).map((c, k) => (
-        <Sequence key={k} from={Math.round(c.at * fps)} durationInFrames={Math.round(1.2 * fps)} layout="none">
+        <Sequence key={k} from={Math.round(c.at * fps)} durationInFrames={Math.round((c.len ?? 1.2) * fps)} layout="none">
           <Audio src={staticFile(`sfx/${c.sfx}.wav`)} volume={c.vol} />
         </Sequence>
       ))}

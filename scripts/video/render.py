@@ -450,7 +450,9 @@ def render(spec, audio_dir, template, out, sheet=None):
         else:
             img = bg.copy()
             d = ImageDraw.Draw(img)
-            VISUALS[sc["visual"]["type"]](d, tpl, sc["visual"], lt, tpl.content)
+            draw = VISUALS.get(sc["visual"]["type"])  # 2D에 없는 유형(chat·act)은 배경과 자막만 그린다
+            if draw:
+                draw(d, tpl, sc["visual"], lt, tpl.content)
             if ci is not None:
                 tpl.caption(d, caps[ci][2], t - caps[ci][0])
             if lt > STATIC_AFTER:

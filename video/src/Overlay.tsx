@@ -4,6 +4,7 @@ import {AbsoluteFill} from "remotion";
 import {back, clamp, easeIn, easeOut, EXIT, prog, sceneAt, sceneRange} from "./anim";
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
+import {actSlots} from "./three/ActStage";
 import type {Scene, ShortProps} from "./types";
 
 const W = 1080;
@@ -143,6 +144,29 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
         )}
         {v.note && <div style={{fontWeight: 700, fontSize: 36, color: theme.sub, marginTop: 8, opacity: easeOut(prog(lt, 1.4, 0.5))}}>{v.note}</div>}
       </div>
+    );
+  }
+  if (v.type === "act") {
+    // 이름표: 캐릭터 발밑에 직함·이름, 실제 일을 따라 한 장면이면 "재연" 꼬리표
+    const a = easeOut(prog(lt, 0.25, 0.4));
+    const slots = actSlots(v);
+    const pill: React.CSSProperties = {fontWeight: 900, fontSize: 38, padding: "6px 20px", borderRadius: 10, whiteSpace: "nowrap"};
+    return (
+      <>
+        {v.title && (
+          <div style={{...base, left: 0, width: W, top: 372, textAlign: "center", opacity: easeOut(prog(lt, 0.05, 0.4)) * fade}}>
+            <span style={{fontWeight: 900, fontSize: 50, color: theme.text, padding: "8px 26px", borderRadius: 16, background: theme.dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.75)", border: `2px solid ${theme.accent}55`}}>{v.title}</span>
+          </div>
+        )}
+        {slots.map((s, k) =>
+          s.actor.name || (k === 0 && v.reenact) ? (
+            <div key={k} style={{...base, left: 540 + s.x * 243, top: 1262, transform: `translate(-50%, ${(1 - a) * 18}px)`, opacity: a * fade, display: "flex", gap: 8, alignItems: "center"}}>
+              {v.reenact && k === 0 && <span style={{...pill, fontSize: 30, background: "#E8233B", color: "#fff"}}>재연</span>}
+              {s.actor.name && <span style={{...pill, background: theme.dark ? "rgba(8,12,28,0.85)" : "#ffffff", color: theme.dark ? "#ffffff" : "#1F1A2E", border: `3px solid ${theme.accent}`, boxShadow: "0 8px 24px rgba(0,0,0,0.25)"}}>{s.actor.name}</span>}
+            </div>
+          ) : null,
+        )}
+      </>
     );
   }
   if (v.type === "compare" || v.type === "points" || v.type === "chat") {

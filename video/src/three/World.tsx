@@ -6,6 +6,7 @@ import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.j
 import {back, clamp, easeIn, easeOut, EXIT, lerp, prog, rand, sceneAt, sceneRange, spring} from "../anim";
 import {Theme, trendColor3 as trendColor} from "../theme";
 import type {Scene, ShortProps} from "../types";
+import {ActStage} from "./ActStage";
 import {Bar, Coin, defaultProp, Glow, Phone, Prop, resolveProps, useRoundedBox} from "./props";
 import {cardTexture, drawChat, glowTexture, textTexture} from "./textures";
 
@@ -20,6 +21,7 @@ const LAYOUT: Record<string, {y: number; s: number}> = {
   points: {y: -0.45, s: 0.9},
   chat: {y: -0.56, s: 1.07},
   message: {y: 0.16, s: 0.72},
+  act: {y: -1.9, s: 0.8}, // 캐릭터 발이 원점: 발이 자막 바로 위(화면 1250px 근처)에 오게
 };
 
 const Env: React.FC<{theme: Theme}> = ({theme}) => {
@@ -129,7 +131,7 @@ const CameraRig: React.FC<{t: number; lt: number; punch: number}> = ({t, lt, pun
 };
 
 // ---------- 장면별 3D ----------
-type SP = {scene: Scene; theme: Theme; niche: string; lt: number; dur: number};
+type SP = {scene: Scene; theme: Theme; niche: string; lt: number; dur: number; t: number};
 
 const HookStage: React.FC<SP> = ({scene, theme, niche, lt}) => {
   const name = scene.visual.prop ?? defaultProp(niche, "hook");
@@ -197,7 +199,7 @@ const Sprite: React.FC<{lines: string[]; w: number; h: number; size: number; col
 
 const CompareStage: React.FC<SP> = ({scene, theme, lt}) => {
   const v = scene.visual;
-  const items = (v.items ?? []).filter((x): x is {label: string; value: number; text?: string} => typeof x === "object");
+  const items = (v.items ?? []).filter((x): x is {label: string; value: number; text?: string} => typeof x === "object" && typeof x.value === "number");
   const n = Math.max(1, items.length);
   const max = Math.max(...items.map((x) => Math.abs(x.value)), 1e-6);
   const gap = n <= 2 ? 1.25 : n === 3 ? 1.0 : 0.82;
@@ -327,6 +329,7 @@ const STAGES: Record<string, React.FC<SP>> = {
   points: PointsStage,
   chat: ChatStage,
   message: MessageStage,
+  act: ({scene, theme, lt, t}) => <ActStage scene={scene} theme={theme} lt={lt} t={t} />,
 };
 
 export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
@@ -341,6 +344,7 @@ export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, th
   const s = back(inn, 1.4) * (1 - out);
   const Stage = STAGES[scene.visual.type] ?? HookStage;
   const lay = LAYOUT[scene.visual.type] ?? LAYOUT.hook;
+  const spin = scene.visual.type === "act" ? 0 : 1; // 캐릭터는 돌면서 나오지 않게
   const punch = scene.visual.type === "hook" ? spring(lt - 0.9, 1.6, 4) * 0.4 * (1 - out) : 0;
   return (
     <>
@@ -352,10 +356,10 @@ export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, th
       <group
         key={i}
         position={[0, STAGE_Y + lay.y + (1 - easeOut(inn)) * -0.6 + out * 0.6, (1 - easeOut(inn)) * -1.5]}
-        rotation={[0, (1 - easeOut(inn)) * -1.1 + out * 1.2, 0]}
+        rotation={[0, ((1 - easeOut(inn)) * -1.1 + out * 1.2) * spin, 0]}
         scale={Math.max(0.0001, s * lay.s)}
       >
-        <Stage scene={scene} theme={theme} niche={p.niche} lt={lt} dur={dur} />
+        <Stage scene={scene} theme={theme} niche={p.niche} lt={lt} dur={dur} t={t} />
       </group>
     </>
   );

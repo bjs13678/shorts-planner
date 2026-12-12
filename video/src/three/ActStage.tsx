@@ -106,8 +106,16 @@ const Desk: React.FC<{w: number; x?: number}> = ({w, x = 0}) => (
   </group>
 );
 
-// 책상 위 소품: 타자 칠 때 노트북, 서명할 때 서류
-const DeskThing: React.FC<{what: string}> = ({what}) => {
+// 책상 위 소품: 타자 칠 때 노트북, 서명할 때 서류, 의사봉 칠 때 둥근 받침
+const DeskThing: React.FC<{what: string; toward: 1 | -1}> = ({what, toward}) => {
+  if (what === "gavel") {
+    return (
+      <mesh position={[0.41 * toward, 1.215, 0.99]} castShadow>
+        <cylinderGeometry args={[0.17, 0.19, 0.04, 32]} />
+        <meshStandardMaterial color="#6E4528" roughness={0.35} />
+      </mesh>
+    );
+  }
   if (what === "type") {
     return (
       <group position={[0, 1.2, 0.62]}>
@@ -164,7 +172,7 @@ export const ActStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: numb
               </group>
             )}
             {v.set === "desk" && slots.length === 1 && <Desk w={2.0} />}
-            {v.set === "desk" && <DeskThing what={s.actor.do ?? ""} />}
+            {v.set === "desk" && <DeskThing what={s.actor.do ?? ""} toward={s.toward} />}
           </group>
         );
       })}

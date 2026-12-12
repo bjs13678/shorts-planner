@@ -435,15 +435,160 @@ export const Battery: React.FC<P> = ({theme, t}) => {
   );
 };
 
+// ---------- 돔 건물 (특정 건물이 아닌 일반적인 의사당 모양) ----------
+export const Dome: React.FC<P> = ({theme}) => {
+  const stone = theme.dark ? "#DCE3EF" : "#FFFFFF";
+  const step = theme.dark ? "#9AA6BD" : "#E2DEEB";
+  const cols = Array.from({length: 8}, (_, i) => -1.05 + i * 0.3);
+  return (
+    <group position={[0, -0.2, 0]}>
+      <mesh position={[0, -0.92, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.1, 0.16, 1.7]} />
+        <meshStandardMaterial color={step} roughness={0.6} />
+      </mesh>
+      <mesh position={[0, -0.78, 0]} castShadow receiveShadow>
+        <boxGeometry args={[2.85, 0.14, 1.5]} />
+        <meshStandardMaterial color={step} roughness={0.6} />
+      </mesh>
+      <mesh position={[0, -0.27, -0.12]} castShadow>
+        <boxGeometry args={[2.5, 0.9, 1.05]} />
+        <meshStandardMaterial color={stone} roughness={0.5} />
+      </mesh>
+      {cols.map((x) => (
+        <mesh key={x} position={[x, -0.27, 0.55]} castShadow>
+          <cylinderGeometry args={[0.065, 0.075, 0.9, 16]} />
+          <meshStandardMaterial color={stone} roughness={0.45} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.24, 0]} castShadow>
+        <boxGeometry args={[2.75, 0.12, 1.35]} />
+        <meshStandardMaterial color={stone} roughness={0.5} />
+      </mesh>
+      <mesh position={[0, 0.43, -0.08]} castShadow>
+        <cylinderGeometry args={[0.78, 0.82, 0.26, 48]} />
+        <meshStandardMaterial color={stone} roughness={0.5} />
+      </mesh>
+      <mesh position={[0, 0.56, -0.08]} castShadow>
+        <sphereGeometry args={[0.8, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshPhysicalMaterial color="#3FA796" roughness={0.35} metalness={0.2} clearcoat={0.6} />
+      </mesh>
+      <mesh position={[0, 1.5, -0.08]}>
+        <cylinderGeometry args={[0.025, 0.025, 0.32, 8]} />
+        <meshStandardMaterial color="#C9CDD6" metalness={0.8} roughness={0.3} />
+      </mesh>
+      <mesh position={[0, 1.68, -0.08]}>
+        <sphereGeometry args={[0.065, 16, 16]} />
+        <meshStandardMaterial color={GOLD} metalness={1} roughness={0.25} />
+      </mesh>
+    </group>
+  );
+};
+
+// ---------- 투표함 (종이가 투입구로 계속 들어간다) ----------
+function ballotFace(accent: string) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const g = c.getContext("2d")!;
+  g.strokeStyle = accent;
+  g.lineWidth = 18;
+  g.beginPath();
+  g.arc(128, 128, 92, 0, Math.PI * 2);
+  g.stroke();
+  g.lineWidth = 24;
+  g.lineCap = "round";
+  g.lineJoin = "round";
+  g.beginPath();
+  g.moveTo(80, 132);
+  g.lineTo(115, 167);
+  g.lineTo(178, 94);
+  g.stroke();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+export const Ballot: React.FC<P> = ({theme, t}) => {
+  const body = useRoundedBox(1.7, 1.45, 1.2, 0.12);
+  const lid = useRoundedBox(1.84, 0.14, 1.34, 0.05);
+  const face = useMemo(() => ballotFace(theme.accent), [theme.accent]);
+  const k = (t % 1.6) / 1.6;
+  const drop = k < 0.55 ? 0 : Math.min(1, (k - 0.55) / 0.35) ** 2;
+  const show = k > 0.08;
+  return (
+    <group position={[0, -0.25, 0]}>
+      <mesh geometry={body} castShadow receiveShadow>
+        <meshPhysicalMaterial color={theme.dark ? "#DCE3EF" : "#FFFFFF"} roughness={0.4} clearcoat={0.5} />
+      </mesh>
+      <mesh geometry={lid} position={[0, 0.79, 0]} castShadow>
+        <meshPhysicalMaterial color={theme.accent} roughness={0.35} clearcoat={0.6} />
+      </mesh>
+      <mesh position={[0, 0.865, 0]}>
+        <boxGeometry args={[0.8, 0.02, 0.09]} />
+        <meshBasicMaterial color="#111318" />
+      </mesh>
+      <mesh position={[0, -0.02, 0.602]}>
+        <planeGeometry args={[0.95, 0.95]} />
+        <meshBasicMaterial map={face} transparent toneMapped={false} />
+      </mesh>
+      {show && (
+        <group position={[0, 1.38 - drop * 1.06 + Math.sin(k * 9) * 0.02 * (1 - drop), 0]} rotation={[0, 0, Math.sin(k * 5) * 0.06 * (1 - drop)]}>
+          <mesh castShadow>
+            <boxGeometry args={[0.62, 0.8, 0.012]} />
+            <meshStandardMaterial color="#FAFAF7" roughness={0.8} />
+          </mesh>
+          <mesh position={[0.12, -0.1, 0.008]}>
+            <ringGeometry args={[0.06, 0.09, 24]} />
+            <meshBasicMaterial color="#D83A3A" />
+          </mesh>
+        </group>
+      )}
+    </group>
+  );
+};
+
+// ---------- 의사봉 (받침을 탕 두드린다) ----------
+export const Gavel: React.FC<P> = ({t}) => {
+  const p = (t % 1.3) / 1.3;
+  const lift = p < 0.6 ? 1 - (1 - p / 0.6) ** 2 : p < 0.8 ? 1 : p < 0.9 ? 1 - ((p - 0.8) / 0.1) ** 2 : 0;
+  const hit = p >= 0.9 ? Math.exp(-(p - 0.9) * 40) : 0;
+  const WOOD = "#8A5A36";
+  return (
+    <group position={[0, -0.1, 0]} rotation={[0.25, -0.5, 0]}>
+      <mesh position={[-0.3, -0.85, 0]} castShadow receiveShadow scale={[1 + hit * 0.04, 1 - hit * 0.08, 1 + hit * 0.04]}>
+        <cylinderGeometry args={[0.62, 0.66, 0.2, 48]} />
+        <meshPhysicalMaterial color={WOOD} roughness={0.35} clearcoat={0.7} />
+      </mesh>
+      <group position={[1.15, -0.35, 0]} rotation={[0, 0, -0.6 * lift]}>
+        <mesh position={[-0.72, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+          <cylinderGeometry args={[0.065, 0.08, 1.45, 16]} />
+          <meshPhysicalMaterial color={WOOD} roughness={0.35} clearcoat={0.7} />
+        </mesh>
+        <group position={[-1.45, 0, 0]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.26, 0.26, 0.8, 32]} />
+            <meshPhysicalMaterial color={WOOD} roughness={0.35} clearcoat={0.7} />
+          </mesh>
+          {[-0.3, 0.3].map((y) => (
+            <mesh key={y} position={[0, y, 0]}>
+              <torusGeometry args={[0.265, 0.025, 8, 40]} />
+              <meshStandardMaterial color={GOLD} metalness={1} roughness={0.25} />
+            </mesh>
+          ))}
+        </group>
+      </group>
+    </group>
+  );
+};
+
 // 분야·유형에 맞는 기본 소품
 export function defaultProp(niche: string, type: string, trend?: string) {
   if (type === "chat") return "phone";
   if (type === "message") return niche === "ai" ? "neural" : niche === "leisure" ? "pin" : "bulb";
   if (type === "stat") {
     if (trend === "up" || trend === "down") return "arrow";
-    return {market: "coins", ai: "neural", tech: "battery", leisure: "pin"}[niche] ?? "bulb";
+    return {market: "coins", ai: "neural", tech: "battery", leisure: "pin", politics: "ballot"}[niche] ?? "bulb";
   }
-  return {market: "candles", ai: "chip", tech: "phone", leisure: "globe"}[niche] ?? "bulb";
+  return {market: "candles", ai: "chip", tech: "phone", leisure: "globe", politics: "dome"}[niche] ?? "bulb";
 }
 
 // 한 영상 안에서 같은 소품이 두 번 나오지 않게 장면별 소품을 정한다 (훅·수치·마무리 장면)
@@ -452,6 +597,7 @@ const ALT: Record<string, string[]> = {
   ai: ["chip", "neural", "laptop", "phone"],
   tech: ["phone", "laptop", "battery", "chip"],
   leisure: ["globe", "plane", "pin"],
+  politics: ["dome", "ballot", "gavel", "globe"],
 };
 const propKey = (n: string) => (n.startsWith("arrow") ? "arrow" : n);
 export function resolveProps(scenes: {visual: {type: string; prop?: string; trend?: string}}[], niche: string) {
@@ -555,6 +701,20 @@ export const Prop: React.FC<P & {name: string; trend?: string; grow?: number}> =
           <Check theme={theme} t={t} />
         </group>
       );
+    case "dome":
+      return (
+        <group rotation={[0.05, -0.35 + Math.sin(t * 0.5) * 0.2, 0]}>
+          <Dome theme={theme} t={t} />
+        </group>
+      );
+    case "ballot":
+      return (
+        <group rotation={[0.12, -0.4 + Math.sin(t * 0.7) * 0.15, 0]}>
+          <Ballot theme={theme} t={t} />
+        </group>
+      );
+    case "gavel":
+      return <Gavel theme={theme} t={t} />;
     case "candles":
     default:
       return (

@@ -5,7 +5,7 @@
 - **실행:** 클라우드 예약 작업이 매일 06:00 (Asia/Seoul)에 `PLANNER.md`를 따라 돈다.
 - **결과:** `claude/daily-briefs` 브랜치의 `briefs/YYYY-MM-DD-{계정id}.md`에 쌓인다 (계정마다 따로 커밋·푸시). 주제 기록은 `data/content_map.json`, 훅 기록은 `data/hook_bank.json`, 교훈은 `data/lessons.md`에 남는다.
 - **실행 보드:** claude.ai 페이지 "쇼츠 기획 비서"에서 진행 과정을 볼 수 있다 (`board/index.html`). 로컬 실행 때만 갱신된다.
-- **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 그 계정에 정해진 예시안(config accounts의 variants, 지금은 계정마다 1개)을 만들어 텔레그램으로 보낸다. 메시지 앞에 [계정 이름]이 붙는다. 영상 메시지에 답장으로 의견을 쓰면 그 계정 의견으로 기록된다. 승인 버튼과 의견은 두 시간마다(07~23시, GitHub가 예약을 건너뛰어도 영상 실행 때 한 번 더) `telegram-poll.yml`이 `data/approvals.json`, `data/feedback.md`에 기록하고, 다음 기획이 이를 읽는다.
+- **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 그 계정에 정해진 예시안(config accounts의 variants, 지금은 계정마다 1개)을 만들어 텔레그램으로 보낸다. 메시지 앞에 [계정 이름]이 붙는다. 영상 메시지에 답장으로 의견을 쓰면 그 계정 의견으로 기록된다. 승인 버튼과 의견은 한 시간마다(07~23시, GitHub가 예약을 건너뛰어도 영상 실행 때 한 번 더) `telegram-poll.yml`이 `data/approvals.json`, `data/feedback.md`에 기록하고, 다음 기획이 이를 읽는다.
 - **올리기 꾸러미:** 승인이 기록되면 봇이 승인한 영상과 함께 기획안 `## 캡션` 칸의 인스타 캡션, 유튜브 제목·설명을 눌러서 복사할 수 있게 보낸다. 폰에서 영상을 저장하고 문구를 붙여 넣어 직접 올린다.
 
 ## 구성

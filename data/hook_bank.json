@@ -284,5 +284,126 @@
   "views": 723968,
   "ratio": 6.1,
   "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "ai",
+  "hook": "'AI가 ○○까지 찾아 줄까?'라고 묻고 내 개인정보를 직접 찾아 지우는 과정을 보여 주는 구조",
+  "hook_type": "질문형",
+  "source_title": "Can ChatGPT Find and Remove Your Personal Info Online? #AI #ChatGPT #Privacy",
+  "url": "https://www.youtube.com/shorts/W2OzEy6f6tg",
+  "views": 65729,
+  "ratio": 65.2,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "tech",
+  "hook": "'휴대폰 이거 켜 두면 큰일 난다' 식으로 위험부터 던지고 설정 N가지를 끄는 구조",
+  "hook_type": "경고형",
+  "source_title": "휴대폰 이거 키면 계좌 싹 다 털려요 #폰플릭스 #갤럭시꿀팁 #갤럭시설정 #휴대폰보안 #상왕십리휴대폰",
+  "url": "https://www.youtube.com/shorts/Myv6iFWS8ok",
+  "views": 59214,
+  "ratio": 45.8,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "tech",
+  "hook": "'이것만 끄면 배터리가 N배'처럼 결과 숫자를 먼저 약속하고 설정 3개를 보여 주는 구조",
+  "hook_type": "결과먼저형",
+  "source_title": "갤럭시 ’이거‘ 끄면 배터리 2배 됩니다🔋",
+  "url": "https://www.youtube.com/shorts/ZFH8EY2jrbI",
+  "views": 65946,
+  "ratio": 40.3,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "tech",
+  "hook": "'눈 올 때 아직도 그냥 찍어요?'처럼 계절 상황 + 흔한 습관을 묻고 카메라 설정으로 해결하는 구조",
+  "hook_type": "질문형",
+  "source_title": "눈 올 때 설마 아직도 그냥 동영상으로 찍어요? #첫눈 #갤럭시 #생활꿀팁",
+  "url": "https://www.youtube.com/shorts/PHyIq5wjKEc",
+  "views": 57053,
+  "ratio": 38.8,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "market",
+  "hook": "큰 금액(N조 원) + '결국 접었다'를 제목에 박아 결과부터 말하는 구조",
+  "hook_type": "결과먼저형",
+  "source_title": "59조 미국공장, 결국 접은 SK하이닉스 #shorts",
+  "url": "https://www.youtube.com/shorts/Y4Q0OFmAHoY",
+  "views": 52944,
+  "ratio": 15.1,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "market",
+  "hook": "'지금이 과거 ○○ 때와 닮았다?'로 과거 국면과 나란히 비교하는 구조",
+  "hook_type": "비교형",
+  "source_title": "2018년 트럼프 1기와 지금이 닮았다? 박세익이 전망한 2027년 1월 안도 랠리의 신호 #박세익 #트럼프 #증시전망",
+  "url": "https://www.youtube.com/shorts/9AT_3qEHdmI",
+  "views": 127753,
+  "ratio": 11.0,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "politics",
+  "hook": "유명인의 의외의 행동('왜 ○○했을까')을 먼저 던지고 이유를 일화로 푸는 구조",
+  "hook_type": "스토리형",
+  "source_title": "김장훈이 의원들에게 연탄 던진 이유",
+  "url": "https://www.youtube.com/shorts/sWGomiSPpzk",
+  "views": 393077,
+  "ratio": 251.3,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "politics",
+  "hook": "긴 청문회에서 화제가 된 질의응답을 TOP N 순위로 압축하는 구조",
+  "hook_type": "숫자형",
+  "source_title": "경찰 계급 물었더니... 한준호 청문회 TOP 5",
+  "url": "https://www.youtube.com/shorts/4GyFyex-aGU",
+  "views": 303155,
+  "ratio": 176.5,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "sports",
+  "hook": "같은 질문에 두 선수가 엇갈린 대답을 한 장면을 나란히 놓는 구조",
+  "hook_type": "비교형",
+  "source_title": "우승 직후 같은 질문에 원태인·구자욱 엇갈린 대답",
+  "url": "https://www.youtube.com/shorts/QJRLqCZN8XE",
+  "views": 411891,
+  "ratio": 40.0,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "sports",
+  "hook": "마운드에 새겨진 숫자 하나로 시작해 그 숫자에 얽힌 선수 이야기를 푸는 구조",
+  "hook_type": "스토리형",
+  "source_title": "두 남매가 오른 98이 새겨진 마운드",
+  "url": "https://www.youtube.com/shorts/5svxFKq739A",
+  "views": 2092163,
+  "ratio": 32.3,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-13T06:20:00+09:00",
+  "niche": "sports",
+  "hook": "전설급 전문가가 장면을 '여러 번 돌려 봤다'며 분석하는 권위자 시선 구조",
+  "hook_type": "스토리형",
+  "source_title": "독일 레전드가 세 번 돌려본 김민재 실점 장면",
+  "url": "https://www.youtube.com/shorts/wbeVhNXh7WI",
+  "views": 644571,
+  "ratio": 77.2,
+  "verified": false
  }
 ]

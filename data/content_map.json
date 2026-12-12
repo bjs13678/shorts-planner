@@ -43,5 +43,15 @@
     "hook_type": "결과먼저형",
     "status": "planned",
     "brief": "briefs/2026-12-12.md"
+  },
+  {
+    "date": "2026-12-13",
+    "account": "aitech",
+    "niche": "ai",
+    "topic": "AI가 쓴 글, 위키피디아 편집자들이 보는 신호 3가지",
+    "hook": "AI가 쓴 글, 탐지기만 돌리면 안다고요? 위키피디아 편집자들은 다르게 봅니다.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-13-aitech.md"
   }
 ]

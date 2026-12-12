@@ -34,5 +34,14 @@
     "hook_type": "질문형",
     "status": "planned",
     "brief": "briefs/2026-12-11.md"
+  },
+  {
+    "date": "2026-12-12",
+    "niche": "market",
+    "topic": "이번 주 증시 3줄 정리, 금요일 코스피 -5.36%의 이유",
+    "hook": "금요일 하루, 코스피가 5% 넘게 빠졌습니다. 이번 주 무슨 일이 있었는지 세 줄로 정리합니다.",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-12.md"
   }
 ]

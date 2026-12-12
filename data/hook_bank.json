@@ -207,5 +207,82 @@
   "views": 742787,
   "ratio": 17.5,
   "verified": false
+ },
+ {
+  "saved_at": "2026-12-12T11:40:00+09:00",
+  "niche": "ai",
+  "hook": "'코딩 몰라도 AI로 ○○ 만들어 돈 벌 수 있을까?'라고 묻고 단계(아이디어→제작→공개→수익)를 순서대로 보여 주는 구조",
+  "hook_type": "질문형",
+  "source_title": "🎮 Want to Create Your Own Mini Games & Earn Money Using AI?",
+  "url": "https://www.youtube.com/shorts/Nomqo40P4HA",
+  "views": 123535,
+  "ratio": 410.4,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-12T11:40:00+09:00",
+  "niche": "ai",
+  "hook": "'○○가 공짜로 푼 AI 도구 N개'를 번호 매겨 하나씩 넘기는 구조 (무료 + 숫자)",
+  "hook_type": "숫자형",
+  "source_title": "Google ke 5 FREE AI Tools jo sabko pata hone chahiye 🤯 #shorts",
+  "url": "https://www.youtube.com/shorts/k6Aa_jB0C6I",
+  "views": 74289,
+  "ratio": 318.8,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-12T11:40:00+09:00",
+  "niche": "ai",
+  "hook": "자극적인 소문('AI가 시험 문제를 유출?')을 던지고 '진실은 이렇다'로 뒤집으며 실제 활용법으로 연결하는 구조",
+  "hook_type": "통념깨기형",
+  "source_title": "ChatGPT Exam Paper Leak? Here's the Truth!",
+  "url": "https://www.youtube.com/shorts/aNXMV7H7eP4",
+  "views": 970274,
+  "ratio": 109.4,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-12T11:40:00+09:00",
+  "niche": "market",
+  "hook": "[속보] 꼬리표 + 큰 사건의 결과(합병 결렬)를 제목 첫머리에 박는 구조",
+  "hook_type": "결과먼저형",
+  "source_title": "[속보] 테슬라와 스페이스X 세기의 합병 결렬(261207)",
+  "url": "https://www.youtube.com/shorts/loKgqCz14sU",
+  "views": 41267,
+  "ratio": 24.3,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-12T11:40:00+09:00",
+  "niche": "market",
+  "hook": "시청자의 항의 댓글을 따옴표로 그대로 읽고 전문가가 답하는 장면으로 시작하는 구조",
+  "hook_type": "스토리형",
+  "source_title": "\"고점에 물린 시청자는 안중에도 없냐\" 항의 댓글에 이진우 소장이 답했다",
+  "url": "https://www.youtube.com/shorts/Pv_1cObzI5A",
+  "views": 92752,
+  "ratio": 20.7,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-12T11:40:00+09:00",
+  "niche": "market",
+  "hook": "'떨어지는 ○○를 살릴 유일한 방법'처럼 문제 제기 + 단 하나의 해법을 약속하는 구조",
+  "hook_type": "통념깨기형",
+  "source_title": "떨어지는 한국의 경제 성장률을 살릴 유일한 방법",
+  "url": "https://www.youtube.com/shorts/Mo0hr92RKMA",
+  "views": 49861,
+  "ratio": 17.0,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-12T11:40:00+09:00",
+  "niche": "leisure",
+  "hook": "풍경을 먼저 보여 주고 '여기가 어디인지 아세요?'라고 묻는 장소 퀴즈 + 숫자(N곳) 구조",
+  "hook_type": "질문형",
+  "source_title": "외국인도 반한 천상의 명품길 5곳, 여기가 어디인지 아세요? 팔로우하면 매일 꿀팁 올라와요! #추천 #한국여행 #명품길 #국내여행 #여행꿀팁",
+  "url": "https://www.youtube.com/shorts/q5r_TwV-NDE",
+  "views": 723968,
+  "ratio": 6.1,
+  "verified": false
  }
 ]

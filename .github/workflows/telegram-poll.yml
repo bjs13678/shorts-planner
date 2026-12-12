@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_now:
-        description: "시각과 상관없이 지금 올릴 기획 (예: 2026-12-13-aitech). 비우면 평소처럼"
+        description: "시각과 상관없이 지금 올릴 기획 (예: 2026-12-13-aitech). 비우면 평소처럼. 'selftest 기획 안'은 올리지 않고 GitHub 쪽만 시험"
         required: false
         default: ""
 
@@ -53,7 +53,11 @@ jobs:
           PUBLISH_NOW: ${{ inputs.publish_now }}
         run: |
           test -f scripts/publish.py || { echo "게시 스크립트가 아직 이 브랜치에 없음"; exit 0; }
-          if [ -n "$PUBLISH_NOW" ]; then python3 scripts/publish.py now "$PUBLISH_NOW"; else python3 scripts/publish.py due; fi
+          case "$PUBLISH_NOW" in
+            "") python3 scripts/publish.py due ;;
+            "selftest "*) python3 scripts/publish.py $PUBLISH_NOW ;;  # 토큰 없이 GitHub 쪽만 시험: selftest <기획> <안>
+            *) python3 scripts/publish.py now "$PUBLISH_NOW" ;;
+          esac
 
       - name: 기록 올리기
         if: ${{ !cancelled() }}

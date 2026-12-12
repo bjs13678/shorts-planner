@@ -53,5 +53,15 @@
     "hook_type": "통념깨기형",
     "status": "planned",
     "brief": "briefs/2026-12-13-aitech.md"
+  },
+  {
+    "date": "2026-12-13",
+    "account": "econ",
+    "niche": "politics",
+    "topic": "청문보고서 채택이 안 되면 장관 임명은 못 할까?",
+    "hook": "청문회는 끝났는데 보고서 채택이 안 되면, 장관 임명은 못 할까요?",
+    "hook_type": "질문형",
+    "status": "planned",
+    "brief": "briefs/2026-12-13-econ.md"
   }
 ]

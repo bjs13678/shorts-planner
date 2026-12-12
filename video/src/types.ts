@@ -6,7 +6,7 @@ export type ActorSpec = {
   name?: string; // 이름표 (직함이나 이름)
   do?: string; // 동작 (three/acting.ts의 ACTIONS)
   mood?: string; // calm | happy | serious | worried | angry | surprised
-  hold?: "phone" | "paper" | "mic";
+  hold?: "phone" | "paper" | "mic" | "gavel";
   colors?: {jacket?: string; tie?: string; hair?: string};
 };
 

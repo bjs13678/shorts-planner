@@ -213,9 +213,25 @@ const Hair: React.FC<{look: Look}> = ({look}) => {
   );
 };
 
-export type Hold = "phone" | "paper" | "mic";
+export type Hold = "phone" | "paper" | "mic" | "gavel";
 
-const Item: React.FC<{item: Hold}> = ({item}) => {
+const Item: React.FC<{item: Hold; side?: -1 | 1}> = ({item, side = 1}) => {
+  if (item === "gavel") {
+    // 손잡이는 몸 안쪽 앞으로 비스듬히(정면에서 보이게), 머리는 세로: 팔을 내리치면 머리 아랫면이 받침을 친다
+    const ang = Math.atan2(-side * 0.26, 0.3);
+    return (
+      <group position={[0, 0.02, 0]}>
+        <mesh position={[-side * 0.13, 0, 0.15]} rotation={[Math.PI / 2, ang, 0, "YXZ"]}>
+          <cylinderGeometry args={[0.03, 0.035, 0.4, 10]} />
+          <meshStandardMaterial color="#8A5A36" roughness={0.4} />
+        </mesh>
+        <mesh position={[-side * 0.26, 0, 0.3]} rotation={[0, ang, 0]}>
+          <cylinderGeometry args={[0.09, 0.09, 0.3, 20]} />
+          <meshStandardMaterial color="#8A5A36" roughness={0.35} />
+        </mesh>
+      </group>
+    );
+  }
   if (item === "phone") {
     return (
       <group position={[0, 0.02, 0.12]}>
@@ -271,7 +287,7 @@ const Arm: React.FC<{look: Look; side: -1 | 1; a: [number, number]; sleeve: THRE
     </mesh>
     {hold && (
       <group position={[0, -1.02, 0]} rotation={[-a[0], 0, -side * a[1], "ZYX"]}>
-        <Item item={hold} />
+        <Item item={hold} side={side} />
       </group>
     )}
   </group>

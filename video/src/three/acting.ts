@@ -1,5 +1,5 @@
 // 블록 캐릭터의 외모(직업별)와 동작 묶음. 동작은 장면 안 시간(lt)으로 자세를 만든다.
-import {back, easeInOut, easeOut, lerp, prog} from "../anim";
+import {back, clamp, easeInOut, easeOut, lerp, prog} from "../anim";
 import type {ActorSpec} from "../types";
 import {blend, Hold, idle, Look, Pose, talkMouth, walk} from "./Blocky";
 
@@ -47,6 +47,7 @@ export type Acted = {pose: Pose; x: number; y: number; yaw: number; settle: numb
 type Ctx = {lt: number; span: number; toward: 1 | -1; seed: number};
 
 export const WALK = 1.3; // walk_in: 걸어 들어오는 시간
+export const GAVEL_HITS = [0.55, 0.95, 1.35]; // gavel: 의사봉이 받침에 닿는 때 (효과음도 같은 때)
 const TURN = 0.35;
 
 const arm = (p: Partial<Pose>, side: 1 | -1, a: [number, number]): Partial<Pose> => (side === 1 ? {...p, rArm: a} : {...p, lArm: a});
@@ -106,6 +107,26 @@ const ACTIONS: Record<string, (c: Ctx) => {p: Partial<Pose>; k?: number; talk?: 
   phone: ({lt, toward}) => ({p: arm({head: [0, 0, 0.12 * toward]}, toward, [-2.75, -0.27]), k: easeOut(prog(lt, 0.05, 0.35)), talk: true}),
   type: ({lt}) => ({p: {head: [0.22, 0, 0], look: [0, 0.9], lArm: [-0.85 + 0.05 * Math.sin(lt * 21), -0.12], rArm: [-0.85 + 0.05 * Math.sin(lt * 19 + 1), -0.12], smile: 0.2}}),
   hold_up: ({lt, toward}) => ({p: arm({smile: 0.85, brow: 0.1}, toward, [-2.2 + 0.05 * Math.sin(lt * 2), 0.25]), k: back(prog(lt, 0.15, 0.45), 1.6), talk: true}),
+  gavel: ({lt, seed, toward}) => {
+    // 의사봉 세 번(0.55·0.95·1.35초에 탕), 그다음 단호하게 말하기
+    if (lt < GAVEL_HITS[2] + 0.15) {
+      // 한 번 = 0.4초: (처음 빼고) 들어 올리기 → 잠깐 멈춤 → 내리치기
+      const q = (lt - 0.15) / 0.4;
+      let lift = 0;
+      if (q < 0) lift = lt / 0.15;
+      else if (q < 3) {
+        const n = Math.floor(q);
+        const l = q - n;
+        const up = n === 0 ? 1 : 1 - (1 - Math.min(1, l / 0.45)) ** 2;
+        lift = l < 0.75 ? up : 1 - ((l - 0.75) / 0.25) ** 2;
+      }
+      return {p: arm({head: [0.18, 0, 0], look: [0, 0.6], brow: 0.5, smile: 0}, toward, [-0.75 - 0.6 * clamp(lift), -0.05])};
+    }
+    const k = easeOut(prog(lt, GAVEL_HITS[2] + 0.15, 0.4));
+    const g = gesture(lt, seed);
+    const ga = toward === 1 ? g.rArm! : g.lArm!;
+    return {p: arm({...g, brow: 0.4, smile: 0.05}, toward, [lerp(-0.75, ga[0], k), lerp(-0.05, ga[1], k)]), talk: true};
+  },
   handshake: ({lt, toward}) => ({p: arm({smile: 0.9}, toward, [-1.2 + 0.1 * Math.sin(lt * 10) * (lt > 0.6 ? 1 : 0), -0.3]), k: easeOut(prog(lt, 0.05, 0.5))}),
 };
 
@@ -116,6 +137,7 @@ export function defaultHold(a: Actor): Hold | undefined {
   if (a.hold) return a.hold;
   if (a.do === "phone") return "phone";
   if (a.do === "hold_up") return "phone";
+  if (a.do === "gavel") return "gavel";
   if (a.who === "reporter") return "mic";
   return undefined;
 }

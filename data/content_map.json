@@ -63,5 +63,15 @@
     "hook_type": "질문형",
     "status": "planned",
     "brief": "briefs/2026-12-13-econ.md"
+  },
+  {
+    "date": "2026-12-13",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "선수 10명 817억, 프로야구 첫 FA 1000억 시대 올까",
+    "hook": "프로야구 FA 선수 열 명의 몸값을 더했더니, 벌써 817억 원입니다.",
+    "hook_type": "숫자형",
+    "status": "planned",
+    "brief": "briefs/2026-12-13-sports.md"
   }
 ]

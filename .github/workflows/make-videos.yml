@@ -17,12 +17,20 @@ concurrency:
 
 permissions:
   contents: read
+  actions: write  # 승인 확인 워크플로를 한 번 깨우는 데만 쓴다
 
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
+      # GitHub 예약 실행은 바쁠 때 자주 건너뛴다. 하루 한 번은 확실히 어제 승인·의견을 기록하도록 여기서 깨운다.
+      - name: 승인 확인 한 번 깨우기
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run telegram-poll.yml --repo "$GITHUB_REPOSITORY" --ref main
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2

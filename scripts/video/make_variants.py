@@ -33,6 +33,7 @@ def main():
     only = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     variants = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))["video"]["variants"]
+    variants = [v for v in variants if v.get("enabled", True) or (only and v["id"] in only)]
     if only:
         variants = [v for v in variants if v["id"] in only]
     slug = spec.get("slug") or spec_path.name.split(".")[0]

@@ -147,7 +147,7 @@ def main():
         print("YOUTUBE_API_KEY가 없습니다. 프로젝트의 .env 파일에 키를 넣어 주세요.", file=sys.stderr)
         return 2
 
-    niches = [n for n in cfg["niches"] if not args.niche or n["id"] == args.niche]
+    niches = [n for n in cfg["niches"] if (not args.niche and n.get("enabled", True)) or n["id"] == args.niche]
     after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     # 1) 분야별 검색: 최근 N일, 4분 미만, 조회수순

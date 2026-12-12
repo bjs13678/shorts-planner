@@ -1,42 +1,68 @@
-# 텔레그램에서 누른 승인 버튼과 남긴 의견을 두 시간마다 읽어 claude/daily-briefs 브랜치에 기록한다.
+# 텔레그램에서 누른 승인 버튼과 남긴 의견을 한 시간마다 읽어 claude/daily-briefs 브랜치에 기록하고,
+# 승인한 영상 중 올릴 시각이 된 것을 인스타그램·유튜브에 올린다 (scripts/publish.py).
 name: 텔레그램 승인 확인
 
 on:
   schedule:
-    - cron: "5 22,0,2,4,6,8,10,12,14 * * *"  # 한국 시간 07:05 ~ 23:05, 두 시간마다 (GitHub 무료 시간 아끼기)
+    - cron: "5 22,23,0-14 * * *"  # 한국 시간 07:05 ~ 23:05, 한 시간마다 (공개 저장소라 실행 시간 제한 없음)
   workflow_dispatch:
+    inputs:
+      publish_now:
+        description: "시각과 상관없이 지금 올릴 기획 (예: 2026-12-13-aitech). 비우면 평소처럼"
+        required: false
+        default: ""
 
 concurrency:
   group: daily-briefs-write
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: write  # 기록 올리기, 인스타용 임시 공개 파일(릴리스)
+  actions: read    # 영상 보관 파일 받기
 
 jobs:
   poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 40
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      IG_TOKEN_AITECH: ${{ secrets.IG_TOKEN_AITECH }}
+      IG_TOKEN_ECON: ${{ secrets.IG_TOKEN_ECON }}
+      IG_TOKEN_SPORTS: ${{ secrets.IG_TOKEN_SPORTS }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_AITECH: ${{ secrets.YT_REFRESH_TOKEN_AITECH }}
+      YT_REFRESH_TOKEN_ECON: ${{ secrets.YT_REFRESH_TOKEN_ECON }}
+      YT_REFRESH_TOKEN_SPORTS: ${{ secrets.YT_REFRESH_TOKEN_SPORTS }}
+      GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: claude/daily-briefs
 
       - name: 승인·의견 읽기
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "텔레그램 비밀값 없음"; exit 0; fi
           python3 scripts/telegram_bot.py poll
 
+      - name: 인스타·유튜브에 올리기
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_NOW: ${{ inputs.publish_now }}
+        run: |
+          test -f scripts/publish.py || { echo "게시 스크립트가 아직 이 브랜치에 없음"; exit 0; }
+          if [ -n "$PUBLISH_NOW" ]; then python3 scripts/publish.py now "$PUBLISH_NOW"; else python3 scripts/publish.py due; fi
+
       - name: 기록 올리기
+        if: ${{ !cancelled() }}
         run: |
           git add data/
           if git diff --cached --quiet; then echo "새 기록 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "telegram: 승인·피드백 기록"
+          git commit -q -m "telegram: 승인·피드백·게시 기록"
           for i in 1 2 3; do
             git pull -q --rebase origin claude/daily-briefs && git push -q origin HEAD:claude/daily-briefs && exit 0
             sleep 5

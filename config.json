@@ -29,10 +29,63 @@
       "서울경제",
       "한국경제",
       "매일경제",
-      "머니투데이"
+      "머니투데이",
+      "쿠팡플레이",
+      "SPOTV",
+      "TVING",
+      "티빙"
     ],
     "default_region": "KR",
     "default_lang": "ko"
+  },
+  "accounts": [
+    {
+      "id": "aitech",
+      "name": "AI·테크",
+      "niches": [
+        "ai",
+        "tech"
+      ],
+      "variants": [
+        "B"
+      ],
+      "yt_category": 28
+    },
+    {
+      "id": "econ",
+      "name": "경제·시사",
+      "niches": [
+        "market",
+        "politics"
+      ],
+      "variants": [
+        "A"
+      ],
+      "yt_category": 25
+    },
+    {
+      "id": "sports",
+      "name": "스포츠",
+      "niches": [
+        "sports"
+      ],
+      "variants": [
+        "A"
+      ],
+      "yt_category": 17
+    }
+  ],
+  "publish": {
+    "enabled": true,
+    "post_time": "18:00",
+    "ai_label": true,
+    "max_age_days": 2,
+    "platforms": [
+      "ig",
+      "yt"
+    ],
+    "ig_api_version": "v27.0",
+    "note": "승인한 영상을 기획 날짜의 post_time(한국 시간) 이후 첫 확인 때 인스타·유튜브에 올린다. 계정별 post_time이 있으면 그것을 쓴다. ai_label은 인스타 'AI 정보'·유튜브 '변경되거나 합성된 콘텐츠' 표시. 비밀값이 없는 플랫폼은 건너뛴다."
   },
   "niches": [
     {
@@ -98,6 +151,21 @@
       ]
     },
     {
+      "id": "sports",
+      "name": "스포츠",
+      "queries": [
+        {
+          "q": "프로야구"
+        },
+        {
+          "q": "해외축구"
+        },
+        {
+          "q": "스포츠 이슈"
+        }
+      ]
+    },
+    {
       "id": "leisure",
       "name": "여가 생활",
       "queries": [
@@ -107,7 +175,8 @@
         {
           "q": "여행 꿀팁"
         }
-      ]
+      ],
+      "enabled": false
     }
   ],
   "script": {
@@ -115,7 +184,7 @@
     "max_chars": 320
   },
   "balance": {
-    "max_same_niche_in_7_days": 3
+    "max_same_niche_in_7_days": 5
   },
   "video": {
     "variants": [

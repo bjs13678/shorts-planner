@@ -1,6 +1,8 @@
-"""영상 스펙 하나로 config.json의 예시안(A, B, C…)을 모두 만든다.
+"""영상 스펙 하나로 config.json의 예시안(A, B, C…)을 만든다.
 
-    python scripts/video/make_variants.py examples/kospi.video.json
+    python scripts/video/make_variants.py examples/kospi.video.json [A,B]
+
+스펙에 account가 있으면 config의 그 계정 variants(예: ["B"])만 만든다. 안을 직접 적으면 그것만 만든다.
 
 결과: output/<slug>/A.mp4, A_sheet.jpg … 그리고 manifest.json
 음성은 (엔진, 목소리, 속도) 조합마다 한 번만 만들어 예시안끼리 같이 쓴다.
@@ -32,7 +34,12 @@ def main():
     spec_path = Path(sys.argv[1])
     only = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
-    variants = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))["video"]["variants"]
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    account = next((a for a in cfg.get("accounts", []) if a["id"] == spec.get("account")), None)
+    if not only and account and account.get("variants"):
+        only = set(account["variants"])
+    variants = cfg["video"]["variants"]
+    variants = [v for v in variants if v.get("enabled", True) or (only and v["id"] in only)]
     if only:
         variants = [v for v in variants if v["id"] in only]
     slug = spec.get("slug") or spec_path.name.split(".")[0]
@@ -76,7 +83,8 @@ def main():
         print(f"{v['id']} ({name}): {r['duration']}초 영상, 렌더 {time.time() - t:.0f}초")
         results.append({**v, "name": name, "file": mp4.name, "sheet": sheet.name, "duration": r["duration"]})
 
-    manifest = {"slug": slug, "topic": spec.get("topic"), "variants": results}
+    manifest = {"slug": slug, "topic": spec.get("topic"), "account": spec.get("account"),
+                "account_name": account["name"] if account else None, "variants": results}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "output" / "LAST").write_text(str(out_dir.relative_to(ROOT)), encoding="utf-8")
     print(f"완료: {out_dir.relative_to(ROOT)}")

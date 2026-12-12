@@ -5,15 +5,15 @@ import {prog} from "../anim";
 import {Theme} from "../theme";
 import type {Scene} from "../types";
 import {Blocky} from "./Blocky";
-import {act, Actor, defaultHold, lookOf} from "./acting";
-import {Prop} from "./props";
+import {act, Actor, ballOf, defaultHold, holdSideOf, lookOf, THROW_AT} from "./acting";
+import {Baseball, Prop, SoccerBall} from "./props";
 import {glowTexture} from "./textures";
 
 export type Slot = {actor: Actor; x: number; toward: 1 | -1; yaw: number};
 
 // 캐릭터 자리: 혼자면 가운데(소품이 있으면 왼쪽), 둘이면 양쪽에서 서로를 향한다
 export function actSlots(v: Scene["visual"]): Slot[] {
-  const main: Actor = {who: v.who, name: v.name, do: v.do, mood: v.mood, hold: v.hold, colors: v.colors};
+  const main: Actor = {who: v.who, name: v.name, do: v.do, mood: v.mood, hold: v.hold, colors: v.colors, number: v.number};
   if (v.with) {
     const close = v.do === "handshake" || v.with.do === "handshake";
     const x = close ? 0.78 : 1.0;
@@ -156,7 +156,9 @@ export const ActStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: numb
     <group>
       {slots.map((s, i) => {
         const a = act(s.actor, {lt, span, toward: s.toward, seed: i * 1.7}, t);
-        const hold = defaultHold(s.actor);
+        const thrown = s.actor.do === "throw" && lt >= THROW_AT;
+        const hold = thrown && !s.actor.hold ? undefined : defaultHold(s.actor);
+        const ball = ballOf(s.actor, lt, s.toward);
         return (
           <group key={i} position={[s.x, 0, 0]}>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[a.x, 0.01, 0.05]}>
@@ -164,8 +166,13 @@ export const ActStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: numb
               <meshBasicMaterial map={shadow} transparent opacity={theme.dark ? 0.55 : 0.32} depthWrite={false} />
             </mesh>
             <group position={[a.x, a.y, 0]} rotation={[0, a.yaw + s.yaw * a.settle, 0]}>
-              <Blocky look={lookOf(s.actor, theme.accent)} pose={a.pose} hold={hold} holdSide={s.toward} />
+              <Blocky look={lookOf(s.actor, theme.accent)} pose={a.pose} hold={hold} holdSide={holdSideOf(s.actor, s.toward)} />
             </group>
+            {ball && (
+              <group position={[a.x + ball.pos[0], ball.pos[1], ball.pos[2]]} rotation={[ball.spin, ball.spin * 0.6, 0]}>
+                {ball.kind === "soccer" ? <SoccerBall r={0.28} /> : <Baseball r={0.14} />}
+              </group>
+            )}
             {v.set === "podium" && (
               <group rotation={[0, s.yaw * 0.5, 0]}>
                 <Podium accent={theme.accent} />

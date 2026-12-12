@@ -28,6 +28,7 @@ ACCENTS = {
     "tech": ("#38BDF8", "#0369A1"),
     "market": ("#FFC53D", "#B7791F"),
     "politics": ("#2DD4BF", "#0D9488"),
+    "sports": ("#FB923C", "#EA580C"),
     "leisure": ("#4ADE80", "#15803D"),
 }
 UP, DOWN = "#F04452", "#3182F6"  # 한국 증시 관례: 상승 빨강, 하락 파랑

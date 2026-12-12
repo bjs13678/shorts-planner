@@ -2,7 +2,9 @@
 import React, {useMemo} from "react";
 import * as THREE from "three";
 import {clamp, lerp} from "../anim";
-import {useRoundedBox} from "./props";
+import {useFontsReady} from "../fonts";
+import {Baseball, SoccerBall, Trophy, useRoundedBox} from "./props";
+import {textTexture} from "./textures";
 
 export type Look = {
   skin: string;
@@ -15,6 +17,7 @@ export type Look = {
   pants: string;
   shoes: string;
   glasses?: boolean;
+  number?: string; // 유니폼 가슴 번호
 };
 
 export type Pose = {
@@ -29,11 +32,18 @@ export type Pose = {
   brow: number; // -1 걱정 ~ 0 보통 ~ 1 단호
   smile: number; // 0 무표정 ~ 1 웃음
   look: [number, number]; // 눈동자 방향 (-1~1: 왼쪽·위 ~ 오른쪽·아래)
+  tool?: number; // 방망이 각도: 0 어깨에 멘 자세, 1 수평으로 휘두름, 2 반대 어깨로 넘김
 };
 
 export const REST: Pose = {hip: 0, head: [0, 0, 0], lArm: [0, 0.06], rArm: [0, 0.06], lLeg: 0, rLeg: 0, mouth: 0, blink: 0, brow: 0, smile: 0.3, look: [0, 0]};
 
 const mix2 = (a: [number, number], b: [number, number], k: number): [number, number] => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+
+// 색의 밝기 (0 어두움 ~ 1 밝음): 등번호 글자색을 고를 때
+function lum(hex: string) {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+}
 
 // 두 자세를 k(0~1)만큼 섞는다
 export function blend(a: Pose, b: Partial<Pose>, k: number): Pose {
@@ -51,6 +61,7 @@ export function blend(a: Pose, b: Partial<Pose>, k: number): Pose {
     brow: lerp(a.brow, B.brow, k),
     smile: lerp(a.smile, B.smile, k),
     look: mix2(a.look, B.look, k),
+    tool: lerp(a.tool ?? 0, B.tool ?? 0, k),
   };
 }
 
@@ -213,9 +224,53 @@ const Hair: React.FC<{look: Look}> = ({look}) => {
   );
 };
 
-export type Hold = "phone" | "paper" | "mic" | "gavel";
+export type Hold = "phone" | "paper" | "mic" | "gavel" | "bat" | "trophy" | "ball" | "baseball";
 
-const Item: React.FC<{item: Hold; side?: -1 | 1}> = ({item, side = 1}) => {
+// 방망이 방향 (몸 기준): 0 어깨 위로 뒤를 향함 → 1 수평으로 바깥 → 2 반대 어깨 뒤로
+function batDir(tool: number, side: number) {
+  const A = new THREE.Vector3(-side * 0.35, 0.8, -0.5);
+  const B = new THREE.Vector3(side * 0.95, 0.12, 0.35);
+  const C = new THREE.Vector3(-side * 0.7, 0.55, -0.45);
+  const d = tool <= 1 ? A.lerp(B, clamp(tool)) : B.lerp(C, clamp(tool - 1));
+  return new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+}
+
+const Item: React.FC<{item: Hold; side?: -1 | 1; tool?: number}> = ({item, side = 1, tool = 0}) => {
+  if (item === "bat") {
+    return (
+      <group quaternion={batDir(tool, side)}>
+        <mesh position={[0, 0.5, 0]} castShadow>
+          <cylinderGeometry args={[0.075, 0.035, 1.25, 16]} />
+          <meshPhysicalMaterial color="#C8955C" roughness={0.35} clearcoat={0.6} />
+        </mesh>
+        <mesh position={[0, -0.12, 0]}>
+          <cylinderGeometry args={[0.055, 0.055, 0.05, 16]} />
+          <meshStandardMaterial color="#2A1B12" roughness={0.5} />
+        </mesh>
+      </group>
+    );
+  }
+  if (item === "trophy") {
+    return (
+      <group position={[0, 0.05, 0.12]} scale={0.42}>
+        <Trophy small />
+      </group>
+    );
+  }
+  if (item === "ball") {
+    return (
+      <group position={[0, 0.05, 0.3]}>
+        <SoccerBall r={0.28} />
+      </group>
+    );
+  }
+  if (item === "baseball") {
+    return (
+      <group position={[0, -0.02, 0.1]}>
+        <Baseball r={0.1} />
+      </group>
+    );
+  }
   if (item === "gavel") {
     // 손잡이는 몸 안쪽 앞으로 비스듬히(정면에서 보이게), 머리는 세로: 팔을 내리치면 머리 아랫면이 받침을 친다
     const ang = Math.atan2(-side * 0.26, 0.3);
@@ -276,7 +331,7 @@ const Item: React.FC<{item: Hold; side?: -1 | 1}> = ({item, side = 1}) => {
   );
 };
 
-const Arm: React.FC<{look: Look; side: -1 | 1; a: [number, number]; sleeve: THREE.BufferGeometry; hold?: Hold}> = ({look, side, a, sleeve, hold}) => (
+const Arm: React.FC<{look: Look; side: -1 | 1; a: [number, number]; sleeve: THREE.BufferGeometry; hold?: Hold; tool?: number}> = ({look, side, a, sleeve, hold, tool}) => (
   <group position={[side * 0.72, 1.0, 0]} rotation={[a[0], 0, side * a[1]]}>
     <mesh geometry={sleeve} position={[0, -0.43, 0]} castShadow>
       <Mat c={look.jacket} />
@@ -287,7 +342,7 @@ const Arm: React.FC<{look: Look; side: -1 | 1; a: [number, number]; sleeve: THRE
     </mesh>
     {hold && (
       <group position={[0, -1.02, 0]} rotation={[-a[0], 0, -side * a[1], "ZYX"]}>
-        <Item item={hold} side={side} />
+        <Item item={hold} side={side} tool={tool} />
       </group>
     )}
   </group>
@@ -298,6 +353,11 @@ export const Blocky: React.FC<{look: Look; pose: Pose; hold?: Hold; holdSide?: -
   const torso = useRoundedBox(1.0, 1.12, 0.54, 0.08);
   const sleeve = useRoundedBox(0.42, 0.88, 0.44, 0.07);
   const leg = useRoundedBox(0.47, 1.0, 0.5, 0.06);
+  const ready = useFontsReady();
+  const num = useMemo(
+    () => (ready && look.number ? textTexture([look.number], {w: 256, h: 200, size: 170, weight: 900, color: lum(look.jacket) > 0.6 ? "#1B2030" : "#FFFFFF"}) : null),
+    [ready, look.number, look.jacket],
+  );
   const canvas = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = 256;
@@ -335,6 +395,12 @@ export const Blocky: React.FC<{look: Look; pose: Pose; hold?: Hold; holdSide?: -
           <boxGeometry args={[0.34, 0.5, 0.01]} />
           <Mat c={look.shirt} />
         </mesh>
+        {num && (
+          <mesh position={[0, 0.5, 0.282]}>
+            <planeGeometry args={[0.6, 0.47]} />
+            <meshBasicMaterial map={num} transparent toneMapped={false} depthWrite={false} />
+          </mesh>
+        )}
         {look.tie && (
           <>
             <mesh position={[0, 0.66, 0.282]}>
@@ -347,8 +413,8 @@ export const Blocky: React.FC<{look: Look; pose: Pose; hold?: Hold; holdSide?: -
             </mesh>
           </>
         )}
-        <Arm look={look} side={-1} a={pose.lArm} sleeve={sleeve} hold={holdSide === -1 ? hold : undefined} />
-        <Arm look={look} side={1} a={pose.rArm} sleeve={sleeve} hold={holdSide === 1 ? hold : undefined} />
+        <Arm look={look} side={-1} a={pose.lArm} sleeve={sleeve} hold={holdSide === -1 ? hold : undefined} tool={pose.tool} />
+        <Arm look={look} side={1} a={pose.rArm} sleeve={sleeve} hold={holdSide === 1 ? hold : undefined} tool={pose.tool} />
         {/* 목과 머리 */}
         <mesh position={[0, 1.15, 0]}>
           <boxGeometry args={[0.36, 0.1, 0.36]} />

@@ -1,0 +1,526 @@
+"""승인한 영상을 인스타그램 릴스·유튜브 쇼츠에 올린다.
+
+    python scripts/publish.py due           # 승인됐고 올릴 시각이 된 영상을 올림 (승인 확인 워크플로가 매시간 부름)
+    python scripts/publish.py now <slug>    # 시각과 상관없이 지금 올림 (승인된 것만)
+    python scripts/publish.py check         # 계정마다 어느 플랫폼이 연결됐는지 (값은 안 보여 줌)
+    python scripts/publish.py refresh-ig    # 인스타 토큰 연장 (due가 7일에 한 번 알아서 부름)
+
+비밀값 (계정 id를 대문자로: AITECH, ECON, SPORTS). 없으면 .env에서 찾는다.
+    IG_TOKEN_<ID>                    인스타 토큰 (Instagram API with Instagram Login, 60일짜리)
+    YT_CLIENT_ID, YT_CLIENT_SECRET   구글 OAuth 클라이언트 (계정 공통)
+    YT_REFRESH_TOKEN_<ID>            유튜브 채널 토큰 (scripts/connect.py yt <계정id>로 만듦)
+    GH_SECRETS_TOKEN                 (선택) 연장한 인스타 토큰을 GitHub 비밀값에 다시 넣을 때 쓰는 GitHub 토큰
+
+비밀값이 없는 플랫폼은 건너뛴다 (그 계정은 예전처럼 꾸러미를 받아 손으로 올림).
+토큰은 출력하지 않는다. 기록은 data/posts.json, data/publish_state.json.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from telegram_bot import CTX, KST, ROOT, Bot, env, post_texts  # noqa: E402
+
+APPROVALS = ROOT / "data" / "approvals.json"
+POSTS = ROOT / "data" / "posts.json"
+STATE = ROOT / "data" / "publish_state.json"
+RELEASE = "posting"   # 인스타가 영상을 가져가도록 잠깐 올려 두는 GitHub 릴리스 (올린 뒤 바로 지움)
+MAX_TRIES = 3
+NAMES = {"ig": "인스타", "yt": "유튜브"}
+DEFAULTS = {"enabled": True, "post_time": "18:00", "ai_label": True, "max_age_days": 2,
+            "platforms": ["ig", "yt"], "ig_api_version": "v27.0"}
+
+
+class PublishError(Exception):
+    pass
+
+
+# ---------- 설정·기록 ----------
+
+def cfg():
+    return json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+
+
+def pub_cfg(c):
+    return {**DEFAULTS, **c.get("publish", {})}
+
+
+def load(p):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def save(p, data):
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def acc_of(slug, c):
+    parts = slug.split("-")
+    for a in c.get("accounts", []):
+        if a["id"] in parts[3:]:
+            return a
+    return None
+
+
+def ready(aid, pc=None):
+    """이 계정에서 자동으로 올릴 수 있는 플랫폼 (비밀값이 있는 것만)."""
+    pc = pc or pub_cfg(cfg())
+    up, out = aid.upper(), []
+    if env(f"IG_TOKEN_{up}"):
+        out.append("ig")
+    if env("YT_CLIENT_ID") and env("YT_CLIENT_SECRET") and env(f"YT_REFRESH_TOKEN_{up}"):
+        out.append("yt")
+    return [p for p in out if p in pc["platforms"]]
+
+
+def due_at(slug, approved_at, acc, pc):
+    """올릴 시각 = 기획 날짜의 게시 시각. 그 뒤에 승인했으면 승인한 때 (다음 확인 때 바로)."""
+    hh, mm = map(int, (acc.get("post_time") or pc["post_time"]).split(":"))
+    t = datetime.strptime(slug[:10], "%Y-%m-%d").replace(hour=hh, minute=mm, tzinfo=KST)
+    return max(t, approved_at)
+
+
+def when_text(slug, acc, approved_at=None):
+    """텔레그램 꾸러미에 쓸 '언제 올리는지' 한 줄."""
+    pc = pub_cfg(cfg())
+    now = datetime.now(KST)
+    t = due_at(slug, approved_at or now, acc, pc)
+    if t <= now + timedelta(minutes=5):
+        return "바로(몇 분 안에)"
+    day = "오늘" if t.date() == now.date() else ("내일" if t.date() == (now + timedelta(days=1)).date() else t.strftime("%m/%d"))
+    return f"{day} {t:%H:%M} 이후 첫 확인 때"
+
+
+# ---------- HTTP ----------
+
+def _secrets():
+    ids = [a["id"].upper() for a in cfg().get("accounts", [])]
+    names = ["YT_CLIENT_SECRET", "GH_SECRETS_TOKEN", "TELEGRAM_BOT_TOKEN"] + \
+        [f"{k}_{i}" for i in ids for k in ("IG_TOKEN", "YT_REFRESH_TOKEN")]
+    return [v for v in (env(n) for n in names) if v and len(v) > 8]
+
+
+def scrub(text):
+    """오류 문구에 혹시 토큰이 섞여 있으면 가린다."""
+    for s in _secrets():
+        text = text.replace(s, "***")
+    return text
+
+
+def err_text(body):
+    try:
+        e = json.loads(body).get("error", {})
+        if isinstance(e, dict):
+            msg = e.get("error_user_msg") or e.get("message") or json.dumps(e, ensure_ascii=False)
+        else:
+            msg = str(e) + " " + str(json.loads(body).get("error_description", ""))
+    except Exception:
+        msg = body.decode("utf-8", "replace") if isinstance(body, bytes) else str(body)
+    return scrub(msg.strip())[:300]
+
+
+def http(method, url, data=None, headers=None, timeout=120):
+    """JSON 요청. 돌려주는 것: (응답 헤더, JSON). 실패하면 PublishError (주소·토큰은 담지 않음)."""
+    headers = dict(headers or {})
+    body = data
+    if isinstance(data, dict):
+        body = urllib.parse.urlencode(data).encode()
+        headers.setdefault("Content-Type", "application/x-www-form-urlencoded")
+    req = urllib.request.Request(url, data=body, headers=headers, method=method)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
+                raw = r.read()
+                return r.headers, (json.loads(raw) if raw.strip() else {})
+        except urllib.error.HTTPError as e:
+            msg = err_text(e.read())
+            if e.code >= 500 and attempt < 3:
+                time.sleep(15 * (attempt + 1))
+                continue
+            raise PublishError(f"HTTP {e.code}: {msg}") from None
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            if attempt == 3:
+                raise PublishError(f"연결 실패 ({e.__class__.__name__})") from None
+            time.sleep(15 * (attempt + 1))
+
+
+# ---------- GitHub (영상 파일 찾기, 임시 공개 주소) ----------
+
+def gh(*args, token=None, inp=None, check=True):
+    exe = shutil.which("gh") or str(Path.home() / ".local/bin/gh")
+    e = dict(os.environ)
+    if token:
+        e["GH_TOKEN"] = token
+    r = subprocess.run([exe, *args], capture_output=True, text=True, input=inp, env=e)
+    if check and r.returncode:
+        raise PublishError(f"gh {args[0]} {args[1] if len(args) > 1 else ''} 실패: {scrub(r.stderr.strip())[:200]}")
+    return r
+
+
+def repo():
+    r = os.environ.get("GITHUB_REPOSITORY")
+    if r:
+        return r
+    out = gh("repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner", check=False)
+    return out.stdout.strip() or "bjs13678/shorts-planner"
+
+
+def fetch_video(slug, vid, work):
+    """승인한 안의 mp4. 이 컴퓨터의 output/에 없으면 GitHub 영상 보관 파일(14일)에서 받는다."""
+    local = ROOT / "output" / slug / f"{vid}.mp4"
+    if local.exists():
+        return local
+    r = repo()
+    day = datetime.strptime(slug[:10], "%Y-%m-%d").replace(tzinfo=KST)
+    arts = json.loads(gh("api", f"repos/{r}/actions/artifacts?name=videos&per_page=50").stdout)["artifacts"]
+    arts.sort(key=lambda a: a["created_at"], reverse=True)   # 다시 만든 영상이 있으면 가장 최근 것
+    for a in arts:
+        made = datetime.fromisoformat(a["created_at"].replace("Z", "+00:00"))
+        if a.get("expired") or not (day - timedelta(days=1) <= made <= day + timedelta(days=6)):
+            continue
+        run = str(a["workflow_run"]["id"])
+        d = work / run
+        if not d.exists():
+            gh("run", "download", run, "-n", "videos", "-D", str(d), "-R", r, check=False)
+        f = d / slug / f"{vid}.mp4"
+        if f.exists():
+            return f
+    raise PublishError("GitHub 영상 보관 파일(14일)에서 이 영상을 찾지 못했어요")
+
+
+def for_instagram(src, work, slug, vid):
+    """인스타 권장 형식으로 소리만 다시 맞춘다 (AAC 128kbps·48kHz, 앞부분 색인). ffmpeg 없으면 그대로."""
+    out = work / f"{slug}-{vid}.mp4"
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        shutil.copy(src, out)
+        return out
+    subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(src), "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+                    "-ar", "48000", "-movflags", "+faststart", str(out)], check=True)
+    return out
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def public_urls(path):
+    """영상을 공개 릴리스에 잠깐 올리고, 인스타가 가져갈 주소들을 돌려준다 (최종 주소, 원래 주소)."""
+    r = repo()
+    if gh("release", "view", RELEASE, "-R", r, check=False).returncode:
+        gh("release", "create", RELEASE, "-R", r, "--prerelease", "--title", "게시용 임시 파일",
+           "--notes", "인스타그램이 영상을 가져가도록 잠깐 올려 두는 곳이에요. 올린 뒤 바로 지워요.")
+    gh("release", "upload", RELEASE, str(path), "--clobber", "-R", r)
+    url = f"https://github.com/{r}/releases/download/{RELEASE}/{path.name}"
+    opener = urllib.request.build_opener(_NoRedirect, urllib.request.HTTPSHandler(context=CTX))
+    for _ in range(6):   # 올린 직후엔 잠깐 404일 수 있다
+        try:
+            opener.open(urllib.request.Request(url, method="HEAD"), timeout=30)
+            return [url]
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+                return [e.headers["Location"], url]
+            time.sleep(5)
+        except (urllib.error.URLError, TimeoutError):
+            time.sleep(5)
+    return [url]
+
+
+def drop_public(path):
+    gh("release", "delete-asset", RELEASE, path.name, "-y", "-R", repo(), check=False)
+
+
+# ---------- 인스타그램 ----------
+
+def ig_base(pc):
+    return f"https://graph.instagram.com/{pc['ig_api_version']}"
+
+
+def ig_me(token, pc):
+    _, me = http("GET", f"{ig_base(pc)}/me?fields=user_id,username", headers={"Authorization": f"Bearer {token}"})
+    return me
+
+
+def limit_tags(caption, n=5):
+    """인스타는 2025년 12월부터 게시물 하나에 해시태그를 5개까지만 받는다. 앞의 5개만 남긴다."""
+    seen = 0
+
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= n else ""
+    out = re.sub(r"#[^\s#]+", keep, caption)
+    return re.sub(r"[ \t]+\n", "\n", re.sub(r"[ \t]{2,}", " ", out)).strip()
+
+
+def ig_publish(aid, path, caption, pc):
+    token = env(f"IG_TOKEN_{aid.upper()}")
+    H = {"Authorization": f"Bearer {token}"}
+    base = ig_base(pc)
+    me = ig_me(token, pc)
+    uid = me.get("user_id") or me["id"]
+    fields = {"media_type": "REELS", "caption": limit_tags(caption)[:2200], "share_to_feed": "true"}
+    if pc["ai_label"]:
+        fields["is_ai_generated"] = "true"
+    errors, cid = [], None
+    try:
+        # 최종 주소(리디렉트를 푼 것)로 먼저, 안 되면 github.com 주소로 한 번 더
+        for url in public_urls(path):
+            try:
+                _, c = http("POST", f"{base}/{uid}/media", data={**fields, "video_url": url}, headers=H)
+            except PublishError as e:
+                errors.append(str(e))
+                continue
+            status, detail = "", ""
+            for _ in range(40):   # 최대 10분: 인스타가 영상을 가져가 처리할 때까지
+                time.sleep(15)
+                _, st = http("GET", f"{base}/{c['id']}?fields=status_code,status", headers=H)
+                status, detail = st.get("status_code", ""), str(st.get("status", ""))
+                if status in ("FINISHED", "ERROR", "EXPIRED"):
+                    break
+            if status == "FINISHED":
+                cid = c["id"]
+                break
+            errors.append(f"{status or '10분 넘게 처리 중'} {scrub(detail)[:150]}".strip())
+        if not cid:
+            raise PublishError("인스타가 영상을 받지 못했어요: " + " / ".join(errors))
+        _, p = http("POST", f"{base}/{uid}/media_publish", data={"creation_id": cid}, headers=H)
+    finally:
+        drop_public(path)
+    mid = p["id"]
+    try:
+        _, info = http("GET", f"{base}/{mid}?fields=permalink", headers=H)
+        link = info.get("permalink", "")
+    except PublishError:
+        link = ""
+    return {"id": mid, "url": link or f"https://www.instagram.com/{me.get('username', '')}/", "who": me.get("username", "")}
+
+
+def refresh_ig(force=False):
+    """인스타 토큰은 60일이면 끝난다. 7일마다 연장하고, 새 값이 나오면 GitHub 비밀값에 다시 넣는다."""
+    c, state = cfg(), load(STATE)
+    pc = pub_cfg(c)
+    today = datetime.now(KST).date()
+    done = state.setdefault("ig_refreshed", {})
+    warns = []
+    for a in c.get("accounts", []):
+        aid = a["id"]
+        token = env(f"IG_TOKEN_{aid.upper()}")
+        if not token:
+            continue
+        last = done.get(aid)
+        if not force and last and (today - datetime.strptime(last, "%Y-%m-%d").date()).days < 7:
+            continue
+        try:
+            q = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": token})
+            _, t = http("GET", f"https://graph.instagram.com/refresh_access_token?{q}")
+        except PublishError as e:
+            print(f"{aid} 인스타 토큰 연장 실패: {e}")
+            if "190" in str(e) or "expired" in str(e).lower() or "Session has" in str(e):
+                warns.append(f"⚠️ [{a['name']}] 인스타 토큰이 끝났어요. 새로 만들어 IG_TOKEN_{aid.upper()}에 넣어 주세요.")
+            else:
+                done[aid] = today.isoformat()   # 만든 지 하루가 안 된 토큰 등: 매시간 다시 묻지 않고 7일 뒤에
+            continue
+        new = t.get("access_token", "")
+        expires = today + timedelta(seconds=int(t.get("expires_in", 0)))
+        state.setdefault("ig_expires", {})[aid] = expires.isoformat()
+        done[aid] = today.isoformat()
+        if new and new != token:
+            pat = env("GH_SECRETS_TOKEN")
+            if pat and gh("secret", "set", f"IG_TOKEN_{aid.upper()}", "-R", repo(), token=pat, inp=new, check=False).returncode == 0:
+                print(f"{aid} 인스타 토큰 연장, 새 값 저장 (만료 {expires})")
+            else:
+                warns.append(f"⚠️ [{a['name']}] 인스타 토큰을 연장했지만 새 값을 GitHub에 저장하지 못했어요. "
+                             "지금 토큰은 처음 만든 날부터 60일 뒤에 끝나요. GH_SECRETS_TOKEN을 넣어 두면 알아서 연장돼요.")
+        else:
+            print(f"{aid} 인스타 토큰 연장 (만료 {expires})")
+    save(STATE, state)
+    return warns
+
+
+# ---------- 유튜브 ----------
+
+def yt_access(aid):
+    _, t = http("POST", "https://oauth2.googleapis.com/token", data={
+        "client_id": env("YT_CLIENT_ID"), "client_secret": env("YT_CLIENT_SECRET"),
+        "refresh_token": env(f"YT_REFRESH_TOKEN_{aid.upper()}"), "grant_type": "refresh_token"})
+    return t["access_token"]
+
+
+def yt_clean(s):
+    return re.sub(r"[<>]", "", s or "").strip()
+
+
+def yt_publish(acc, path, title, desc, pc):
+    tok = yt_access(acc["id"])
+    meta = {
+        "snippet": {"title": yt_clean(title)[:100], "description": yt_clean(desc)[:4900],
+                    "categoryId": str(acc.get("yt_category", 22)), "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                   "containsSyntheticMedia": bool(pc["ai_label"])},
+    }
+    size = path.stat().st_size
+    hdrs, _ = http("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                   data=json.dumps(meta, ensure_ascii=False).encode(),
+                   headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                            "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
+    loc = hdrs.get("Location")
+    if not loc:
+        raise PublishError("유튜브 업로드 주소를 받지 못했어요")
+    _, v = http("PUT", loc, data=path.read_bytes(), headers={"Content-Type": "video/mp4"}, timeout=900)
+    return {"id": v["id"], "url": f"https://youtube.com/shorts/{v['id']}"}
+
+
+# ---------- 알림 ----------
+
+def notify(lines):
+    if not lines:
+        return
+    text = "\n\n".join(lines)
+    print(text)
+    try:
+        bot = Bot()
+        bot.call("sendMessage", {"chat_id": env("TELEGRAM_CHAT_ID"), "text": text, "disable_web_page_preview": "true"})
+    except (SystemExit, Exception) as e:  # 알림이 실패해도 게시 기록은 남긴다
+        print(f"텔레그램 알림 실패: {e}", file=sys.stderr)
+
+
+# ---------- 본체 ----------
+
+def texts(slug):
+    """기획안 '## 캡션' 칸의 문구. 없으면 영상 스펙의 주제로 대신하고, 그것도 없으면 빈 값 (그 플랫폼은 실패 처리)."""
+    t = post_texts(ROOT / "briefs" / f"{slug}.md")
+    spec = ROOT / "briefs" / f"{slug}.video.json"
+    topic = json.loads(spec.read_text(encoding="utf-8")).get("topic", "") if spec.exists() else ""
+    return t.get("ig") or topic, t.get("yt_title") or topic, t.get("yt_desc", "")
+
+
+def run(force=None):
+    c = cfg()
+    pc = pub_cfg(c)
+    if not pc["enabled"] and not force:
+        print("게시가 꺼져 있어요 (config publish.enabled).")
+        return
+    approvals, posts = load(APPROVALS), load(POSTS)
+    now = datetime.now(KST)
+    msgs = [] if force else refresh_ig()
+    work = Path(tempfile.mkdtemp(prefix="publish-"))
+    try:
+        for slug, ap in sorted(approvals.items()):
+            if force and slug != force:
+                continue
+            if ap.get("status") != "approved" or not ap.get("variant"):
+                continue
+            acc = acc_of(slug, c)
+            if not acc:
+                continue   # 계정을 나누기 전 기획
+            rec = posts.get(slug, {})
+            plats = [p for p in ready(acc["id"], pc)
+                     if p not in rec and rec.get("fail", {}).get(p, 0) < MAX_TRIES and not rec.get("skipped")]
+            if not plats:
+                continue
+            tag = f"[{acc['name']}] {slug}"
+            approved_at = datetime.strptime(ap["at"], "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+            if not force:
+                if (now.date() - datetime.strptime(slug[:10], "%Y-%m-%d").date()).days > pc["max_age_days"]:
+                    posts[slug] = {**rec, "account": acc["id"], "skipped": f"{pc['max_age_days']}일 넘게 지나 자동으로 안 올림"}
+                    save(POSTS, posts)
+                    msgs.append(f"⏭ {tag}: 기획한 지 {pc['max_age_days']}일이 넘어 자동으로 올리지 않았어요. 올리려면 손으로 올려 주세요.")
+                    continue
+                if now < due_at(slug, approved_at, acc, pc):
+                    continue
+            vid = rec.get("variant") if any(p in rec for p in ("ig", "yt")) else ap["variant"]
+            rec.update({"account": acc["id"], "variant": vid})
+            posts[slug] = rec
+            ig_cap, yt_title, yt_desc = texts(slug)
+            done, failed = [], []
+            try:
+                src = fetch_video(slug, vid, work)
+            except PublishError as e:
+                src, why = None, str(e)
+            for p in plats:
+                try:
+                    if src is None:
+                        raise PublishError(why)
+                    if not (ig_cap if p == "ig" else yt_title):
+                        raise PublishError(f"briefs/{slug}.md에서 {NAMES[p]} 문구를 찾지 못했어요")
+                    if p == "ig":
+                        res = ig_publish(acc["id"], for_instagram(src, work, slug, vid), ig_cap, pc)
+                    else:
+                        res = yt_publish(acc, src, yt_title, yt_desc, pc)
+                    rec[p] = {**res, "at": datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
+                    rec.get("error", {}).pop(p, None)
+                    done.append(f"{NAMES[p]}: {res['url']}")
+                except Exception as e:  # 한 플랫폼이 실패해도 다른 플랫폼·다른 계정은 계속
+                    n = rec.setdefault("fail", {}).get(p, 0) + 1
+                    rec["fail"][p] = n
+                    rec.setdefault("error", {})[p] = scrub(str(e))[:300]
+                    more = "다음 확인 때 다시 해 볼게요." if n < MAX_TRIES else "더는 시도하지 않을게요. 꾸러미로 손으로 올려 주세요."
+                    failed.append(f"{NAMES[p]} 실패 ({n}/{MAX_TRIES}번째): {scrub(str(e))[:200]}\n{more}")
+                save(POSTS, posts)
+            if done:
+                msgs.append(f"🚀 {tag} · {vid}안을 올렸어요\n" + "\n".join(done))
+            if failed:
+                msgs.append(f"⚠️ {tag} · {vid}안\n" + "\n".join(failed))
+        if force and force not in approvals:
+            print(f"{force}: 승인 기록이 없어요 (텔레그램에서 먼저 승인해 주세요).")
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+        notify(msgs)
+
+
+def selftest(slug, vid):
+    """토큰 없이 GitHub 쪽만 시험: 보관 파일에서 영상 찾기 → 공개 주소에 올리기 → 로그인 없이 받아지는지 → 지우기."""
+    work = Path(tempfile.mkdtemp(prefix="publish-test-"))
+    try:
+        src = fetch_video(slug, vid, work)
+        print(f"영상 찾음: {src.relative_to(work) if work in src.parents else src} ({src.stat().st_size:,} bytes)")
+        path = for_instagram(src, work, slug, vid)
+        urls = public_urls(path)
+        print(f"공개 주소 {len(urls)}개 (리디렉트 {'있음' if len(urls) > 1 else '없음'})")
+        for u in urls:
+            req = urllib.request.Request(u, headers={"Range": "bytes=0-31", "User-Agent": "facebookexternalhit/1.1"})
+            with urllib.request.urlopen(req, timeout=30, context=CTX) as r:
+                head = r.read(32)
+            print(f"- {u.split('?')[0][:70]}… → {'mp4 맞음' if b'ftyp' in head else '이상함'}")
+    finally:
+        drop_public(Path(f"{slug}-{vid}.mp4"))
+        shutil.rmtree(work, ignore_errors=True)
+    print("임시 공개 파일 지움")
+
+
+def check():
+    c = cfg()
+    pc = pub_cfg(c)
+    print(f"게시 {'켜짐' if pc['enabled'] else '꺼짐'} · 기본 시각 {pc['post_time']} · AI 표시 {'켬' if pc['ai_label'] else '끔'}")
+    for a in c.get("accounts", []):
+        r = ready(a["id"], pc)
+        line = " · ".join(f"{NAMES[p]} {'연결됨' if p in r else '아직'}" for p in pc["platforms"])
+        print(f"- {a['name']} ({a['id']}): {line} · {a.get('post_time') or pc['post_time']}")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "due":
+        run()
+    elif cmd == "now" and len(sys.argv) > 2:
+        run(force=sys.argv[2])
+    elif cmd == "check":
+        check()
+    elif cmd == "selftest" and len(sys.argv) > 3:
+        selftest(sys.argv[2], sys.argv[3])
+    elif cmd == "refresh-ig":
+        notify(refresh_ig(force=True))
+    else:
+        sys.exit(__doc__)

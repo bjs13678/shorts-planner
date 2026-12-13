@@ -40,7 +40,7 @@ YouTube API 키는 저장소에 넣지 않는다.
 
 ## 주의
 
-- **음성 라이선스:** OmniVoice 모델 가중치는 CC-BY-NC(비상업)다. 계정 수익화 전에는 상업 이용이 되는 엔진(예: MeloTTS, MIT)으로 바꾸거나 라이선스를 다시 확인한다. `config.json`의 `video.variants[].engine`을 바꾸고, `make-videos.yml`의 설치 단계도 그 엔진에 맞게 바꾼다.
+- **음성:** 내레이션은 ElevenLabs `eleven_v4` 모델의 Matilda 목소리로 녹음한다 (GitHub 비밀값 `ELEVENLABS_API_KEY`, 계정당 하루 약 300자 = 약 300 크레딧). 키가 없거나 크레딧이 떨어지는 등 ElevenLabs가 실패하면 OmniVoice로 대신 녹음하고, 텔레그램 영상 이름에 "기본 목소리 (ElevenLabs 실패)"라고 붙는다. **라이선스:** ElevenLabs 무료 요금제와 OmniVoice(CC-BY-NC)는 둘 다 비상업용이다. 수익화 전에는 ElevenLabs 유료 요금제(스타터 이상, 상업 이용 포함)로 바꾼다.
 - **워크플로 파일 변경:** `.github/workflows/`를 고치면 main에 올린 뒤 `claude/daily-briefs`에도 직접 합쳐 푸시한다. 클라우드 예약 실행(Claude GitHub App)이 워크플로 파일이 바뀐 병합을 푸시하지 못할 수 있다.
 
 ## 직접 돌려보기

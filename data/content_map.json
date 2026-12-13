@@ -93,5 +93,15 @@
     "hook_type": "결과먼저형",
     "status": "planned",
     "brief": "briefs/2026-12-14-econ.md"
+  },
+  {
+    "date": "2026-12-14",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "부상 다음 해에 싹쓸이, 김도영 한 시즌 3관왕",
+    "hook": "작년엔 부상으로 30경기밖에 못 뛴 선수가, 올해는 시상식 상을 싹쓸이했습니다.",
+    "hook_type": "스토리형",
+    "status": "planned",
+    "brief": "briefs/2026-12-14-sports.md"
   }
 ]

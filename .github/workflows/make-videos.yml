@@ -77,7 +77,8 @@ jobs:
             ~/.cache/pip
           key: tts-${{ runner.os }}-omnivoice-v1
 
-      - name: 설치 (CPU용 torch + VoiceStudio 음성 엔진 OmniVoice)
+      # 내레이션은 ElevenLabs(API)로 녹음한다. OmniVoice는 ElevenLabs가 안 될 때(키 없음·크레딧 부족) 대신 쓰는 음성이다.
+      - name: 설치 (CPU용 torch + 대신 쓸 음성 엔진 OmniVoice)
         run: |
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q omnivoice soundfile pillow numpy imageio-ffmpeg
@@ -96,6 +97,8 @@ jobs:
 
       - name: 예시안 만들기 (스펙마다, 계정에 정해진 안만)
         env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_PYTHON: python
           OMNIVOICE_PYTHON: python
           HF_HUB_DISABLE_TELEMETRY: "1"
           RENDER_CONCURRENCY: "2"

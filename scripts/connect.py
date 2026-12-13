@@ -2,6 +2,7 @@
 
     python3 scripts/connect.py ig            # .env의 IG_TOKEN_<ID>들이 어느 인스타 계정인지 확인하고 GitHub에 저장
     python3 scripts/connect.py yt <계정id>   # 구글 로그인 창을 열어 유튜브 채널을 고르면 그 채널 토큰을 GitHub에 저장
+    python3 scripts/connect.py eleven        # .env의 ELEVENLABS_API_KEY를 확인(요금제·남은 크레딧)하고 GitHub에 저장
     python3 scripts/connect.py status        # GitHub에 어떤 비밀값이 들어 있는지 (이름만)
 
 필요한 것: .env에 YT_CLIENT_ID, YT_CLIENT_SECRET (유튜브), IG_TOKEN_AITECH 등 (인스타),
@@ -133,10 +134,24 @@ def connect_yt(aid):
     print("채널이 틀렸으면 이 명령을 다시 실행해서 맞는 채널을 고르면 덮어써요.")
 
 
+def connect_eleven():
+    key = env("ELEVENLABS_API_KEY")
+    if not key:
+        sys.exit(".env의 ELEVENLABS_API_KEY= 뒤에 키를 붙여 넣고 저장한 다음 다시 실행해 주세요.")
+    try:
+        _, sub = request("GET", "https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": key})
+    except PublishError as e:
+        sys.exit(f"ElevenLabs 키 확인 실패: {e}")
+    put_secret("ELEVENLABS_API_KEY", key)
+    used, limit = sub.get("character_count", 0), sub.get("character_limit", 0)
+    print(f"- ElevenLabs {sub.get('tier', '?')} 요금제, 이번 달 {used:,} / {limit:,} 크레딧 사용 → GitHub에 저장했어요")
+
+
 def status():
     have = secret_names()
     ids = [a["id"].upper() for a in cfg().get("accounts", [])]
-    rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "GH_SECRETS_TOKEN"] + \
+    rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ELEVENLABS_API_KEY", "YT_CLIENT_ID", "YT_CLIENT_SECRET",
+            "GH_SECRETS_TOKEN"] + \
         [f"{k}_{i}" for i in ids for k in ("IG_TOKEN", "YT_REFRESH_TOKEN")]
     for n in rows:
         print(f"{'✅' if n in have else '⬜'} {n}")
@@ -148,6 +163,8 @@ if __name__ == "__main__":
         connect_ig()
     elif cmd == "yt" and len(sys.argv) > 2:
         connect_yt(sys.argv[2])
+    elif cmd == "eleven":
+        connect_eleven()
     elif cmd == "status":
         status()
     else:

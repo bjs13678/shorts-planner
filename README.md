@@ -40,7 +40,7 @@ YouTube API 키는 저장소에 넣지 않는다.
 
 ## 주의
 
-- **음성:** 내레이션은 ElevenLabs `eleven_v4` 모델의 Matilda 목소리로 녹음한다 (GitHub 비밀값 `ELEVENLABS_API_KEY`, 계정당 하루 약 300자 = 약 300 크레딧). 키가 없거나 크레딧이 떨어지는 등 ElevenLabs가 실패하면 OmniVoice로 대신 녹음하고, 텔레그램 영상 이름에 "기본 목소리 (ElevenLabs 실패)"라고 붙는다. **라이선스:** ElevenLabs 무료 요금제와 OmniVoice(CC-BY-NC)는 둘 다 비상업용이다. 수익화 전에는 ElevenLabs 유료 요금제(스타터 이상, 상업 이용 포함)로 바꾼다.
+- **음성:** 내레이션은 ElevenLabs `eleven_v4` 모델의 Matilda 목소리로 녹음한다 (GitHub 비밀값 `ELEVENLABS_API_KEY`, 계정당 하루 약 300자 = 약 300 크레딧). 키가 없거나 크레딧이 떨어지는 등 ElevenLabs가 실패하면 OmniVoice로 대신 녹음하고, 텔레그램 영상 이름에 "기본 목소리 (ElevenLabs 실패)"라고 붙는다. **라이선스:** ElevenLabs는 스타터 요금제(2026-12-13 가입, 상업 이용 포함, 매달 13일쯤 3만 크레딧 충전, 초과 결제 없음)라 v4 음성 영상은 수익화해도 된다. 크레딧이 떨어지면 결제되지 않고 그냥 실패해 OmniVoice로 대신 녹음된다. OmniVoice(CC-BY-NC)는 비상업용이라, 수익화한 뒤에는 "기본 목소리" 영상을 올리지 말고 다시 만든다.
 - **워크플로 파일 변경:** `.github/workflows/`를 고치면 main에 올린 뒤 `claude/daily-briefs`에도 직접 합쳐 푸시한다. 클라우드 예약 실행(Claude GitHub App)이 워크플로 파일이 바뀐 병합을 푸시하지 못할 수 있다.
 
 ## 직접 돌려보기

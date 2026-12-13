@@ -83,5 +83,15 @@
     "hook_type": "통념깨기형",
     "status": "planned",
     "brief": "briefs/2026-12-14-aitech.md"
+  },
+  {
+    "date": "2026-12-14",
+    "account": "econ",
+    "niche": "politics",
+    "topic": "필리버스터는 어떻게 끝날까? 끝내는 길 2가지",
+    "hook": "필리버스터에 막혔던 법안이 다음 날 재석 222명 전원 찬성으로 통과됐어요. 토론은 어떻게 끝났을까요?",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-14-econ.md"
   }
 ]

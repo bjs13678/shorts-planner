@@ -73,5 +73,15 @@
     "hook_type": "숫자형",
     "status": "planned",
     "brief": "briefs/2026-12-13-sports.md"
+  },
+  {
+    "date": "2026-12-14",
+    "account": "aitech",
+    "niche": "tech",
+    "topic": "폰 뒷면 두 번 톡, 캡처되는 숨은 단축키",
+    "hook": "폰은 화면만 누르는 거라고요? 뒷면을 두 번 톡 치면 캡처가 됩니다.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-14-aitech.md"
   }
 ]

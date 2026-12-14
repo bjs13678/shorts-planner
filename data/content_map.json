@@ -103,5 +103,15 @@
     "hook_type": "스토리형",
     "status": "planned",
     "brief": "briefs/2026-12-14-sports.md"
+  },
+  {
+    "date": "2026-12-15",
+    "account": "aitech",
+    "niche": "ai",
+    "topic": "구글 AI 비서 한국 무료 출시, 한국에선 아직 안 되는 것",
+    "hook": "구글 AI 비서가 한국에서 무료로 나왔어요. 근데 한국에선 아직 안 되는 게 있어요.",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-15-aitech.md"
   }
 ]

@@ -113,5 +113,15 @@
     "hook_type": "결과먼저형",
     "status": "planned",
     "brief": "briefs/2026-12-15-aitech.md"
+  },
+  {
+    "date": "2026-12-15",
+    "account": "econ",
+    "niche": "market",
+    "topic": "코스닥 3.71% 급등, 소프트웨어 하루 13.5% 오른 이유 (12/14 마감 시황)",
+    "hook": "어제 코스닥 소프트웨어 업종, 하루에 13.5% 뛰었어요. 이유는 AI였어요.",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-15-econ.md"
   }
 ]

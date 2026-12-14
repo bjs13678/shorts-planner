@@ -123,5 +123,15 @@
     "hook_type": "결과먼저형",
     "status": "planned",
     "brief": "briefs/2026-12-15-econ.md"
+  },
+  {
+    "date": "2026-12-15",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "75경기 2패, 안세영을 이긴 단 한 명",
+    "hook": "올해 안세영이 치른 75경기, 진 건 딱 두 번이에요. 그런데 상대가 같은 선수였어요.",
+    "hook_type": "숫자형",
+    "status": "planned",
+    "brief": "briefs/2026-12-15-sports.md"
   }
 ]

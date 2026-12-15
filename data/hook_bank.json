@@ -614,5 +614,71 @@
   "views": 349982,
   "ratio": 28.0,
   "verified": false
+ },
+ {
+  "saved_at": "2026-12-16T06:20:00+09:00",
+  "niche": "ai",
+  "hook": "'○○가 △△보다 똑똑해지면 무슨 일이?'처럼 미래 상황을 질문으로 던지고 답을 단계별로 푸는 구조",
+  "hook_type": "질문형",
+  "source_title": "Что будет, когда ИИ станет умнее человека?",
+  "url": "https://www.youtube.com/shorts/5XComAnM1Qo",
+  "views": 326715,
+  "ratio": 64.0,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-16T06:20:00+09:00",
+  "niche": "tech",
+  "hook": "'○○ 화면을 보면 다들 깜짝 놀란다'처럼 익숙한 화면의 숨은 기능을 예고하는 구조",
+  "hook_type": "통념깨기형",
+  "source_title": "아이폰 스위치 바탕화면을 보면 다들 깜짝 놀랍니다",
+  "url": "https://www.youtube.com/shorts/-ySKiiiZmog",
+  "views": 33690,
+  "ratio": 15.1,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-16T06:20:00+09:00",
+  "niche": "market",
+  "hook": "'○○ 팔았는데… 장 닫히자 △△ 급등'처럼 타이밍의 반전을 먼저 던지는 구조 (종목 권유 채널, 구조만 참고)",
+  "hook_type": "결과먼저형",
+  "source_title": "금요일에 하이닉스 팔았는데… 국장 닫히자 미국 반도체 4% 급등",
+  "url": "https://www.youtube.com/shorts/GZchiClxSCI",
+  "views": 37658,
+  "ratio": 24.3,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-16T06:20:00+09:00",
+  "niche": "market",
+  "hook": "'N년 전 판박이'처럼 과거 시점과 지금을 나란히 놓고 닮은 점을 짚는 구조",
+  "hook_type": "비교형",
+  "source_title": "8년 전 판박이, 미국증시 소름 돋는 평행이론 산타랠리냐 폭락이냐 #shorts",
+  "url": "https://www.youtube.com/shorts/BuYgpJ6U6YQ",
+  "views": 121125,
+  "ratio": 6.8,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-16T06:20:00+09:00",
+  "niche": "sports",
+  "hook": "'○○가 다 속는 △△ 동작'처럼 모두가 당하는 기술 하나를 보여 주는 구조",
+  "hook_type": "통념깨기형",
+  "source_title": "주자가 다 속는 견제 동작 #야구 #MLB",
+  "url": "https://www.youtube.com/shorts/FMX-oADd96E",
+  "views": 591988,
+  "ratio": 483.8,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-16T06:20:00+09:00",
+  "niche": "sports",
+  "hook": "'○○ 돌려준 팬, 구단이 준 깜짝 선물'처럼 선행 뒤에 반전 보상을 예고하는 구조",
+  "hook_type": "스토리형",
+  "source_title": "홈런볼 돌려준 롯데 팬, 구단이 준 깜짝 선물 #KBO #야구 #shorts",
+  "url": "https://www.youtube.com/shorts/wGEf9D1kSpI",
+  "views": 690920,
+  "ratio": 230.3,
+  "verified": false
  }
 ]

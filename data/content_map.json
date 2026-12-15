@@ -153,5 +153,15 @@
     "hook_type": "통념깨기형",
     "status": "planned",
     "brief": "briefs/2026-12-16-econ.md"
+  },
+  {
+    "date": "2026-12-16",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "LG 137억 vs 키움 49억, KBO 샐러리캡은 어떻게 돌아갈까",
+    "hook": "같은 리그인데 연봉 상위 40명 합계, LG는 137억, 키움은 49억이에요.",
+    "hook_type": "비교형",
+    "status": "planned",
+    "brief": "briefs/2026-12-16-sports.md"
   }
 ]

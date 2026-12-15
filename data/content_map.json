@@ -1,147 +1,157 @@
 [
- {
-  "date": "2026-12-10",
-  "niche": "leisure",
-  "topic": "일본 면세, 11월부터 바뀐 방식",
-  "hook": "12월에 일본 가시는 분, 이거 모르면 쇼핑 세금 그대로 냅니다.",
-  "hook_type": "경고형",
-  "status": "planned",
-  "brief": "briefs/2026-12-10.md"
- },
- {
-  "date": "2026-12-10",
-  "niche": "ai",
-  "topic": "AI한테 먼저 나한테 질문하라고 시키기",
-  "hook": "AI한테 질문 길게 쓰느라 고생하셨죠? 오히려 반대로 하면 됩니다.",
-  "hook_type": "통념깨기형",
-  "status": "planned",
-  "brief": "briefs/2026-12-10-2.md"
- },
- {
-  "date": "2026-12-10",
-  "niche": "market",
-  "topic": "금리 올렸는데 코스피는 왜 올랐나 (12/10 마감 시황)",
-  "hook": "금리 오르면 주식은 떨어진다? 이번엔 반대였습니다.",
-  "hook_type": "통념깨기형",
-  "status": "planned",
-  "brief": "briefs/2026-12-10-3.md"
- },
- {
-  "date": "2026-12-11",
-  "niche": "tech",
-  "topic": "추운 날 배터리 남았는데 폰이 꺼지는 이유",
-  "hook": "배터리 30% 남았는데 밖에서 폰이 갑자기 꺼진 적 있죠? 고장이 아닐 수도 있어요.",
-  "hook_type": "질문형",
-  "status": "planned",
-  "brief": "briefs/2026-12-11.md"
- },
- {
-  "date": "2026-12-12",
-  "niche": "market",
-  "topic": "이번 주 증시 3줄 정리, 금요일 코스피 -5.36%의 이유",
-  "hook": "금요일 하루, 코스피가 5% 넘게 빠졌습니다. 이번 주 무슨 일이 있었는지 세 줄로 정리합니다.",
-  "hook_type": "결과먼저형",
-  "status": "planned",
-  "brief": "briefs/2026-12-12.md"
- },
- {
-  "date": "2026-12-13",
-  "account": "aitech",
-  "niche": "ai",
-  "topic": "AI가 쓴 글, 위키피디아 편집자들이 보는 신호 3가지",
-  "hook": "AI가 쓴 글, 탐지기만 돌리면 안다고요? 위키피디아 편집자들은 다르게 봅니다.",
-  "hook_type": "통념깨기형",
-  "status": "planned",
-  "brief": "briefs/2026-12-13-aitech.md"
- },
- {
-  "date": "2026-12-13",
-  "account": "econ",
-  "niche": "politics",
-  "topic": "청문보고서 채택이 안 되면 장관 임명은 못 할까?",
-  "hook": "청문회는 끝났는데 보고서 채택이 안 되면, 장관 임명은 못 할까요?",
-  "hook_type": "질문형",
-  "status": "planned",
-  "brief": "briefs/2026-12-13-econ.md"
- },
- {
-  "date": "2026-12-13",
-  "account": "sports",
-  "niche": "sports",
-  "topic": "선수 10명 817억, 프로야구 첫 FA 1000억 시대 올까",
-  "hook": "프로야구 FA 선수 열 명의 몸값을 더했더니, 벌써 817억 원입니다.",
-  "hook_type": "숫자형",
-  "status": "planned",
-  "brief": "briefs/2026-12-13-sports.md"
- },
- {
-  "date": "2026-12-14",
-  "account": "aitech",
-  "niche": "tech",
-  "topic": "폰 뒷면 두 번 톡, 캡처되는 숨은 단축키",
-  "hook": "폰은 화면만 누르는 거라고요? 뒷면을 두 번 톡 치면 캡처가 됩니다.",
-  "hook_type": "통념깨기형",
-  "status": "planned",
-  "brief": "briefs/2026-12-14-aitech.md"
- },
- {
-  "date": "2026-12-14",
-  "account": "econ",
-  "niche": "politics",
-  "topic": "필리버스터는 어떻게 끝날까? 끝내는 길 2가지",
-  "hook": "필리버스터에 막혔던 법안이 다음 날 재석 222명 전원 찬성으로 통과됐어요. 토론은 어떻게 끝났을까요?",
-  "hook_type": "결과먼저형",
-  "status": "planned",
-  "brief": "briefs/2026-12-14-econ.md"
- },
- {
-  "date": "2026-12-14",
-  "account": "sports",
-  "niche": "sports",
-  "topic": "부상 다음 해에 싹쓸이, 김도영 한 시즌 3관왕",
-  "hook": "작년엔 부상으로 30경기밖에 못 뛴 선수가, 올해는 시상식 상을 싹쓸이했습니다.",
-  "hook_type": "스토리형",
-  "status": "planned",
-  "brief": "briefs/2026-12-14-sports.md"
- },
- {
-  "date": "2026-12-15",
-  "account": "aitech",
-  "niche": "ai",
-  "topic": "구글 AI 비서 한국 무료 출시, 한국에선 아직 안 되는 것",
-  "hook": "구글 AI 비서가 한국에서 무료로 나왔어요. 근데 한국에선 아직 안 되는 게 있어요.",
-  "hook_type": "결과먼저형",
-  "status": "planned",
-  "brief": "briefs/2026-12-15-aitech.md"
- },
- {
-  "date": "2026-12-15",
-  "account": "econ",
-  "niche": "market",
-  "topic": "코스닥 3.71% 급등, 소프트웨어 하루 13.5% 오른 이유 (12/14 마감 시황)",
-  "hook": "어제 코스닥 소프트웨어 업종, 하루에 13.5% 뛰었어요. 이유는 AI였어요.",
-  "hook_type": "결과먼저형",
-  "status": "planned",
-  "brief": "briefs/2026-12-15-econ.md"
- },
- {
-  "date": "2026-12-15",
-  "account": "sports",
-  "niche": "sports",
-  "topic": "75경기 2패, 안세영을 이긴 단 한 명",
-  "hook": "올해 안세영이 치른 75경기, 진 건 딱 두 번이에요. 그런데 상대가 같은 선수였어요.",
-  "hook_type": "숫자형",
-  "status": "planned",
-  "brief": "briefs/2026-12-15-sports.md"
- },
- {
-  "date": "2026-12-16",
-  "account": "aitech",
-  "niche": "tech",
-  "topic": "트리 야경이 뭉개질 때, 아이폰 야간 모드 '최대'로 찍기",
-  "hook": "트리 야경, 찍기만 하면 뭉개지죠? 아이폰은 찍는 시간을 직접 늘릴 수 있어요.",
-  "hook_type": "질문형",
-  "status": "planned",
-  "brief": "briefs/2026-12-16-aitech.md"
- }
+  {
+    "date": "2026-12-10",
+    "niche": "leisure",
+    "topic": "일본 면세, 11월부터 바뀐 방식",
+    "hook": "12월에 일본 가시는 분, 이거 모르면 쇼핑 세금 그대로 냅니다.",
+    "hook_type": "경고형",
+    "status": "planned",
+    "brief": "briefs/2026-12-10.md"
+  },
+  {
+    "date": "2026-12-10",
+    "niche": "ai",
+    "topic": "AI한테 먼저 나한테 질문하라고 시키기",
+    "hook": "AI한테 질문 길게 쓰느라 고생하셨죠? 오히려 반대로 하면 됩니다.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-10-2.md"
+  },
+  {
+    "date": "2026-12-10",
+    "niche": "market",
+    "topic": "금리 올렸는데 코스피는 왜 올랐나 (12/10 마감 시황)",
+    "hook": "금리 오르면 주식은 떨어진다? 이번엔 반대였습니다.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-10-3.md"
+  },
+  {
+    "date": "2026-12-11",
+    "niche": "tech",
+    "topic": "추운 날 배터리 남았는데 폰이 꺼지는 이유",
+    "hook": "배터리 30% 남았는데 밖에서 폰이 갑자기 꺼진 적 있죠? 고장이 아닐 수도 있어요.",
+    "hook_type": "질문형",
+    "status": "planned",
+    "brief": "briefs/2026-12-11.md"
+  },
+  {
+    "date": "2026-12-12",
+    "niche": "market",
+    "topic": "이번 주 증시 3줄 정리, 금요일 코스피 -5.36%의 이유",
+    "hook": "금요일 하루, 코스피가 5% 넘게 빠졌습니다. 이번 주 무슨 일이 있었는지 세 줄로 정리합니다.",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-12.md"
+  },
+  {
+    "date": "2026-12-13",
+    "account": "aitech",
+    "niche": "ai",
+    "topic": "AI가 쓴 글, 위키피디아 편집자들이 보는 신호 3가지",
+    "hook": "AI가 쓴 글, 탐지기만 돌리면 안다고요? 위키피디아 편집자들은 다르게 봅니다.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-13-aitech.md"
+  },
+  {
+    "date": "2026-12-13",
+    "account": "econ",
+    "niche": "politics",
+    "topic": "청문보고서 채택이 안 되면 장관 임명은 못 할까?",
+    "hook": "청문회는 끝났는데 보고서 채택이 안 되면, 장관 임명은 못 할까요?",
+    "hook_type": "질문형",
+    "status": "planned",
+    "brief": "briefs/2026-12-13-econ.md"
+  },
+  {
+    "date": "2026-12-13",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "선수 10명 817억, 프로야구 첫 FA 1000억 시대 올까",
+    "hook": "프로야구 FA 선수 열 명의 몸값을 더했더니, 벌써 817억 원입니다.",
+    "hook_type": "숫자형",
+    "status": "planned",
+    "brief": "briefs/2026-12-13-sports.md"
+  },
+  {
+    "date": "2026-12-14",
+    "account": "aitech",
+    "niche": "tech",
+    "topic": "폰 뒷면 두 번 톡, 캡처되는 숨은 단축키",
+    "hook": "폰은 화면만 누르는 거라고요? 뒷면을 두 번 톡 치면 캡처가 됩니다.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-14-aitech.md"
+  },
+  {
+    "date": "2026-12-14",
+    "account": "econ",
+    "niche": "politics",
+    "topic": "필리버스터는 어떻게 끝날까? 끝내는 길 2가지",
+    "hook": "필리버스터에 막혔던 법안이 다음 날 재석 222명 전원 찬성으로 통과됐어요. 토론은 어떻게 끝났을까요?",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-14-econ.md"
+  },
+  {
+    "date": "2026-12-14",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "부상 다음 해에 싹쓸이, 김도영 한 시즌 3관왕",
+    "hook": "작년엔 부상으로 30경기밖에 못 뛴 선수가, 올해는 시상식 상을 싹쓸이했습니다.",
+    "hook_type": "스토리형",
+    "status": "planned",
+    "brief": "briefs/2026-12-14-sports.md"
+  },
+  {
+    "date": "2026-12-15",
+    "account": "aitech",
+    "niche": "ai",
+    "topic": "구글 AI 비서 한국 무료 출시, 한국에선 아직 안 되는 것",
+    "hook": "구글 AI 비서가 한국에서 무료로 나왔어요. 근데 한국에선 아직 안 되는 게 있어요.",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-15-aitech.md"
+  },
+  {
+    "date": "2026-12-15",
+    "account": "econ",
+    "niche": "market",
+    "topic": "코스닥 3.71% 급등, 소프트웨어 하루 13.5% 오른 이유 (12/14 마감 시황)",
+    "hook": "어제 코스닥 소프트웨어 업종, 하루에 13.5% 뛰었어요. 이유는 AI였어요.",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-15-econ.md"
+  },
+  {
+    "date": "2026-12-15",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "75경기 2패, 안세영을 이긴 단 한 명",
+    "hook": "올해 안세영이 치른 75경기, 진 건 딱 두 번이에요. 그런데 상대가 같은 선수였어요.",
+    "hook_type": "숫자형",
+    "status": "planned",
+    "brief": "briefs/2026-12-15-sports.md"
+  },
+  {
+    "date": "2026-12-16",
+    "account": "aitech",
+    "niche": "tech",
+    "topic": "트리 야경이 뭉개질 때, 아이폰 야간 모드 '최대'로 찍기",
+    "hook": "트리 야경, 찍기만 하면 뭉개지죠? 아이폰은 찍는 시간을 직접 늘릴 수 있어요.",
+    "hook_type": "질문형",
+    "status": "planned",
+    "brief": "briefs/2026-12-16-aitech.md"
+  },
+  {
+    "date": "2026-12-16",
+    "account": "econ",
+    "niche": "market",
+    "topic": "코스피 2.36% 급락, '방어주' 금융주가 더 빠진 이유 (12/15 마감 시황)",
+    "hook": "방어주라던 금융주, 어제 4대 금융지주가 하루에 6~7%씩 빠졌어요.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-16-econ.md"
+  }
 ]

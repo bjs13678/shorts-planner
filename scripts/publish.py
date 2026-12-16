@@ -6,7 +6,10 @@
     python scripts/publish.py refresh-ig    # 인스타 토큰 연장 (due가 7일에 한 번 알아서 부름)
 
 비밀값 (계정 id를 대문자로: AITECH, ECON, SPORTS). 없으면 .env에서 찾는다.
-    IG_TOKEN_<ID>                    인스타 토큰 (Instagram API with Instagram Login, 60일짜리)
+    IG_TOKEN_<ID>                    인스타 토큰. 두 가지를 다 받는다:
+                                     - 'EAA…' 통합 로그인(Unified login) 시스템 사용자 토큰: 만료 없음, graph.facebook.com
+                                     - 'IG…' Instagram 로그인 토큰: 60일짜리, graph.instagram.com (2026-10 전에 만든 앱)
+    IG_USER_<ID>                     통합 로그인 토큰일 때 그 계정의 인스타 프로페셔널 계정 id (1784…)
     YT_CLIENT_ID, YT_CLIENT_SECRET   구글 OAuth 클라이언트 (계정 공통)
     YT_REFRESH_TOKEN_<ID>            유튜브 채널 토큰 (scripts/connect.py yt <계정id>로 만듦)
     GH_SECRETS_TOKEN                 (선택) 연장한 인스타 토큰을 GitHub 비밀값에 다시 넣을 때 쓰는 GitHub 토큰
@@ -76,7 +79,8 @@ def ready(aid, pc=None):
     """이 계정에서 자동으로 올릴 수 있는 플랫폼 (비밀값이 있는 것만)."""
     pc = pc or pub_cfg(cfg())
     up, out = aid.upper(), []
-    if env(f"IG_TOKEN_{up}"):
+    tok = env(f"IG_TOKEN_{up}")
+    if tok and (not unified(tok) or env(f"IG_USER_{up}")):
         out.append("ig")
     if env("YT_CLIENT_ID") and env("YT_CLIENT_SECRET") and env(f"YT_REFRESH_TOKEN_{up}"):
         out.append("yt")
@@ -243,12 +247,27 @@ def drop_public(path):
 
 # ---------- 인스타그램 ----------
 
-def ig_base(pc):
-    return f"https://graph.instagram.com/{pc['ig_api_version']}"
+def unified(token):
+    """통합 로그인(비즈니스용 Facebook 로그인) 시스템 사용자 토큰인지. 이건 페이스북 토큰이라 EAA로 시작한다."""
+    return token.startswith("EAA")
 
 
-def ig_me(token, pc):
-    _, me = http("GET", f"{ig_base(pc)}/me?fields=user_id,username", headers={"Authorization": f"Bearer {token}"})
+def ig_base(pc, token=""):
+    host = "graph.facebook.com" if unified(token) else "graph.instagram.com"
+    return f"https://{host}/{pc['ig_api_version']}"
+
+
+def ig_me(token, pc, aid=None):
+    """토큰이 가리키는 인스타 계정: {"user_id", "username"}.
+    통합 로그인 토큰은 /me가 시스템 사용자라서, IG_USER_<ID>에 적어 둔 계정 id로 묻는다."""
+    H = {"Authorization": f"Bearer {token}"}
+    if unified(token):
+        uid = env(f"IG_USER_{(aid or '').upper()}")
+        if not uid:
+            raise PublishError(f"IG_USER_{(aid or '?').upper()}(인스타 계정 id)가 없어요")
+        _, me = http("GET", f"{ig_base(pc, token)}/{uid}?fields=id,username", headers=H)
+        return {"user_id": me["id"], "username": me.get("username", "")}
+    _, me = http("GET", f"{ig_base(pc, token)}/me?fields=user_id,username", headers=H)
     return me
 
 
@@ -267,8 +286,8 @@ def limit_tags(caption, n=5):
 def ig_publish(aid, path, caption, pc):
     token = env(f"IG_TOKEN_{aid.upper()}")
     H = {"Authorization": f"Bearer {token}"}
-    base = ig_base(pc)
-    me = ig_me(token, pc)
+    base = ig_base(pc, token)
+    me = ig_me(token, pc, aid)
     uid = me.get("user_id") or me["id"]
     fields = {"media_type": "REELS", "caption": limit_tags(caption)[:2200], "share_to_feed": "true"}
     if pc["ai_label"]:
@@ -308,7 +327,8 @@ def ig_publish(aid, path, caption, pc):
 
 
 def refresh_ig(force=False):
-    """인스타 토큰은 60일이면 끝난다. 7일마다 연장하고, 새 값이 나오면 GitHub 비밀값에 다시 넣는다."""
+    """Instagram 로그인 토큰은 60일이면 끝난다. 7일마다 연장하고, 새 값이 나오면 GitHub 비밀값에 다시 넣는다.
+    통합 로그인 시스템 사용자 토큰(EAA…)은 만료가 없어 건너뛴다."""
     c, state = cfg(), load(STATE)
     pc = pub_cfg(c)
     today = datetime.now(KST).date()
@@ -317,7 +337,7 @@ def refresh_ig(force=False):
     for a in c.get("accounts", []):
         aid = a["id"]
         token = env(f"IG_TOKEN_{aid.upper()}")
-        if not token:
+        if not token or unified(token):
             continue
         last = done.get(aid)
         if not force and last and (today - datetime.strptime(last, "%Y-%m-%d").date()).days < 7:

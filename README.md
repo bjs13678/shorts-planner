@@ -7,11 +7,11 @@
 - **실행 보드:** claude.ai 페이지 "쇼츠 기획 비서"에서 진행 과정을 볼 수 있다 (`board/index.html`). 로컬 실행 때만 갱신된다.
 - **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 그 계정에 정해진 예시안(config accounts의 variants, 지금은 계정마다 1개)을 만들어 텔레그램으로 보낸다. 메시지 앞에 [계정 이름]이 붙는다. 영상 메시지에 답장으로 의견을 쓰면 그 계정 의견으로 기록된다. 승인 버튼과 의견은 한 시간마다(07~23시, GitHub가 예약을 건너뛰어도 영상 실행 때 한 번 더) `telegram-poll.yml`이 `data/approvals.json`, `data/feedback.md`에 기록하고, 다음 기획이 이를 읽는다.
 - **올리기 꾸러미:** 승인이 기록되면 봇이 승인한 영상과 함께 기획안 `## 캡션` 칸의 인스타 캡션, 유튜브 제목·설명을 눌러서 복사할 수 있게 보낸다. 자동 게시가 연결된 계정이면 언제 올라가는지도 알려 준다.
-- **자동 게시:** `telegram-poll.yml`이 매시간 `scripts/publish.py due`를 부른다. 승인한 영상을 기획 날짜의 `publish.post_time`(기본 18:00, 계정별 `post_time`이 있으면 그것) 이후 첫 확인 때 인스타 릴스(Instagram API with Instagram Login)와 유튜브 쇼츠(YouTube Data API)에 올리고, 링크를 텔레그램으로 보낸다. 그 시각 뒤에 승인하면 다음 확인 때 바로 올린다. 기록은 `data/posts.json`. 실패하면 다음 확인 때 다시 하고, 3번 실패하면 멈추고 알린다. 기획한 지 `max_age_days`(2일)가 넘은 승인은 올리지 않는다. 비밀값이 없는 플랫폼은 건너뛰어 예전처럼 손으로 올린다.
+- **자동 게시:** `telegram-poll.yml`이 매시간 `scripts/publish.py due`를 부른다. 승인한 영상을 기획 날짜의 `publish.post_time`(기본 18:00, 계정별 `post_time`이 있으면 그것) 이후 첫 확인 때 인스타 릴스(Instagram API, 통합 로그인 시스템 사용자 토큰 → graph.facebook.com. 예전 Instagram 로그인 토큰도 받음)와 유튜브 쇼츠(YouTube Data API)에 올리고, 링크를 텔레그램으로 보낸다. 그 시각 뒤에 승인하면 다음 확인 때 바로 올린다. 기록은 `data/posts.json`. 실패하면 다음 확인 때 다시 하고, 3번 실패하면 멈추고 알린다. 기획한 지 `max_age_days`(2일)가 넘은 승인은 올리지 않는다. 비밀값이 없는 플랫폼은 건너뛰어 예전처럼 손으로 올린다.
   - 영상 파일은 GitHub 영상 보관 파일(14일)에서 받는다. 인스타는 공개 주소에서 영상을 가져가므로 `posting` 릴리스에 잠깐 올렸다가 게시 직후 지운다.
   - AI 표시(`publish.ai_label`): 인스타 "AI 정보", 유튜브 "변경되거나 합성된 콘텐츠"를 켠다 (AI 음성·AI 대본).
   - 지금 바로 올리기: Actions → 텔레그램 승인 확인 → Run workflow → `publish_now`에 기획 이름(예: `2026-12-13-aitech`).
-  - 연결: 비밀값 `IG_TOKEN_<계정>`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_<계정>`, 선택 `GH_SECRETS_TOKEN`(인스타 토큰 자동 연장 저장용). 만드는 법은 `docs/게시-연결.md`. `python3 scripts/connect.py status`로 무엇이 들어갔는지(이름만) 본다.
+  - 연결: 비밀값 `IG_TOKEN_<계정>`과 `IG_USER_<계정>`(인스타 계정 id), `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_<계정>`. 통합 로그인 토큰은 만료가 없다. `GH_SECRETS_TOKEN`은 예전 60일짜리 인스타 토큰을 쓸 때만 필요하다. 만드는 법은 `docs/게시-연결.md`. `python3 scripts/connect.py status`로 무엇이 들어갔는지(이름만) 본다.
 
 ## 구성
 

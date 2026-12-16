@@ -1,6 +1,6 @@
 """인스타·유튜브 계정을 연결한다 (Mac에서 한 번씩). 토큰은 화면에 보여 주지 않고 GitHub 비밀값에 바로 넣는다.
 
-    python3 scripts/connect.py ig            # .env의 IG_TOKEN_<ID>들이 어느 인스타 계정인지 확인하고 GitHub에 저장
+    python3 scripts/connect.py ig            # .env의 IG_TOKEN_<ID>(통합 로그인이면 IG_USER_<ID>도)를 확인하고 GitHub에 저장
     python3 scripts/connect.py yt <계정id>   # 구글 로그인 창을 열어 유튜브 채널을 고르면 그 채널 토큰을 GitHub에 저장
     python3 scripts/connect.py eleven        # .env의 ELEVENLABS_API_KEY를 확인(요금제·남은 크레딧)하고 GitHub에 저장
     python3 scripts/connect.py status        # GitHub에 어떤 비밀값이 들어 있는지 (이름만)
@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from http.server import BaseHTTPRequestHandler, HTTPServer  # noqa: E402
-from publish import PublishError, cfg, env, gh, ig_me, pub_cfg, repo  # noqa: E402
+from publish import PublishError, cfg, env, gh, ig_me, pub_cfg, repo, unified  # noqa: E402
 from publish import http as request  # noqa: E402
 
 SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
@@ -50,12 +50,15 @@ def connect_ig():
             print(f"- {a['name']}: .env에 IG_TOKEN_{aid.upper()}가 없어 건너뜀")
             continue
         try:
-            me = ig_me(token, pc)
+            me = ig_me(token, pc, aid)
         except PublishError as e:
             print(f"- {a['name']}: 토큰 확인 실패 → {e}")
             continue
         put_secret(f"IG_TOKEN_{aid.upper()}", token)
-        print(f"- {a['name']} ← 인스타 @{me.get('username', '?')} 연결, GitHub에 저장했어요")
+        if unified(token):
+            put_secret(f"IG_USER_{aid.upper()}", me["user_id"])
+        kind = "통합 로그인, 만료 없음" if unified(token) else "Instagram 로그인, 60일"
+        print(f"- {a['name']} ← 인스타 @{me.get('username', '?')} 연결 ({kind}), GitHub에 저장했어요")
         found += 1
     if env("GH_SECRETS_TOKEN"):
         put_secret("GH_SECRETS_TOKEN", env("GH_SECRETS_TOKEN"))
@@ -152,7 +155,7 @@ def status():
     ids = [a["id"].upper() for a in cfg().get("accounts", [])]
     rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ELEVENLABS_API_KEY", "YT_CLIENT_ID", "YT_CLIENT_SECRET",
             "GH_SECRETS_TOKEN"] + \
-        [f"{k}_{i}" for i in ids for k in ("IG_TOKEN", "YT_REFRESH_TOKEN")]
+        [f"{k}_{i}" for i in ids for k in ("IG_TOKEN", "IG_USER", "YT_REFRESH_TOKEN")]
     for n in rows:
         print(f"{'✅' if n in have else '⬜'} {n}")
 

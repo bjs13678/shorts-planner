@@ -30,6 +30,9 @@ jobs:
       IG_TOKEN_AITECH: ${{ secrets.IG_TOKEN_AITECH }}
       IG_TOKEN_ECON: ${{ secrets.IG_TOKEN_ECON }}
       IG_TOKEN_SPORTS: ${{ secrets.IG_TOKEN_SPORTS }}
+      IG_USER_AITECH: ${{ secrets.IG_USER_AITECH }}
+      IG_USER_ECON: ${{ secrets.IG_USER_ECON }}
+      IG_USER_SPORTS: ${{ secrets.IG_USER_SPORTS }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN_AITECH: ${{ secrets.YT_REFRESH_TOKEN_AITECH }}

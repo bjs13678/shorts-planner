@@ -1,0 +1,57 @@
+# 매일 아침 기획 비서(06:00) 전에 리서치 자료를 모아 claude/daily-briefs의 data/sources/날짜.json에 저장한다.
+#   - 해외·국내 뉴스 피드 (BBC·CNBC·NYT·MarketWatch·연준·구글 뉴스 검색)
+#   - 텔레그램 공개 채널의 최근 글 (봇에게 채널 글을 전달하면 그 채널이 목록에 들어감)
+#   - 인스타그램 비교 계정의 릴스 아웃라이어 (메타 토큰은 여기에만 있어서 클라우드 기획 비서 대신 여기서 모은다)
+# GitHub 예약 실행은 늦을 수 있어 05:35에 시작한다. 늦어서 06:00을 넘기면 기획 비서가 뉴스·텔레그램은 직접 모은다.
+name: 리서치 자료 모으기
+
+on:
+  schedule:
+    - cron: "35 20 * * *"  # 한국 시간 05:35
+  workflow_dispatch:
+
+concurrency:
+  group: daily-briefs-write
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IG_TOKEN_AITECH: ${{ secrets.IG_TOKEN_AITECH }}
+      IG_TOKEN_ECON: ${{ secrets.IG_TOKEN_ECON }}
+      IG_TOKEN_SPORTS: ${{ secrets.IG_TOKEN_SPORTS }}
+      IG_USER_AITECH: ${{ secrets.IG_USER_AITECH }}
+      IG_USER_ECON: ${{ secrets.IG_USER_ECON }}
+      IG_USER_SPORTS: ${{ secrets.IG_USER_SPORTS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/daily-briefs
+
+      - name: 최신 스크립트·설정 가져오기 (main)
+        run: |
+          git fetch -q origin main
+          git checkout origin/main -- scripts/research_sources.py config.json
+
+      - name: 자료 모으기
+        run: python3 scripts/research_sources.py
+
+      - name: 기록 올리기
+        run: |
+          git reset -q -- scripts config.json
+          git checkout -q -- scripts config.json 2>/dev/null || true
+          git add data/sources
+          if git diff --cached --quiet; then echo "새 자료 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "research: $(TZ=Asia/Seoul date +%Y-%m-%d) 자료 모으기"
+          for i in 1 2 3; do
+            git pull -q --rebase origin claude/daily-briefs && git push -q origin HEAD:claude/daily-briefs && exit 0
+            sleep 5
+          done
+          exit 1

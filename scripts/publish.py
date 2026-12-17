@@ -90,9 +90,22 @@ def ready(aid, pc=None):
     return [p for p in out if p in pc["platforms"]]
 
 
+def post_time(slug, acc, pc):
+    """이 영상을 올릴 시각(HH:MM). 영상 스펙의 post_time → 계정의 post_time → 기본값 순.
+    (경제·시사의 주식·기업 편은 밤사이 미국 소식이라 07:00, 나머지는 보통 18:00)"""
+    try:
+        t = json.loads((ROOT / "briefs" / f"{slug}.video.json").read_text(encoding="utf-8")).get("post_time") or ""
+    except (FileNotFoundError, json.JSONDecodeError):
+        t = ""
+    for cand in (t, acc.get("post_time"), pc["post_time"]):
+        if cand and re.fullmatch(r"\d{1,2}:\d{2}", str(cand)):
+            return str(cand)
+    return "18:00"
+
+
 def due_at(slug, approved_at, acc, pc):
     """올릴 시각 = 기획 날짜의 게시 시각. 그 뒤에 승인했으면 승인한 때 (다음 확인 때 바로)."""
-    hh, mm = map(int, (acc.get("post_time") or pc["post_time"]).split(":"))
+    hh, mm = map(int, post_time(slug, acc, pc).split(":"))
     t = datetime.strptime(slug[:10], "%Y-%m-%d").replace(hour=hh, minute=mm, tzinfo=KST)
     return max(t, approved_at)
 
@@ -100,7 +113,8 @@ def due_at(slug, approved_at, acc, pc):
 def next_wake(now=None):
     """승인 확인을 다시 깨울 때까지 남은 초. 기다릴 것이 없으면 None.
     - 승인했지만 아직 안 올린 영상: 올릴 시각 (실패한 적이 있으면 한 시간 뒤 다시, 최대 MAX_TRIES번)
-    - 오늘 기획인데 아직 승인·거절이 없는 영상: 한 시간 뒤 (07~23시 사이에만, 승인을 빨리 기록하려고)
+    - 오늘 기획인데 아직 승인·거절이 없는 영상: 한 시간 뒤 (06~23시 사이에만, 승인을 빨리 기록하려고).
+      올릴 시각이 두 시간 안으로 다가온 영상(예: 07:00 주식·기업 편)이면 15분 뒤
     비밀값을 보지 않으므로 게시 대기 워크플로처럼 토큰 없는 곳에서도 돈다."""
     c = cfg()
     pc = pub_cfg(c)
@@ -126,12 +140,13 @@ def next_wake(now=None):
             wakes.append(t)
         elif any(rec.get("fail", {}).get(p) for p in left):
             wakes.append(now + timedelta(hours=1))
-    if 7 <= now.hour < 23:
+    if 6 <= now.hour < 23:
         for f in sorted((ROOT / "briefs").glob(f"{now:%Y-%m-%d}-*.video.json")):
             slug = f.name[:-len(".video.json")]
-            if slug not in approvals and acc_of(slug, c):
-                wakes.append(now + timedelta(hours=1))
-                break
+            acc = acc_of(slug, c)
+            if slug not in approvals and acc:
+                soon = now < due_at(slug, now, acc, pc) <= now + timedelta(hours=2)
+                wakes.append(now + timedelta(minutes=15 if soon else 60))
     try:   # 성과 수집(게시 1일·3일 뒤)도 같은 타이머로 깨운다
         import analytics
         a = analytics.next_wake(now)
@@ -607,7 +622,9 @@ def check(live=False):
         aid = a["id"]
         r = ready(aid, pc)
         line = " · ".join(f"{NAMES[p]} {'연결됨' if p in r else '아직'}" for p in pc["platforms"])
-        print(f"- {a['name']} ({aid}): {line} · {a.get('post_time') or pc['post_time']}")
+        when = " / ".join(f"{d.get('label', d['niche'])} {d.get('post_time') or pc['post_time']}" for d in a.get("daily", [])) \
+            or (a.get('post_time') or pc['post_time'])
+        print(f"- {a['name']} ({aid}): {line} · {when}")
         if not live:
             continue
         if "ig" in r:

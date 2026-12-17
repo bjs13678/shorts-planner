@@ -131,6 +131,10 @@ def connect_yt(aid):
         names = []
     if not names:
         sys.exit("이 구글 계정에는 유튜브 채널이 없어요. 채널을 먼저 만들거나, 로그인 때 채널(브랜드 계정)을 골라 주세요.")
+    want = accs[aid].get("yt_channel")   # config.json에 적어 둔 이 계정의 채널 이름: 다른 채널이면 저장하지 않는다
+    if want and want not in names:
+        sys.exit(f"'{', '.join(names)}' 채널이 골라졌어요. {accs[aid]['name']}은 '{want}' 채널이어야 해서 저장하지 않았어요 "
+                 f"(GitHub 값은 그대로). 다시 실행해서 '{want}' 채널이 있는 구글 계정으로 로그인해 주세요.")
     have = secret_names()
     if "YT_CLIENT_ID" not in have:
         put_secret("YT_CLIENT_ID", cid)

@@ -173,5 +173,15 @@
   "hook_type": "질문형",
   "status": "planned",
   "brief": "briefs/2026-12-17-aitech.md"
+ },
+ {
+  "date": "2026-12-17",
+  "account": "econ",
+  "niche": "market",
+  "topic": "외국인 9일째 팔았는데 코스피는 왜 올랐나 (12/16 마감 시황)",
+  "hook": "외국인이 9일째 팔았는데, 어제 코스피는 올랐어요. 누가 받쳤을까요?",
+  "hook_type": "통념깨기형",
+  "status": "planned",
+  "brief": "briefs/2026-12-17-econ.md"
  }
 ]

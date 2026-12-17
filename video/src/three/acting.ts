@@ -23,6 +23,8 @@ export const LOOKS: Record<string, Look> = {
   athlete: {skin: SKIN, hair: "#17120F", hairStyle: "short", jacket: "#6C5CE7", shirt: "#6C5CE7", pants: "#F4F6FA", shoes: "#151515"},
   athlete_cap: {skin: SKIN, hair: "#17120F", hairStyle: "cap", cap: "#6C5CE7", jacket: "#F4F6FA", shirt: "#F4F6FA", pants: "#F4F6FA", shoes: "#151515"},
   coach: {skin: "#EBC09B", hair: "#3A3530", hairStyle: "side", jacket: "#22283A", shirt: "#E9ECF2", pants: "#22283A", shoes: "#F2F2F2"},
+  basketball: {skin: SKIN, hair: "#17120F", hairStyle: "short", jacket: "#6C5CE7", shirt: "#FFFFFF", pants: "#6C5CE7", shoes: "#F4F4F4", jersey: true, shorts: true},
+  soccer: {skin: SKIN, hair: "#17120F", hairStyle: "short", jacket: "#6C5CE7", shirt: "#FFFFFF", pants: "#FFFFFF", shoes: "#151515", shorts: true},
 };
 
 export type Mood = "calm" | "happy" | "serious" | "worried" | "angry" | "surprised";
@@ -37,9 +39,12 @@ const MOODS: Record<string, Partial<Pose>> = {
 
 export type Actor = ActorSpec;
 
+const TEAM = new Set(["host", "athlete", "basketball", "soccer"]); // 기본 옷 색이 테마 색인 외모
+
 export function lookOf(a: Actor, accent: string): Look {
   const base = LOOKS[a.who ?? "host"] ?? LOOKS.host;
-  const look = a.who === "host" || a.who === "athlete" || !LOOKS[a.who ?? ""] ? {...base, jacket: accent, shirt: accent} : {...base};
+  const look: Look = TEAM.has(a.who ?? "") || !LOOKS[a.who ?? ""] ? {...base, jacket: accent, shirt: a.who === "basketball" || a.who === "soccer" ? "#FFFFFF" : accent} : {...base};
+  if (a.who === "basketball") look.pants = accent;
   if (a.who === "athlete_cap") look.cap = accent;
   if (a.number) look.number = a.number.slice(0, 2);
   if (a.colors?.cap) look.cap = a.colors.cap;
@@ -49,6 +54,11 @@ export function lookOf(a: Actor, accent: string): Look {
   }
   if (a.colors?.tie) look.tie = a.colors.tie;
   if (a.colors?.hair) look.hair = a.colors.hair;
+  if (a.look) {
+    const l = a.look as Partial<Look>;
+    for (const k of Object.keys(l) as (keyof Look)[]) if (l[k] !== undefined && l[k] !== null) (look as Record<string, unknown>)[k] = l[k];
+    if (a.look.jacket && a.who === "athlete") look.shirt = a.look.jacket;
+  }
   return look;
 }
 
@@ -61,7 +71,17 @@ export const GAVEL_HITS = [0.55, 0.95, 1.35]; // gavel: 의사봉이 받침에 �
 export const KICK_AT = 0.75; // kick: 발이 공에 닿는 때
 export const SWING_AT = 0.85; // swing: 방망이가 공을 맞히는 때
 export const THROW_AT = 0.8; // throw: 공이 손을 떠나는 때
+export const DRIBBLE_T = 0.5; // dribble: 공이 한 번 튀었다 손으로 돌아오는 시간
+export const SHOOT_AT = 0.72; // shoot: 공이 손을 떠나는 때
+export const SHOOT_FLIGHT = 0.85; // 손을 떠나 림에 닿기까지
+export const BALL_R = 0.22; // 농구공 반지름 (캐릭터 키 약 3.3)
 const SPORT_END = 1.9; // 스포츠 동작이 끝나고 정면으로 돌아서 말하기 시작하는 때
+
+// 점프슛 높이 (발이 바닥에서 뜬 정도)
+export function jumpY(lt: number) {
+  const u = prog(lt, 0.42, 0.62);
+  return u > 0 && u < 1 ? 0.5 * Math.sin(Math.PI * u) : 0;
+}
 const TURN = 0.35;
 
 const arm = (p: Partial<Pose>, side: 1 | -1, a: [number, number]): Partial<Pose> => (side === 1 ? {...p, rArm: a} : {...p, lArm: a});
@@ -196,10 +216,54 @@ const ACTIONS: Record<string, (c: Ctx) => {p: Partial<Pose>; k?: number; talk?: 
       talk: lt > SPORT_END + 0.4,
     };
   },
+  dribble: ({lt, toward}) => {
+    // 낮은 자세로 공을 튀기며 좌우로 흔든다 (튀기는 손은 카메라 쪽 앞손)
+    const ph = (lt % DRIBBLE_T) / DRIBBLE_T;
+    const push = Math.cos(2 * Math.PI * ph);
+    const a0 = -0.62 - 0.22 * (1 - push) * 0.5;
+    const sway = 0.12 * Math.sin(lt * 2.2);
+    const p: Partial<Pose> = {hip: 0.24, lLeg: -0.28, rLeg: 0.22, head: [-0.18, 0.12 * toward, 0], brow: 0.55, smile: 0.15, look: [0.3 * toward, -0.3]};
+    const guard: [number, number] = [-1.05, 0.55];
+    return {p: toward === 1 ? {...p, rArm: [a0, 0.2], lArm: guard} : {...p, lArm: [a0, 0.2], rArm: guard}, k: easeOut(prog(lt, 0, 0.3)), x: sway, y: -0.05 - 0.04 * Math.abs(push), yaw: toward * 0.3};
+  },
+  shoot: ({lt, seed, toward}) => {
+    // 점프슛: 공을 가슴에 모았다가 뛰어오르며 머리 위에서 던지고, 팔을 뻗은 채 착지
+    const face = toward * 0.95;
+    if (lt < SPORT_END + 0.3) {
+      const gather = easeOut(prog(lt, 0, 0.35));
+      const lift = easeInOut(prog(lt, 0.38, SHOOT_AT - 0.38));
+      const after = easeOut(prog(lt, SHOOT_AT, 0.25));
+      const down = easeInOut(prog(lt, 1.45, 0.5));
+      const up0 = lerp(-1.25, -2.75, lift);
+      const shootArm: [number, number] = lt < SHOOT_AT ? [up0, lerp(-0.18, 0.05, lift)] : [lerp(-2.75, -2.45, after) * (1 - down) + -0.3 * down, 0.05];
+      const guide: [number, number] = lt < SHOOT_AT ? [up0 + 0.1, lerp(-0.2, 0.25, lift)] : [lerp(-2.6, -1.9, after) * (1 - down) + -0.3 * down, 0.3];
+      const crouch = Math.sin(Math.PI * prog(lt, 0.2, 0.3));
+      const p: Partial<Pose> = {hip: 0.2 * crouch, head: [-0.22 * lift * (1 - down), 0, 0], look: [0, -0.8 * lift * (1 - down)], brow: 0.6, smile: lt > 1.6 ? 0.9 : 0.1, lLeg: 0.1 * crouch, rLeg: 0.1 * crouch};
+      return {p: toward === 1 ? {...p, rArm: shootArm, lArm: guide} : {...p, lArm: shootArm, rArm: guide}, k: gather, y: jumpY(lt) - 0.08 * crouch, yaw: face};
+    }
+    const k = easeInOut(prog(lt, SPORT_END + 0.3, TURN));
+    return {p: {...gesture(lt, seed), smile: 0.9}, yaw: lerp(face, 0, k), talk: lt > SPORT_END + 0.3 + TURN};
+  },
   handshake: ({lt, toward}) => ({p: arm({smile: 0.9}, toward, [-1.2 + 0.1 * Math.sin(lt * 10) * (lt > 0.6 ? 1 : 0), -0.3]), k: easeOut(prog(lt, 0.05, 0.5))}),
 };
 
 export const ACTION_NAMES = Object.keys(ACTIONS);
+
+// 농구공이 바닥·그물에 닿는 때 (효과음): 장면 안 시간
+export function bballHits(a: Actor, span: number, rimY = 3.25): {bounce: number[]; swish: number[]} {
+  if (a.do === "dribble") {
+    const out: number[] = [];
+    for (let t = DRIBBLE_T * 0.5; t < span + 0.5; t += DRIBBLE_T) out.push(t);
+    return {bounce: out, swish: []};
+  }
+  if (a.do === "shoot") {
+    const at = SHOOT_AT + SHOOT_FLIGHT;
+    const tFall = Math.sqrt((2 * (rimY + 0.05 - BALL_R)) / 9.0);
+    const t2 = (2 * 9.0 * tFall * 0.55) / 9.0;
+    return {bounce: [at + tFall, at + tFall + t2], swish: [at + 0.04]};
+  }
+  return {bounce: [], swish: []};
+}
 
 // 어떤 물건을 기본으로 드는지
 export function defaultHold(a: Actor): Hold | undefined {
@@ -219,7 +283,55 @@ export function holdSideOf(a: Actor, toward: 1 | -1): 1 | -1 {
 }
 
 // 차거나 던지거나 맞힌 공의 위치 (캐릭터 자리 기준, 공이 없으면 null)
-export function ballOf(a: Actor, lt: number, toward: 1 | -1): {kind: "soccer" | "baseball"; pos: [number, number, number]; spin: number} | null {
+export function ballOf(a: Actor, lt: number, toward: 1 | -1, hoopDx = 2.35, rimY = 3.25, hs = 1): {kind: "soccer" | "baseball" | "basketball"; pos: [number, number, number]; spin: number} | null {
+  if (a.do === "dribble") {
+    const ph = (lt % DRIBBLE_T) / DRIBBLE_T;
+    const top = 1.02 * hs;
+    const y = BALL_R + (top - BALL_R) * Math.abs(Math.cos(Math.PI * ph));
+    const yaw = toward * 0.3;
+    const lx = toward * 0.86 * hs, lz = 0.78 * hs;
+    return {kind: "basketball", pos: [lx * Math.cos(yaw) + lz * Math.sin(yaw), y, -lx * Math.sin(yaw) + lz * Math.cos(yaw)], spin: lt * 9};
+  }
+  if (a.do === "shoot") {
+    const face = toward * 0.95;
+    const rot = (lx: number, ly: number, lz: number): [number, number, number] => [lx * Math.cos(face) + lz * Math.sin(face), ly, -lx * Math.sin(face) + lz * Math.cos(face)];
+    if (lt < SHOOT_AT) {
+      // 가슴 앞 → 머리 위로 들어 올림
+      const lift = easeInOut(prog(lt, 0.38, SHOOT_AT - 0.38));
+      const p = rot(0, lerp(1.95, 3.55, lift) * hs, lerp(0.62, 0.32, lift) * hs);
+      return {kind: "basketball", pos: [p[0], p[1] + jumpY(lt), p[2]], spin: 0};
+    }
+    const r0 = rot(0, 3.55 * hs, 0.32 * hs);
+    const y0 = r0[1] + jumpY(SHOOT_AT);
+    const u = (lt - SHOOT_AT) / SHOOT_FLIGHT;
+    if (u <= 1) {
+      // 포물선: 림 가운데로 떨어진다
+      const x = lerp(r0[0], toward * hoopDx, u);
+      const z = lerp(r0[2], 0, u);
+      const y = lerp(y0, rimY + 0.05, u) + 4 * 1.1 * u * (1 - u);
+      return {kind: "basketball", pos: [x, y, z], spin: -u * 14 * toward};
+    }
+    // 그물을 지나 바닥으로 떨어져 튄다
+    const w = lt - SHOOT_AT - SHOOT_FLIGHT;
+    const g = 9.0;
+    const drop = rimY + 0.05 - BALL_R;
+    const tFall = Math.sqrt((2 * drop) / g);
+    let y: number;
+    if (w < tFall) y = rimY + 0.05 - 0.5 * g * w * w;
+    else {
+      const v1 = g * tFall * 0.55;
+      const w2 = w - tFall;
+      const t2 = (2 * v1) / g;
+      if (w2 < t2) y = BALL_R + v1 * w2 - 0.5 * g * w2 * w2;
+      else {
+        const v2 = v1 * 0.5;
+        const w3 = (w2 - t2) % ((2 * v2) / g);
+        y = w2 - t2 < 1.2 ? BALL_R + v2 * w3 - 0.5 * g * w3 * w3 : BALL_R;
+      }
+    }
+    if (w > 3.5) return null;
+    return {kind: "basketball", pos: [toward * (hoopDx - 0.25 * Math.min(w, 1.2)), Math.max(BALL_R, y), 0.25 * Math.min(w, 1.2)], spin: -w * 10 * toward};
+  }
   if (a.do === "kick") {
     const yaw = toward * 1.2;
     const fx = Math.sin(yaw), fz = Math.cos(yaw);

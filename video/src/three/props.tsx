@@ -688,6 +688,137 @@ export const Baseball: React.FC<{r?: number}> = ({r = 0.8}) => {
   );
 };
 
+// ---------- 농구공 (주황 공 + 검은 줄) ----------
+export const Basketball: React.FC<{r?: number}> = ({r = 0.8}) => (
+  <group>
+    <mesh castShadow>
+      <sphereGeometry args={[r, 48, 32]} />
+      <meshPhysicalMaterial color="#E8702A" roughness={0.62} clearcoat={0.15} />
+    </mesh>
+    {[0, Math.PI / 2].map((a, i) => (
+      <mesh key={i} rotation={[0, a, 0]}>
+        <torusGeometry args={[r * 1.005, r * 0.028, 8, 64]} />
+        <meshStandardMaterial color="#1A1210" roughness={0.6} />
+      </mesh>
+    ))}
+    <mesh rotation={[Math.PI / 2, 0, 0]}>
+      <torusGeometry args={[r * 1.005, r * 0.028, 8, 64]} />
+      <meshStandardMaterial color="#1A1210" roughness={0.6} />
+    </mesh>
+    {[-1, 1].map((sd) => (
+      <mesh key={sd} position={[sd * r * 0.42, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <torusGeometry args={[r * 0.905, r * 0.028, 8, 64]} />
+        <meshStandardMaterial color="#1A1210" roughness={0.6} />
+      </mesh>
+    ))}
+  </group>
+);
+
+// ---------- 농구 골대: 기둥·백보드·림·그물 (림 가운데가 원점) ----------
+export const Hoop: React.FC<{swish: number; accent: string}> = ({swish, accent}) => {
+  // swish: 공이 그물을 지난 뒤 흐른 시간(초), 음수면 아직. 그물이 아래로 늘었다 돌아온다
+  const k = swish >= 0 && swish < 1.2 ? Math.exp(-swish * 4) * Math.sin(swish * 22) : 0;
+  const stretch = 1 + 0.35 * Math.max(0, k) + (swish >= 0 && swish < 0.25 ? 0.3 * (1 - swish / 0.25) : 0);
+  const board = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = 360;
+    c.height = 240;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "rgba(255,255,255,0.92)";
+    g.fillRect(0, 0, 360, 240);
+    g.strokeStyle = "#E23B3B";
+    g.lineWidth = 12;
+    g.strokeRect(10, 10, 340, 220);
+    g.strokeRect(120, 110, 120, 90);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+  return (
+    <group>
+      {/* 기둥과 팔 */}
+      <mesh position={[0.62, -1.6, -0.55]} castShadow>
+        <cylinderGeometry args={[0.07, 0.09, 4.4, 16]} />
+        <meshStandardMaterial color="#3A3F4B" roughness={0.4} metalness={0.6} />
+      </mesh>
+      <mesh position={[0.5, 0.62, -0.3]} rotation={[0.9, 0, 0]}>
+        <boxGeometry args={[0.08, 0.08, 0.6]} />
+        <meshStandardMaterial color="#3A3F4B" roughness={0.4} metalness={0.6} />
+      </mesh>
+      {/* 백보드: 선수를 향해 비스듬히 */}
+      <group position={[0.36, 0.5, 0]} rotation={[0, -Math.PI / 2 + 0.35, 0]}>
+        <mesh>
+          <boxGeometry args={[1.2, 0.8, 0.04]} />
+          <meshPhysicalMaterial color="#FFFFFF" map={board} roughness={0.2} clearcoat={1} transparent opacity={0.95} />
+        </mesh>
+      </group>
+      {/* 림 */}
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.3, 0.028, 12, 48]} />
+        <meshStandardMaterial color="#F05A1A" roughness={0.35} metalness={0.4} />
+      </mesh>
+      <mesh position={[0.32, 0, 0]}>
+        <boxGeometry args={[0.1, 0.05, 0.12]} />
+        <meshStandardMaterial color="#F05A1A" roughness={0.35} metalness={0.4} />
+      </mesh>
+      {/* 그물 */}
+      <group position={[0, -0.21 * stretch, 0]} scale={[1, stretch, 1]}>
+        <mesh>
+          <cylinderGeometry args={[0.29, 0.19, 0.42, 14, 3, true]} />
+          <meshBasicMaterial color="#FFFFFF" wireframe transparent opacity={0.9} />
+        </mesh>
+      </group>
+      <pointLight position={[0, 0.4, 0.6]} intensity={swish >= 0 && swish < 0.6 ? 6 * (1 - swish / 0.6) : 0} distance={3} color={accent} />
+    </group>
+  );
+};
+
+// ---------- 농구 코트 바닥 (나무 무늬 + 라인), 가운데가 원점 ----------
+export function courtTexture(accent: string) {
+  const c = document.createElement("canvas");
+  c.width = 1200;
+  c.height = 600;
+  const g = c.getContext("2d")!;
+  for (let i = 0; i < 24; i++) {
+    const l = 0.5 + 0.5 * rand(i * 3.1);
+    g.fillStyle = `rgb(${Math.round(196 + 22 * l)}, ${Math.round(140 + 18 * l)}, ${Math.round(84 + 14 * l)})`;
+    g.fillRect(0, i * 25, 1200, 25);
+    g.fillStyle = "rgba(90,50,20,0.18)";
+    g.fillRect(0, i * 25 + 24, 1200, 1);
+  }
+  g.fillStyle = accent + "AA";
+  g.fillRect(860, 170, 340, 260);
+  g.strokeStyle = "#FFFFFF";
+  g.lineWidth = 8;
+  g.strokeRect(860, 170, 340, 260);
+  g.beginPath();
+  g.arc(1200, 300, 470, Math.PI * 0.5, Math.PI * 1.5);
+  g.stroke();
+  g.beginPath();
+  g.arc(860, 300, 110, Math.PI * 0.5, Math.PI * 1.5);
+  g.stroke();
+  // 가장자리를 투명하게 (배경에 녹아들게)
+  g.globalCompositeOperation = "destination-in";
+  const fade = g.createRadialGradient(650, 300, 150, 650, 300, 640);
+  fade.addColorStop(0, "rgba(0,0,0,1)");
+  fade.addColorStop(0.7, "rgba(0,0,0,0.9)");
+  fade.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = fade;
+  g.fillRect(0, 0, 1200, 600);
+  const lin = g.createLinearGradient(0, 0, 0, 600);
+  lin.addColorStop(0, "rgba(0,0,0,0)");
+  lin.addColorStop(0.18, "rgba(0,0,0,1)");
+  lin.addColorStop(0.62, "rgba(0,0,0,1)");
+  lin.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = lin;
+  g.fillRect(0, 0, 1200, 600);
+  g.globalCompositeOperation = "source-over";
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
 // 분야·유형에 맞는 기본 소품
 export function defaultProp(niche: string, type: string, trend?: string) {
   if (type === "chat") return "phone";
@@ -840,6 +971,12 @@ export const Prop: React.FC<P & {name: string; trend?: string; grow?: number}> =
       return (
         <group rotation={[0.3, t * 1.5, 0.4]}>
           <Baseball />
+        </group>
+      );
+    case "basketball":
+      return (
+        <group position={[0, Math.abs(Math.sin(t * 3.2)) * 0.35 - 0.15, 0]} rotation={[t * 1.3, t * 0.7, 0]}>
+          <Basketball />
         </group>
       );
     case "candles":

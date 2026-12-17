@@ -3,13 +3,13 @@ import React, {useMemo} from "react";
 import * as THREE from "three";
 import {clamp, lerp} from "../anim";
 import {useFontsReady} from "../fonts";
-import {Baseball, SoccerBall, Trophy, useRoundedBox} from "./props";
+import {Baseball, Basketball, SoccerBall, Trophy, useRoundedBox} from "./props";
 import {textTexture} from "./textures";
 
 export type Look = {
   skin: string;
   hair: string;
-  hairStyle: "short" | "side" | "bald" | "long" | "bun" | "cap";
+  hairStyle: "short" | "side" | "bald" | "long" | "bun" | "cap" | "swoop" | "buzz" | "curly" | "spiky" | "ponytail" | "parted";
   cap?: string; // 모자 색 (hairStyle이 cap일 때)
   jacket: string;
   shirt: string;
@@ -18,6 +18,11 @@ export type Look = {
   shoes: string;
   glasses?: boolean;
   number?: string; // 유니폼 가슴 번호
+  longTie?: boolean; // 길게 늘어뜨린 넥타이
+  beard?: string; // 턱수염 색
+  mustache?: string; // 콧수염 색
+  jersey?: boolean; // 민소매 유니폼
+  shorts?: boolean; // 반바지 (+ 흰 양말)
 };
 
 export type Pose = {
@@ -43,6 +48,13 @@ const mix2 = (a: [number, number], b: [number, number], k: number): [number, num
 function lum(hex: string) {
   const n = parseInt(hex.replace("#", ""), 16);
   return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+}
+
+// 색을 k배 어둡게
+function shade(hex: string, k: number) {
+  const n = parseInt(hex.replace("#", ""), 16);
+  const f = (x: number) => Math.round(x * k).toString(16).padStart(2, "0");
+  return "#" + f((n >> 16) & 255) + f((n >> 8) & 255) + f(n & 255);
 }
 
 // 두 자세를 k(0~1)만큼 섞는다
@@ -89,9 +101,23 @@ export function talkMouth(t: number) {
   return clamp(v * 0.9 + 0.15);
 }
 
-function drawFace(g: CanvasRenderingContext2D, p: Pose, glasses: boolean) {
+function drawFace(g: CanvasRenderingContext2D, p: Pose, look: Look) {
   const S = 256;
+  const glasses = !!look.glasses;
   g.clearRect(0, 0, S, S);
+  // 턱수염: 얼굴 아래쪽을 덮고, 입은 그 위에 그린다
+  if (look.beard) {
+    g.fillStyle = look.beard;
+    g.beginPath();
+    g.moveTo(0, 150);
+    g.lineTo(30, 150);
+    g.quadraticCurveTo(128, 175, 226, 150);
+    g.lineTo(256, 150);
+    g.lineTo(256, 256);
+    g.lineTo(0, 256);
+    g.closePath();
+    g.fill();
+  }
   const eyeY = 120 + p.look[1] * 9;
   const eh = Math.max(5, 46 * (1 - p.blink * 0.9));
   for (const x0 of [90, 166]) {
@@ -108,7 +134,7 @@ function drawFace(g: CanvasRenderingContext2D, p: Pose, glasses: boolean) {
     }
   }
   // 눈썹: 단호하면 안쪽이 내려가고, 걱정하면 올라간다
-  g.strokeStyle = "#24201E";
+  g.strokeStyle = lum(look.hair) > 0.5 ? shade(look.hair, 0.62) : "#24201E";
   g.lineWidth = 11;
   g.lineCap = "round";
   const by = 70;
@@ -130,6 +156,13 @@ function drawFace(g: CanvasRenderingContext2D, p: Pose, glasses: boolean) {
     g.moveTo(124, eyeY - 6);
     g.lineTo(132, eyeY - 6);
     g.stroke();
+  }
+  // 콧수염
+  if (look.mustache) {
+    g.fillStyle = look.mustache;
+    g.beginPath();
+    g.roundRect(86, 160, 84, 20, 10);
+    g.fill();
   }
   // 입
   const my = 190;
@@ -191,6 +224,117 @@ const Hair: React.FC<{look: Look}> = ({look}) => {
       </>
     );
   }
+  const top = (h = 0.16, y = 0.5) => (
+    <mesh position={[0, y, -0.02]} castShadow>
+      <boxGeometry args={[1.05, h, 1.05]} />
+      <Mat c={c} rough={0.7} />
+    </mesh>
+  );
+  const back = (h = 0.56) => (
+    <mesh position={[0, 0.5 - h / 2 + 0.0, -0.46]} castShadow>
+      <boxGeometry args={[1.06, h, 0.18]} />
+      <Mat c={c} rough={0.7} />
+    </mesh>
+  );
+  if (look.hairStyle === "buzz") {
+    // 아주 짧게 깎은 머리: 얇은 층
+    return (
+      <>
+        <mesh position={[0, 0.505, -0.03]} castShadow>
+          <boxGeometry args={[1.03, 0.06, 1.0]} />
+          <Mat c={c} rough={0.85} />
+        </mesh>
+        <mesh position={[0, 0.25, -0.505]}>
+          <boxGeometry args={[1.03, 0.5, 0.04]} />
+          <Mat c={c} rough={0.85} />
+        </mesh>
+        {[-1, 1].map((sd) => (
+          <mesh key={sd} position={[sd * 0.505, 0.33, -0.12]}>
+            <boxGeometry args={[0.04, 0.34, 0.76]} />
+            <Mat c={c} rough={0.85} />
+          </mesh>
+        ))}
+      </>
+    );
+  }
+  if (look.hairStyle === "swoop") {
+    // 숱 많은 앞머리를 옆으로 넘긴 볼륨 머리
+    return (
+      <>
+        {top(0.3, 0.58)}
+        {back(0.62)}
+        <mesh position={[0.04, 0.53, 0.43]} rotation={[0.35, 0, -0.1]} castShadow>
+          <boxGeometry args={[1.12, 0.24, 0.34]} />
+          <Mat c={c} rough={0.6} />
+        </mesh>
+        <mesh position={[0.3, 0.62, 0.2]} rotation={[0, 0, -0.18]} castShadow>
+          <boxGeometry args={[0.7, 0.2, 0.7]} />
+          <Mat c={c} rough={0.6} />
+        </mesh>
+        {[-1, 1].map((sd) => (
+          <mesh key={sd} position={[sd * 0.53, 0.3, -0.12]} castShadow>
+            <boxGeometry args={[0.1, 0.42, 0.8]} />
+            <Mat c={c} rough={0.6} />
+          </mesh>
+        ))}
+      </>
+    );
+  }
+  if (look.hairStyle === "curly") {
+    return (
+      <>
+        {top(0.12, 0.5)}
+        {back(0.6)}
+        {Array.from({length: 12}, (_, k) => (
+          <mesh key={k} position={[((k % 4) - 1.5) * 0.3, 0.6 + (k % 2) * 0.04, (Math.floor(k / 4) - 1) * 0.32]} castShadow>
+            <sphereGeometry args={[0.19, 14, 12]} />
+            <Mat c={c} rough={0.8} />
+          </mesh>
+        ))}
+      </>
+    );
+  }
+  if (look.hairStyle === "spiky") {
+    return (
+      <>
+        {top(0.12, 0.5)}
+        {back(0.5)}
+        {Array.from({length: 7}, (_, k) => (
+          <mesh key={k} position={[((k % 4) - 1.5) * 0.28, 0.66, k < 4 ? 0.12 : -0.22]} rotation={[k < 4 ? 0.25 : -0.15, 0, ((k % 4) - 1.5) * -0.12]} castShadow>
+            <coneGeometry args={[0.16, 0.36, 4]} />
+            <Mat c={c} rough={0.7} />
+          </mesh>
+        ))}
+      </>
+    );
+  }
+  if (look.hairStyle === "parted") {
+    // 가운데 가르마
+    return (
+      <>
+        {top(0.16, 0.52)}
+        {back(0.62)}
+        {[-1, 1].map((sd) => (
+          <mesh key={sd} position={[sd * 0.28, 0.42, 0.47]} rotation={[0, 0, sd * 0.32]} castShadow>
+            <boxGeometry args={[0.5, 0.16, 0.14]} />
+            <Mat c={c} rough={0.7} />
+          </mesh>
+        ))}
+      </>
+    );
+  }
+  if (look.hairStyle === "ponytail") {
+    return (
+      <>
+        {top()}
+        {back(0.56)}
+        <mesh position={[0, 0.1, -0.68]} rotation={[0.35, 0, 0]} castShadow>
+          <capsuleGeometry args={[0.13, 0.5, 8, 16]} />
+          <Mat c={c} rough={0.7} />
+        </mesh>
+      </>
+    );
+  }
   return (
     <>
       <mesh position={[0, 0.5, -0.02]} castShadow>
@@ -224,7 +368,7 @@ const Hair: React.FC<{look: Look}> = ({look}) => {
   );
 };
 
-export type Hold = "phone" | "paper" | "mic" | "gavel" | "bat" | "trophy" | "ball" | "baseball";
+export type Hold = "phone" | "paper" | "mic" | "gavel" | "bat" | "trophy" | "ball" | "baseball" | "basketball";
 
 // 방망이 방향 (몸 기준): 0 어깨 위로 뒤를 향함 → 1 수평으로 바깥 → 2 반대 어깨 뒤로
 function batDir(tool: number, side: number) {
@@ -261,6 +405,13 @@ const Item: React.FC<{item: Hold; side?: -1 | 1; tool?: number}> = ({item, side 
     return (
       <group position={[0, 0.05, 0.3]}>
         <SoccerBall r={0.28} />
+      </group>
+    );
+  }
+  if (item === "basketball") {
+    return (
+      <group position={[0, -0.1, 0.18]}>
+        <Basketball r={0.22} />
       </group>
     );
   }
@@ -333,9 +484,22 @@ const Item: React.FC<{item: Hold; side?: -1 | 1; tool?: number}> = ({item, side 
 
 const Arm: React.FC<{look: Look; side: -1 | 1; a: [number, number]; sleeve: THREE.BufferGeometry; hold?: Hold; tool?: number}> = ({look, side, a, sleeve, hold, tool}) => (
   <group position={[side * 0.72, 1.0, 0]} rotation={[a[0], 0, side * a[1]]}>
-    <mesh geometry={sleeve} position={[0, -0.43, 0]} castShadow>
-      <Mat c={look.jacket} />
-    </mesh>
+    {look.jersey ? (
+      <>
+        <mesh position={[0, -0.12, 0]} castShadow>
+          <boxGeometry args={[0.44, 0.26, 0.46]} />
+          <Mat c={look.jacket} />
+        </mesh>
+        <mesh position={[0, -0.52, 0]} castShadow>
+          <boxGeometry args={[0.34, 0.66, 0.36]} />
+          <Mat c={look.skin} rough={0.6} />
+        </mesh>
+      </>
+    ) : (
+      <mesh geometry={sleeve} position={[0, -0.43, 0]} castShadow>
+        <Mat c={look.jacket} />
+      </mesh>
+    )}
     <mesh position={[0, -0.95, 0]} castShadow>
       <boxGeometry args={[0.36, 0.22, 0.38]} />
       <Mat c={look.skin} rough={0.6} />
@@ -370,16 +534,33 @@ export const Blocky: React.FC<{look: Look; pose: Pose; hold?: Hold; holdSide?: -
     t.anisotropy = 4;
     return t;
   }, [canvas]);
-  drawFace(canvas.getContext("2d")!, pose, !!look.glasses);
+  drawFace(canvas.getContext("2d")!, pose, look);
   tex.needsUpdate = true;
   return (
     <group>
       {/* 다리 */}
       {([-1, 1] as const).map((s) => (
         <group key={s} position={[s * 0.25, 1.1, 0]} rotation={[s < 0 ? pose.lLeg : pose.rLeg, 0, 0]}>
-          <mesh geometry={leg} position={[0, -0.5, 0]} castShadow>
-            <Mat c={look.pants} />
-          </mesh>
+          {look.shorts ? (
+            <>
+              <mesh position={[0, -0.27, 0]} castShadow>
+                <boxGeometry args={[0.52, 0.56, 0.54]} />
+                <Mat c={look.pants} />
+              </mesh>
+              <mesh position={[0, -0.66, 0]} castShadow>
+                <boxGeometry args={[0.38, 0.3, 0.4]} />
+                <Mat c={look.skin} rough={0.6} />
+              </mesh>
+              <mesh position={[0, -0.88, 0]} castShadow>
+                <boxGeometry args={[0.4, 0.2, 0.42]} />
+                <Mat c="#F4F5F8" />
+              </mesh>
+            </>
+          ) : (
+            <mesh geometry={leg} position={[0, -0.5, 0]} castShadow>
+              <Mat c={look.pants} />
+            </mesh>
+          )}
           <mesh position={[0, -1.03, 0.05]} castShadow>
             <boxGeometry args={[0.5, 0.14, 0.62]} />
             <Mat c={look.shoes} rough={0.35} />
@@ -391,10 +572,17 @@ export const Blocky: React.FC<{look: Look; pose: Pose; hold?: Hold; holdSide?: -
         <mesh geometry={torso} position={[0, 0.56, 0]} castShadow>
           <Mat c={look.jacket} />
         </mesh>
-        <mesh position={[0, 0.86, 0.272]}>
-          <boxGeometry args={[0.34, 0.5, 0.01]} />
-          <Mat c={look.shirt} />
-        </mesh>
+        {look.jersey ? (
+          <mesh position={[0, 1.06, 0.272]}>
+            <boxGeometry args={[0.36, 0.1, 0.01]} />
+            <Mat c={look.shirt} />
+          </mesh>
+        ) : (
+          <mesh position={[0, 0.86, 0.272]}>
+            <boxGeometry args={[0.34, 0.5, 0.01]} />
+            <Mat c={look.shirt} />
+          </mesh>
+        )}
         {num && (
           <mesh position={[0, 0.5, 0.282]}>
             <planeGeometry args={[0.6, 0.47]} />
@@ -403,8 +591,8 @@ export const Blocky: React.FC<{look: Look; pose: Pose; hold?: Hold; holdSide?: -
         )}
         {look.tie && (
           <>
-            <mesh position={[0, 0.66, 0.282]}>
-              <boxGeometry args={[0.13, 0.56, 0.02]} />
+            <mesh position={[0, look.longTie ? 0.52 : 0.66, 0.282]}>
+              <boxGeometry args={[look.longTie ? 0.15 : 0.13, look.longTie ? 0.84 : 0.56, 0.02]} />
               <Mat c={look.tie} rough={0.4} />
             </mesh>
             <mesh position={[0, 1.04, 0.284]}>

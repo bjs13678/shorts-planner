@@ -6,7 +6,10 @@ import {useFontsReady} from "./fonts";
 import {Overlay} from "./Overlay";
 import {makeTheme} from "./theme";
 import {flashTimes} from "./three/ActStage";
-import {GAVEL_HITS, KICK_AT, SWING_AT, THROW_AT} from "./three/acting";
+import {bballHits, GAVEL_HITS, KICK_AT, SWING_AT, THROW_AT} from "./three/acting";
+import {headlineTimes} from "./Overlay";
+import {flowReveal} from "./three/FlowStage";
+import {calloutTimes} from "./three/ObjectStage";
 import {pointsReveal, World} from "./three/World";
 import type {ShortProps} from "./types";
 
@@ -43,6 +46,21 @@ function cues(p: ShortProps): Cue[] {
       if (acts.includes("kick")) out.push({at: start + KICK_AT - 0.02, sfx: "kick", vol: 0.7, len: 0.4});
       if (acts.includes("swing")) out.push({at: start + SWING_AT - 0.01, sfx: "bat", vol: 0.6, len: 0.5});
       if (acts.includes("throw")) out.push({at: start + THROW_AT - 0.05, sfx: "whoosh_soft", vol: 0.45});
+      const span = s.speech_end - s.start;
+      const hits = bballHits({do: v.do}, span);
+      hits.bounce.forEach((h) => out.push({at: start + h - 0.01, sfx: "bounce", vol: v.do === "dribble" ? 0.4 : 0.5, len: 0.4}));
+      hits.swish.forEach((h) => out.push({at: start + h - 0.03, sfx: "swish", vol: 0.6, len: 0.4}));
+      if (v.do === "shoot") out.push({at: start + hits.swish[0] + 0.1, sfx: "cheer", vol: 0.3, len: 2.2});
+    } else if (v.type === "object") {
+      if (v.motion === "drive" || v.motion === "fly") out.push({at: start + 0.05, sfx: "whoosh", vol: 0.45});
+      calloutTimes(s, Math.min(3, v.callouts?.length ?? 0)).forEach((c) => out.push({at: start + c, sfx: "pop", vol: 0.45}));
+    } else if (v.type === "headline") {
+      const tm = headlineTimes(Math.min(3, v.lines?.length ?? 0));
+      tm.lines.forEach((c) => out.push({at: start + c, sfx: "whoosh_soft", vol: 0.35}));
+      if (v.highlight) out.push({at: start + tm.hl, sfx: "hit", vol: 0.5});
+    } else if (v.type === "flow") {
+      const steps = (v.steps ?? v.items ?? []).slice(0, 4);
+      flowReveal(s, steps.length).forEach((c, k) => out.push({at: start + c, sfx: k === steps.length - 1 ? "glint" : "pop", vol: 0.45}));
     }
   });
   return out.filter((c) => c.at >= 0);

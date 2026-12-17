@@ -4,7 +4,7 @@ import {AbsoluteFill} from "remotion";
 import {back, clamp, easeIn, easeOut, EXIT, prog, sceneAt, sceneRange} from "./anim";
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
-import {actSlots} from "./three/ActStage";
+import {actFrame, actSlots} from "./three/ActStage";
 import type {Scene, ShortProps} from "./types";
 
 const W = 1080;
@@ -88,6 +88,84 @@ function countUp(value: string, p: number) {
   return sign + s + rest;
 }
 
+// ---------- headline: 기사 핵심을 큰 글자로 때려 박는 키네틱 타이포 ----------
+export function headlineTimes(n: number) {
+  const lines = Array.from({length: n}, (_, i) => 0.2 + i * 0.22);
+  return {lines, hl: 0.2 + n * 0.22 + 0.15, sub: 0.2 + n * 0.22 + 0.45};
+}
+
+const Headline: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}> = ({scene, theme, lt, out}) => {
+  const v = scene.visual;
+  const lines = (v.lines ?? []).slice(0, 3);
+  const tm = headlineTimes(lines.length);
+  const fade = 1 - out;
+  const big = lines.some((l) => l.length > 7) ? 108 : 124;
+  const ink = theme.dark ? "#FFFFFF" : "#16122A";
+  const hlOn = easeOut(prog(lt, tm.hl, 0.35));
+  const ghost = (lines[0] ?? "").repeat(3);
+  const shake = lt > tm.hl && lt < tm.hl + 0.18 ? Math.sin(lt * 140) * 6 * (1 - (lt - tm.hl) / 0.18) : 0;
+  return (
+    <div style={{position: "absolute", inset: 0, opacity: fade}}>
+      {/* 뒤에 크게 흐르는 윤곽 글자 */}
+      {[0, 1].map((r) => (
+        <div
+          key={r}
+          style={{
+            ...base,
+            top: r === 0 ? 470 : 1090,
+            left: (r === 0 ? -1 : 1) * ((lt * 90) % 900) - (r === 0 ? 0 : 900),
+            whiteSpace: "nowrap",
+            fontWeight: 900,
+            fontSize: 200,
+            color: "transparent",
+            WebkitTextStroke: `3px ${theme.accent}`,
+            opacity: 0.16 * easeOut(prog(lt, 0, 0.6)),
+          }}
+        >
+          {ghost} {ghost}
+        </div>
+      ))}
+      <div style={{...base, left: 70, width: W - 140, top: lines.length >= 3 ? 600 : 680, transform: `translateX(${shake}px)`}}>
+        {v.kicker && (
+          <div style={{display: "inline-flex", alignItems: "center", gap: 14, marginBottom: 22, opacity: easeOut(prog(lt, 0.05, 0.3)), transform: `translateY(${(1 - easeOut(prog(lt, 0.05, 0.3))) * 20}px)`}}>
+            <span style={{width: 20, height: 20, borderRadius: 99, background: "#E8233B", boxShadow: "0 0 18px #E8233B", opacity: 0.55 + 0.45 * Math.abs(Math.sin(lt * 4))}} />
+            <span style={{fontWeight: 800, fontSize: 40, color: theme.sub, letterSpacing: "0.02em"}}>{v.kicker}</span>
+          </div>
+        )}
+        {lines.map((l, i) => {
+          const p = easeOut(prog(lt, tm.lines[i], 0.42));
+          const hasHl = !!v.highlight && l.includes(v.highlight);
+          const [a, b] = hasHl ? l.split(v.highlight!) : [l, ""];
+          return (
+            <div key={i} style={{overflow: "hidden", paddingBottom: 6}}>
+              <div style={{fontWeight: 900, fontSize: big, lineHeight: 1.12, color: ink, transform: `translateY(${(1 - p) * 105}%) skewY(${(1 - p) * 6}deg)`, textShadow: theme.dark ? "0 8px 30px rgba(0,0,0,0.55)" : "none"}}>
+                {hasHl ? (
+                  <>
+                    {a}
+                    <span style={{position: "relative", isolation: "isolate", display: "inline-block", padding: "0 10px", color: hlOn > 0.5 ? (theme.dark ? "#0B0D18" : "#FFFFFF") : ink}}>
+                      <span style={{position: "absolute", left: 0, right: 0, top: "8%", bottom: "4%", background: theme.accent, transform: `scaleX(${hlOn})`, transformOrigin: "left", borderRadius: 10, zIndex: -1, boxShadow: `0 10px 40px ${theme.accent}66`}} />
+                      <span style={{textShadow: hlOn > 0 && hlOn < 0.9 ? `4px 0 0 #E8233B88, -4px 0 0 #2B6BFF88` : "none"}}>{v.highlight}</span>
+                    </span>
+                    {b}
+                  </>
+                ) : (
+                  l
+                )}
+              </div>
+            </div>
+          );
+        })}
+        <div style={{height: 8, marginTop: 18, width: `${easeOut(prog(lt, tm.hl, 0.6)) * 46}%`, background: theme.accent, borderRadius: 4}} />
+        {v.sub && (
+          <div style={{marginTop: 22, fontWeight: 800, fontSize: 46, color: theme.dark ? "#E7ECF7" : "#3F3A55", opacity: easeOut(prog(lt, tm.sub, 0.4)), transform: `translateY(${(1 - easeOut(prog(lt, tm.sub, 0.4))) * 16}px)`}}>
+            {v.sub}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
 // ---------- 장면 글자 ----------
 const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}> = ({scene, theme, lt, out}) => {
   const v = scene.visual;
@@ -95,8 +173,8 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
   const shadow = theme.dark ? "0 6px 30px rgba(0,0,0,0.65)" : "0 6px 24px rgba(255,255,255,0.8)";
   if (v.type === "hook" || v.type === "message") {
     const lines = v.lines ?? [];
-    const big = v.type === "hook" ? 124 : 100;
-    const top = v.type === "hook" ? 1025 : 905;
+    const big = v.type === "hook" ? (lines.length >= 3 ? 104 : 124) : 100;
+    const top = v.type === "hook" ? (lines.length >= 3 ? 975 : 1025) : 905;
     const hlAt = 0.15 + lines.length * 0.32 + 0.15;
     return (
       <div style={{...base, left: 0, width: W, top, textAlign: "center", opacity: fade}}>
@@ -150,6 +228,9 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
     // 이름표: 캐릭터 발밑에 직함·이름, 실제 일을 따라 한 장면이면 "재연" 꼬리표
     const a = easeOut(prog(lt, 0.25, 0.4));
     const slots = actSlots(v);
+    const fr = actFrame(v);
+    const px = fr.s * 304; // 무대 1칸 = 화면 픽셀
+    const feet = 960 - (1.25 + fr.y - 0.3) * 304 + 12;
     const pill: React.CSSProperties = {fontWeight: 900, fontSize: 38, padding: "6px 20px", borderRadius: 10, whiteSpace: "nowrap"};
     return (
       <>
@@ -160,7 +241,7 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
         )}
         {slots.map((s, k) =>
           s.actor.name || (k === 0 && v.reenact) ? (
-            <div key={k} style={{...base, left: 540 + s.x * 243, top: 1262, transform: `translate(-50%, ${(1 - a) * 18}px)`, opacity: a * fade, display: "flex", gap: 8, alignItems: "center"}}>
+            <div key={k} style={{...base, left: 540 + s.x * px, top: feet, transform: `translate(-50%, ${(1 - a) * 18}px)`, opacity: a * fade, display: "flex", gap: 8, alignItems: "center"}}>
               {v.reenact && k === 0 && <span style={{...pill, fontSize: 30, background: "#E8233B", color: "#fff"}}>재연</span>}
               {s.actor.name && <span style={{...pill, background: theme.dark ? "rgba(8,12,28,0.85)" : "#ffffff", color: theme.dark ? "#ffffff" : "#1F1A2E", border: `3px solid ${theme.accent}`, boxShadow: "0 8px 24px rgba(0,0,0,0.25)"}}>{s.actor.name}</span>}
             </div>
@@ -169,7 +250,8 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
       </>
     );
   }
-  if (v.type === "compare" || v.type === "points" || v.type === "chat") {
+  if (v.type === "headline") return <Headline scene={scene} theme={theme} lt={lt} out={out} />;
+  if (v.type === "compare" || v.type === "points" || v.type === "chat" || v.type === "object" || v.type === "flow") {
     const a = easeOut(prog(lt, 0.05, 0.4));
     return (
       <>

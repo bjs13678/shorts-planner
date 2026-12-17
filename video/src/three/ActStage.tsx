@@ -5,15 +5,25 @@ import {prog} from "../anim";
 import {Theme} from "../theme";
 import type {Scene} from "../types";
 import {Blocky} from "./Blocky";
-import {act, Actor, ballOf, defaultHold, holdSideOf, lookOf, THROW_AT} from "./acting";
-import {Baseball, Prop, SoccerBall} from "./props";
+import {act, Actor, ballOf, BALL_R, defaultHold, holdSideOf, lookOf, SHOOT_AT, SHOOT_FLIGHT, THROW_AT} from "./acting";
+import {Baseball, Basketball, courtTexture, Hoop, Prop, SoccerBall} from "./props";
 import {glowTexture} from "./textures";
 
 export type Slot = {actor: Actor; x: number; toward: 1 | -1; yaw: number};
 
+// 재연 장면 무대 위치·크기: 코트는 골대까지 보이게 멀리서 본다 (Overlay 이름표도 같은 값으로 맞춘다)
+export function actFrame(v: Scene["visual"]) {
+  return v.set === "court" ? {y: -1.72, s: 0.6} : {y: -1.9, s: 0.8};
+}
+
+// 농구 코트: 선수는 왼쪽, 림은 오른쪽
+export const COURT_X = -1.15;
+export const RIM_X = 1.2;
+export const RIM_Y = 3.25;
+
 // 캐릭터 자리: 혼자면 가운데(소품이 있으면 왼쪽), 둘이면 양쪽에서 서로를 향한다
 export function actSlots(v: Scene["visual"]): Slot[] {
-  const main: Actor = {who: v.who, name: v.name, do: v.do, mood: v.mood, hold: v.hold, colors: v.colors, number: v.number};
+  const main: Actor = {who: v.who, name: v.name, do: v.do, mood: v.mood, hold: v.hold, colors: v.colors, number: v.number, look: v.look, height: v.height};
   if (v.with) {
     const close = v.do === "handshake" || v.with.do === "handshake";
     const x = close ? 0.78 : 1.0;
@@ -22,6 +32,7 @@ export function actSlots(v: Scene["visual"]): Slot[] {
       {actor: v.with, x, toward: -1, yaw: close ? -0.62 : -0.3},
     ];
   }
+  if (v.set === "court") return [{actor: main, x: COURT_X, toward: 1, yaw: 0}];
   return [{actor: main, x: v.prop ? -0.7 : 0, toward: 1, yaw: v.prop ? 0.16 : 0}];
 }
 
@@ -93,6 +104,16 @@ const Podium: React.FC<{accent: string}> = ({accent}) => {
   );
 };
 
+const Court: React.FC<{accent: string}> = ({accent}) => {
+  const map = useMemo(() => courtTexture(accent), [accent]);
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.3, 0.004, 0.9]} receiveShadow>
+      <planeGeometry args={[9, 5.4]} />
+      <meshStandardMaterial map={map} roughness={0.35} metalness={0.05} transparent depthWrite={false} />
+    </mesh>
+  );
+};
+
 const Desk: React.FC<{w: number; x?: number}> = ({w, x = 0}) => (
   <group position={[x, 0, 0.78]}>
     <mesh position={[0, 1.16, 0]} castShadow receiveShadow>
@@ -158,7 +179,8 @@ export const ActStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: numb
         const a = act(s.actor, {lt, span, toward: s.toward, seed: i * 1.7}, t);
         const thrown = s.actor.do === "throw" && lt >= THROW_AT;
         const hold = thrown && !s.actor.hold ? undefined : defaultHold(s.actor);
-        const ball = ballOf(s.actor, lt, s.toward);
+        const hs = Math.min(1.2, Math.max(0.8, s.actor.height ?? 1));
+        const ball = ballOf(s.actor, lt, s.toward, RIM_X - s.x, RIM_Y, hs);
         return (
           <group key={i} position={[s.x, 0, 0]}>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[a.x, 0.01, 0.05]}>
@@ -166,11 +188,13 @@ export const ActStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: numb
               <meshBasicMaterial map={shadow} transparent opacity={theme.dark ? 0.55 : 0.32} depthWrite={false} />
             </mesh>
             <group position={[a.x, a.y, 0]} rotation={[0, a.yaw + s.yaw * a.settle, 0]}>
-              <Blocky look={lookOf(s.actor, theme.accent)} pose={a.pose} hold={hold} holdSide={holdSideOf(s.actor, s.toward)} />
+              <group scale={hs}>
+                <Blocky look={lookOf(s.actor, theme.accent)} pose={a.pose} hold={hold} holdSide={holdSideOf(s.actor, s.toward)} />
+              </group>
             </group>
             {ball && (
               <group position={[a.x + ball.pos[0], ball.pos[1], ball.pos[2]]} rotation={[ball.spin, ball.spin * 0.6, 0]}>
-                {ball.kind === "soccer" ? <SoccerBall r={0.28} /> : <Baseball r={0.14} />}
+                {ball.kind === "soccer" ? <SoccerBall r={0.28} /> : ball.kind === "basketball" ? <Basketball r={BALL_R} /> : <Baseball r={0.14} />}
               </group>
             )}
             {v.set === "podium" && (
@@ -184,6 +208,14 @@ export const ActStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: numb
         );
       })}
       {v.set === "desk" && slots.length === 2 && <Desk w={4.1} />}
+      {v.set === "court" && (
+        <>
+          <Court accent={theme.accent} />
+          <group position={[RIM_X, RIM_Y, 0]}>
+            <Hoop swish={v.do === "shoot" ? lt - SHOOT_AT - SHOOT_FLIGHT : -1} accent={theme.accent} />
+          </group>
+        </>
+      )}
       {v.prop && slots.length === 1 && (
         <group position={[1.32, 2.3 + Math.sin(lt * 1.6) * 0.06, 0.1]} scale={0.5 * Math.min(1, prog(lt, 0.2, 0.5) * 1.15)}>
           <Prop name={v.prop} theme={theme} t={lt} trend={v.trend} />

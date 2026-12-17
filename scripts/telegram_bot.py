@@ -3,6 +3,7 @@
     python scripts/telegram_bot.py chat-id                 # 봇에게 /start 보낸 내 채팅 ID 찾기
     python scripts/telegram_bot.py send output/<slug>      # 예시안 영상 + 승인 버튼 보내기
     python scripts/telegram_bot.py poll                    # 버튼·답장 읽어서 data/에 기록 (승인하면 꾸러미도 보냄, 게시는 publish.py)
+                                                           # 채널 글을 전달하거나 링크를 보내면 리서치 자료로 저장 (data/sources/)
     python scripts/telegram_bot.py kit <slug> <안> [--video 파일] [--brief 기획안.md]   # 올리기 꾸러미만 따로 보내기
 
 토큰과 채팅 ID는 환경변수 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (없으면 .env)에서 읽는다.
@@ -27,6 +28,85 @@ ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
 APPROVALS = ROOT / "data" / "approvals.json"
 FEEDBACK = ROOT / "data" / "feedback.md"
+SOURCES = ROOT / "data" / "sources"   # 리서치 자료 (scripts/research_sources.py가 읽는다)
+INBOX = SOURCES / "inbox.json"
+TG_CHANNELS = SOURCES / "telegram_channels.json"
+IG_ACCOUNTS = SOURCES / "instagram_accounts.json"
+IG_NOT_USER = {"p", "reel", "reels", "tv", "stories", "explore", "accounts", "direct", "share"}
+NICHE_WORDS = {"market": ["경제", "주식", "증시", "투자", "금융"], "politics": ["정치", "시사", "뉴스"],
+               "ai": ["ai", "인공지능"], "tech": ["테크", "it", "폰", "기기"], "sports": ["스포츠", "야구", "축구", "농구"]}
+
+
+def _jload(p, default):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def _jsave(p, data):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def classify(msg):
+    """채팅 메시지 하나를 어떻게 다룰지 정한다. 반환: (종류, 내용)
+    - ("material", {...}): 리서치 자료. 채널 글을 전달했거나, 답장이 아닌 메시지에 링크가 있을 때.
+      공개 채널 글이면 channel(아이디)이 붙어 그 채널을 매일 아침 읽는 목록에 넣는다.
+    - ("ig", [아이디...]): 인스타 프로필 주소나 @아이디만 보냈을 때 → 릴스 비교 계정에 넣는다.
+    - ("feedback", 글): 그 밖의 글 (지금까지처럼 의견으로 기록)."""
+    text = (msg.get("text") or msg.get("caption") or "").strip()
+    fo = msg.get("forward_origin") or {}
+    chat = fo.get("chat") or msg.get("forward_from_chat") or {}
+    if fo or chat or msg.get("forward_date"):
+        item = {"kind": "forward", "text": text[:4000]}
+        if chat.get("type") == "channel" or fo.get("type") == "channel":
+            u = chat.get("username") or ""
+            mid = fo.get("message_id") or msg.get("forward_from_message_id")
+            item.update({"from": chat.get("title", ""), "channel": u.lower(), "link": f"https://t.me/{u}/{mid}" if u and mid else ""})
+        else:
+            item["from"] = "전달받은 글"   # 개인이 보낸 글은 보낸 사람 이름을 남기지 않는다
+        return ("material", item) if text else ("skip", None)
+    if not text or text.startswith("/"):
+        return ("skip", None)
+    users = [u for u in re.findall(r"instagram\.com/([A-Za-z0-9._]{1,30})", text) if u.lower() not in IG_NOT_USER]
+    bare = re.fullmatch(r"(@[A-Za-z0-9._]{1,30}[\s,]*)+(\s+\S.*)?", text)
+    if bare:
+        users += re.findall(r"@([A-Za-z0-9._]{1,30})", text.split()[0] if len(text.split()) == 1 else text)
+    if users and len(re.sub(r"https?://\S+|@[A-Za-z0-9._]+", "", text).strip()) <= 30:
+        return ("ig", {"users": sorted({u.lower().rstrip(".") for u in users}), "note": text})
+    if re.search(r"https?://", text) and not msg.get("reply_to_message"):
+        links = re.findall(r"https?://\S+", text)
+        return ("material", {"kind": "link", "from": "사용자", "link": links[0], "text": text[:4000]})
+    return ("feedback", text)
+
+
+def save_material(items, ig_users, now):
+    """자료·채널·인스타 계정을 data/sources/에 기록. 새로 더한 채널·계정 이름을 돌려준다."""
+    new_ch, new_ig = [], []
+    if items:
+        inbox = _jload(INBOX, [])
+        inbox += [{"at": now, **x} for x in items]
+        _jsave(INBOX, inbox[-300:])
+        chans = _jload(TG_CHANNELS, {})
+        for x in items:
+            u = x.get("channel")
+            if u and u not in chans:
+                chans[u] = {"title": x.get("from", ""), "added_at": now}
+                new_ch.append(x.get("from") or u)
+        if new_ch:
+            _jsave(TG_CHANNELS, chans)
+    if ig_users:
+        accs = _jload(IG_ACCOUNTS, {})
+        for u, note in ig_users:
+            if u not in accs:
+                low = note.lower()
+                niche = next((n for n, ws in NICHE_WORDS.items() if any(w in low for w in ws)), "")
+                accs[u] = {"added_at": now, "niche": niche, "note": note[:100]}
+                new_ig.append(u)
+        if new_ig:
+            _jsave(IG_ACCOUNTS, accs)
+    return new_ch, new_ig
 
 
 def env(name):
@@ -238,6 +318,7 @@ def poll(bot):
     approvals = json.loads(APPROVALS.read_text(encoding="utf-8")) if APPROVALS.exists() else {}
     ups = bot.call("getUpdates", {"timeout": 0, "allowed_updates": json.dumps(["message", "callback_query"])})
     notes, kits, last = [], [], None
+    materials, ig_users = [], []
     for u in ups:
         last = u["update_id"]
         now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
@@ -258,12 +339,16 @@ def poll(bot):
                 pass  # 오래된 버튼은 응답 기한이 지나 실패할 수 있다
             bot.call("sendMessage", {"chat_id": cid, "text": reply})
         elif "message" in u and str(u["message"]["chat"]["id"]) == cid:
-            text = u["message"].get("text", "").strip()
-            if text and not text.startswith("/"):
+            kind, val = classify(u["message"])
+            if kind == "material":
+                materials.append(val)
+            elif kind == "ig":
+                ig_users += [(x, val["note"]) for x in val["users"]]
+            elif kind == "feedback":
                 # 특정 영상 메시지에 답장으로 쓴 의견이면 그 계정 이름([AI·테크] 등)을 붙인다
                 ref = u["message"].get("reply_to_message") or {}
                 m = re.search(r"\[([^\]]+)\]", ref.get("text") or ref.get("caption") or "")
-                notes.append(f"- {now} {'(' + m.group(1) + ') ' if m else ''}{text}")
+                notes.append(f"- {now} {'(' + m.group(1) + ') ' if m else ''}{val}")
     for slug, vid, mid in kits:
         try:
             kit(bot, slug, vid, video_msg=mid)
@@ -278,7 +363,23 @@ def poll(bot):
         with FEEDBACK.open("a", encoding="utf-8") as f:
             f.write(head + "\n".join(notes) + "\n")
         bot.call("sendMessage", {"chat_id": cid, "text": f"📝 피드백 {len(notes)}개를 기록했어요. 다음 기획부터 반영할게요."})
-    print(f"업데이트 {len(ups)}개 처리, 피드백 {len(notes)}개")
+    if materials or ig_users:
+        new_ch, new_ig = save_material(materials, ig_users, datetime.now(KST).strftime("%Y-%m-%d %H:%M"))
+        lines = []
+        if materials:
+            lines.append(f"📥 리서치 자료 {len(materials)}개를 저장했어요. 다음 아침 기획 때 읽어요.")
+        if new_ch:
+            lines.append("📡 이제 매일 아침 이 채널의 새 글도 읽어요: " + ", ".join(new_ch))
+        if any(x.get("kind") == "forward" and not x.get("channel") for x in materials):
+            lines.append("(비공개 채널·개인 글은 보내 주신 글만 저장했고, 채널을 매일 읽지는 못해요)")
+        if any("instagram.com/reel" in x.get("link", "") for x in materials):
+            lines.append("(릴스 주소만으로는 어느 계정인지 알 수 없어요. 그 계정을 비교 목록에 넣으려면 프로필 주소나 @아이디를 보내 주세요)")
+        if new_ig:
+            lines.append("📸 인스타 릴스 비교 계정에 넣었어요: " + ", ".join("@" + x for x in new_ig))
+        elif ig_users:
+            lines.append("📸 이미 비교 중인 인스타 계정이에요.")
+        bot.call("sendMessage", {"chat_id": cid, "text": "\n".join(lines)})
+    print(f"업데이트 {len(ups)}개 처리, 피드백 {len(notes)}개, 자료 {len(materials)}개, 인스타 계정 {len(ig_users)}개")
 
 
 if __name__ == "__main__":

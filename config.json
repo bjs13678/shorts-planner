@@ -36,7 +36,239 @@
       "티빙"
     ],
     "default_region": "KR",
-    "default_lang": "ko"
+    "default_lang": "ko",
+    "sources": {
+      "note": "scripts/research_sources.py가 매일 아침(research-sources.yml) 모아 data/sources/날짜.json에 저장한다. 텔레그램 채널·인스타 계정은 봇에게 글을 전달하거나 프로필 주소를 보내면 data/sources/에 저절로 더해진다.",
+      "hours": 30,
+      "news_per_feed": 10,
+      "news": [
+        {
+          "id": "bbc_business",
+          "name": "BBC Business",
+          "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+          "lang": "en",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "google_us_business",
+          "name": "Google 뉴스 미국 비즈니스",
+          "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
+          "lang": "en",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "google_us_markets",
+          "name": "Google 뉴스 미국 증시",
+          "url": "https://news.google.com/rss/search?q=stock%20market%20OR%20Wall%20Street%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+          "lang": "en",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "google_us_earnings",
+          "name": "Google 뉴스 미국 실적",
+          "url": "https://news.google.com/rss/search?q=earnings%20OR%20guidance%20OR%20revenue%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+          "lang": "en",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "cnbc_top",
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+          "lang": "en",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "cnbc_earnings",
+          "name": "CNBC 실적",
+          "url": "https://www.cnbc.com/id/15839135/device/rss/rss.html",
+          "lang": "en",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "marketwatch",
+          "name": "MarketWatch",
+          "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+          "lang": "en",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "nyt_business",
+          "name": "NYT Business",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+          "lang": "en",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "fed",
+          "name": "연준 보도자료",
+          "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+          "lang": "en",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "google_us_politics",
+          "name": "Google 뉴스 미국 정치·통상",
+          "url": "https://news.google.com/rss/search?q=White%20House%20OR%20Congress%20OR%20tariff%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+          "lang": "en",
+          "for": [
+            "politics",
+            "market"
+          ]
+        },
+        {
+          "id": "google_kr_us_market",
+          "name": "Google 뉴스 뉴욕증시(국내 보도)",
+          "url": "https://news.google.com/rss/search?q=%EB%89%B4%EC%9A%95%EC%A6%9D%EC%8B%9C%20OR%20%EB%AF%B8%EA%B5%AD%20%EC%A6%9D%EC%8B%9C%20when%3A1d&hl=ko&gl=KR&ceid=KR:ko",
+          "lang": "ko",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "google_kr_company",
+          "name": "Google 뉴스 국내 기업",
+          "url": "https://news.google.com/rss/search?q=%EC%8B%A4%EC%A0%81%20%EB%B0%9C%ED%91%9C%20OR%20%EC%88%98%EC%A3%BC%20OR%20%EA%B3%B5%EC%8B%9C%20OR%20%EC%A6%9D%EA%B6%8C%EA%B0%80%20when%3A1d&hl=ko&gl=KR&ceid=KR:ko",
+          "lang": "ko",
+          "for": [
+            "market"
+          ]
+        },
+        {
+          "id": "google_kr_politics",
+          "name": "Google 뉴스 국회·정부",
+          "url": "https://news.google.com/rss/search?q=%EA%B5%AD%ED%9A%8C%20%EB%B3%B8%ED%9A%8C%EC%9D%98%20OR%20%EA%B5%AD%EB%AC%B4%ED%9A%8C%EC%9D%98%20OR%20%EB%B2%95%EC%95%88%20%ED%86%B5%EA%B3%BC%20when%3A1d&hl=ko&gl=KR&ceid=KR:ko",
+          "lang": "ko",
+          "for": [
+            "politics"
+          ]
+        },
+        {
+          "id": "google_kr_policy",
+          "name": "Google 뉴스 달라지는 제도",
+          "url": "https://news.google.com/rss/search?q=%EB%8B%AC%EB%9D%BC%EC%A7%80%EB%8A%94%20OR%20%EC%8B%9C%ED%96%89%20OR%20%EC%A0%95%EB%B6%80%20%EB%B0%9C%ED%91%9C%20when%3A1d&hl=ko&gl=KR&ceid=KR:ko",
+          "lang": "ko",
+          "for": [
+            "politics"
+          ]
+        },
+        {
+          "id": "bbc_tech",
+          "name": "BBC Technology",
+          "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+          "lang": "en",
+          "for": [
+            "ai",
+            "tech"
+          ]
+        },
+        {
+          "id": "cnbc_tech",
+          "name": "CNBC Tech",
+          "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+          "lang": "en",
+          "for": [
+            "ai",
+            "tech",
+            "market"
+          ]
+        },
+        {
+          "id": "google_us_tech",
+          "name": "Google 뉴스 미국 테크",
+          "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+          "lang": "en",
+          "for": [
+            "ai",
+            "tech"
+          ]
+        },
+        {
+          "id": "google_kr_ai",
+          "name": "Google 뉴스 AI·테크(국내)",
+          "url": "https://news.google.com/rss/search?q=AI%20%EC%8B%A0%EA%B8%B0%EB%8A%A5%20OR%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20OR%20%EC%B6%9C%EC%8B%9C%20when%3A1d&hl=ko&gl=KR&ceid=KR:ko",
+          "lang": "ko",
+          "for": [
+            "ai",
+            "tech"
+          ]
+        },
+        {
+          "id": "google_kr_sports",
+          "name": "Google 뉴스 스포츠(국내)",
+          "url": "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ko&gl=KR&ceid=KR:ko",
+          "lang": "ko",
+          "for": [
+            "sports"
+          ]
+        }
+      ],
+      "telegram_channels": [],
+      "telegram_per_channel": 15,
+      "instagram": {
+        "threshold": 3,
+        "window_days": 7,
+        "min_views": 20000,
+        "top_per_niche": 8,
+        "media_limit": 50,
+        "accounts": {
+          "market": [
+            "bullstory1",
+            "syukaworld",
+            "toss.im",
+            "wsj",
+            "bloombergbusiness",
+            "yahoofinance",
+            "businessinsider",
+            "financialtimes",
+            "cnbc"
+          ],
+          "politics": [
+            "newneek.official",
+            "kbsnews",
+            "sbsnews",
+            "jtbcnews",
+            "channela_news",
+            "bbcnews"
+          ],
+          "ai": [
+            "openai",
+            "verge",
+            "wired"
+          ],
+          "tech": [
+            "mkbhd"
+          ],
+          "sports": [
+            "spotv",
+            "kbo.official",
+            "kleague",
+            "433",
+            "espn",
+            "bbcsport",
+            "houseofhighlights",
+            "nba"
+          ]
+        }
+      }
+    }
   },
   "accounts": [
     {
@@ -63,7 +295,21 @@
         "A"
       ],
       "yt_category": 25,
-      "yt_channel": "시사한스푼"
+      "yt_channel": "시사한스푼",
+      "daily": [
+        {
+          "niche": "market",
+          "label": "주식·기업",
+          "post_time": "07:00",
+          "slug_suffix": ""
+        },
+        {
+          "niche": "politics",
+          "label": "정치·시사",
+          "post_time": "18:00",
+          "slug_suffix": "-2"
+        }
+      ]
     },
     {
       "id": "sports",
@@ -88,7 +334,7 @@
       "yt"
     ],
     "ig_api_version": "v27.0",
-    "note": "승인한 영상을 기획 날짜의 post_time(한국 시간) 이후 첫 확인 때 인스타·유튜브에 올린다. 계정별 post_time이 있으면 그것을 쓴다. ai_label은 인스타 'AI 정보'·유튜브 '변경되거나 합성된 콘텐츠' 표시. 비밀값이 없는 플랫폼은 건너뛴다."
+    "note": "승인한 영상을 올릴 시각(한국 시간) 이후 첫 확인 때 인스타·유튜브에 올린다. 올릴 시각은 영상 스펙의 post_time → 계정의 post_time → 이 post_time 순으로 정한다 (경제·시사 주식·기업 편은 07:00). ai_label은 인스타 'AI 정보'·유튜브 '변경되거나 합성된 콘텐츠' 표시. 비밀값이 없는 플랫폼은 건너뛴다."
   },
   "niches": [
     {
@@ -128,7 +374,7 @@
       "name": "금융·주식 시황",
       "queries": [
         {
-          "q": "주식 시황"
+          "q": "기업 분석"
         },
         {
           "q": "미국 주식"
@@ -146,10 +392,10 @@
           "q": "국회"
         },
         {
-          "q": "국회의원"
+          "q": "정치 이슈"
         },
         {
-          "q": "정치 이슈"
+          "q": "내년부터 달라지는"
         }
       ]
     },

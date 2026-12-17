@@ -227,7 +227,7 @@
         "window_days": 7,
         "min_views": 20000,
         "top_per_niche": 8,
-        "media_limit": 50,
+        "media_limit": 30,
         "accounts": {
           "market": [
             "bullstory1",
@@ -287,7 +287,17 @@
             "kbotalk"
           ]
         },
-        "note": "비교 계정: 비즈니스·크리에이터 계정만 읽힌다. 2026-12-18 인스타 둘러보기(research/instagram-2026-12-18.md)에서 찾은 국내 계정 추가, 해외 하이라이트·영문 금융 일부 제외 (메타 앱 요청 한도는 게시·분석과 같이 쓰므로 계정 수를 50개 안팎으로)"
+        "note": "비교 계정: 비즈니스·크리에이터 계정만 읽힌다. 2026-12-18 인스타 둘러보기(research/instagram-2026-12-18.md)에서 찾은 국내 계정 추가, 해외 하이라이트·영문 금융 일부 제외 (메타 앱 요청 한도는 게시·분석과 같이 쓰므로 계정 수를 50개 안팎으로)",
+        "discover": {
+          "enabled": true,
+          "per_day": 8,
+          "hook_days": 14,
+          "max_auto": 30,
+          "min_median_views": 3000,
+          "recheck_days": 60,
+          "note": "매일 기획 비서가 유튜브에서 찾은 터진 쇼츠(data/hook_bank.json)의 채널 아이디로 같은 아이디의 인스타 비즈니스·크리에이터 계정을 공식 API로 찾아 비교 목록(data/sources/instagram_accounts.json)에 넣는다. 이름이 같아야 하고 릴스 5개 이상·조회 중앙값 min_median_views 이상. 하루 per_day개까지 확인, 자동으로 넣은 계정은 max_auto개까지."
+        },
+        "stop_at_usage": 85
       }
     }
   },

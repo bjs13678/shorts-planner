@@ -20,7 +20,7 @@
 | `PLANNER.md` | 매일 실행하는 에이전트의 작업 순서 |
 | `config.json` | 계정(accounts: 분야 묶음·예시안), 분야, 검색어, 아웃라이어 기준, 대본 길이 |
 | `scripts/research_youtube.py` | YouTube Data API로 최근 7일 쇼츠 중 평소보다 크게 터진 영상을 찾는다 (표준 라이브러리만 사용) |
-| `scripts/research_sources.py` · `.github/workflows/research-sources.yml` | **유튜브 말고 나머지 리서치 자료**를 매일 05:35에 모아 `data/sources/날짜.json`(7일 보관)에 둔다: 해외·국내 뉴스 피드(BBC·CNBC·NYT·MarketWatch·연준·구글 뉴스 검색, config `research.sources.news`), 텔레그램 공개 채널의 최근 글(t.me/s 미리보기), 인스타그램 비교 계정의 릴스 아웃라이어(Business Discovery API, 그 계정 평소 조회의 3배 이상), 봇에게 보낸 자료. 기획 비서는 `--show`로 읽는다 |
+| `scripts/research_sources.py` · `.github/workflows/research-sources.yml` | **유튜브 말고 나머지 리서치 자료**를 매일 05:35에 모아 `data/sources/날짜.json`(7일 보관)에 둔다: 해외·국내 뉴스 피드(BBC·CNBC·NYT·MarketWatch·연준·구글 뉴스 검색, config `research.sources.news`), 텔레그램 공개 채널의 최근 글(t.me/s 미리보기), 인스타그램 비교 계정의 릴스 아웃라이어(Business Discovery API, 그 계정 평소 조회의 3배 이상, 오래 안 본 계정부터·메타 앱 사용량 85%에서 멈추고 다음 날 이어서), 봇에게 보낸 자료. 비교 계정은 유튜브에서 터진 쇼츠 채널과 같은 아이디·이름의 인스타 계정을 하루 8개까지 찾아 자동으로 늘린다(`instagram_accounts.json`, 확인 기록 `instagram_candidates.json`). 기획 비서는 `--show`로 읽는다 |
 | `research/instagram-날짜.md` | 사용자가 요청할 때 Claude가 앱 브라우저로 인스타그램 인기 키워드 페이지를 둘러보고 분야별로 잘 되는 형식·훅을 정리한 노트. 기획 비서가 참고한다 (인스타 robots.txt가 자동 접근을 막아 매일 자동으로 긁지는 않는다) |
 | `board/index.html` | 실행 보드 페이지 원본 |
 | `scripts/video/tts.py` | 장면별 내레이션 (VoiceStudio 기본 엔진 OmniVoice). `assets/voices/`의 기준 목소리를 복제해 매일 같은 목소리를 낸다 |

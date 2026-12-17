@@ -1,0 +1,42 @@
+# GitHub 예약 실행(cron)은 자주 건너뛰거나 몇 시간씩 늦는다 (2026-12 기준 하루 두어 번).
+# 그래서 승인 확인이 끝날 때마다 이 워크플로를 부르고, 이것이 다음 할 일 시각까지 기다렸다가 승인 확인을 다시 부른다.
+#   - 승인한 영상의 게시 시각 (보통 18:00)
+#   - 오늘 영상을 아직 승인하지 않았으면 한 시간 뒤 (07~23시, 승인을 빨리 기록하려고)
+#   - 게시에 실패했으면 한 시간 뒤 (최대 3번)
+# 한 번에 최대 5시간 40분까지 기다린다 (GitHub 작업 한도 6시간). 더 길면 승인 확인을 한 번 부르고, 그 승인 확인이 다시 이것을 부른다.
+# 공개 저장소라 기다리는 시간도 실행 시간 비용이 없다.
+name: 게시 시각 기다리기
+
+on:
+  workflow_dispatch:
+
+# 새로 불리면 기다리던 것은 취소하고 새로 계산한다 (늘 최신 기록 기준)
+concurrency:
+  group: publish-timer
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: write  # 승인 확인 워크플로를 부르는 데만 쓴다
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/daily-briefs
+
+      - name: 다음 할 일 시각까지 기다렸다가 승인 확인 부르기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s=$(python3 scripts/publish.py next 2>/dev/null || true)
+          if [ -z "$s" ]; then echo "기다릴 게시·승인이 없어요"; exit 0; fi
+          w=$(( s + 60 ))
+          [ "$w" -gt 20400 ] && w=20400
+          echo "$(TZ=Asia/Seoul date '+%H:%M') KST부터 ${w}초 기다림 → $(TZ=Asia/Seoul date -d "+${w} seconds" '+%H:%M') KST에 승인 확인"
+          sleep "$w"
+          gh workflow run telegram-poll.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "승인 확인을 불렀어요"

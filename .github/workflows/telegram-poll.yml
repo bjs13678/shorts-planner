@@ -1,5 +1,6 @@
 # 텔레그램에서 누른 승인 버튼과 남긴 의견을 한 시간마다 읽어 claude/daily-briefs 브랜치에 기록하고,
 # 승인한 영상 중 올릴 시각이 된 것을 인스타그램·유튜브에 올린다 (scripts/publish.py).
+# 예약 실행이 자주 건너뛰므로, 끝날 때마다 '게시 시각 기다리기'(publish-timer.yml)를 불러 다음 할 일 시각에 다시 깨어나게 한다.
 name: 텔레그램 승인 확인
 
 on:
@@ -18,7 +19,7 @@ concurrency:
 
 permissions:
   contents: write  # 기록 올리기, 인스타용 임시 공개 파일(릴리스)
-  actions: read    # 영상 보관 파일 받기
+  actions: write   # 영상 보관 파일 받기, 게시 시각 기다리기 워크플로 부르기
 
 jobs:
   poll:
@@ -75,3 +76,13 @@ jobs:
             sleep 5
           done
           exit 1
+
+      - name: 다음 할 일 시각까지 기다리기 예약
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s=$(python3 scripts/publish.py next 2>/dev/null || true)
+          if [ -z "$s" ]; then echo "기다릴 게시·승인이 없어요"; exit 0; fi
+          gh workflow run publish-timer.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "게시 시각 기다리기를 불렀어요 (${s}초 뒤 할 일)"

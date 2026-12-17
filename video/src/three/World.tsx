@@ -9,6 +9,10 @@ import type {Scene, ShortProps} from "../types";
 import {ActStage, actFrame} from "./ActStage";
 import {FlowStage} from "./FlowStage";
 import {HeadlineStage} from "./HeadlineStage";
+import {MapStage} from "./MapStage";
+import {PlaceStage} from "./PlaceStage";
+import {SwarmStage} from "./SwarmStage";
+import {ScaleStage} from "./ScaleStage";
 import {ObjectStage} from "./ObjectStage";
 import {Bar, Coin, defaultProp, Glow, Phone, Prop, resolveProps, useRoundedBox} from "./props";
 import {cardTexture, drawChat, glowTexture, textTexture} from "./textures";
@@ -28,6 +32,7 @@ const LAYOUT: Record<string, {y: number; s: number}> = {
   object: {y: -0.35, s: 0.85},
   headline: {y: -0.1, s: 1},
   flow: {y: -0.55, s: 0.85},
+  swarm: {y: -0.5, s: 0.85},
 };
 
 const Env: React.FC<{theme: Theme}> = ({theme}) => {
@@ -347,6 +352,15 @@ const STAGES: Record<string, React.FC<SP>> = {
   source: RealStage,
   quote: RealStage,
   chart: RealStage,
+  screen: RealStage,
+  swarm: ({scene, theme, lt}) => <SwarmStage scene={scene} theme={theme} lt={lt} />,
+};
+
+// 카메라를 스스로 움직이는 장면 (지도·장소·크기 비교): 무대 틀 대신 자기 공간을 쓴다
+const IMMERSIVE: Record<string, React.FC<SP>> = {
+  map: ({scene, theme, lt, t}) => <MapStage scene={scene} theme={theme} lt={lt} t={t} />,
+  place: ({scene, theme, lt}) => <PlaceStage scene={scene} theme={theme} lt={lt} />,
+  scale: ({scene, theme, lt}) => <ScaleStage scene={scene} theme={theme} lt={lt} />,
 };
 
 export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
@@ -359,6 +373,19 @@ export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, th
   const out = i === p.scenes.length - 1 ? 0 : easeIn(prog(t, end - EXIT, EXIT));
   const inn = prog(lt, 0, 0.6);
   const s = back(inn, 1.4) * (1 - out);
+  const Immersive = IMMERSIVE[scene.visual.type];
+  if (Immersive) {
+    return (
+      <>
+        <Env theme={theme} />
+        <Lights theme={theme} />
+        {theme.dark && scene.visual.type === "map" && <Particles theme={theme} t={t} burst={0} />}
+        <group key={i}>
+          <Immersive scene={scene} theme={theme} niche={p.niche} lt={lt} dur={dur} t={t} />
+        </group>
+      </>
+    );
+  }
   const Stage = STAGES[scene.visual.type] ?? HookStage;
   const lay = scene.visual.type === "act" ? actFrame(scene.visual) : LAYOUT[scene.visual.type] ?? LAYOUT.hook;
   const spin = ["act", "object", "headline"].includes(scene.visual.type) ? 0 : 1; // 캐릭터·모형은 돌면서 나오지 않게 (모형은 스스로 돈다)

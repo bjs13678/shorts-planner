@@ -252,7 +252,7 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
     );
   }
   if (v.type === "headline") return <Headline scene={scene} theme={theme} lt={lt} out={out} />;
-  if (v.type === "compare" || v.type === "points" || v.type === "chat" || v.type === "object" || v.type === "flow") {
+  if (["compare", "points", "chat", "object", "flow", "map", "place", "swarm", "scale"].includes(v.type)) {
     const a = easeOut(prog(lt, 0.05, 0.4));
     return (
       <>

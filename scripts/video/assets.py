@@ -32,6 +32,7 @@ VIDEO = ROOT / "video"
 UA = "shorts-asset-fetcher/1.0 (license-checked news visuals)"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 MEDIA_TYPES = {"photo", "clip"}  # 화면 전체가 사진·영상인 장면
+CODE_SCENES = {"map", "place", "screen", "swarm", "scale"}  # 3D 렌더러에만 있는 장면 (2D에선 fallback)
 OK_LICENSE = re.compile(r"^(public domain|pd\b|cc0|cc[- ]by(-sa)?[- ]?\d|cc[- ]by(-sa)?$|attribution$|attribution[- ]sharealike)", re.I)
 BAD_LICENSE = re.compile(r"\bnc\b|non-?commercial|\bnd\b|no ?deriv|fair use|non-?free|all rights reserved", re.I)
 
@@ -401,7 +402,7 @@ def fallback_spec(spec):
     """2D 렌더러용: 실제 자료 장면을 3D 대신 장면(fallback)으로 바꾼 사본."""
     out = json.loads(json.dumps(spec))
     for sc in out["scenes"]:
-        if (sc.get("visual") or {}).get("type") in MEDIA_TYPES | {"source", "quote", "chart"}:
+        if (sc.get("visual") or {}).get("type") in MEDIA_TYPES | {"source", "quote", "chart"} | CODE_SCENES:
             v = sc["visual"]
             sc["visual"] = v.get("fallback") if isinstance(v.get("fallback"), dict) else {"type": "message", "lines": [(v.get("title") or v.get("outlet") or v.get("speaker") or "")[:10]]}
     return out

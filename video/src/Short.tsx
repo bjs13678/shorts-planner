@@ -12,6 +12,8 @@ import {flowReveal} from "./three/FlowStage";
 import {calloutTimes} from "./three/ObjectStage";
 import {pointsReveal, World} from "./three/World";
 import {CHART_DRAW, MediaLayer, SOURCE_HL_AT} from "./Real";
+import {mapFlowTimes} from "./three/MapStage";
+import {SCALE_CRANE, SCALE_GROW} from "./three/ScaleStage";
 import type {ShortProps} from "./types";
 
 type Cue = {at: number; sfx: string; vol: number; len?: number};
@@ -75,6 +77,43 @@ function cues(p: ShortProps): Cue[] {
     } else if (v.type === "chart") {
       out.push({at: start + CHART_DRAW.at, sfx: "whoosh_soft", vol: 0.35});
       out.push({at: start + CHART_DRAW.at + CHART_DRAW.dur, sfx: "glint", vol: 0.4});
+    } else if (v.type === "map") {
+      // 지도: 날아 들어가는 휙, 흐름마다 톡, 마지막에 반짝
+      out.push({at: start + 0.05, sfx: "whoosh_soft", vol: 0.4});
+      const ft = mapFlowTimes(s, Math.min(3, v.flows?.length ?? 0));
+      ft.forEach((c) => out.push({at: start + c, sfx: "pop", vol: 0.45}));
+      if (ft.length) out.push({at: start + ft[ft.length - 1] + 0.9, sfx: "glint", vol: 0.35});
+    } else if (v.type === "place") {
+      out.push({at: start + 0.05, sfx: "whoosh", vol: 0.45});
+      if (v.place === "stadium") out.push({at: start + 0.6, sfx: "cheer", vol: 0.3, len: 2.5});
+    } else if (v.type === "screen") {
+      const kind = v.kind ?? (v.score ? "score" : v.alerts ? "alerts" : "ticker");
+      if (kind === "ticker") {
+        (v.rows ?? []).slice(0, 6).forEach((_, k) => out.push({at: start + 0.35 + k * 0.22, sfx: "pop", vol: 0.4}));
+        out.push({at: start + 0.4, sfx: "tick", vol: 0.22, len: 0.9});
+      } else if (kind === "score") {
+        out.push({at: start + 0.5, sfx: "tick", vol: 0.25, len: 0.8});
+        out.push({at: start + 1.35, sfx: "hit", vol: 0.45});
+      } else {
+        (v.alerts ?? []).slice(0, 4).forEach((_, k) => out.push({at: start + 0.45 + k * 0.55, sfx: "glint", vol: 0.35}));
+      }
+    } else if (v.type === "swarm") {
+      const mode = v.mode ?? (v.total ? "fill" : "stack");
+      if (mode === "fill") {
+        out.push({at: start + 0.6, sfx: "tick", vol: 0.25, len: 1.2});
+        out.push({at: start + 2.0, sfx: "glint", vol: 0.35});
+      } else if (mode === "flow") {
+        out.push({at: start + 0.7, sfx: "whoosh_soft", vol: 0.35});
+        out.push({at: start + 2.9, sfx: "glint", vol: 0.35});
+      } else {
+        (v.items ?? []).slice(0, 4).forEach((_, k) => out.push({at: start + 0.25 + k * 0.2, sfx: "tick", vol: 0.25, len: 0.8}));
+      }
+    } else if (v.type === "scale") {
+      const n = Math.min(4, v.items?.length ?? 0);
+      out.push({at: start + 0.1, sfx: "pop", vol: 0.4});
+      out.push({at: start + SCALE_CRANE.at, sfx: "whoosh_soft", vol: 0.4});
+      for (let k = 1; k < n; k++) out.push({at: start + SCALE_CRANE.at + k * 0.35 + SCALE_GROW * 0.7, sfx: "pop", vol: 0.45});
+      out.push({at: start + SCALE_CRANE.at + SCALE_CRANE.dur, sfx: "hit", vol: 0.4});
     } else if (v.type === "flow") {
       const steps = (v.steps ?? v.items ?? []).slice(0, 4);
       flowReveal(s, steps.length).forEach((c, k) => out.push({at: start + c, sfx: k === steps.length - 1 ? "glint" : "pop", vol: 0.45}));

@@ -56,10 +56,18 @@ export type Media = {
   duration?: number; // 영상 길이(초)
 };
 export type SeriesPoint = {label: string; value: number};
+
+// ---- 코드로 그리는 장면 (지도·장소·화면·입자·크기) ----
+export type GeoAt = string | [number, number]; // 나라 코드(KOR)·나라 이름(한국) 또는 [경도, 위도]
+export type MapPlace = {name?: string; at: GeoAt};
+export type MapFlow = {from: GeoAt; to: GeoAt; text?: string; kind?: "money" | "goods" | "people" | "data"};
+export type ScreenRow = {name: string; value: string; change?: string; note?: string};
+export type ScoreSpec = {home: string; away: string; h: number | string; a: number | string; status?: string; league?: string; events?: Array<{min?: string; text: string; side?: "home" | "away"}>};
+export type AlertSpec = {app?: string; title: string; text?: string; time?: string};
 export type ChartMark = {i: number; text: string};
 
 export type Visual = ActorSpec & {
-  type: "hook" | "stat" | "compare" | "points" | "message" | "chat" | "act" | "object" | "headline" | "flow" | "photo" | "clip" | "source" | "quote" | "chart";
+  type: "hook" | "stat" | "compare" | "points" | "message" | "chat" | "act" | "object" | "headline" | "flow" | "photo" | "clip" | "source" | "quote" | "chart" | "map" | "place" | "screen" | "swarm" | "scale";
   prop?: string;
   lines?: string[];
   highlight?: string;
@@ -70,7 +78,7 @@ export type Visual = ActorSpec & {
   trend?: "up" | "down" | "flat";
   note?: string;
   title?: string;
-  items?: Array<string | {label: string; value: number; text?: string}>;
+  items?: Array<string | {label: string; value: number; text?: string; shape?: string}>;
   app?: string;
   messages?: Array<{from: "me" | "ai"; text: string}>;
   set?: "podium" | "desk" | "court" | "none"; // act: 캐릭터 앞에 놓을 것 (court: 농구 코트와 골대)
@@ -98,6 +106,22 @@ export type Visual = ActorSpec & {
   series?: SeriesPoint[]; // chart: 실제 숫자 (시간 순서)
   marks?: ChartMark[]; // chart: 특정 점에 붙일 설명 (최대 2개)
   source?: string; // chart: 데이터 출처 (한국거래소 등)
+  // ---- 코드로 그리는 장면 ----
+  region?: string; // map: world·asia·east_asia·korea·europe·americas·us·middle_east (비우면 나오는 곳에 맞춤)
+  places?: MapPlace[]; // map: 이름표를 붙일 곳 (최대 5)
+  flows?: MapFlow[]; // map: 오가는 흐름 (최대 3)
+  countries?: string[]; // map: 솟아오르며 빛날 나라 (최대 6)
+  place?: "exchange" | "stadium" | "factory" | "assembly"; // place: 카메라가 날아 들어가는 장소
+  board?: string[]; // place: 전광판 글자 (거래소 시세 줄, 경기장 점수판, 의사당 화면)
+  sport?: "soccer" | "baseball" | "basketball"; // place stadium: 경기장 종류
+  kind?: "ticker" | "score" | "alerts"; // screen: 시세판·점수판·알림
+  rows?: ScreenRow[]; // screen ticker
+  score?: ScoreSpec; // screen score
+  alerts?: AlertSpec[]; // screen alerts
+  mode?: "stack" | "flow" | "fill"; // swarm: 동전 탑·흘러가기·N명 중 몇 명
+  total?: number; // swarm fill: 전체 수 (10·20·50·100)
+  part?: number; // swarm fill: 강조할 수
+  icon?: "person" | "coin" | "dot"; // swarm fill: 한 칸 모양
 };
 
 export type Scene = {

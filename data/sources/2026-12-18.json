@@ -1,0 +1,1378 @@
+{
+ "generated_at": "2026-12-18 01:22",
+ "hours": 30,
+ "news": {
+  "bbc_business": {
+   "name": "BBC Business",
+   "lang": "en",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+     "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+     "at": "12-18 00:34",
+     "outlet": "BBC Business",
+     "summary": "The decision to hold was a surprise, as many analysts had predicted a rate rise to try to curb rising prices."
+    },
+    {
+     "title": "Poundland rescued in last-minute deal that will save more than 10,000 jobs",
+     "url": "https://www.bbc.co.uk/news/articles/cwkgrxjz08gmo?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 23:04",
+     "outlet": "BBC Business",
+     "summary": "The deal comes after weeks of uncertainty for the discount retailer, which has about 600 stores in the UK and Ireland."
+    },
+    {
+     "title": "My £83 a year pension forecast was a shock - it's never too late to start saving",
+     "url": "https://www.bbc.co.uk/news/articles/c63rg228pjrpo?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 21:02",
+     "outlet": "BBC Business",
+     "summary": "The BBC hears from women playing \"pension catch-up\", starting to make or increasing their contributions later in life."
+    },
+    {
+     "title": "TikTok fined €1.9bn and told to stop 'addictive features'",
+     "url": "https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 23:03",
+     "outlet": "BBC Business",
+     "summary": "The social media platform said it strongly disagreed with the decision and would be appealing."
+    },
+    {
+     "title": "What's happening to UK interest rates and what does it mean for mortgages?",
+     "url": "https://www.bbc.co.uk/news/articles/c3dky111m40o?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 22:43",
+     "outlet": "BBC Business",
+     "summary": "The interest rate set by the Bank of England affects mortgage, loan and savings rates for millions."
+    },
+    {
+     "title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
+     "url": "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 09:18",
+     "outlet": "BBC Business",
+     "summary": "It is likely to intensify scrutiny of Huang just weeks after he was reinstated as the AI giant's chief executive."
+    },
+    {
+     "title": "A company has been hacked and my data has been stolen - what should I do?",
+     "url": "https://www.bbc.co.uk/news/articles/cmwy599l73edo?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 19:07",
+     "outlet": "BBC Business",
+     "summary": "As more firms fall victim to data breaches, here's what you can do to protect yourself."
+    },
+    {
+     "title": "How Trump's tariffs are reshaping Irish whiskey sales",
+     "url": "https://www.bbc.co.uk/news/articles/ckvg2y59w9npo?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 09:01",
+     "outlet": "BBC Business",
+     "summary": "Irish whiskey has been a global success story over the past decade but the industry is now dealing with tougher times."
+    },
+    {
+     "title": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
+     "url": "https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 15:22",
+     "outlet": "BBC Business",
+     "summary": "India and EU sign landmark trade deal, opening markets and reshaping ties amid Trump's global tariff wars."
+    },
+    {
+     "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+     "url": "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 12:28",
+     "outlet": "BBC Business",
+     "summary": "Microsoft President Brad Smith told the BBC that the tech industry is \"struggling with cyber-attacks\"."
+    }
+   ]
+  },
+  "google_us_business": {
+   "name": "Google 뉴스 미국 비즈니스",
+   "lang": "en",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "Amazon CEO Andy Jassy says Mamdani-backed delivery bill makes doing business in NYC ‘untenable’ - Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZmtsLURDVUlHbTRNSmk4WHF1eElNRVV3cllINnhHSDZHOWllekJpVU1HMGFicThuRmVYcmFKd2pGRnBSZlpiNHA5c3lCMDNEdU1PcW9TcmlkdXVfMUlHS185TUZIenhDc2ExamotRllNUk00U3pTQTNNX3RQM3B5aHVmb2x0ZHJKMEg3Y0VzSWNjR1dGQ2c?oc=5",
+     "at": "12-17 22:17",
+     "outlet": "Yahoo Finance",
+     "summary": ""
+    },
+    {
+     "title": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony in focus - Reuters",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5",
+     "at": "12-18 00:28",
+     "outlet": "Reuters",
+     "summary": ""
+    },
+    {
+     "title": "TikTok Fined a Record $2 Billion in Europe Over ‘Addictive Design’ - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObHZVNWQzZkhHaEJWUERIclBGMjEwdnF3NWZsOGhBMGdnd0R0TFZCVG9Hdy1FSWxUSS1TdTFkM2Y1ZVhDbDJXZXFNN0xKcVQyeE43SnQ1WjBEYWxydXA3em1fOWdaOFhJUXNOUkFiWXY3WHBYSm1WWlNJR0laOEhnTjhOc29KaXNGZ3htTA?oc=5",
+     "at": "12-17 23:59",
+     "outlet": "The New York Times",
+     "summary": ""
+    },
+    {
+     "title": "Moderna, Merck say individualized cancer vaccine showed promising early signs in bladder cancer trial - CNBC",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVUVhcXJDZlNjeGJqZ09XLWE2dE5STkpJUk1KeWwxWDZnZlNTYVdxVkp4XzZheG1PLVducW9MQWxLSnBGTHpxZWlBU09yNUI1R3Z6QTBFeDBSMjVrc1c5OVJBc0dxbk03b0o2WmV2bF8zaEZRZWpRWS1KRkNielpZcGFjRDdpc2wtaF8xdVV5d3lMSnBVWjUteUxBVERqaVhvWVhSYtIBqgFBVV95cUxOaHF2a2k3Z2sxTGh4RWlaVk5NM0tnWk5KMDY2MmVYbUZxRHRDYlJNY0dsRklNMzV6SFQ2LUdVYmtGQ2RBWUlyS2E1NUlBd05kWmxsN01CclhaeWlvZ3BoR1FUUW40dVJKTEJyUWt5Z0t5NWhFMFFVcTN3Q3VoT2VpY1g5TWgtV2wxOWxVQWgycVNyVWtjZWpXLVlSS19vTlFJZlpQWFhiemgtZw?oc=5",
+     "at": "12-17 20:48",
+     "outlet": "CNBC",
+     "summary": ""
+    },
+    {
+     "title": "ECB raises interest rates a quarter point to 2.75% - Financial Times",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZWhmb1o5M3dHcnVld3JhWEdLQUYtUkhPUVFJMTlPTU54SjBTd0xwME44WWE2SlExVGQzdDMtdkxrWjUzNW02ZjFFdEhyOG85MTZYbUViZGlPSTJMZWl1N1FmMUhSMTBzRTVwY2RmMG5pVy1lXzJtZlVYeTBocUhDNkFOV00?oc=5",
+     "at": "12-17 22:15",
+     "outlet": "Financial Times",
+     "summary": ""
+    },
+    {
+     "title": "Airport terminals are more beautiful than ever, but delays and congestion continue to plague air travel - CNBC",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA4UEJrdUFzVE1kdzZubzVaTUlnT3dMVWZWMU9CX2dndGU2c2tINzdHaFQxWlA5NVpuUXllVndkT1BYMFBCUXNhYjBSeDlLelByUFdTbmUwR196Qk5VbGk2VXNuWnJDcExMcWFhMXQ4ZXkwdDBvdUxxTGpR0gF_QVVfeXFMTTBPWm9GRVFRYWk5QVlpZFVESkZHTlVad3JhZng2MmhRSWd2UGlBejNJY2daa0RXemxMb1NuMjV3bmM4T0N6dm5XcDJZX25TRGE1TzJMR2JLLU55NlU0NkFkRHVpZGtyc2dxbGJ4UGFkdEVWYzVhbGFKZnpuczU1dw?oc=5",
+     "at": "12-17 21:00",
+     "outlet": "CNBC",
+     "summary": ""
+    },
+    {
+     "title": "Anthropic cofounder says ‘get some sleep over Christmas’ because 2027 will be 10 times harder - Fortune",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNeUxvRkJlWldLNDI3aGVDYUxQNmQ3c1JIS2RTb0ZQbVdSNDBveGxuOHI2V2dIbUw4UDJtNkJaZHNSekVpeVRybVNRQUdzU2lydkJ4ajMwRy1Ub1ZHN2pKMUpqUk44TXQ2aUtsVXVGVDFNN1BIbTk2Ql93YnYzTVBtODU1QjdnWC1kaUNyV3RjTE9jYkpqVDZPelRJdGFORjJkQ0U2VDQ3VGFUT1JjSDVWX2VMSUhYc21Cay02d1BYeEh4am5kUk9lZ3owc25KcWFPWUxhZkhtNW96RzVHVko5UmsyRGFSb2dIM2VzM0VGd0c?oc=5",
+     "at": "12-17 17:02",
+     "outlet": "Fortune",
+     "summary": ""
+    },
+    {
+     "title": "Chipotle moves away from nonstick grills after PFAS backlash - The Washington Post",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZE92Y1hKaUx1UTV1MTNtR2trU3lJRzctbjRyaWJ3VGtZWVh6T2hpT2poNV9mRXdPRmc5V2R1cnlSODl1U2hCbHN1VnEzRndZMlR3T0JCZEpvR0t5TkZNZTdXd2xhaVF3bk50UWl4SE45VG0zOUxDMXE0TGhwalVjMmxPMk1ELVo4SjNEeUY2NGFmblZkeWxjQ19lVkpGb3MxeEJJb0tJZVk?oc=5",
+     "at": "12-18 01:03",
+     "outlet": "The Washington Post",
+     "summary": ""
+    },
+    {
+     "title": "Late Night Can’t Keep Up With Jensen Huang’s Foreign Affairs - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONmhqQktLY09JZFlDMTdXOXB3cHlIaFNvVVFBM1hQWmo0ZU0wX2VGdmF5bzhRMjZfR3pGbElXRUhKYUJEN2QyT2ZsTGpFakxUbDBzYVpXU2g3MGdUb1M3VFo4V1FiTGk0ZmxsNlhSRV8wZHc2X05tdGNUTS1faTVSaWc4RGFjUG5WTlE1d3JoZS0?oc=5",
+     "at": "12-17 15:58",
+     "outlet": "The New York Times",
+     "summary": ""
+    },
+    {
+     "title": "Lutnick Seen to Have Stalled Chip Smuggling Crackdowns Before Nvidia Scandal - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPX2FMMkJYa0w1TlRBaHpnQ2daM1lRQVZMSDVSaFVNZGFiZmxScXdUV2szMGpNY1B3eExWUnRJZ0gwQU9qd1NsOGpGR0h6b0p1Ylh1ZU9PYWQzc0NCSjFubXpxM0VjdGVjeG4tdzREb010M25FWEhjV2UyVTZtejl6SWJsSmRQMS1Lc0ZNZ0FyVlJ3UQ?oc=5",
+     "at": "12-17 19:04",
+     "outlet": "The New York Times",
+     "summary": ""
+    }
+   ]
+  },
+  "google_us_markets": {
+   "name": "Google 뉴스 미국 증시",
+   "lang": "en",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "Stock market rides high as Wall Street looks to sustain rebound (COMP:IND) - Seeking Alpha",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNXNCV1JrRm12NVhya3dzUG5WeW9YZVh5V1oyUVVjSXNzY09OMkh0U24zUVNXcGJsVVIyVG56SldydDVpNVpzQVVZQWNKcWN2SmJ6UGtmQ1l1R005MnJqcGctSGg0QlpvLTg0aVlxXzBFdXk3MTg3RHhxTm9qSXlZbzgtX2tPRF9I?oc=5",
+     "at": "12-17 23:31",
+     "outlet": "Seeking Alpha",
+     "summary": ""
+    },
+    {
+     "title": "Wall Street Futures Point to Further Gains as Technology Shares Advance and Jobless Claims Decline: Dow Jones, S&P, Nasdaq - Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOS29OTTNtTGVxOUhSRDVPZUhiZWhYZmR3RklLeVE5RjZTTTFwVW1yNjV4d3lOaENkd1Bjc3lrTWZXRTdtVWJySTNNc0FEa0VhZXd5Mmc2eXNDWmVjc2h2VmhlR3ltSHdtOFJjb2xOMGh1aW9yc0Rudk03UXFjRlgtTWxpZHhwTU1EVFFYRXF5SjVmUXptdy14dGVsQmplVTA?oc=5",
+     "at": "12-17 23:20",
+     "outlet": "Yahoo Finance",
+     "summary": ""
+    },
+    {
+     "title": "Wall Street rallies to its best day in weeks as AI chip stocks lead the way - AP News",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQcnFQbF9pQzNhNENKdDI1SGpZWUxnWVZzdkpYaWhuLU43dUY5SVNyX0ZlZS15UW5CTUg0aXFRam90bEJCOUZROGNqX3dlSFc4NGlHMnpCMEM0eEFRVThBc3dLYld3RHBjY3pQSWpZazhBVGhFeVphTVRHUFpISVRxV04xOG5IQW9QM1dvYklZZjVGXzQ?oc=5",
+     "at": "12-17 06:44",
+     "outlet": "AP News",
+     "summary": ""
+    },
+    {
+     "title": "If Wall Street Is Right, Anthropic Stock Will Be Worth This Much in 2027 - Nasdaq",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNVJrWEFuVzBJYVRoQ2syLWgxakJ4YmhacjNxMXlzeE5RY21VNzd1STdKN0xmR0RHdnhFQTNrNURsR1c1WWJEMzNoRi1MZzZvUmh5MzZ1RGpWOTBYNlNHYlB3Z1BJbnhPMlJpeF9GNHZfRzFETF8yaDZtRUNlZXB6N3VUbzNKbFNMU01NbjkyQWFSeGNraS1R?oc=5",
+     "at": "12-17 19:50",
+     "outlet": "Nasdaq",
+     "summary": ""
+    },
+    {
+     "title": "The stock market is pricing in almost double the recession risk that Wall Street economists see - MarketWatch",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaThjX0JPaEdIM1piUGc0RXdBcElSaGk1V3Yxa1pSd0VsMWNJZXhYUGJkdWZWQUZ4REJYMjh6OEI1aXNjVy1ZVVBfai0tOVRNVDByUUpXUVMta0VDcjFCNG1MU0hLWVRPeXVETk51R1JRRmU5SGpyaDk5eWlybTF4SERiTlhKU2R2ZjFjQkpweFBha2UtTUF1SDJTLTlwWFYyZV90X1dTSTZmLVBaREtfaDI2Q0RzcFpySjBYcDRoRTNhVXhSemU2MXhwdm5Tc0c0a2VoQw?oc=5",
+     "at": "12-17 18:51",
+     "outlet": "MarketWatch",
+     "summary": ""
+    },
+    {
+     "title": "US stocks rally, powered by tech shares - Reuters",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5",
+     "at": "12-17 09:14",
+     "outlet": "Reuters",
+     "summary": ""
+    },
+    {
+     "title": "Jim Cramer puts a fresh spin on Wall Street’s stock selection - TheStreet",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxORUwwWXNadUp2bGRKSU5EM1F0dFFWNjJCcmZhdk9BbnpQRTRPbFBwMG96UmI1WkRSaGF4cE9PUFo2Uy1hbm9oQ1EtWlEyRzhDbHJ3RlJ5c1dKLXRRdHNXTmV1NE1LcFNoOUlVM2RQYmQxNXZEUFk2aDVMOG8xWEJPUmhBZVV4QlJSWS1yY0NTMVQzNVRHNUZ5c0U2ZGdfb1ZoMFFwcHN3?oc=5",
+     "at": "12-18 00:07",
+     "outlet": "TheStreet",
+     "summary": ""
+    },
+    {
+     "title": "Nvidia and other AI stocks lead Wall Street higher again - Idaho State Journal",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMFdtdnBEaVVCUGh2SHlyRkt6SUJqSFRvbHdvUnBWYkxMZ3VJWGJ3cl9PRW93c09INGJXN05UaU1GRGM3eG5DQW5mZmwzUTI3MTd0SUNZZTZ6QnJKY2RSWnh6Z3hhMmMyRmQ5dGM0eW9rYlkxWWVFc3VfanVIcmM4VjJRUEhxT2RkNmRDQ2MzTEVndjc3Ukd0ekVRLXdGWE11TjBuUk9Gb203TkhHR01YQWMzR0NzeFJTekhza1JrZkVIMU5RaUIxTTZyWTlLenR5OUpKeldBRVVmVFJQaEE?oc=5",
+     "at": "12-17 23:44",
+     "outlet": "Idaho State Journal",
+     "summary": ""
+    },
+    {
+     "title": "Nvidia Stock Could Be Worth This Much If It Hits Wall Street's $725 Billion Revenue Forecast - The Motley Fool",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQeVRLczFadzZ2d2ZoejA3RDZ2NzNvTFZQMHVjQXlJV3gtamx0d1BnMDBoN2hhYXVjWVM2YmZrU09tY05YOUNjZ1dKX3J2MnZYS2tiWmw5TU8xcVJJU3dNczBXVWNEaTFhRFBFZWhSTjE5WFFqVUZFWkJVV19JSEdiLWRwMXFLZFhhQlVQY05pNHFJYUFsODB0RmJJQmFzeE4wRTBnbEluS1h4UXBQTmFfTEt5b1N6aUR1aWlsaUR4ZGQzU2pFcFlUVndkdnRJOFJsV2Vj?oc=5",
+     "at": "12-18 01:05",
+     "outlet": "The Motley Fool",
+     "summary": ""
+    },
+    {
+     "title": "US futures poised to extend rally after Wall Street posts its best day in weeks - KSAT",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQc0d6MVVzYndaWmR5S3hrN3ZxR2JwZHdScmhTalJTWVdhX2FBR1pqTWN3M281N3pITTRoaHVZODBhZjFaSWdYeGFEcFdYWnZ2Mk9IcmVsWUlfaEp5RTZjM1RvM3FjTVhaUVB6TFR0MFdzWUprdTI5NXlyYmtMQ0RsT2hacVNNcXpkT2lRSXYtRXdsUzRqTzYwWUxLc2pNUF9nUXBmSlpOWlpVRi1mTHUzR2FNZk9nVFB3dG05VmNGZzEzYTVPQjN0WnJReDQ?oc=5",
+     "at": "12-17 17:01",
+     "outlet": "KSAT",
+     "summary": ""
+    }
+   ]
+  },
+  "google_us_earnings": {
+   "name": "Google 뉴스 미국 실적",
+   "lang": "en",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "Accenture Revenue Rises on Continued AI, Cybersecurity Demand - WSJ",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcGR2UGpvMVRGR3FsaUNzblk4dC1CblFUX2pvWEpjQW12Wnl2c01hQ0VkbjA3bmM5bkZEOEtVR3lFN3pfTHVOWGJCT0FfZUNQbmR5SVB5WENBY21oeVBoaEtOekhRZE1RZE91Q2FvcGFjU0RlVzFJdHRFMWhmRWJ6YzVuVVRxVm9sS09jQ2VFaDVOeHpOVG1oWjcwWQ?oc=5",
+     "at": "12-18 00:32",
+     "outlet": "WSJ",
+     "summary": ""
+    },
+    {
+     "title": "General Mills Earnings Leave Doubts on Whether Stock Is a Defensive Play - Barron's",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZkZERGR2N2l1bWlqcXItYi1IYXpadGFMTnBsVUU2eGRlRjlEYXZCbDV3QmtiSkpRS21hU2JrYXlYR0dBT0tta2d5ak1zZHJ1T2xhYTFyQkJ3YXNfY0pKMXE1VXU2NElxYjVUS2d4T3V0bFlDaV9LUW10MkJ1Uk5haE9B?oc=5",
+     "at": "12-18 00:22",
+     "outlet": "Barron's",
+     "summary": ""
+    },
+    {
+     "title": "Commission adopts guidance to help EU countries monitor soil health - https://environment.ec.europa.eu/index_en",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTkl0TWplUEI2R05QYXkzVW5uTkh2cm8zWVdXSjlYRndRM293SVNaNEp2a0JublA0cmtJa2EtUGJrb0lub1Zobzc5eVJtNm91VTN6ZTJJMTlDUDA2ZEtBZC1ZLWp0Ymt6N0ltV0VNZ1JyNnR1N0ZZOHRYTjBIRXd5bnJST2xSQUptbEs1dnFvUG1RemlrMzgwdzcyNTd6NFI2QmEtTUNR?oc=5",
+     "at": "12-17 18:33",
+     "outlet": "https://environment.ec.europa.eu/index_en",
+     "summary": ""
+    },
+    {
+     "title": "New ACC Scientific Statement Provides Guidance on Pharmacologic Management of MI - American College of Cardiology",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNeG55WGp5QWc4S1NRSDFhVlNXOVpkSGJfVUVRc3ZPNnJORUY0d09tcUp0QWxINEw4NV9TNWlSWjBSbjB0ZFROODBsTE5tZzRQcnB6Tk9VTW1VNm12N3VWUTFPYlBqTWRpZldoa0dMZDJmZ1BrSk1KbUY5blkzazNqVlBxdnNUdkt0S2RYRFhaU2RkVldWMF9yeXh2NHVjZTdkYl9VdVFuMmhtd01pdGNkS0JMMmY1NFhGLUxZZVlaYzFUazVGYVFlM3diYw?oc=5",
+     "at": "12-18 01:01",
+     "outlet": "American College of Cardiology",
+     "summary": ""
+    },
+    {
+     "title": "Earnings Analysis: The Foundation Remains Intact - ETF Database",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQVJqajhmc2RwV0dLUmF6ZXdYekRVOTZCMmxMRmxQZXNxakd3U01TTDVHalI4VzNQUUZEMjFvNWZpcGJ6SXhyQVMzYjJWbHAzemVISi16UFpJa1hERjZ5TXI1bVpVVDRLaUY0TEZuU2MtMURUcVNYdk50eDRFX0d4bkdYbXFhQmZQWkQ1RVRR?oc=5",
+     "at": "12-18 00:06",
+     "outlet": "ETF Database",
+     "summary": ""
+    },
+    {
+     "title": "Draft NICE Guidance Backs Two AI Tools for Prostate Biopsies - Medscape",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSWNpdlJJb3F3djBEOWJrNVc1NWw5VWFDMElnQVhhWmc5Z3pXOUd1UEJLaEsyMXR4YlEtOVRldFdKbGpBLTExbTFaTTEtMlZ3Rlk2Yk5GRE10U2JSWExWTjdmbXlaNk1sR2RsbWJyZWRxam0wN3VtZDlvM1QxU004Sk5NbVZWR3VTVVNwZ1lQMGxoVl9zNlpoZG9xYTB5akpweVhvZWxIc3J4UQ?oc=5",
+     "at": "12-18 00:23",
+     "outlet": "Medscape",
+     "summary": ""
+    },
+    {
+     "title": "Investing in Costco (COST)? Don't Miss Assessing Its International Revenue Trends - Nasdaq",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVTlDcEZmRTlTSkxvMnRkdkZFTXdSVEJJVXVhZGZGVjFWcFJmbHE5bTItYjQ3d1JMTTFGblVTYmVxODJJNWNEaE1URU95LWJMeHBHQWYwN2d5el80bVV1eU5VeXA1dGdCbUp3VkNVM0ZNdDhWX1RlTWx5RXZ1ZFdsTmhHWDk4M0tUdHA0VzdpVVNZQUpBXzNaZEsyN2xfVmp1b3J4OUJmemxJZw?oc=5",
+     "at": "12-17 22:15",
+     "outlet": "Nasdaq",
+     "summary": ""
+    },
+    {
+     "title": "Providers may need to outsource revenue cycle work - MobiHealthNews",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNb3V0WDBGbHV2M29GU3h6NThxYUxJRkZhNEVJb29scXhkbjJTUURsSHhIVWJCU2NpZXBBYlRfcHNublMxX1VCX1dwazdXWmFPdHU4OTB6RlpJTmRuTjJhWVdUbWZxNzBSanhoR2h5aDB4dXdxVElfZ0FqTmFLUVJTdVQzbHlyQm9KNmhRUQ?oc=5",
+     "at": "12-18 00:05",
+     "outlet": "MobiHealthNews",
+     "summary": ""
+    },
+    {
+     "title": "RSM UK reports 10% rise in annual revenue to £652m - International Accounting Bulletin",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMVpsc2N2YW1uLU1IMVhVVUU0UFVXM3FiVEVYdXlkOHJPcUZ1MC1jSzlVMU1jaEE1LUZ6M0txbGhOQWJVaTBDQ0Y2SnpadnFEOEUzbXlwOWxwdjhTWmo3M2NoLW1CRDRQbk9BTVp1YkhpeDJ3djJuRzY1QW1hM0drTFNLdmprX1lzVW1Ebm82anVzTm1rN19GYTd1VDF2aXI5bGQzUA?oc=5",
+     "at": "12-17 22:41",
+     "outlet": "International Accounting Bulletin",
+     "summary": ""
+    },
+    {
+     "title": "Airlines turn to AI to boost ticket revenue, raising fears over fares and privacy - Reuters",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbHM5eWlGX2o4RU9vcW9kS2hkVU5GV00tb3REUzhxeE1DUW9RMEtHRUpJdUdXYUxzX1Q0LUVBM1Awc3prZ3JCVWstSktBNFF6dXJBa2VVeHFDUkFtVGxrYjloeUUtUkdiSWplbmpWb0hMa3NnNVlaa0ppTUZFUDRsaWZyOUQ0cS1EbTdxQS04TDU0SDVlZXhOMG9yTEZneDYzRkdDUXhGa25NR2xHQlpkOGJjQTRkQQ?oc=5",
+     "at": "12-17 21:37",
+     "outlet": "Reuters",
+     "summary": ""
+    }
+   ]
+  },
+  "cnbc_top": {
+   "name": "CNBC",
+   "lang": "en",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "House votes to override Trump veto of Epstein files bill",
+     "url": "https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html",
+     "at": "12-18 00:55",
+     "outlet": "CNBC",
+     "summary": "Trump vetoed a bill that would let Epstein survivors sue over withheld records."
+    },
+    {
+     "title": "Charles Schwab says Thinkorswim outage caused by suspicious activity found during cybersecurity review",
+     "url": "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html",
+     "at": "12-18 01:17",
+     "outlet": "CNBC",
+     "summary": "Schwab said it found \"activity\" warranting further review when it took the desktop app offline Wednesday but has yet to give details of the underlying issue."
+    },
+    {
+     "title": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+     "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
+     "at": "12-18 01:14",
+     "outlet": "CNBC",
+     "summary": "The policymaker noted there are growing signs that price increases from energy and tariffs are beginning to wane."
+    },
+    {
+     "title": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump",
+     "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+     "at": "12-18 01:18",
+     "outlet": "CNBC",
+     "summary": "The bipartisan bill, known as the Connected Vehicle Security Act of 2026, marks a significant protectionist step for the country's automotive industry."
+    },
+    {
+     "title": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
+     "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+     "at": "12-18 01:04",
+     "outlet": "CNBC",
+     "summary": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day, according to maritime security agencies."
+    },
+    {
+     "title": "New York City Council votes on delivery bill Amazon has fought for months",
+     "url": "https://www.cnbc.com/2026/12/17/nyc-delivery-protection-act-amazon-delivery.html",
+     "at": "12-17 23:39",
+     "outlet": "CNBC",
+     "summary": "Amazon has fiercely opposed the bill, threatening to levy a $5 surcharge and move operations out of the city, causing 5,000 employees to \"lose their jobs.\""
+    },
+    {
+     "title": "Peterson: The financial system’s biggest cyber risk is the Fed’s $5 trillion-a-day Venmo on steroids",
+     "url": "https://www.cnbc.com/2026/12/17/fedwire-outage-bank-payments-cyber-risk-ai.html",
+     "at": "12-18 01:02",
+     "outlet": "CNBC",
+     "summary": "Recent cyberattacks on financial firms raise questions about the most important financial institution of all. Are the systems at the Federal Reserve safe?"
+    },
+    {
+     "title": "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement",
+     "url": "https://www.cnbc.com/2026/12/16/dr-mehmet-oz-trump-medicare-jpmorgan-stock-ethics-disclosure.html",
+     "at": "12-18 00:30",
+     "outlet": "CNBC",
+     "summary": "Oz has been a leading figure in the Trump administration's crackdown on fraud, waste and abuse in federal healthcare programs."
+    },
+    {
+     "title": "Anthropic's Daniela Amodei becomes the richest self-made woman in America",
+     "url": "https://www.cnbc.com/2026/12/17/anthropics-daniela-amodei-becomes-richest-self-made-woman-in-america.html",
+     "at": "12-18 00:08",
+     "outlet": "CNBC",
+     "summary": "Daniela Amodei, the co-founder and president of Anthropic, is now the richest self-made woman in America, worth roughly $32 billion."
+    },
+    {
+     "title": "Chipotle’s removal of nonstick grill liners may be a tougher sell for other chains",
+     "url": "https://www.cnbc.com/2026/12/17/chipotle-nonstick-grill-liners.html",
+     "at": "12-17 23:46",
+     "outlet": "CNBC",
+     "summary": "While Chipotle is getting rid of nonstick grill liners, there's no guarantee other chains that use them will follow suit."
+    }
+   ]
+  },
+  "cnbc_earnings": {
+   "name": "CNBC 실적",
+   "lang": "en",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "Micron's big Apple memory deal is the latest in a string of wins. Now comes the big test",
+     "url": "https://www.cnbc.com/investingclub/2026/12/16/microns-apple-deal-is-the-latest-in-a-string-of-wins-now-the-big-test.html",
+     "at": "12-17 04:42",
+     "outlet": "CNBC 실적",
+     "summary": "A lot is going right for Micron and its stock lately. Thursday night's earnings will determine whether the streak can continue."
+    },
+    {
+     "title": "UnitedHealth restructures PBM as standalone unit, issues mixed 2027 outlook",
+     "url": "https://www.cnbc.com/2026/12/15/unitedhealth-2027-financial-outlook.html",
+     "at": "12-16 22:52",
+     "outlet": "CNBC 실적",
+     "summary": "UnitedHealth restructures PBM as standalone unit, issues mixed 2027 outlook"
+    }
+   ]
+  },
+  "marketwatch": {
+   "name": "MarketWatch",
+   "lang": "en",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "Why the E.U. just fined TikTok $2 billion for acting like a ‘slot machine’ — and ordered it to kill infinite scroll",
+     "url": "https://www.marketwatch.com/story/why-the-e-u-just-fined-tiktok-2-billion-for-acting-like-a-slot-machine-and-ordered-it-to-kill-infinite-scroll-a0166743?mod=mw_rss_topstories",
+     "at": "12-18 01:11",
+     "outlet": "MarketWatch",
+     "summary": "The social-media platform has been ordered to pay the largest fine ever given under the European Union’s Digital Services Act."
+    },
+    {
+     "title": "Gen Z and millennials are saving in their 401(k)s earlier than any generation before them. So why are they raiding them?",
+     "url": "https://www.marketwatch.com/story/gen-z-and-millennials-are-saving-in-their-401-k-s-earlier-than-any-generation-before-them-so-why-are-they-raiding-them-ab4a207e?mod=mw_rss_topstories",
+     "at": "12-18 01:00",
+     "outlet": "MarketWatch",
+     "summary": "Everyday costs and shorter-term goals make saving for the future difficult for Gen Z and millennials"
+    },
+    {
+     "title": "AI boom is driving up the cost of critical U.S. imports at the fastest pace on record",
+     "url": "https://www.marketwatch.com/story/ai-boom-is-driving-up-the-cost-of-critical-u-s-imports-at-the-fastest-pace-on-record-fc3c0416?mod=mw_rss_topstories",
+     "at": "12-18 00:57",
+     "outlet": "MarketWatch",
+     "summary": "The roots of the current inflation surge trace back to the Trump administration tariffs in 2025 and a spike in oil prices last spring after the start of the war with Iran. Now a historic investment boom in artificial intelligence is making…"
+    },
+    {
+     "title": "Lutnick hit with bipartisan backlash as he defends his handling of Nvidia’s advanced chips at Senate hearing",
+     "url": "https://www.marketwatch.com/story/lutnick-defends-his-handling-of-nvidias-advanced-chips-at-senate-hearing-touting-his-much-much-stronger-rules-dfeff4d5?mod=mw_rss_topstories",
+     "at": "12-18 00:47",
+     "outlet": "MarketWatch",
+     "summary": "Commerce secretary says an indictment is coming “very soon” for former Megaspeed executive Alice Huang."
+    },
+    {
+     "title": "Nvidia’s stock heads for its biggest gain since the day of Jensen Huang’s return",
+     "url": "https://www.marketwatch.com/story/nvidias-stock-is-on-track-for-its-biggest-gain-since-the-day-of-jensen-huangs-return-759828c6?mod=mw_rss_topstories",
+     "at": "12-18 00:35",
+     "outlet": "MarketWatch",
+     "summary": "Shares of Nvidia climbed on reports of a new Anthropic chip deal along with general semiconductor enthusiasm."
+    },
+    {
+     "title": "We planned a trip to Italy on our Social Security budget — and saved hundreds of dollars by using AI",
+     "url": "https://www.marketwatch.com/story/how-ai-helped-us-plan-a-trip-to-italy-on-our-social-security-budget-and-save-hundreds-of-dollars-e9d73e0d?mod=mw_rss_topstories",
+     "at": "12-18 00:30",
+     "outlet": "MarketWatch",
+     "summary": "Artificial intelligence helped us hammer out accommodations, transportation, activities, tours and restaurants"
+    },
+    {
+     "title": "‘We’ll never run out of money’: My husband and I are retired with $3 million. Why do I feel guilty about our good fortune?",
+     "url": "https://www.marketwatch.com/story/well-never-run-out-of-money-my-husband-and-i-are-retired-with-3-million-why-do-i-feel-guilty-about-our-success-80faf790?mod=mw_rss_topstories",
+     "at": "12-18 00:15",
+     "outlet": "MarketWatch",
+     "summary": "“My career was in finance, so I am savvier than many about money.”"
+    },
+    {
+     "title": "Are you wealthy for your age? Here’s the net worth that puts you in the top 10% for your age group.",
+     "url": "https://www.marketwatch.com/story/are-you-wealthy-for-your-age-heres-the-net-worth-that-puts-you-in-the-top-10-for-your-age-group-f1526928?mod=mw_rss_topstories",
+     "at": "12-18 00:10",
+     "outlet": "MarketWatch",
+     "summary": "The economy is difficult for many young Americans right now, but they can still move up the net-worth ladder over time."
+    },
+    {
+     "title": "Moderna’s stock rallies as vaccine developed with Merck shows ‘encouraging’ results in bladder cancer",
+     "url": "https://www.marketwatch.com/story/modernas-stock-soars-25-as-cancer-vaccine-developde-with-merck-shows-encouraging-results-in-bladder-cancer-092db6b4?mod=mw_rss_topstories",
+     "at": "12-18 00:08",
+     "outlet": "MarketWatch",
+     "summary": "It’s an early signal that the personalized vaccine may work in other types of cancer besides melanoma."
+    },
+    {
+     "title": "My best friend paused paying off her $61,000 in student loans for years. Here’s what experts say she should do.",
+     "url": "https://www.marketwatch.com/story/my-best-friend-paused-paying-off-her-61-000-in-student-loans-for-years-heres-what-experts-say-she-should-do-86bbb067?mod=mw_rss_topstories",
+     "at": "12-18 00:07",
+     "outlet": "MarketWatch",
+     "summary": "We know it’s scary, but recent changes to federal loans mean now is the time to check on your repayment plan — no matter how long it’s been"
+    }
+   ]
+  },
+  "nyt_business": {
+   "name": "NYT Business",
+   "lang": "en",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "European Central Bank Raises Rates for Third Time This Year",
+     "url": "https://www.nytimes.com/2026/12/17/business/european-central-bank-interest-rates.html",
+     "at": "12-17 23:55",
+     "outlet": "NYT Business",
+     "summary": "The world’s major central banks are battling high energy prices that threaten to ripple out into broader inflation."
+    },
+    {
+     "title": "Howard Lutnick in the Hot Seat",
+     "url": "https://www.nytimes.com/2026/12/17/business/dealbook/lutnick-testimony-congress.html",
+     "at": "12-17 22:14",
+     "outlet": "NYT Business",
+     "summary": "Commerce Secretary Howard Lutnick is expected to face bipartisan scrutiny from senators, especially over export controls on advanced A.I. processors."
+    },
+    {
+     "title": "An mRNA Vaccine Shows Promise for Bladder Cancer",
+     "url": "https://www.nytimes.com/2026/12/17/business/mrna-cancer-vaccine-bladder-merck-moderna.html",
+     "at": "12-17 20:45",
+     "outlet": "NYT Business",
+     "summary": "Merck and Moderna said they were so encouraged by an early analysis of a clinical trial that they would expand their research into more cancer types."
+    },
+    {
+     "title": "TikTok Fined a Record $2 Billion in Europe Over ‘Addictive Design’",
+     "url": "https://www.nytimes.com/2026/12/17/business/tiktok-europe-fine-addictive-design.html",
+     "at": "12-18 00:48",
+     "outlet": "NYT Business",
+     "summary": "The European Union said that the social media company had neglected the “harmful impact” of its app, especially on young people."
+    },
+    {
+     "title": "Howard Lutnick to Face Senate Grilling About Nvidia and Jensen Huang",
+     "url": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html",
+     "at": "12-17 19:05",
+     "outlet": "NYT Business",
+     "summary": "Commerce Secretary Howard Lutnick will face a grilling from the Senate on Thursday over his treatment of Nvidia and technology sales to China."
+    },
+    {
+     "title": "How a New Law Could Upend Speedy Amazon Deliveries in N.Y.C.",
+     "url": "https://www.nytimes.com/2026/12/17/business/amazon-delivery-drivers-nyc-law.html",
+     "at": "12-17 19:04",
+     "outlet": "NYT Business",
+     "summary": "A City Council vote on Thursday could force Amazon to change its relationships with the firms that use vans and e-cargo bikes to deliver its packages."
+    },
+    {
+     "title": "Chip Makers Have Dodged Accountability for Years. Will Nvidia Be Different?",
+     "url": "https://www.nytimes.com/2026/12/17/business/economy/chips-china-russia-nvidia.html",
+     "at": "12-17 23:44",
+     "outlet": "NYT Business",
+     "summary": "The United States has long restricted exports to its rivals. But chips continue to end up in the hands of China and Russia, with little penalty."
+    },
+    {
+     "title": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight",
+     "url": "https://www.nytimes.com/2026/12/17/business/christine-lagarde-ecb-gender-women.html",
+     "at": "12-18 00:06",
+     "outlet": "NYT Business",
+     "summary": "As Christine Lagarde prepares to exit the European Central Bank, the pioneer in breaking barriers will leave an institution with an entrenched gender imbalance in its leadership council."
+    },
+    {
+     "title": "How to Fly Safely With Lithium-Ion Batteries",
+     "url": "https://www.nytimes.com/2026/12/17/travel/lithium-ion-batteries-airplane-flights-travel.html",
+     "at": "12-17 19:00",
+     "outlet": "NYT Business",
+     "summary": "The batteries power all kinds of devices and can become a significant danger if they catch fire in flight. Know the rules to keep everyone safe."
+    }
+   ]
+  },
+  "fed": {
+   "name": "연준 보도자료",
+   "lang": "en",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+     "at": "12-18 01:00",
+     "outlet": "연준 보도자료",
+     "summary": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank"
+    },
+    {
+     "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+     "at": "12-18 01:00",
+     "outlet": "연준 보도자료",
+     "summary": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank"
+    }
+   ]
+  },
+  "google_us_politics": {
+   "name": "Google 뉴스 미국 정치·통상",
+   "lang": "en",
+   "for": [
+    "politics",
+    "market"
+   ],
+   "items": [
+    {
+     "title": "Trump is in the midst of a lengthy holiday stay in Florida. The White House says it's no vacation - AP News",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTGNTWVo1MmM4YjFCSmJZeU5SZHpUZF9mcm11QUktNDhhZXBQb25FM1VzNXQyUG1TTkJJbTJGVnpDcjY0UjlMWUZOVElFWTkycXZlbnpLRXp1X1dMdGdmeVJrN3M4QVNnTU1fek9mdTZRYWFKQ1ppZ2YtdGdvUHcyS0RIRk5BbzFVQ1VYZkJWRl9FdVE0RTZaZndR?oc=5",
+     "at": "12-17 11:47",
+     "outlet": "AP News",
+     "summary": ""
+    },
+    {
+     "title": "Trump confirms interest in Red Cross headquarters, possibly for ‘Trump library museum’ - The Washington Post",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOS0ctNHJBdHNXdmJNV1l3WGFXc21nWUc5MWREQ1Q4bXh1TEFRX0NQT0pkZ2dLalhHeGgzMWRMY0tEc0QtcHBzcjBoQnBWSzlpQVNENVVYQkNiNk5XVUxKY0NNS3FBNnhrZjRmT2xvWWdlTGp3NFRNa09ZY3EzSGNZblV3VU1IRmtzXzAtTzJma1QxY1pnZldpZ0NRYnBUTmV5WlRHQTJ5T016aUNJUjdYVTFfME1IcDRQZUxBSmd4TnBSdmdFLVFlbHBqTFF1a2Uwb2Vz?oc=5",
+     "at": "12-17 13:10",
+     "outlet": "The Washington Post",
+     "summary": ""
+    },
+    {
+     "title": "Exclusive / White House tells Lutnick to control ‘chaos’ - Semafor",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRDRNSEI3Z3c4UnhmTGlMZEZKc04xNkhiZ2lvT3BUdUgtQ3FOUjBCZF9pWXFMUzRZbnd6QW9LN2VENjE2SzM4R09PT2hkZkxvUEhZem5xMkxhay1fT2xReFpMbm5xVUMwdVU1S2sxTm8zOEY5UzNtejk5Q2VKcGUwdGhmempaUXVfR3BSbXVR?oc=5",
+     "at": "12-17 20:38",
+     "outlet": "Semafor",
+     "summary": ""
+    },
+    {
+     "title": "Appeals court blocks construction of White House ballroom - ABC News - Breaking News, Latest News and Videos",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSW5aYzhFSU9YYUZ6dWtZZ3IxSXgxcXRkU3ZmX3dPeFdtOUpVRDFjMjNzTzB0SEptMnFxUkFtWmFXamYwenRTMTdoaVdYTU90OVlEd3V3blBqVVQtREx2NzJfT21ab012SE5kSVNjTzJGRkVfRklBcWt1WmhVX2RBdjA0V2JVdXlsVXU0NHNmTUtsdkh4ZjlpcUp1YzHSAaIBQVVfeXFMT1dUdHR5em8zNThqVVhUYXpLMDYzQ2pqZ1NtdTR2MXJxaDBHR1pZd0trbUc3TzJ1OEhweVRtRjRhNEotUXdtcC1RTTFZdXF5LXVPQzlmcUUyVW5JTWs2ZTBLRE1ZVDh3U3E5YVNPaHhxak1KZS1XU0JuYnpXaEhqb3RwMUZmc3ExYmN2NEhaMnBHMmRhSUMtY1RTTm1KU01VcVN3?oc=5",
+     "at": "12-17 20:34",
+     "outlet": "ABC News - Breaking News, Latest News and Videos",
+     "summary": ""
+    },
+    {
+     "title": "Trump confirms interest in taking over Red Cross property near White House - MS NOW",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZDJNNllvX0tRRFZXY3pDN2dESWF6MWVOSVdrazN1WVV5ZUxWb3ZGLVFYdm9keXF2LWJiNHUtMjBfWjBrOWZaRV9tSHRtaHBKdXVRN3hPU2FDMTVjbkN3SmpabmtCMU44YnZWMVUtS0pnajRsUGo1c2MxSzhvOUZnVTlFZDBDLURyZy1OaG5xUTdfSkJkbzlzSlNMTHIzYmcxUzJ3S3F1Yw?oc=5",
+     "at": "12-18 00:07",
+     "outlet": "MS NOW",
+     "summary": ""
+    },
+    {
+     "title": "Trump says Amazon, Microsoft will be allowed to sign White House Accord - Reuters",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMmk3SGxQTkt3TTJJbm1wVmpJNjVCZTNzTXljNGJjSi1BMVlrOG5fWDlBWG13N1dQRWE1M3h6bFN6UjIyemFDR2luTnNaLVozdlR6UW5mdzl1OEk4VHRfa1ZnSkJhTWJMWGhOU2RMc1RFdnlDVmZxV3pXV0Ezd00tOEdXdl91S0xmcXo1LTlqcW8yTWkySXJULVVIZmN6cWZkQVAxeV8zLXFOaThPVEhDNnFmRllBRXRQb1RaVExzcWRMek80UHJn?oc=5",
+     "at": "12-17 10:36",
+     "outlet": "Reuters",
+     "summary": ""
+    },
+    {
+     "title": "Trump says Amazon, Microsoft can sign White House 'Super Intelligence' accord - Fox Business",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMDhmaGhCZk9PZjUzQlpVc3dFWFRHQlgzMVJ4QnBXa0huWmlSOEpnRmVleUJDdmJYUGZKYzBzc29lU2drTVpYRUhWb04zOTE3dWx0d2Fod1ItclZZY0xIZU55Rl9zUFVHQmRJc2M1YUN0RkF3dmc3d1BaZmFZS3RXemtKblJDZWVKN1d1em9RSFR0LVlmeHFKR2RCdmlmakNabEx0aGtQeTVhX1lxTzdPOWJ30gG3AUFVX3lxTFAyR2l6WmhQc1duaTFrVTE1bFM2ZWY5X2hkeFZzZktwUmNidl9zeEo0cFJkb2xINHk2VkY5aGl6WXZLSjluS1lBcDB1eHlNZ1ctUEpvMGo1MXlwRy16dk9DVmFKRTZKUHVrREJqMFQ1S1kxOUxQbXpjTnVfRGhjSzllRUc0RmpKa0hSTmpSZzNKUUItRW5zcVdDNnpzSmNWdFlUeEE4TmNud0VNdkQ1eXp0R3lfYXBHMA?oc=5",
+     "at": "12-17 21:28",
+     "outlet": "Fox Business",
+     "summary": ""
+    },
+    {
+     "title": "Congress to vote on overriding Trump after he vetoes new Epstein bill - BBC",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0zTldQd1FmQVBTU29GOE9nRFRGWlFHYklhNXdiUjJBVENTQUZFVUNRZXpIRHdQbkkxQXZqUWJYcFpqTnNmQTlQaDBFSlNmUHhIcFRzYURWUzhHX0E?oc=5",
+     "at": "12-17 23:05",
+     "outlet": "BBC",
+     "summary": ""
+    },
+    {
+     "title": "Local musicians jazz up White House - Wylie News",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE55MDdxSzJKVlBBTUQwY2xOc1loYmlKMzVGem95OHMzdkdsalpmeFAtV0w0aGI0djlxMDUteURhTlJ2QV91UDNUem9yWEVuMHY1T2U0T1hhdzNGT2RHbU1rOW9qVFdMeV9ROHBRaDBPdVVNX2dsRmlmWA?oc=5",
+     "at": "12-17 23:51",
+     "outlet": "Wylie News",
+     "summary": ""
+    },
+    {
+     "title": "Local musicians jazz up White House - Murphy Monitor",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE12LUphaHJwQUxpdEk1YWJsbjFDc0RqakZFUkZEQklYMnhqdkktUVdyTk9pUHI4ZnRicFBHY25uWE1hZUlKLUZHQ3F3b1R0QTBVTS1nZHNsMEZZNXlmbm5lQ1pkNXJhOEJGcFdyaXVZMTFZV3FMS0FqN1NWZzhtUQ?oc=5",
+     "at": "12-18 00:56",
+     "outlet": "Murphy Monitor",
+     "summary": ""
+    }
+   ]
+  },
+  "google_kr_us_market": {
+   "name": "Google 뉴스 뉴욕증시(국내 보도)",
+   "lang": "ko",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "뉴욕증시, 기술주 강세에 상승 출발 - 매일경제 마켓",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5VT2lPRXNtLWdoTUJmREYwWjE0NFdDd3UwdGJuUm9NMWNtcEwzX0ZfZnNpdV96dzJIRFhyMFppdGpNbElPN1IwNEpTclhWVElVSFE?oc=5",
+     "at": "12-18 00:08",
+     "outlet": "매일경제 마켓",
+     "summary": ""
+    },
+    {
+     "title": "뉴욕증시 프리뷰, 美 주가지수 선물 일제히 상승…반도체주 반등에 나스닥 선물 1.9%↑ - 뉴스핌",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBxTWFZY250RHE2VW01WWVrLVVhMTB4aHptdDdBbkdWbGd4cWtkeno2Q21Ybk1IM1g3QWlPa2c2dGJUdHQ3cTBWYWQzbkM5S3RmZmJ1N0s4MEZwNVUx?oc=5",
+     "at": "12-17 22:01",
+     "outlet": "뉴스핌",
+     "summary": ""
+    },
+    {
+     "title": "[3분증시] 뉴욕증시, AI 반도체주 강세에 일제히 상승 - 연합뉴스TV",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8zR2d2TWQxRU5fME1PQ2M0U1BIZnNsWFdId1F2QmRIMm5fd0JqUWxSNVNBVkJ6d2pIYnJWWjQ0NHRWRi1fWVRQdU1sOWVkUXZIeWs1ZkJweExfMmlTUFhvSnEyY215ZEE?oc=5",
+     "at": "12-17 08:03",
+     "outlet": "연합뉴스TV",
+     "summary": ""
+    },
+    {
+     "title": "[뉴욕증시] 애플이 확인해준 반도체 수요…필리지수 6%↑ 마감 - 연합인포맥스",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA0emJCbHkyQi1VVVAtX3l0NmVWWkdoY1ZmV05fUTZKTWlqZXdZNmJHajZGbjV0V3dsSGwxV1NkQTVPeFhjckhEc3RBMXY1X05aZDFleDc3dUZmYmVpMV83UDJjNmtvWEpkSzBSTGhDYUc?oc=5",
+     "at": "12-17 06:21",
+     "outlet": "연합인포맥스",
+     "summary": ""
+    },
+    {
+     "title": "[뉴욕증시]기술주 반등세 지속…나스닥 2.9% ↑ - 아시아경제",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5vOVpERGo0RFdzUkNTTzQ5OGQyZEQ3TWhPNG5VUzJWNFVJQU04d2Npakdjc3F4R0FHUDBQWjAxeDQwdldFSWx1WHRQNjV0emd3U1Q2eHdFdUtwWndsTnRDcw?oc=5",
+     "at": "12-18 00:19",
+     "outlet": "아시아경제",
+     "summary": ""
+    },
+    {
+     "title": "뉴욕증시, AI 반도체주 강세에 일제히 상승…나스닥 1.5%↑(종합) - 연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11Rjgtd1dYWVdXTW9DOXRmOEx4U3NoNVpmQUNfYXFUTDJtTTJqLVpmcFcydXlVM3NoQXVCRktkTlpfR1pmSlBjdkZUUHJ0cVRVN2ZUdGZEYU5qMlnSAWBBVV95cUxPRHhKdk5nWG9fMjdnbUNWQkRUMTAzVjl4aEhPa1VySG1KTXRrQmQ1cTcybVRYMjZRNjYwekI1b3p2b2lFaTBQMU8zLWh3MzNJTDl3eGZ0Sk9MTV9SbExINVo?oc=5",
+     "at": "12-17 07:00",
+     "outlet": "연합뉴스",
+     "summary": ""
+    },
+    {
+     "title": "[속보]뉴욕증시, 기술주 반등에 상승 출발…나스닥 1.9%↑ - 뉴시스",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51QVZKeUEwYk5VamgxNjlqMlJkampnRHRJakFIS3NHc1lzbFg4cTFwWW9xYXR3QWlEUG9QRmRIV3A0NFBkOTEwT2xJZEFoWFlzZm9lVUxxZS1wMThnM21lOdIBeEFVX3lxTE5naWxTeDExUXdmZHJnZzdXVk1KemduTDBUeDd1UG9mWGNhZWJDV21qdkN1RlhxYWhzNV9hQWtxbF9HSFhxSWs1czFmT2RMNXlaRkRHLVNqVW5DNTYwWlAxVGhPczZQTHFCZnFJRWFodGlRVWNocVRzMw?oc=5",
+     "at": "12-17 23:32",
+     "outlet": "뉴시스",
+     "summary": ""
+    },
+    {
+     "title": "IREN 주가, 미국 증시 개장 전 7.2% 급등한 이유는? - Investing.com 한국어",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBWZFpNdTN2cnZjZlFKV3JDWVRtY19iYzRfTmw4SEZSMHd4Rk45YWRVblBFX1U4aEtRdm1od0oxX0RtbTdmV0t5WWtrZnpZNjRCczkzSzlrLUttTlpaUThjbk1PdU4yc2NJQW1id3VLSTNhb3VRMC1j?oc=5",
+     "at": "12-17 22:51",
+     "outlet": "Investing.com 한국어",
+     "summary": ""
+    },
+    {
+     "title": "뉴욕증시, AI주 랠리에 나스닥 2.92%↑…엔비디아 8% 급등 - 뉴시안",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9SNVhXRG5jdUtNRGkxbXVMSTZKMkVWYlFoUkdESmJ3ZjZuSmh0dEdFRTJaT2JvMml2cUtQWUp5WFZnMmUzbHJWRjdJTjVRbWN4Wlh4VGNXLS1Vd25RSGNGaXpaaC1uZG5Ba2tPQg?oc=5",
+     "at": "12-18 00:37",
+     "outlet": "뉴시안",
+     "summary": ""
+    },
+    {
+     "title": "반도체주 강세 뉴욕 증시 상승 마감...한국 증시는? - YTN",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZTFFiYXhQLVZVbWs0ckF6R2ZYTmlINGQybThEaVREQl9ZVE9fdjdxN2haTWhsNDl3Q1dWTzhlX0xCeWp3VDJqbHgzeHFRMmNBNG5ZbmVKQm15THB5UUM0T3J6WnZlbWtqYWRyWUhsNEN6cHhhUmc?oc=5",
+     "at": "12-17 09:03",
+     "outlet": "YTN",
+     "summary": ""
+    }
+   ]
+  },
+  "google_kr_company": {
+   "name": "Google 뉴스 국내 기업",
+   "lang": "ko",
+   "for": [
+    "market"
+   ],
+   "items": [
+    {
+     "title": "웰스파고, 실적 발표 앞둔 마이크론 테크놀로지 목표주가 39% 하향 - Investing.com 한국어",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1aZGFwNkxNNFZEZ0YzVVVkRi1NM0hxZFRXLXNfazBEeV80LV8zWFVTVmVJUUxQbXRpT1hQVFY5a1dvOUpURlQxaXBWWS1WdVJ5QWMwOENBVjVNekZUWmFTczRqakpEVzdncmRmdS0zVng?oc=5",
+     "at": "12-17 22:28",
+     "outlet": "Investing.com 한국어",
+     "summary": ""
+    },
+    {
+     "title": "'메모리 풍향계' 마이크론 실적발표…'고점론' 불식할까 - 이데일리",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMURVRnpJNHRrSEU5ZDFRdDAtWTBob2xhNExxa0U3U0IxNFhmV2JZM2NFODh5cjhFOHBHTFJXTEo3Q3RmOXBZQU1PSFVTV0dHaVdvaFVSclFqOVFsc3F2T2c5Q01leC1RakJ0bUJoLVZUWG5laC16REtmam16SXpwLQ?oc=5",
+     "at": "12-17 23:30",
+     "outlet": "이데일리",
+     "summary": ""
+    },
+    {
+     "title": "마이크론, 실적 발표 앞두고 AI 메모리 성장 주목…HBM 수익성이 핵심 - 제민일보",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1YW9SUGVKczd1Rk5GczZnOHdGTTFkSmp5TmxDdlBLV2JDYU1Ca3JkcWJfZ2Z2X1M1YjZRUGpPVXVNVXJPbFIyTXFhR2VnMXFycE9tM1Njd0ZacElHOTFHcGxnU3B0NU0?oc=5",
+     "at": "12-18 00:40",
+     "outlet": "제민일보",
+     "summary": ""
+    },
+    {
+     "title": "마이크론 17일 실적 발표…사상 최대 실적 예고에 '고점론' 시험대 - 뉴스1",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1PNVloVFgwdktZaUxGbkdiRFZQUHk0SnoyRHJleVFxRmVJRHQxUzNWYWF3aHhMZjktUk9yUmtEZF81U2NmVlFHb05RT0ZkejljQllwNmlOaHN2Mm9melNXUnFfSHU?oc=5",
+     "at": "12-17 06:30",
+     "outlet": "뉴스1",
+     "summary": ""
+    },
+    {
+     "title": "마이크론 실적 잘 나오면 삼전닉스도 오른다?…지난 성적표 뜯어보니 - 매일경제",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5Bb0kwM0JzNHJOcEVrMXVCaVN3c1NUaG56VEcyMWlCQkNINHI3ckk1WDJrQk1SaXFYblNzVE9rdkpyX1BsU3ZGX3c5Wll4bEV2Nnc?oc=5",
+     "at": "12-17 15:28",
+     "outlet": "매일경제",
+     "summary": ""
+    },
+    {
+     "title": "하루 앞으로 다가온 마이크론 실적 발표, 주목할 부분은? - 오피니언뉴스",
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA4NEx6S2lVZ1hlTnlUNmpMbEJuY01tZkppZ3Iyc0dodDJKaW5iN1FMQU5memZYd1RpcjFiX2lfbW10OXRqd0pkNWw5V2pNLUNnZEhzOXRMSWZJcUt6Z0tuWHI0RXhFUkprVDdCUG9vNmJxUQ?oc=5",
+     "at": "12-17 14:28",
+     "outlet": "오피니언뉴스",
+     "summary": ""
+    },
+    {
+     "title": "[단독] 달바 반성연, 성과급 3배…실적 발표 후 '10억 한도' 문구 쏙 빠졌다 - 더팩트",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAxVnZsWTRDVmVSb0NTcHZDOHJ1UEFLaS10bk1RLUFGU3VTWXhVWHlzbDlOWG1PNXZXVjBpSWJpd2RBOHlZckllbTgxcWFKajFSUjVnSlZicENrQdIBVEFVX3lxTE1yZjFVeGZxQm9iWk1oUGliNXJRM0QwWE9OR0YxdlNwaUF2YWNDcTNBRWh4eldSeTZWRDJDSHlSMWU0X2xzenJzeXdGOGVSa3ZWaDRPWA?oc=5",
+     "at": "12-18 00:00",
+     "outlet": "더팩트",
+     "summary": ""
+    },
+    {
+     "title": "[미국 특징주] 마이크론 실적 앞두고 엇갈린 시선...\"AI 줄다리기서 약세론 우세\" - 뉴스핌",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA1aTBWQU1vSXI2WGwxSEVNN08xUTI4WXhQMmJkbUhMcVA1UklOTU1xWDlCLWROMmZXdzJUUlRVYTZ4OU93WUYtOU1SQ2EyQWljQmRMWDdnU3RpVU51?oc=5",
+     "at": "12-18 01:06",
+     "outlet": "뉴스핌",
+     "summary": ""
+    },
+    {
+     "title": "[마켓인사이드] 마이크론, 사상 최대 실적 앞두고 월가 촉각 - 뉴스투데이",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92TjVodm1vTmF1ZENIVHRfU1l3dHlnOGNSLU5HMDBydFdMallwR253bVBtT0cxY25qb2pkVS1TS1RzSHZreEMxdTdHemRESEJ5dkNwSnFzY3VIeVpRY3c?oc=5",
+     "at": "12-17 23:20",
+     "outlet": "뉴스투데이",
+     "summary": ""
+    },
+    {
+     "title": "[숏폼] 마이크론 실적발표 삼전닉스 저가 매수 기회? - SBS Biz",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBmTVRHQmVYY2VIYi1EZk9uV1FnWDcxSWVwMk8tcEJlcURkNlp1WlhTQzR4Z21fbUJlVENlTzlKM2g1SzItdFphckxscWpORUQ1bmFCY3F5T1bSAVhBVV95cUxQZk1UR0JlWGNlSGItRGZPbldRZ1g3MUllcDJPLXBCZXFEZDZadVpYU0M0eGdtX21CZVRDZU85SjNoNUsyLXRaYXJMbHFqTkVENW5hQmNxeU9W?oc=5",
+     "at": "12-17 19:27",
+     "outlet": "SBS Biz",
+     "summary": ""
+    }
+   ]
+  },
+  "google_kr_politics": {
+   "name": "Google 뉴스 국회·정부",
+   "lang": "ko",
+   "for": [
+    "politics"
+   ],
+   "items": [
+    {
+     "title": "20년 이어진 ‘악연’ 종지부…‘중수청법’ 국회 본회의 통과 - JTBC",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9TTWxhdmtnbWMzWTlsMW82aGtDTHpQUTF1RXZOZjFEMjRGZG4zY1k2UXhfQkN6ODNYMm95NjBCN2l2cHRpTnp5ZXkyUU9QTkpVRWc?oc=5",
+     "at": "12-17 20:16",
+     "outlet": "JTBC",
+     "summary": ""
+    },
+    {
+     "title": "[단독]정기국회 성적, 계엄 때보다 못해… 100일동안 법안통과 188건 불과 - 문화일보",
+     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBpRkdxNUJxSFlsOFU4N3RUVnpzWGlqT1FpS2pWMFNTTHJ5Smd4d3lvekhobHlnRlZyamxDTzdfUDZtamdWLUFndFVrbHhLcFQy?oc=5",
+     "at": "12-17 11:58",
+     "outlet": "문화일보",
+     "summary": ""
+    },
+    {
+     "title": "트럼프, 마감시간 몇 분 앞두고 '엡스타인 파일' 추가 공개 법안에 거부권 행사 - BBC",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0ySFRYem1mNWhqWHNhZzhVUXJzc2hTMzdGZjc2dUpxTWRtbmtpeERZejZ4YTljbG5hZW1JdjVVcGlzX0tMd2taWmFjXzJsTVFqZ1R6TnpMOHRuNi1tcXfSAWNBVV95cUxPU1ItOTNOMVRlQ0xVYnpPMmEyZmZoZVBaZlBpS0JwRkRuZC1sMlBZeG1QcThkbHp2U2ZDMF9aaDdpMVlrSTRmQzNiX3FNQ1Ntb1IzN1JTM2ZOTW9xWWkyMTZXQ1k?oc=5",
+     "at": "12-17 18:13",
+     "outlet": "BBC",
+     "summary": ""
+    },
+    {
+     "title": "\"통과란 없다\" '특사경' 저지 장외로 가는 醫…단체행동도 시사 - 청년의사",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5WVldkZnFVT3NCNGl1enBhYTBCbnFkWUh4aFhkQlYwWkJYR3NiWDhxQ0l6QXJGSHNJdWhxRFU1ZGtqT2NIZmRibW9IZUFwcEVseHpBYkpucmMxVDlxSUtUTWpPcWdmRS1vUTZ5T0c2bWzSAXRBVV95cUxNXzY5MVhQTW9ISnJZdFlzSFJEelVNR0VzOVJncHBKR3FmWDMtSEpiOE9nNFpnSHc1NTc3eEU2aFFsUThQWEVKYVlTcnFlT1Z3RTlGN2c0cjFneTBPYW05V1hhcFVQdk9UNjZ1Z1FVRlZvTF9CYQ?oc=5",
+     "at": "12-17 17:06",
+     "outlet": "청년의사",
+     "summary": ""
+    },
+    {
+     "title": "[2026 국회의 선택④] 기업은 속도전·국회는 이해관계 조정…산업 입법의 명암 - 연합인포맥스",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE91UzBVb2pPaXBDY2xoQ0g5WlZseG5sLUY4Sm1Wb1NBb3FWOVktN0FWeHdwbTlZdkpGRjBlN1Jvc1ZvYkJ0eVpFSTBXeUlhR3RHaWtPc3ptdVY1WUp4b2tYeDRaeTVBa3pOOUxJemM3Vk8?oc=5",
+     "at": "12-17 08:25",
+     "outlet": "연합인포맥스",
+     "summary": ""
+    },
+    {
+     "title": "‘대법원장 탄핵 추진’ 여파에 연말 정국 급랭…농업법안 표류 - 농민신문",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqd0hpcnVKRW5Za0dfQ01pRFRodjV2cmFYbHRjM2xKZGFqYkNIbEk1SV9OdDA0WkdROWlYem4zVGFHaHVLempoczhmbGtQYjhnNVpBaE00dE5HUQ?oc=5",
+     "at": "12-17 16:13",
+     "outlet": "농민신문",
+     "summary": ""
+    },
+    {
+     "title": "20일, 국회 앞에서 치협·의협 건보공단 특사경 저지 공동 궐기대회 - 덴틴",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1JYXBGNk1IaTdaWXN1RDlidkxocU5mam5iVnBfd2hjV29hMnpVSUhvQm9rRlRxNHpwejdOMlcxSFoxTkF5dmQ1V2p0MVA3eVZVYm00czVRa3NiMW93?oc=5",
+     "at": "12-17 15:11",
+     "outlet": "덴틴",
+     "summary": ""
+    },
+    {
+     "title": "조희대 탄핵 정국 속 커지는 오세훈 존재감 - 부산일보",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0tdXRTekNNbWl3M1J6dnB3SkN5NXlWOFg1YU00ZGUwY1Z2cWFHX2Y0TlRJQWxSS0FoYnMzYUcwOVZMM0xVaUxLN3hXWDN3a0hoc3FrMHB0QlFWVUxwbDQ2ZkV3Z2llVlhZSlpkTWxtTkxsTFV3?oc=5",
+     "at": "12-17 18:00",
+     "outlet": "부산일보",
+     "summary": ""
+    },
+    {
+     "title": "국회 통과한 주가 누르기 방지법, 김용범은 왜 다시 꺼냈나 - 비즈워치",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1fX1VSbEtHVmdWcUwyb2lqaXdiR0ZRdXdvOFhEYU8ybmhSbXVQbG42N3dZc1NKdWVFNGVpdXlyM3hmUHNBdEsxaDZzc0x6R3dMdlBJajJ4bTZ5QU9VbXNXeVctNUI5anFWbUE?oc=5",
+     "at": "12-17 07:30",
+     "outlet": "비즈워치",
+     "summary": ""
+    },
+    {
+     "title": "특사경 본회의 막아라…의협 천막농성에 정치권도 가세 - 메디팜스투데이",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAtS1luWFNMcHdqMnJsSkZDTTNJWWJfSlJTNFpMZG9MNUJEaE1zZ3haNlVWVENmZTRFQXc2R0NSMkgyMHhOVm12NVRCSllVaTlMQUs0WEdoUkpwY2xXNUFsSm9XMHZpbUtJ?oc=5",
+     "at": "12-17 14:38",
+     "outlet": "메디팜스투데이",
+     "summary": ""
+    }
+   ]
+  },
+  "google_kr_policy": {
+   "name": "Google 뉴스 달라지는 제도",
+   "lang": "ko",
+   "for": [
+    "politics"
+   ],
+   "items": [
+    {
+     "title": "공공기관 2차 이전 계획 23일 발표… 정부 입에 쏠린 전북의 눈 - 전라일보",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1VUnhndkxmOWVNaEJWU1RYWEM2RUxtczdGU2l0WTQ2SXdiZHVxQXRfOG1mRFdVSUpQN2c1by1EN3VleU9nUGZCWGppTDhhdGgzUkxOYVB1eUV3eEtrbkZKdGUwbW85alBiaU1LbGRnQ2bSAXBBVV95cUxNVVJ4Z3ZMZjllTWhCVlNUWFhDNkVMbXM3RlNpdFk0Nkl3YmR1cUF0XzhtZkRXVUlKUDdnNW8tRDd1ZXlPZ1BmQlhqaUw4YXRoM1JMTmFQdXlFd3hLa25GSnRlMG1vOWpQYmlNS2xkZ0Nm?oc=5",
+     "at": "12-17 17:15",
+     "outlet": "전라일보",
+     "summary": ""
+    },
+    {
+     "title": "정부, 2차 공공기관 이전 명단 23일 발표 - 울산신문",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE81V0s0SlQwenlMYk9OZDRaSFl3NFQycHEtVDloOGoxdGRHc1hpZG9FY0RFOXR1ankyQlNUcWZxUWNDS0IxQ29meXJZSVhINFMzZk5hNzFfZmhESUdYRXRkLXBHbGsyVkV0Vk5KNXhn0gFyQVVfeXFMTTJBeWVIeDktMVRadE9WblpaNlZJbUNNaFFNWmh6MWhqQ3ZjSHVtOFJzMDk1SnFmMXdZNTA0Y0FheTFNUkN1Skd3TFZGNkZpTFpCT19MVDVDWlZ5SlJfMXlia0hEZnJreDRkSHpBN2NRajB3?oc=5",
+     "at": "12-17 20:15",
+     "outlet": "울산신문",
+     "summary": ""
+    },
+    {
+     "title": "정부, 23일 2차 공공기관 지방 이전 계획 발표 - 머니투데이",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE80a1ctam1vbzZWdmNUNW1MTHZoZjcwSTBIRTJhSlduMnVyZkRwT2pwT01URVdES3d2bFR5cVBUUjNFb24tQlA5WGR3NlFkcDN3NHRYMFF1WmlUTkNCVkQzOUU1YWxsUmQtb2fSAW9BVV95cUxPUWVtbHdoNlhTSXdITm50TXpRWEw2U0ZjSXQxbTVoU0ZUUmxLVU1pc0dlNFMwbjh5ZzJ2YThiM3JOUU5OZXhmcFRqYWFTN01FQnM3dDJ3bHp5cm54RFFIaS1YM1pjY2diQlRuS2RadE0?oc=5",
+     "at": "12-17 18:17",
+     "outlet": "머니투데이",
+     "summary": ""
+    },
+    {
+     "title": "정부, 2차 공공기관 이전 계획 23일 발표 - KBS 뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9zVE1ramlvSDkycFFlM2VYNkJPbVE2VGNEUnRaZmp6dFVmWjRPWHJtM2hnaUkyRk15UjJxOG4tVjE2RXhUdVlnUzZoUDNReGhtZEI5MW1QS2pmb1k?oc=5",
+     "at": "12-17 10:37",
+     "outlet": "KBS 뉴스",
+     "summary": ""
+    },
+    {
+     "title": "‘제2차 공공기관 이전 계획’ 정부 발표 23일로 '임박'...21년 6개월 만에 350여곳 대상, 전국 지자체 ‘촉각’ - 전북의소리",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0tUW9fY0FzY0RyZzJibmtnNjFLSUJzTWF5OWtBVnNkcVdMOFR0djI4dHU3a2NuSVhObnZ6d3pQdkkwaFZaRWs3MnFXUGRMTGlVV0hVenMzZW5aNGEwVWdmYVRvUXlyOEU?oc=5",
+     "at": "12-17 04:11",
+     "outlet": "전북의소리",
+     "summary": ""
+    },
+    {
+     "title": "정부, 23일 공공기관 2차 지방이전 계획 발표…한은 반발 - 미디어재단 TBS",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOOGlwSXB6d0hiMkVIQ2tVUmdsM0FiT25kSEgwekxwUVo1OXg3eXF1ajV3LVV0emwzMlNnMkU1N3p4X2pIM1JDR3JuOGd6OHpEdEpQQUdDZ1g3WEFPdXpOdU5iQ1V6clZwaEhZQWpOZmRPeXhndjBNWHRVT2tzeERBTkRQdU9VbU1DUGc?oc=5",
+     "at": "12-17 11:24",
+     "outlet": "미디어재단 TBS",
+     "summary": ""
+    },
+    {
+     "title": "한은 노조 “지방이전 발표땐 정부와 전면전”…파업 찬반투표 진행 - 동아일보",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB4MnIwZzZ0S2dnOFVLOE85UTRsRW4yaGc4Qm5KbFQxRnczUmNKVkJBV0JsMC10SXZZeGh6UTRHNU9FOGtud1hFekFJVTZBdmJ0MmtqVWRjOEhGRVlMRHR0Q21kNVA5ZU1wc0R5WGwtcG45QU9pMEHSAWZBVV95cUxPckg3Q2RoY2ZOT0RDd1RVVlFXZ2VrY09aQlZhVUxGUDJwZlRlV0p4NERyaVM3TVFLcEFoX1VVZVRlNkxDaU9FaGVoYjhkd1JNUXhacUxGUjAzNUo4SV9FaDltT3RCSlE?oc=5",
+     "at": "12-17 11:25",
+     "outlet": "동아일보",
+     "summary": ""
+    },
+    {
+     "title": "정부, 23일 공공기관 2차 지방이전 계획 발표… 350여곳 대상 - 프레스뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBIUjJlejByX2wzai1XdDZ2NzhWaHZ6RXN4bnRQUXRKbG1OczdEN0tSYjZXMTJ0eWJpdGp6MkxrcGhHeEFrRnh6enFfMVpDTmV0TGfSAVJBVV95cUxQSFIyZXowcl9sM2otV3Q2djc4Vmh2ekVzeG50UFF0SmxtTnM3RDdLUmI2VzEydHliaXRqejJMa3BoR3hBa0Z4enpxXzFaQ05ldExn?oc=5",
+     "at": "12-17 09:09",
+     "outlet": "프레스뉴스",
+     "summary": ""
+    },
+    {
+     "title": "정부, 23일 2차 공공기관 지방이전 계획 발표…국책은행 포함 주목 - 아시아투데이",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9SWUdMSGl1Z2U1NmlfQXhZNWxuU1RSUjJyRDRxQ0lwZ1BRWTlSLV9wYVVfa0htd1UzR3pFQ0M3WG50amdObFJZU2ItZERzV2dhMHN3Vk9DMVpFbk1xUmpIRVBjamJSRF9KOXAxZGdn?oc=5",
+     "at": "12-17 10:46",
+     "outlet": "아시아투데이",
+     "summary": ""
+    },
+    {
+     "title": "정부, 23일 ‘지방 이전’ 공공기관 발표...한은-금감원 등 포함 여부 주목 - Chosunbiz",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWklmUG9CVHdTZmVfd1haUzA4Q2tiUDZwRlpud1gyRW93Mk92VTZkR2NZa1V0MHRxbGNSY2thOTJ5bmp6S2NpVFNqampDWmtpZzJuaElsZmRlUkExSWs4X0trZDR0Wk5mMW1YVGUwTXVxcVRoeDlZY2U0THptbVVGOUFMNVVsQdIBmgFBVV95cUxQcVNDMjJBd2xZV0hhYXB4M2FjVFJUeGlVeXNVWl9qNVc2TE5JeTZHNkhod0ppSHhMLWlDSXZReWdOaklONG81azJJMk82NVYxVUVTb2N0U09NWnRiRjJqLVZkTFlRdXhaYjk2NFV2bGtvc2d5SEpvOHJGTHlUdDJmOWxKblVzQlhiUmQxR2hRRmVGV094aVlDZDl3?oc=5",
+     "at": "12-17 09:37",
+     "outlet": "Chosunbiz",
+     "summary": ""
+    }
+   ]
+  },
+  "bbc_tech": {
+   "name": "BBC Technology",
+   "lang": "en",
+   "for": [
+    "ai",
+    "tech"
+   ],
+   "items": [
+    {
+     "title": "England's esports team crowned champions of Europe",
+     "url": "https://www.bbc.co.uk/news/articles/c65y110zw4xwo?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 22:05",
+     "outlet": "BBC Technology",
+     "summary": "It is the first individual title in six years for Donovan \"Tekkz\" Hunt, one of the biggest names in gaming."
+    },
+    {
+     "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+     "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 11:23",
+     "outlet": "BBC Technology",
+     "summary": "Senators are expected to press Lutnick, a close Trump ally, on when his department first became aware that Nvidia's advanced chips were reaching China."
+    },
+    {
+     "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI",
+     "url": "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 10:19",
+     "outlet": "BBC Technology",
+     "summary": "They want a slew of safety measures to be mandated, such as for AI firms to be liable for harms their models cause."
+    },
+    {
+     "title": "Google to pay record $1bn over 'pushing' AI tools on children and schools",
+     "url": "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss",
+     "at": "12-17 06:15",
+     "outlet": "BBC Technology",
+     "summary": "Google also said schools would be allowed to use its search engine even if they ban AI - a major reversal from its announcement in November."
+    },
+    {
+     "title": "Meta launches changes for teens in US following $18bn settlement",
+     "url": "https://www.bbc.co.uk/news/articles/cjzx9lrrnwl1o?at_medium=RSS&at_campaign=rss",
+     "at": "12-16 22:31",
+     "outlet": "BBC Technology",
+     "summary": "Teens will be told to take screen breaks and parents will be able to partly control their feeds."
+    }
+   ]
+  },
+  "cnbc_tech": {
+   "name": "CNBC Tech",
+   "lang": "en",
+   "for": [
+    "ai",
+    "tech",
+    "market"
+   ],
+   "items": [
+    {
+     "title": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+     "url": "https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html",
+     "at": "12-17 23:30",
+     "outlet": "CNBC Tech",
+     "summary": "JPMorgan is giving each of its nearly 11,000 wealth advisors more than 25 AI agents from a system designed to mimic the behaviors of top bankers."
+    },
+    {
+     "title": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
+     "url": "https://www.cnbc.com/2026/12/17/nvidia-lutnick-testimony-chips-tech-rebound.html",
+     "at": "12-17 21:43",
+     "outlet": "CNBC Tech",
+     "summary": "Commerce Secretary Howard Lutnick is due to provide his public testimony on his department's enforcement of chip export controls."
+    },
+    {
+     "title": "TikTok fined $2 billion by EU over ‘harmful’ addictive app design",
+     "url": "https://www.cnbc.com/2026/12/17/tiktok-eu-fine-addictive-design.html",
+     "at": "12-17 21:17",
+     "outlet": "CNBC Tech",
+     "summary": "The European Commission accused TikTok of \"neglecting the harmful impact of its addictive design\" on the well-being of users."
+    },
+    {
+     "title": "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds",
+     "url": "https://www.cnbc.com/2026/12/17/trump-nvidia-ceo-government-intervention-cnbc-survey.html",
+     "at": "12-17 19:30",
+     "outlet": "CNBC Tech",
+     "summary": "Trump and Scott Bessent’s involvement in Nvidia, Jensen Huang’s reinstatement and the Intel deal could face fresh scrutiny from Democrats in the new Congress."
+    },
+    {
+     "title": "Senate Banking chair Tim Scott to ask Lutnick if U.S. was too slow to stop advanced Nvidia chips from reaching China",
+     "url": "https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html",
+     "at": "12-17 21:40",
+     "outlet": "CNBC Tech",
+     "summary": "Sen. Tim Scott is set to ask Commerce Secretary Howard Lutnick if the U.S. acted fast enough to stop advanced Nvidia chips from reaching China."
+    },
+    {
+     "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance",
+     "url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
+     "at": "12-17 22:06",
+     "outlet": "CNBC Tech",
+     "summary": "With AI demand showing no signs of slowing, customers are assessing how to ensure data centers get built amid the changing financing environment."
+    },
+    {
+     "title": "Small businesses are betting against their own losses. Here’s how it could pay off",
+     "url": "https://www.cnbc.com/2026/12/17/prediction-market-small-business-hedges-risk-loss.html",
+     "at": "12-17 14:07",
+     "outlet": "CNBC Tech",
+     "summary": "Small businesses are increasingly using prediction markets to hedge operating risks, but low liquidity, wide spreads and basis risk can limit the upsides."
+    },
+    {
+     "title": "Beyond the hype: The race to bring robots into everyday life in Asia",
+     "url": "https://www.cnbc.com/2026/12/17/humanoid-robots-ai-china.html",
+     "at": "12-17 12:40",
+     "outlet": "CNBC Tech",
+     "summary": "Singapore’s Punggol is testing robots for everyday work as Japan and South Korea target a wider rollout and China’s robotics industry faces a shakeout."
+    }
+   ]
+  },
+  "google_us_tech": {
+   "name": "Google 뉴스 미국 테크",
+   "lang": "en",
+   "for": [
+    "ai",
+    "tech"
+   ],
+   "items": [
+    {
+     "title": "The biggest Galaxy S27 Ultra chip upgrade could be its biggest headache - PhoneArena",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOSnpvS2lnVjJmQndfMmQ5dG5vX0RLMmV5VGs4LS00ZExoZTZXLWlWb3lIZDlPWXpxbGs2M0lLemRPVXB5cXdfNjhyMzJpVjN5OWRpSnJXLVJOOFNuNno1QVM0V04zVDNqdkpneWpUOGFrLUdTd08taHFQcjVvOWphcE5rbk1MQ0JWOTNhTnJQNA?oc=5",
+     "at": "12-17 17:03",
+     "outlet": "PhoneArena",
+     "summary": ""
+    },
+    {
+     "title": "Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app - Ars Technica",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNU1ZWc3RUX1F4MFNJUjlBcFNwT3M0Sk95TEJjcWp5OVJsYXFLXzRYNWJZUWN6ZEpPVWNNeGkyNGFYVm5MZkRIanB1dTA3dDctSEM4RDRGVGZ4V0tXTmYzZXFMTlFlYXFibnJBb3FpT0ZOajdlamgyMHplZ1k5Ujd4VmhvQnZUM1NFQ1RZV18wNmZBYzNEOThXS0ZSRlVhSU9fR1hBSlRR?oc=5",
+     "at": "12-17 23:10",
+     "outlet": "Ars Technica",
+     "summary": ""
+    },
+    {
+     "title": "Leaked Lenovo Legion 7n Is Reportedly The Company’s First NVIDIA RTX Spark-Based Gaming Laptop That Reuses Legion 7a 15 Design With 128 GB Unified Memory - Wccftech",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQaUtrbnRYbThqZWhTZG9QeXlnVzB1TGhqLUxVYy1MUDNwRU1OU1NETGdxdTViYzh2M2tZTERSRnNubTAzWHItQUNEalJFaXZXMzJqejA2SDkwcFBIYThzaHNLa2Q0dkIydnY1SDBWaFJVYlB4NHlXbVRzY1dYNWt6MHFFc1JtTjdiWnpESnpFVkk2VTJBcnNjckJmM0w1MDhySS1pN0RSdklmc3ROQ2N1ZlJEdVZ6d9IBuwFBVV95cUxNWnZTaWVOWEVFRlJUS1UyZE1ra3AwVUVoTUJ3ZUNKQ2tEV2tlU0d5QTUxXzVjM2pEcXo3RzVkWkl6OEZFdjFHMUp3eUtoWEU5WW43QkpOTk83aFBrZFBaNWZZSlNiZ1JVeEVIS2JhMjhKZEZQdGRzLWJHdThyQWF3R2ZkTmo4WndTS0c2QWNCUmFheGluRFdYZ3JtS19qNG1DdWtHbFdUMjlsZS1oQTdFTkVIQUZreEdoSWZZ?oc=5",
+     "at": "12-17 16:31",
+     "outlet": "Wccftech",
+     "summary": ""
+    },
+    {
+     "title": "Halide 3.5 speeds up iPhone capture and adds star ratings - 9to5Mac",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1OazBOanVJNy1uOV85MlhUZEZ0NWNJTXdtMVZjejRaelktNWVIb3pxM0pEQ1l2ZC1iR3pIMlZvN1JNQmdtai1tNmVnNW92M1NsNXRvQ3hZNHVxeDdVV2Z5bmZNejJHN2JZcVc2QWt3OUJKelBFNXJKMg?oc=5",
+     "at": "12-17 02:00",
+     "outlet": "9to5Mac",
+     "summary": ""
+    },
+    {
+     "title": "YouTube brings video queues to TV but only for Premium users - 9to5Google",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMEY0dGtWekh6T2lvYTNCX0QxMW9uZjJvbDRVTHRQN3NTZ1JFUGtVVDlvVDFPMFZzS0FQaFA1RVNTZXhZa01FUVowY2JUaEc5Mkl3SjRzeWFqX3JjOFVHdkQwN2d0Y1FZTU52MkJJdW45TmpXUTFSelVGbVJ2MGZWT04tb21mUnNrYkJOMEVlMmVhMkFweC1wLW90VQ?oc=5",
+     "at": "12-17 01:03",
+     "outlet": "9to5Google",
+     "summary": ""
+    },
+    {
+     "title": "Sophie Rain Made $120 Million on OnlyFans. Will AI Take Her Job? - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZE16XzEzekFYcmZMbmR6STh0NVBjdkUwVmxsdG9QWERMSGl2NWFWeHZEVFU5RF9OOTUzbjl1T2tiSGxTLXNpWDI5ck5jX0VFZjFJcXJMRXlXQ0tEVmFSeGxXNGhfWF9NN1k3TXV0ZG5Kbm9JY3Z6OU5ZdjhLQWNKYlpNUQ?oc=5",
+     "at": "12-17 19:01",
+     "outlet": "The New York Times",
+     "summary": ""
+    },
+    {
+     "title": "Marathon's Free Starter Edition launches next year and gives players an \"easy entry point,\" Bungie reveals - Eurogamer.net",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5kVmRRbGM2d05VSzRmV25BX0g2bzdia3ktNUc2QTJXYXhJVnVGWE9pLWhBMEpfbzFGNm5QTWotb0lUcWxBTWo2X25wMEFTZ2Q3ZVpRVkJQLVVzQmszckt4QnR1UlJHSDJLeVY3MVZvTQ?oc=5",
+     "at": "12-17 03:56",
+     "outlet": "Eurogamer.net",
+     "summary": ""
+    },
+    {
+     "title": "Grand Theft Auto 6 Was The Biggest Video Game Launch In U.S. History - Kotaku",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZl90cVBxenVHZ3dSc2d6bDd1QUtsNlVDcy02VWpnNHZoVHN3cHFnU1FkZzJjbGVNcWhjX1d0b2xrQi1XdFNPYnQ1enB2bXdpek9jTGxMekM0LUhrbHZLRnZYMjhoTWNoX2t3YmRyNElvdHk0TnZTMGJkQVA2bzAyVWVNMW9mOEZ3bEZaVmU3UW80Y3preWdiSU5vaTR5UQ?oc=5",
+     "at": "12-17 23:00",
+     "outlet": "Kotaku",
+     "summary": ""
+    },
+    {
+     "title": "A big Android 18 audio upgrade is being tested by Google, and it's one that users have been pining to have for almost a decade - Android Central",
+     "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPLVFMTzZNVnpYWFlaUUtoU0VjdDhkVldSQU1kRXZVOElqTGxjOW9PN3VZVjNFdnlLR09VY2V3NmlBMFB3cEVFVlBGZGhScF9SWnBrclpoZWE5N0JOemRrRlJEeVlybmJkWnl2QkxVYUIzTmN3Nk9wbHZOdkxtQ3dYM0k1RTlLVDhkUDRpVzA5eU9veHRIeUdCcExqMURHWTNsaEZQNkMybEZCY3RUc1BTUzU0dGdNVEJLMmJqbmNwZ0NXT2pUbmJjOUlmeDFPUnpwbTlEd3JPMXlsQlBLSHY4YmZGZDRWZkUyZmdycXdudU5rYjZXSjFnM0xIdFM2UndGWmV6bUln?oc=5",
+     "at": "12-16 21:07",
+     "outlet": "Android Central",
+     "summary": ""
+    },
+    {
+     "title": "Apple Home Collection Hands-On: CNET’s Testing Begins - CNET",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQOHZiZlJMUDJKbFdBdndrOGVkVVFGc2ZvNXJKZzhzWHJfVGVmTDF3LWY0RjR3MjlfZkxzdXpScHRORVNmOWhndkYwX1c0ZWNMVXFydDZSaFlWdm5oajd2bkFQaUdRc1hGTXJsbTVyUFIwNjZURHpxbFpNZ25wbndfakRR?oc=5",
+     "at": "12-17 04:55",
+     "outlet": "CNET",
+     "summary": ""
+    }
+   ]
+  },
+  "google_kr_ai": {
+   "name": "Google 뉴스 AI·테크(국내)",
+   "lang": "ko",
+   "for": [
+    "ai",
+    "tech"
+   ],
+   "items": [
+    {
+     "title": "한국피지컬AI협회 \"모두의 AI 출시 환영\" - 지디넷코리아",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE10MmFmYVE1SFJvWW85d01xT1NxbkNiVHZnd1VieXRSYi1ydDFIZkFNRS1GdmNRV1Fvb01Ybnl1ZUJEWF8tSEFneExLa3Y2Zmw5WEk0ZGt3?oc=5",
+     "at": "12-17 21:35",
+     "outlet": "지디넷코리아",
+     "summary": ""
+    },
+    {
+     "title": "美 인스팅트 로보틱스, 소량다품종 주물강 연마용 피지컬 AI 출시 - 로봇신문",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1XTWtpcFVpWGs2TWJGZ1FONVFNTEtFejZVX09xZkdiMFg4THlkOXZEQVJrekw3VUwtcnJDblBfWWZ4T1dXc0tMS0pReTIxQTJyb0ZqeXdCZklwM0JDNWtEYVktSWR0ZzFyOEJlcg?oc=5",
+     "at": "12-17 22:13",
+     "outlet": "로봇신문",
+     "summary": ""
+    },
+    {
+     "title": "카카오, AI 비서 '하츠' 출시 임박...기존 '카나나 스페이스'에서 명칭 변경 - 디일렉",
+     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Lb1Q3R1M5VzBrNl9uVHB1VlliaVR6aHppS1dWbVVOVDFiZ3ZqYk1tM2FSSGtqd3U2b3hXSWtxUGdSQkgtbExvc1RzTGV2VDJvVVpvei11ZjdpNU04cmFwZEdiWnZPdw?oc=5",
+     "at": "12-17 18:13",
+     "outlet": "디일렉",
+     "summary": ""
+    },
+    {
+     "title": "롯데이노베이트, 산업 특화 AI 통번역 플랫폼 출시…건설 넘어 제조·유통 공략 - 매일일보",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5MMWs3N1ctQThJZ1psaU5xNkdYRGh1R0hvRTZEVHFKY0VUYkZWWFlTNGpock5PaHpyUllZcHJxcUVSeldzbVpvUDY3QTFLdG44WkY1cXVXOWZWbkp1SEMybEo0bGE?oc=5",
+     "at": "12-17 21:25",
+     "outlet": "매일일보",
+     "summary": ""
+    },
+    {
+     "title": "구글, '제미나이 에이전트' 출시…AI 에이전트 경쟁 참전 - 머니투데이",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9pdlp5c2hYSEJ1aU16TEtxQTRfM1N4eHV2cEFFSl9Db1FPUFBITHRlSnRKZXNpTEp2bkU2bGM1N0w2X0w0TTRBczh0TkZRdWozWnRlYkdfSFhBdHlFY2c1LWRib0xQS2PSAWxBVV95cUxNYTM1MjNkUVBhOU1vMndQQVRVMlZKX2luSEZxcUxTWXo4QW0tNE55SU1RSF9SckdFZzdaRXZObjJ2ZjNZUE45dXJ1azNheXQxRjlqWWs4U2lzQUR3UkhiZ1NsRGd0aWRTU0E0NTM?oc=5",
+     "at": "12-17 21:50",
+     "outlet": "머니투데이",
+     "summary": ""
+    },
+    {
+     "title": "모두의 AI, 민간 AI ‘피클’과 연동 검토 - 조선일보",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTU93cnhnb0ozOTY0ZEF5dzg2XzhGcEN4NmxZRmdpQjgxLThTc1VNc21fMXN5aEFqOGpNbFlEc0VFOW9IakQxYzl0aWlyVTlmMmx3djZUS21OYllQT3poV0ZQRW94QXF1MFFwX1NoNVRmLUhjcjFTOGJfbDZHb25ubWRfZw?oc=5",
+     "at": "12-18 00:32",
+     "outlet": "조선일보",
+     "summary": ""
+    },
+    {
+     "title": "AI 시험 부정행위 잡는다…지슨, 전파탐지기 대여·구독 서비스 출시 - 전자신문",
+     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5rSUotbUJTM2hJSHRlSHlHMlBMWlN5c3pxWFhYbWxtbWw0bTFnU2x0d1NMX1hKTmlpWTR1Y3lSSXY3Q0c4M01tOEpOLUpTZw?oc=5",
+     "at": "12-17 14:08",
+     "outlet": "전자신문",
+     "summary": ""
+    },
+    {
+     "title": "[월드아이] 'AI 안전' 외친 앤트로픽의 두 얼굴...\"클로드 출시 직전 보안 기준 낮춰\" - 아이뉴스24",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8zdXJ2SkFpNHU5ZTREdzN1dnMwb2IwZjUzYTNWM3RXQnF0R3BtWUtDVW5hTGdJQ00zNnE5a0ZZUjdZSURJazl5SUtDWQ?oc=5",
+     "at": "12-17 15:09",
+     "outlet": "아이뉴스24",
+     "summary": ""
+    },
+    {
+     "title": "글로벌 AI 비서 잇단 한국 상륙…다시 주목받는 '소버린 AI' - MTN 머니투데이방송",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5KbEp6aW8zQ0RqVjFKMEh2bFpab2gtdmo1djd5eHk1ZHRoLTg1aGhMeU5LWWlBX2dPSXI5d0ltRlR6NnhLS2Q3aW0zcU1kYnA3Q05iaml3N2VrUFM5eWxv?oc=5",
+     "at": "12-17 17:40",
+     "outlet": "MTN 머니투데이방송",
+     "summary": ""
+    },
+    {
+     "title": "“챗GPT·제미나이·클로드 보다 모두의 AI가 좋은 이유”…17년 만에 돌아온 ‘옴니아2’의 추억 - 주간경향",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5EZXc0bUxQZVdiRmlnanIyLXQxVWlpaVBQM3hGWl8xM0huRDc0M05ER0RkWi1kNFZkTzlGMTQ0ak5VWE1sM3R2Qmc3U3RIWElCaXV4VXBJcnk1czBJZ0E?oc=5",
+     "at": "12-17 18:51",
+     "outlet": "주간경향",
+     "summary": ""
+    }
+   ]
+  },
+  "google_kr_sports": {
+   "name": "Google 뉴스 스포츠(국내)",
+   "lang": "ko",
+   "for": [
+    "sports"
+   ],
+   "items": [
+    {
+     "title": "김연경→‘8억’ 여자배구 연봉 1위도 뿔났다! 'FA 기준 변경' 연맹에 작심 발언 “출전 기회는 누가 보장해주나요” - 머니투데이",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9DSEhaYjRtTTJjaFRNU2VCbHFCa3NCQ2txRzRhWnZGdWVEelFVOU9SNTgwOUJoLUFlNGM5TUhCcFFJWWo5YlN4YTY0TW5oR2V5eEM1OTVRU3NPczBMNW1LR2h4R2NyTkU3VHfSAW9BVV95cUxQbGxGOGI2dkJmN2pFSHp4Vktha3o0dmNPNUZGNHVfQXBIM1pjdFNESVVRNm9kTnNMVkJPZGI4QUMwdXVOMTE1X08yYUF4eHZwTUh6Q3hQTFlfdkM2eG9GcUt2SWs2LWZQV2lnakhMb1k?oc=5",
+     "at": "12-18 00:05",
+     "outlet": "머니투데이",
+     "summary": ""
+    },
+    {
+     "title": "이강인, 아틀레티코 이적 후 첫 멀티 도움…국왕컵 16강행 기여 - 경남도민신문",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBsNi1CMU0tWjNzMW5IOUFEWEFDUG1JYUFXMXd4SGozM290Rk1HNEhqSDlrYlYxalYxekpxWUtJMzRPanM5Y1dqcUYyZHB1dXY0bXdiRlRkdTNtUk5ZWTl3WnFHdUJSU09L?oc=5",
+     "at": "12-17 17:00",
+     "outlet": "경남도민신문",
+     "summary": ""
+    },
+    {
+     "title": "[AI그래픽] 17일 KOVO 대전 삼성화재-대한항공전, 대한항공 서브 득점 9-6 우위 - 뉴스핌",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBIb3pSaGJoUUw0TldHQ2FTWkNGMkgwUFc5SDJaUTF0Rld1VERZOTZNS0V6T3V0LVd0eFFOQklTWEVfZ2RHYjk3TkpnaG1TcV9RR1lwYlc4NE44VjhC?oc=5",
+     "at": "12-17 21:38",
+     "outlet": "뉴스핌",
+     "summary": ""
+    },
+    {
+     "title": "이현중, 꿈의 무대 NBA 밟을까…마줄스 감독은 \"충분하다\" 단언 - 연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5QX0wtajV4VGJsMllJU19qWlBKUEVQa3Vfakp2S0VlWmxwek1BdXR3OVk3MXRvcjYxRmZHanlXVXZpSzhvVXU0NXZyXzF0TnJzdHpSclJEWmpKMEHSAWBBVV95cUxQWWRjNHVNLUlNX0cyQVo1bU1vWTdneGpWc2RDWUh1NjMzUVozWkFSc1YwTzlmWmthblA4NzdwUjNucTcxM0lHbHQ2VVlwZTEtY2RfZlVpZXM1UUlSVmRBOWY?oc=5",
+     "at": "12-17 16:13",
+     "outlet": "연합뉴스",
+     "summary": ""
+    },
+    {
+     "title": "2030 월드컵 아시아 출전권 8.5장 유지…한국은 ‘안정권’ - 강원일보",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5qcDNyUXNjN1h4SjRFdVZ3bENnU1hWYUVsTV9ta3JFMU4walpwR2x2Y2piMElzeV9SejhoeV9PYXhHYnJhdEtPWkpsSEpkbi1VT3lYS24xR0h3UEk?oc=5",
+     "at": "12-17 21:11",
+     "outlet": "강원일보",
+     "summary": ""
+    },
+    {
+     "title": "'드디어 정식 감독' 모레노, 18일 공식 기자회견 연다…아시안컵 우승 목표 이룰 수 있나 - Chosunbiz",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNzExcmF5ZkJCbUF2TEI0bzVHb0tCeUZheDNtakptUFJrMjBMaF9KTU00dlpWSW5VX0hucl9NY3VfUlh3QUU3V3pJSERkU0dxYndJaWVFRmJYYV84V1QzZ0ZHcWgxT2Q4NEUtWUo5VzBoMEE4YS1DM0tHdVRUT1k3cmlJUdIBlwFBVV95cUxOa2lhX2NfNjd0MzI3RlVuY2pIeFhUYVItdTVzemk5TlZDM1F0YWNUQjloY1NBYW9jRVR5aTZjQ21fYlBtRFY4TDJlM29teURmNEtJYTZqZU9FUjY1ci1qNmNOSWZ1Q0thd1pnUDdnYVRIb3BMeDFHaDFmNTc5QXZKbTlrQXhQcHl2Ujk3QTRzUk9NNjJlQ2Vn?oc=5",
+     "at": "12-17 21:40",
+     "outlet": "Chosunbiz",
+     "summary": ""
+    },
+    {
+     "title": "'후라도, 디아즈' 내년에도 삼성 유니폼 입는다 - Tbc.co.kr",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNR0NoTFhJVkJlQ1pzR21iTHFxd3NEdS01aU0ySFlUekt4d0s1T2x6ZjE3TG01Rk9rVEdLbEtBOGJsUHUtN1o4bDBaN1UwNVhNdENtMmFtaC0yeW5MOGRCQmNZUkpoeDdZejRraF9jMVNEc04xdkhLYUs4cmttSUZ0LQ?oc=5",
+     "at": "12-17 15:51",
+     "outlet": "Tbc.co.kr",
+     "summary": ""
+    },
+    {
+     "title": "WKBL에 불고 있는 '사쿠라 열풍'... 올스타 팬 투표도 1위, 신한은행도 1위! 복귀하자마자 '22점 16리바운드' 폭발 - 머니투데이",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5ka0VrcE1ENUVuUzljVTBwbUJSOXNzSWNUanN3d3pXazB4Q216QThNSG16WXVuSk04SjRpd2JpbnhncElwV1ZEbUg1bGlKY2tsUC05N2R3UVpIZlpBVWoyVXhLajZQd1BhZ1HSAW9BVV95cUxPSW0wWHc4NmI0RGRjSmJFZ2hYZXR6TTlOVENBVjRpUVNFOVUxMlJlYXhQNHA3SkhBZ1NsUk9IS1JSUVE5dVF6dkJPRzlheDdkdWRxM2pyUHBZWFZLb0h3ZDNtZ2VFRE50NE1reXNPbHM?oc=5",
+     "at": "12-17 06:50",
+     "outlet": "머니투데이",
+     "summary": ""
+    },
+    {
+     "title": "사라진 절대 강자…프로농구 춘추시대 - 국제신문",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNc1BFOURKMUZpR0V6ZGZzTGtzdFp4VklMWUdCOXVQcmc3ZTlHcjVJbjJzLWpRekU1YmRycHQxMVVyYTlzTnY5bk1XcWZRN2dZQXJGSGJicU9Ga25QX3dSOWM2Z25EOGV2VG5rREtPa0tkRGdGQkY2SVdVR2ZoVFZoOFFYQXd2aFVWS0g0?oc=5",
+     "at": "12-17 19:02",
+     "outlet": "국제신문",
+     "summary": ""
+    },
+    {
+     "title": "AG 제패한 한국 농구, 연말 기념행사서 내년 월드컵과 2028 올림픽 정조준 - 뉴스핌",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAzXzVIR1BGVV9oS2VqcWgzM28xaVV1Z2UxenZCSndYSnRvS1cyTFFCclRfeG5qbTRxalloRzREazVzck1rSUc3S2premh4aDZZZlIzSzFySC0xNUUy?oc=5",
+     "at": "12-17 16:32",
+     "outlet": "뉴스핌",
+     "summary": ""
+    }
+   ]
+  }
+ },
+ "telegram": {},
+ "instagram": {},
+ "instagram_checked": [],
+ "inbox": [],
+ "errors": [
+  "인스타 @bullstory1: HTTP 403 (#4) Application request limit reached",
+  "인스타 @syukaworld: HTTP 403 (#4) Application request limit reached",
+  "인스타 @toss.im: 요청 한도에 걸려 건너뜀",
+  "인스타 @wsj: 요청 한도에 걸려 건너뜀",
+  "인스타 @bloombergbusiness: 요청 한도에 걸려 건너뜀",
+  "인스타 @yahoofinance: 요청 한도에 걸려 건너뜀",
+  "인스타 @businessinsider: 요청 한도에 걸려 건너뜀",
+  "인스타 @financialtimes: 요청 한도에 걸려 건너뜀",
+  "인스타 @cnbc: 요청 한도에 걸려 건너뜀",
+  "인스타 @newneek.official: 요청 한도에 걸려 건너뜀",
+  "인스타 @kbsnews: 요청 한도에 걸려 건너뜀",
+  "인스타 @sbsnews: 요청 한도에 걸려 건너뜀",
+  "인스타 @jtbcnews: 요청 한도에 걸려 건너뜀",
+  "인스타 @channela_news: 요청 한도에 걸려 건너뜀",
+  "인스타 @bbcnews: 요청 한도에 걸려 건너뜀",
+  "인스타 @openai: 요청 한도에 걸려 건너뜀",
+  "인스타 @verge: 요청 한도에 걸려 건너뜀",
+  "인스타 @wired: 요청 한도에 걸려 건너뜀",
+  "인스타 @mkbhd: 요청 한도에 걸려 건너뜀",
+  "인스타 @spotv: 요청 한도에 걸려 건너뜀",
+  "인스타 @kbo.official: 요청 한도에 걸려 건너뜀",
+  "인스타 @kleague: 요청 한도에 걸려 건너뜀",
+  "인스타 @433: 요청 한도에 걸려 건너뜀",
+  "인스타 @espn: 요청 한도에 걸려 건너뜀",
+  "인스타 @bbcsport: 요청 한도에 걸려 건너뜀",
+  "인스타 @houseofhighlights: 요청 한도에 걸려 건너뜀",
+  "인스타 @nba: 요청 한도에 걸려 건너뜀"
+ ]
+}

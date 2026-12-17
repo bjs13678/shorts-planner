@@ -235,10 +235,14 @@
             "toss.im",
             "wsj",
             "bloombergbusiness",
-            "yahoofinance",
-            "businessinsider",
-            "financialtimes",
-            "cnbc"
+            "oneview_economy",
+            "dihichi",
+            "buri_times",
+            "jae_rri",
+            "tommy.park",
+            "today.point.kr",
+            "attention.econ",
+            "hw_anatomy"
           ],
           "politics": [
             "newneek.official",
@@ -246,15 +250,27 @@
             "sbsnews",
             "jtbcnews",
             "channela_news",
-            "bbcnews"
+            "bbcnews",
+            "modu.magazine",
+            "picknews_kr",
+            "1top.pick",
+            "gg24_kr",
+            "tpv_tax",
+            "homedirector.kr"
           ],
           "ai": [
             "openai",
             "verge",
-            "wired"
+            "wired",
+            "readasesang.ai",
+            "mulming_ss",
+            "jinro.n.lab"
           ],
           "tech": [
-            "mkbhd"
+            "mkbhd",
+            "ildancheck",
+            "sungji_youngman",
+            "wtm_waltechman"
           ],
           "sports": [
             "spotv",
@@ -263,10 +279,15 @@
             "433",
             "espn",
             "bbcsport",
-            "houseofhighlights",
-            "nba"
+            "tifomag",
+            "pressslice",
+            "presssnip",
+            "football.folio",
+            "deliciousports",
+            "kbotalk"
           ]
-        }
+        },
+        "note": "비교 계정: 비즈니스·크리에이터 계정만 읽힌다. 2026-12-18 인스타 둘러보기(research/instagram-2026-12-18.md)에서 찾은 국내 계정 추가, 해외 하이라이트·영문 금융 일부 제외 (메타 앱 요청 한도는 게시·분석과 같이 쓰므로 계정 수를 50개 안팎으로)"
       }
     }
   },

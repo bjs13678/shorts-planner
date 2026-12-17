@@ -4,11 +4,13 @@
 #   - 인스타그램 비교 계정의 릴스 아웃라이어 (메타 토큰은 여기에만 있어서 클라우드 기획 비서 대신 여기서 모은다)
 #   - 유튜브에서 터진 쇼츠 채널과 같은 아이디의 인스타 계정을 찾아 비교 목록에 자동으로 넣기
 # GitHub 예약 실행은 늦을 수 있어 05:35에 시작한다. 늦어서 06:00을 넘기면 기획 비서가 뉴스·텔레그램은 직접 모은다.
+# 15:35에 한 번 더: 오후 기획(16:00, 한국 주식·정치 편)을 위해 뉴스·텔레그램·받은 자료만 새로 모은다 (인스타는 아침 것을 그대로 둠).
 name: 리서치 자료 모으기
 
 on:
   schedule:
     - cron: "35 20 * * *"  # 한국 시간 05:35
+    - cron: "35 6 * * *"   # 한국 시간 15:35 (오후 기획용, 인스타 빼고)
   workflow_dispatch:
 
 concurrency:
@@ -41,7 +43,12 @@ jobs:
           git checkout origin/main -- scripts/research_sources.py config.json
 
       - name: 자료 모으기
-        run: python3 scripts/research_sources.py
+        run: |
+          if [ "${{ github.event.schedule }}" = "35 6 * * *" ]; then
+            python3 scripts/research_sources.py --only news,telegram,inbox
+          else
+            python3 scripts/research_sources.py
+          fi
 
       - name: 기록 올리기
         run: |

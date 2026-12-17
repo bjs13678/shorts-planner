@@ -330,15 +330,24 @@
       "daily": [
         {
           "niche": "market",
-          "label": "주식·기업",
+          "label": "미국 주식",
           "post_time": "07:00",
-          "slug_suffix": ""
+          "slug_suffix": "",
+          "approval": false,
+          "note": "밤사이 미국 증시·기업 뉴스. 승인 없이 07:00에 자동 게시 (자동 검사를 통과했을 때만, 아니면 승인 필요)"
+        },
+        {
+          "niche": "market",
+          "label": "한국 주식",
+          "post_time": "18:00",
+          "slug_suffix": "-kr",
+          "note": "오늘 한국 증시(15:30 마감) 이야기. 오후 기획 실행에서 만든다"
         },
         {
           "niche": "politics",
-          "label": "정치·시사",
+          "label": "정치",
           "post_time": "18:00",
-          "slug_suffix": "-2"
+          "slug_suffix": "-pol"
         }
       ]
     },
@@ -365,7 +374,7 @@
       "yt"
     ],
     "ig_api_version": "v27.0",
-    "note": "승인한 영상을 올릴 시각(한국 시간) 이후 첫 확인 때 인스타·유튜브에 올린다. 올릴 시각은 영상 스펙의 post_time → 계정의 post_time → 이 post_time 순으로 정한다 (경제·시사 주식·기업 편은 07:00). ai_label은 인스타 'AI 정보'·유튜브 '변경되거나 합성된 콘텐츠' 표시. 비밀값이 없는 플랫폼은 건너뛴다."
+    "note": "승인한 영상을 올릴 시각(한국 시간) 이후 첫 확인 때 인스타·유튜브에 올린다. 올릴 시각은 영상 스펙의 post_time → 계정 daily 편의 post_time → 계정의 post_time → 이 post_time 순. daily 편에 \"approval\": false가 있으면(경제·시사 미국 주식 07:00) 자동 검사(scripts/publish.py auto_check)를 통과할 때 승인 없이 올린다. ai_label은 인스타 'AI 정보'·유튜브 '변경되거나 합성된 콘텐츠' 표시. 비밀값이 없는 플랫폼은 건너뛴다."
   },
   "niches": [
     {
@@ -533,5 +542,23 @@
     ],
     "comments": 40,
     "ref_comments": 20
+  },
+  "planner_runs": {
+    "note": "클라우드 기획 비서가 하루 두 번 돈다. 각 실행이 만들 영상(slug에서 날짜 뒤 부분). 아침 실행이 실패해 18:00 편이 비었으면 오후 실행이 대신 만든다 (07:00 편은 늦어서 만들지 않음).",
+    "morning": {
+      "start": "06:00",
+      "videos": [
+        "econ",
+        "aitech",
+        "sports"
+      ]
+    },
+    "afternoon": {
+      "start": "16:00",
+      "videos": [
+        "econ-kr",
+        "econ-pol"
+      ]
+    }
   }
 }

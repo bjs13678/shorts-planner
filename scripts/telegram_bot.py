@@ -198,6 +198,27 @@ def send(bot, out_dir):
     test = slug.startswith("test-")   # 시험 영상: 승인 버튼 없이 보기만 (게시 안 됨)
     ask = "🧪 시험 영상이에요. 게시되지 않으니 보기만 해 주세요." if test else \
         "아래 영상이 괜찮으면 승인해 주세요." if n == 1 else f"아래 {n}개 중 마음에 드는 안을 골라 주세요."
+    auto_ok, when = False, ""
+    if not test:   # 승인 없이 올리는 편(경제·시사 미국 주식 07:00)이면 자동 검사 결과를 알린다
+        try:
+            import publish
+            c = publish.cfg()
+            if publish.is_auto(slug, c):
+                a, pc = publish.acc_of(slug, c), publish.pub_cfg(c)
+                when = publish.post_time(slug, a, pc)
+                late = datetime.now(KST) > publish.planned_at(slug, a, pc) + timedelta(hours=publish.AUTO_LATE_HOURS)
+                ok, why = publish.auto_check(slug, c)
+                auto_ok = ok and not late
+                if late:
+                    ask = f"⏰ {when} 자동 게시 편인데 {publish.AUTO_LATE_HOURS}시간 넘게 늦게 만들어져 자동으로 올리지 않아요.\n괜찮으면 승인해 주세요."
+                elif ok:
+                    ask = (f"🤖 승인 없이 오늘 {when}에 자동으로 올라가요 (자동 검사 통과: 팩트체크 표·투자 권유 표현·고지 문구).\n"
+                           "올리지 않으려면 영상 아래 '🚫 올리지 않기'를 눌러 주세요.")
+                else:
+                    ask = ("⚠️ 자동 게시 편인데 자동 검사에서 걸려 이번엔 승인이 필요해요.\n- " + "\n- ".join(why) +
+                           "\n괜찮으면 승인해 주세요.")
+        except Exception as e:  # noqa: BLE001  검사가 실패하면 평소처럼 승인을 받는다
+            print(f"자동 게시 검사 실패: {e}", file=sys.stderr)
     used = ""
     if m.get("credits"):
         used = "\n\n🖼 넣은 실제 자료 (게시 글에 출처가 붙어요)\n" + "\n".join(f"· {c['scene']}번 장면: {c['credit']}" for c in m["credits"])[:1500]
@@ -212,6 +233,14 @@ def send(bot, out_dir):
         mids[v["id"]] = r["message_id"]
     if test:
         print(f"보냄 (시험, 버튼 없음): {slug}")
+        return
+    if auto_ok:
+        v0 = m["variants"][0]["id"]
+        keys = [[{"text": "🚫 올리지 않기", "callback_data": f"stop|{slug}|-"}],
+                [{"text": "✅ 그대로 올리기", "callback_data": f"ok|{slug}|{v0}|{mids[v0]}"}]]
+        bot.call("sendMessage", {"chat_id": cid, "text": f"{acc}{when} 자동 게시 예정이에요. 고칠 점은 이 채팅에 글로 남겨 주시면 다음 기획에 반영해요.",
+                                 "reply_markup": json.dumps({"inline_keyboard": keys})})
+        print(f"보냄 (자동 게시 {when}): {slug}")
         return
     # 버튼에 영상 메시지 번호를 담아 두면, 승인했을 때 그 영상을 다시 올리지 않고 바로 꾸러미로 복사할 수 있다
     rows = [[{"text": f"✅ {v['id']}안 승인", "callback_data": f"ok|{slug}|{v['id']}|{mids[v['id']]}"}] for v in m["variants"]]
@@ -328,8 +357,23 @@ def poll(bot):
                 continue
             kind, slug, vid, *rest = q["data"].split("|")
             before = approvals.get(slug, {})
-            approvals[slug] = {"status": "approved" if kind == "ok" else "rejected",
-                               "variant": vid if kind == "ok" else None, "at": now}
+            if kind == "stop":   # 자동 게시 편 멈추기
+                posts = _jload(ROOT / "data" / "posts.json", {})
+                if any(p in posts.get(slug, {}) for p in ("ig", "yt")):
+                    reply = f"⚠️ {slug}: 이미 올라간 뒤라 멈추지 못했어요. 내리려면 인스타·유튜브 앱에서 직접 지워 주세요."
+                else:
+                    approvals[slug] = {"status": "cancelled", "at": now, "by": "user"}
+                    reply = f"🚫 {slug}: 자동 게시를 멈췄어요. 이 영상은 올리지 않아요."
+                try:
+                    bot.call("answerCallbackQuery", {"callback_query_id": q["id"], "text": "기록했어요"})
+                except RuntimeError:
+                    pass
+                bot.call("sendMessage", {"chat_id": cid, "text": reply})
+                continue
+            same = kind == "ok" and before.get("status") == "approved" and before.get("variant") == vid
+            if not same:   # 이미 같은 안으로 승인(자동 승인 포함)돼 있으면 기록을 그대로 둔다
+                approvals[slug] = {"status": "approved" if kind == "ok" else "rejected",
+                                   "variant": vid if kind == "ok" else None, "at": now}
             if kind == "ok" and not (before.get("status") == "approved" and before.get("variant") == vid):
                 kits.append((slug, vid, rest[0] if rest else None))
             reply = f"✅ {slug}: {vid}안 승인 기록했어요." if kind == "ok" else f"🔁 {slug}: 전부 별로로 기록했어요. 이유를 글로 남겨 주시면 반영할게요."

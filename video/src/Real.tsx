@@ -29,7 +29,8 @@ const MediaScene: React.FC<{v: Visual; theme: Theme; dur: number; last: boolean}
   const fadeIn = easeOut(prog(lt, 0, 0.25));
   const fadeOut = last ? 0 : easeIn(prog(lt, dur - EXIT, EXIT));
   const alpha = fadeIn * (1 - fadeOut);
-  const portrait = m.h > 0 && m.w > 0 ? m.h / m.w >= 1.15 : m.kind === "video";
+  // 영상은 가로여도 화면 가득 (가운데를 잘라 씀), 사진은 세로만 화면 가득이고 가로는 액자
+  const portrait = m.kind === "video" || (m.h > 0 && m.w > 0 && m.h / m.w >= 1.15);
   const [fx, fy] = v.focus ?? [0.5, 0.42];
   const k = easeInOut(prog(lt, 0, Math.max(1, dur)));
   const zoom = 1.06 + 0.1 * k; // 천천히 다가가기 (켄 번스)

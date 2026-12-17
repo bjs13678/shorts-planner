@@ -81,7 +81,7 @@
       "caption": "그러니 다음엔 발표보다 예상과의 차이를 보세요.",
       "visual": {
         "type": "clip",
-        "src": {"pexels": "stock market screen"},
+        "src": {"stock": "stock market screen"},
         "lines": ["발표보다", "예상과의 차이"],
         "highlight": "예상과의 차이",
         "fallback": {"type": "message", "lines": ["발표보다", "예상과의 차이"], "highlight": "예상과의 차이"}

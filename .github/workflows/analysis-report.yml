@@ -1,0 +1,30 @@
+# 기획 비서가 성과 분석 노트(data/analysis/*.md)를 올리면, 노트마다 '한 줄 요약'과 '고칠 점',
+# 새로 쌓인 교훈·개발 요청을 텔레그램으로 보낸다 (scripts/analysis_report.py).
+name: 성과 분석 알림
+
+on:
+  push:
+    branches: [claude/daily-briefs]
+    paths:
+      - "data/analysis/**"
+      - "data/lessons.md"
+      - "data/dev_requests.md"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 분석 노트 알리기
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "텔레그램 비밀값 없음"; exit 0; fi
+          python3 scripts/analysis_report.py "${{ github.event.before }}" "${{ github.sha }}"

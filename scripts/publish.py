@@ -5,7 +5,7 @@
     python scripts/publish.py check         # 계정마다 어느 플랫폼이 연결됐는지 (값은 안 보여 줌)
     python scripts/publish.py check --live  # 위 + 토큰으로 인스타 계정 이름·유튜브 채널 이름까지 확인 (아무것도 올리지 않음)
     python scripts/publish.py refresh-ig    # 인스타 토큰 연장 (due가 7일에 한 번 알아서 부름)
-    python scripts/publish.py next          # 승인 확인을 다시 깨울 때까지 남은 초 (기다릴 것이 없으면 빈 줄)
+    python scripts/publish.py next          # 승인 확인을 다시 깨울 때까지 남은 초 (기다릴 것이 없으면 빈 줄, 성과 수집 시각 포함)
                                             # GitHub 예약 실행이 자주 건너뛰어서, 게시 대기 워크플로가 이 시각까지 자다가 승인 확인을 부른다
 
 비밀값 (계정 id를 대문자로: AITECH, ECON, SPORTS). 없으면 .env에서 찾는다.
@@ -132,6 +132,13 @@ def next_wake(now=None):
             if slug not in approvals and acc_of(slug, c):
                 wakes.append(now + timedelta(hours=1))
                 break
+    try:   # 성과 수집(게시 1일·3일 뒤)도 같은 타이머로 깨운다
+        import analytics
+        a = analytics.next_wake(now)
+        if a is not None:
+            wakes.append(now + timedelta(seconds=a))
+    except Exception as e:  # noqa: BLE001
+        print(f"성과 수집 시각 계산 실패: {e}", file=sys.stderr)
     if not wakes:
         return None
     return max(0, int((min(wakes) - now).total_seconds()))
@@ -445,6 +452,18 @@ def yt_publish(acc, path, title, desc, pc):
     return {"id": v["id"], "url": f"https://youtube.com/shorts/{v['id']}"}
 
 
+def keep_timeline(slug, vid, src):
+    """렌더 기록(manifest.json)의 장면 시각표를 성과 분석용으로 남긴다. 실패해도 게시는 계속."""
+    try:
+        m = json.loads((src.parent / "manifest.json").read_text(encoding="utf-8"))
+        v = next((x for x in m.get("variants", []) if x.get("id") == vid), None)
+        if v:
+            import analytics
+            analytics.save_timeline(slug, v)
+    except Exception as e:  # noqa: BLE001
+        print(f"장면 시각표 저장 건너뜀: {e}", file=sys.stderr)
+
+
 # ---------- 알림 ----------
 
 def notify(lines):
@@ -512,6 +531,8 @@ def run(force=None):
                 src = fetch_video(slug, vid, work)
             except PublishError as e:
                 src, why = None, str(e)
+            if src is not None:
+                keep_timeline(slug, vid, src)
             for p in plats:
                 try:
                     if src is None:

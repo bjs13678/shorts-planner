@@ -84,7 +84,10 @@ def render(spec, audio_dir, theme, out, sheet=None, slug=None):
         subprocess.run([ffmpeg(), "-loglevel", "error", "-y", "-i", str(out), "-vf",
                         f"select='{sel}',scale=270:480,tile={len(frames)}x1:padding=6:color=white",
                         "-frames:v", "1", "-fps_mode", "vfr", "-q:v", "3", str(sheet)], check=True)
-    return {"duration": props["duration"]}
+    # 장면 시각표: 게시 뒤 성과 분석에서 이탈 곡선을 장면에 맞춰 보려고 남긴다 (scripts/analytics.py)
+    timeline = [{"n": i + 1, "start": round(0 if i == 0 else s["start"], 2), "end": round(s["end"], 2),
+                 "type": s["visual"].get("type"), "caption": s["caption"]} for i, s in enumerate(props["scenes"])]
+    return {"duration": props["duration"], "timeline": timeline}
 
 
 def main():

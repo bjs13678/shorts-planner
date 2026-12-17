@@ -1,5 +1,6 @@
 # 텔레그램에서 누른 승인 버튼과 남긴 의견을 한 시간마다 읽어 claude/daily-briefs 브랜치에 기록하고,
 # 승인한 영상 중 올릴 시각이 된 것을 인스타그램·유튜브에 올린다 (scripts/publish.py).
+# 올린 지 1일·3일 된 영상의 성과(조회·이탈·댓글·참고 영상 비교)를 모은다 (scripts/analytics.py) → 다음 날 아침 기획 비서가 분석.
 # 예약 실행이 자주 건너뛰므로, 끝날 때마다 '게시 시각 기다리기'(publish-timer.yml)를 불러 다음 할 일 시각에 다시 깨어나게 한다.
 name: 텔레그램 승인 확인
 
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_now:
-        description: "시각과 상관없이 지금 올릴 기획 (예: 2026-12-13-aitech). 비우면 평소처럼. 'selftest 기획 안'은 올리지 않고 GitHub 쪽만 시험"
+        description: "시각과 상관없이 지금 올릴 기획 (예: 2026-12-13-aitech). 비우면 평소처럼. 'selftest 기획 안'은 올리지 않고 GitHub 쪽만 시험. 'analytics-dry 기획'은 성과 수집을 저장 없이 시험, 'analytics 기획 [d1|d3]'은 지금 모아 저장"
         required: false
         default: ""
 
@@ -40,6 +41,8 @@ jobs:
       YT_REFRESH_TOKEN_ECON: ${{ secrets.YT_REFRESH_TOKEN_ECON }}
       YT_REFRESH_TOKEN_SPORTS: ${{ secrets.YT_REFRESH_TOKEN_SPORTS }}
       GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}    # (선택) 참고 영상과 우리 영상 화면 비교
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}  # (선택) 없으면 채널 토큰으로 공개 숫자를 읽음
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,8 +62,21 @@ jobs:
           test -f scripts/publish.py || { echo "게시 스크립트가 아직 이 브랜치에 없음"; exit 0; }
           case "$PUBLISH_NOW" in
             "") python3 scripts/publish.py due ;;
+            analytics*) echo "성과 수집 시험이라 게시는 건너뜀" ;;
             "selftest "*) python3 scripts/publish.py $PUBLISH_NOW ;;  # 토큰 없이 GitHub 쪽만 시험: selftest <기획> <안>
             *) python3 scripts/publish.py now "$PUBLISH_NOW" ;;
+          esac
+
+      - name: 성과 모으기 (게시 1일·3일 뒤)
+        if: ${{ !cancelled() }}
+        env:
+          PUBLISH_NOW: ${{ inputs.publish_now }}
+        run: |
+          test -f scripts/analytics.py || { echo "성과 수집 스크립트가 아직 이 브랜치에 없음"; exit 0; }
+          case "$PUBLISH_NOW" in
+            "analytics-dry "*) python3 scripts/analytics.py dry ${PUBLISH_NOW#analytics-dry } ;;
+            "analytics "*) python3 scripts/analytics.py now ${PUBLISH_NOW#analytics } ;;
+            *) python3 scripts/analytics.py due ;;
           esac
 
       - name: 기록 올리기

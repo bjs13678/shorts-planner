@@ -115,7 +115,9 @@ def send(bot, out_dir):
     slug = m["slug"]
     acc = f"[{m['account_name']}] " if m.get("account_name") else ""
     n = len(m["variants"])
-    ask = "아래 영상이 괜찮으면 승인해 주세요." if n == 1 else f"아래 {n}개 중 마음에 드는 안을 골라 주세요."
+    test = slug.startswith("test-")   # 시험 영상: 승인 버튼 없이 보기만 (게시 안 됨)
+    ask = "🧪 시험 영상이에요. 게시되지 않으니 보기만 해 주세요." if test else \
+        "아래 영상이 괜찮으면 승인해 주세요." if n == 1 else f"아래 {n}개 중 마음에 드는 안을 골라 주세요."
     used = ""
     if m.get("credits"):
         used = "\n\n🖼 넣은 실제 자료 (게시 글에 출처가 붙어요)\n" + "\n".join(f"· {c['scene']}번 장면: {c['credit']}" for c in m["credits"])[:1500]
@@ -128,6 +130,9 @@ def send(bot, out_dir):
                                    "duration": int(v["duration"])},
                      {"video": out_dir / v["file"]}, timeout=600)
         mids[v["id"]] = r["message_id"]
+    if test:
+        print(f"보냄 (시험, 버튼 없음): {slug}")
+        return
     # 버튼에 영상 메시지 번호를 담아 두면, 승인했을 때 그 영상을 다시 올리지 않고 바로 꾸러미로 복사할 수 있다
     rows = [[{"text": f"✅ {v['id']}안 승인", "callback_data": f"ok|{slug}|{v['id']}|{mids[v['id']]}"}] for v in m["variants"]]
     rows.append([{"text": "🔁 전부 별로 (다시)", "callback_data": f"no|{slug}|-"}])

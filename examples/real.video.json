@@ -1,91 +1,109 @@
 {
   "date": "2026-12-17",
-  "slug": "example-real",
+  "slug": "test-real-econ",
   "account": "econ",
-  "topic": "(형식 예시) 금리를 내렸는데 시장은 왜 덤덤했나 — 실제 자료 장면 섞기",
+  "topic": "외국인 9일째 팔았는데 코스피는 왜 올랐나 (12/16 마감 시황) — 실제 자료 장면 시험",
   "niche": "market",
   "label": "오늘의 시황",
-  "title_bar": "금리 내렸는데\n왜 덤덤했을까",
-  "footnote": "형식 예시 · 숫자·기사·발언은 실제 기획 때 출처에서 확인한 값으로",
+  "title_bar": "외국인은 팔고\n코스피는 올랐다",
+  "footnote": "2026.12.16 마감 기준 · 투자 권유가 아닌 정보 제공 목적",
   "scenes": [
     {
-      "say": "금리를 내렸는데, 시장은 놀라지 않았어요.",
-      "caption": "금리를 내렸는데, 시장은 놀라지 않았어요.",
+      "say": "외국인이 구일째 팔았는데, 십육일 코스피는 올랐어요.",
+      "caption": "외국인이 9일째 팔았는데, 16일 코스피는 올랐어요.",
       "visual": {
         "type": "photo",
-        "src": {"commons": "File:Bank of Korea Museum 20240219.jpg"},
-        "lines": ["금리 내렸는데", "시장은 덤덤?"],
-        "highlight": "덤덤?",
+        "src": {"commons": "File:Korea exchange.JPG"},
+        "lines": ["외국인 매도", "9일째인데", "코스피 상승?"],
+        "highlight": "코스피 상승?",
         "focus": [0.5, 0.45],
-        "fallback": {"type": "hook", "lines": ["금리 내렸는데", "시장은 덤덤?"], "highlight": "덤덤?", "prop": "candles"}
+        "fallback": {"type": "hook", "lines": ["외국인 매도", "9일째인데", "코스피 상승"], "highlight": "코스피 상승", "prop": "candles"}
       }
     },
     {
-      "say": "기사 제목부터 이랬죠.",
-      "caption": "기사 제목부터 이랬죠.",
-      "visual": {
-        "type": "source",
-        "outlet": "OO일보",
-        "date": "12.17",
-        "headline": "실제 기사 제목을 한 글자도 바꾸지 않고 그대로",
-        "highlight": "그대로",
-        "url": "https://example.com/기사-주소"
-      }
-    },
-    {
-      "say": "이미 다들 예상하고 있었다는 거예요.",
-      "caption": "이미 다들 예상하고 있었다는 거예요.",
-      "visual": {
-        "type": "flow",
-        "title": "왜 덤덤했나",
-        "steps": [{"text": "인하 예상 이미 반영", "sub": "발표 전부터 값에 들어감"}, "발표는 확인일 뿐", "큰 움직임 없음"]
-      }
-    },
-    {
-      "say": "그래프로 보면 발표 전부터 이미 올라 있었어요.",
-      "caption": "그래프로 보면 발표 전부터 이미 올라 있었어요.",
+      "say": "최근 열 거래일 코스피예요. 오천오백에서 오천 근처까지 내려왔죠.",
+      "caption": "최근 10거래일 코스피예요. 5,500에서 5,000 근처까지 내려왔죠.",
       "visual": {
         "type": "chart",
-        "title": "지수 최근 8일",
+        "title": "코스피 최근 10거래일",
         "series": [
-          {"label": "12.8", "value": 100.0},
-          {"label": "12.9", "value": 100.8},
-          {"label": "12.10", "value": 101.9},
-          {"label": "12.11", "value": 102.4},
-          {"label": "12.12", "value": 103.1},
-          {"label": "12.15", "value": 103.0},
-          {"label": "12.16", "value": 103.2},
-          {"label": "12.17", "value": 103.3}
+          {"label": "12.3", "value": 5518.27},
+          {"label": "12.4", "value": 5241.55},
+          {"label": "12.7", "value": 5223.94},
+          {"label": "12.8", "value": 5328.41},
+          {"label": "12.9", "value": 5260.88},
+          {"label": "12.10", "value": 5351.09},
+          {"label": "12.11", "value": 5064.32},
+          {"label": "12.14", "value": 5131.24},
+          {"label": "12.15", "value": 5010.04},
+          {"label": "12.16", "value": 5039.69}
         ],
-        "marks": [{"i": 7, "text": "금리 인하"}],
-        "source": "출처 기관 이름",
-        "url": "https://example.com/데이터-주소",
-        "note": "형식 예시 숫자"
+        "marks": [{"i": 9, "text": "16일 반등"}],
+        "source": "Investing.com",
+        "url": "https://www.investing.com/indices/kospi-historical-data",
+        "note": "종가 기준"
       }
     },
     {
-      "say": "중앙은행 총재도 이렇게 말했죠.",
-      "caption": "중앙은행 총재도 이렇게 말했죠.",
+      "say": "십육일엔 이 점 오삼 퍼센트 빠진 채 출발했다가, 영 점 오구 퍼센트 올라 마감했어요.",
+      "caption": "16일엔 2.53% 빠진 채 출발했다가, 0.59% 올라 마감했어요.",
+      "visual": {"type": "stat", "label": "코스피 12/16 종가", "value": "5,039.69", "delta": "+0.59%", "trend": "up", "note": "시가 4,883 (-2.53%)에서 반등"}
+    },
+    {
+      "say": "외국인은 왜 팔았을까요. 이런 기사가 나왔어요.",
+      "caption": "외국인은 왜 팔았을까요. 이런 기사가 나왔어요.",
+      "visual": {
+        "type": "source",
+        "outlet": "파이낸셜뉴스",
+        "date": "12.16",
+        "headline": "올해만 228조 던진 외국인…'3조원 ETF 분배금' 끝나면 매도 멈출까",
+        "highlight": "'3조원 ETF 분배금'",
+        "url": "https://www.fnnews.com/news/202612161005499814"
+      }
+    },
+    {
+      "say": "미국 상장 한국 이티에프, 이더블유와이가 연말 분배금을 작년의 약 팔 배로 정했어요.",
+      "caption": "미국 상장 한국 ETF, EWY가 연말 분배금을 작년의 약 8배로 정했어요.",
+      "visual": {"type": "flow", "title": "외국인은 왜 팔았나", "steps": [{"text": "EWY 연말 분배금", "sub": "주당 16.08달러 · 작년의 약 8배"}, {"text": "분배금 마련용 매도", "sub": "미국 상장 한국 ETF"}, "외국인 9,400억 순매도"]}
+    },
+    {
+      "say": "증권가에선 분배금을 마련하려는 매도였을 수 있다고 봤어요.",
+      "caption": "증권가에선 분배금을 마련하려는 매도였을 수 있다고 봤어요.",
       "visual": {
         "type": "quote",
-        "speaker": "말한 사람",
-        "role": "직함",
-        "platform": "기자회견",
-        "date": "12.17",
-        "text": "출처에 나온 말 그대로 (외국어를 옮겼으면 translated: true)",
-        "url": "https://example.com/발언-출처"
+        "speaker": "한지영",
+        "role": "키움증권 연구원",
+        "platform": "보고서",
+        "date": "12.16",
+        "text": "분배금 지급 재원을 마련하기 위한 주식 매도가 외국인 순매도 확대에 영향을 줬을 개연성이 있다",
+        "url": "https://www.fnnews.com/news/202612161005499814"
       }
     },
     {
-      "say": "그러니 다음엔 발표보다 예상과의 차이를 보세요.",
-      "caption": "그러니 다음엔 발표보다 예상과의 차이를 보세요.",
+      "say": "그 물량은 기타법인과 기관이 받아 줬어요.",
+      "caption": "그 물량은 기타법인과 기관이 받아 줬어요.",
+      "visual": {"type": "compare", "title": "12/16 코스피 수급", "trend": "up", "items": [{"label": "외국인", "value": 9413, "text": "-9413억"}, {"label": "기타법인", "value": 9242, "text": "+9242억"}, {"label": "기관", "value": 2156, "text": "+2156억"}], "note": "순매수·순매도, 12/16 마감 기준", "prop": "coins"}
+    },
+    {
+      "say": "반등은 낙폭이 컸던 반도체에 저가 매수가 들어온 영향이에요.",
+      "caption": "반등은 낙폭이 컸던 반도체에 저가 매수가 들어온 영향이에요.",
       "visual": {
         "type": "clip",
-        "src": {"stock": "stock market screen"},
-        "lines": ["발표보다", "예상과의 차이"],
-        "highlight": "예상과의 차이",
-        "fallback": {"type": "message", "lines": ["발표보다", "예상과의 차이"], "highlight": "예상과의 차이"}
+        "src": {"stock": "stock market screen", "id": 191304},
+        "lines": ["반도체에", "저가 매수"],
+        "highlight": "저가 매수",
+        "fallback": {"type": "message", "lines": ["반도체에", "저가 매수"], "highlight": "저가 매수", "prop": "chip"}
       }
+    },
+    {
+      "say": "분배금 매도가 끝난 뒤에도 외국인이 계속 파는지가 다음에 볼 지점이에요.",
+      "caption": "분배금 매도가 끝난 뒤에도 외국인이 계속 파는지가 다음에 볼 지점이에요.",
+      "visual": {"type": "headline", "kicker": "다음에 볼 지점", "lines": ["분배금 매도", "끝난 뒤에도", "외국인이 팔까"], "highlight": "외국인이 팔까"}
+    },
+    {
+      "say": "숫자보다 이유를 보세요. 투자 권유가 아닌 정보 제공이에요.",
+      "caption": "숫자보다 이유를 보세요. 투자 권유가 아닌 정보 제공이에요.",
+      "visual": {"type": "message", "lines": ["숫자보다", "이유를 보세요", "정보 제공 목적"], "highlight": "이유를 보세요", "prop": "bulb"}
     }
   ]
 }

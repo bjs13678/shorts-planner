@@ -1,0 +1,30 @@
+# 연결 확인: GitHub 비밀값으로 인스타 계정 이름과 유튜브 채널 이름만 보여 준다. 아무것도 올리지 않는다.
+# Actions → 연결 확인 → Run workflow
+name: 연결 확인
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_TOKEN_AITECH: ${{ secrets.IG_TOKEN_AITECH }}
+      IG_TOKEN_ECON: ${{ secrets.IG_TOKEN_ECON }}
+      IG_TOKEN_SPORTS: ${{ secrets.IG_TOKEN_SPORTS }}
+      IG_USER_AITECH: ${{ secrets.IG_USER_AITECH }}
+      IG_USER_ECON: ${{ secrets.IG_USER_ECON }}
+      IG_USER_SPORTS: ${{ secrets.IG_USER_SPORTS }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_AITECH: ${{ secrets.YT_REFRESH_TOKEN_AITECH }}
+      YT_REFRESH_TOKEN_ECON: ${{ secrets.YT_REFRESH_TOKEN_ECON }}
+      YT_REFRESH_TOKEN_SPORTS: ${{ secrets.YT_REFRESH_TOKEN_SPORTS }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 계정·채널 이름 확인
+        run: python3 scripts/publish.py check --live

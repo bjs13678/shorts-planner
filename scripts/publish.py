@@ -3,6 +3,7 @@
     python scripts/publish.py due           # 승인됐고 올릴 시각이 된 영상을 올림 (승인 확인 워크플로가 매시간 부름)
     python scripts/publish.py now <slug>    # 시각과 상관없이 지금 올림 (승인된 것만)
     python scripts/publish.py check         # 계정마다 어느 플랫폼이 연결됐는지 (값은 안 보여 줌)
+    python scripts/publish.py check --live  # 위 + 토큰으로 인스타 계정 이름·유튜브 채널 이름까지 확인 (아무것도 올리지 않음)
     python scripts/publish.py refresh-ig    # 인스타 토큰 연장 (due가 7일에 한 번 알아서 부름)
 
 비밀값 (계정 id를 대문자로: AITECH, ECON, SPORTS). 없으면 .env에서 찾는다.
@@ -520,14 +521,32 @@ def selftest(slug, vid):
     print("임시 공개 파일 지움")
 
 
-def check():
+def check(live=False):
     c = cfg()
     pc = pub_cfg(c)
     print(f"게시 {'켜짐' if pc['enabled'] else '꺼짐'} · 기본 시각 {pc['post_time']} · AI 표시 {'켬' if pc['ai_label'] else '끔'}")
     for a in c.get("accounts", []):
-        r = ready(a["id"], pc)
+        aid = a["id"]
+        r = ready(aid, pc)
         line = " · ".join(f"{NAMES[p]} {'연결됨' if p in r else '아직'}" for p in pc["platforms"])
-        print(f"- {a['name']} ({a['id']}): {line} · {a.get('post_time') or pc['post_time']}")
+        print(f"- {a['name']} ({aid}): {line} · {a.get('post_time') or pc['post_time']}")
+        if not live:
+            continue
+        if "ig" in r:
+            try:
+                me = ig_me(env(f"IG_TOKEN_{aid.upper()}"), pc, aid)
+                print(f"    인스타 → @{me.get('username', '?')}")
+            except (PublishError, KeyError) as e:
+                print(f"    인스타 확인 실패: {scrub(str(e))[:200]}")
+        if "yt" in r:
+            try:
+                _, ch = http("GET", "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                             headers={"Authorization": f"Bearer {yt_access(aid)}"})
+                names = [f"'{x['snippet']['title']}' {x['snippet'].get('customUrl', '')}".strip()
+                         for x in ch.get("items", [])]
+                print(f"    유튜브 → {', '.join(names) or '채널 없음'}")
+            except (PublishError, KeyError) as e:
+                print(f"    유튜브 확인 실패: {scrub(str(e))[:200]}")
 
 
 if __name__ == "__main__":
@@ -537,7 +556,7 @@ if __name__ == "__main__":
     elif cmd == "now" and len(sys.argv) > 2:
         run(force=sys.argv[2])
     elif cmd == "check":
-        check()
+        check(live="--live" in sys.argv)
     elif cmd == "selftest" and len(sys.argv) > 3:
         selftest(sys.argv[2], sys.argv[3])
     elif cmd == "refresh-ig":

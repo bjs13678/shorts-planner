@@ -157,7 +157,28 @@ GitHub이 올린 영상마다 게시 1일·3일 뒤 성과를 모아 `data/analy
   7. 마무리 (정보 제공 목적 고지 포함)
 - **정치**는 무슨 일 → 왜 (배경·각 측 공식 입장) → 누구에게 어떤 영향 → 다음 일정 순으로 쓴다. **스포츠**는 기록 → 그 기록이 왜 대단한가(이전과 비교) → 실제 장면 재연 → 다음 경기·일정 순으로 쓴다.
 - 장면별로 `[장면 1] 화면: ... / 자막: ... / 내레이션: ...` 형식을 쓴다. 다음 단계(영상 제작)에서 그대로 쓸 수 있게 한다.
-- 영상은 블록 3D 그림체에 **실제 자료**(이용 조건이 확인된 사진·무료 영상, 기사 인용 카드, 발언 카드, 실제 숫자 그래프)를 섞어 만든다. 자세한 것은 아래 '영상 스펙 형식'의 **실제 자료 규칙**. 3D는 우리 채널의 얼굴이고, 실제 자료는 "진짜 있었던 일"이라는 믿음을 준다.
+- 영상은 블록 3D 그림체에 **실제 자료**(이용 조건이 확인된 사진·무료 영상, 기사 인용 카드, 발언 카드, 실제 숫자 그래프)를 섞어 만든다. 자세한 것은 아래 '영상 스펙 형식'의 **코드로 그린 볼거리 유형** (실제 장소·앱·방송을 찍은 것처럼 보이게 하지 않는다. 로고·상표·언론사 이름·실제 앱 이름을 넣지 않는다):
+  - `map`: 3D 세계 지도 위로 카메라가 날아 내려가고, 나라가 솟아 빛나고, 빛나는 호를 따라 돈·물건·사람이 오가는 장면. `{"type":"map","title":"외국인 자금 흐름","countries":["KOR"],"places":[{"name":"서울","at":[126.98,37.57]}],"flows":[{"from":"KOR","to":"USA","text":"9,400억 순매도","kind":"money"}],"note":"12/16 유가증권시장 기준"}`.
+    - 장소(`from`·`to`·`at`·`countries`)는 나라 코드(KOR·USA·CHN·JPN·TWN·GBR·DEU·FRA·IND·VNM·SAU·HKG·RUS·AUS·CAN·MEX·BRA·TUR 등 ISO 세 글자), 한국어 나라 이름(한국·미국·중국·일본·대만·영국·독일·유럽 …), 또는 `[경도, 위도]`.
+    - `flows` 1~3개: `kind`는 `money`(동전)·`goods`(상자)·`people`(사람)·`data`(빛 알갱이), `text` 10자 이내 (호 위 꼬리표). `countries` 0~6개(강조할 나라), `places` 0~5개(이름표, `name` 6자 이내, 없으면 흐름 양끝 나라 이름이 붙음). `region`(선택): `asia`·`east_asia`·`korea`·`europe`·`americas`·`us`·`middle_east`·`world`. **보통은 비운다** (비우면 나오는 곳이 세로 화면에 다 들어오게 맞춘다. 한국↔미국은 태평양 쪽으로 이어짐). 나오는 곳이 모두 한 지역 안일 때만 그 지역을 쓴다. title 12자, note 22자.
+    - 흐름 화살표는 보도·통계가 말한 방향만 그린다 (외국인 순매도를 "미국으로 갔다"처럼 단정하지 말고 `from`·`to`를 출처가 말한 대로).
+  - `place`: 뉴스가 벌어진 곳을 도형으로 지은 3D 무대 안으로 카메라가 날아 들어가는 장면. `{"type":"place","place":"exchange","title":"16일 마감 시황","board":["코스피 5,039.69 ▲0.59%","코스닥 732.52 ▼1.08%"]}`.
+    - `place`: `exchange`(시세 전광판과 모니터 책상이 있는 거래실), `stadium`(관중석·조명탑·전광판이 있는 경기장, `sport`: `soccer`·`baseball`·`basketball`), `factory`(반도체 공장 클린룸 통로, 끝에서 웨이퍼가 돎), `assembly`(반원형 의석과 의장석이 있는 본회의장).
+    - `board` 0~3줄, 각 18자 이내: 전광판 글자. `▲`·`+`로 시작하는 말은 빨강, `▼`·`−`는 파랑. 비우면 무늬만 나온다. `title`과 같은 말을 다시 쓰지 않는다. 경기장 전광판은 `["한국 2 : 1 일본","후반 38분"]`처럼 확인된 점수만.
+    - 일반적인 모습의 무대라 특정 거래소·구장·국회를 찍은 것처럼 말하지 않는다 (자막·내레이션에 "지금 이곳" 같은 현장 표현 금지).
+  - `screen`: 시세표·점수판·휴대폰 알림을 우리 디자인으로 다시 그린 화면. 화면 아래에 "화면 재현" 꼬리표가 자동으로 붙고, `source`가 있으면 "자료: …"가 함께 붙는다.
+    - `kind:"ticker"`: `{"type":"screen","kind":"ticker","title":"16일 마감","text":"주요 지수","date":"12.16","rows":[{"name":"코스피","value":"5,039.69","change":"+0.59%"},{"name":"원/달러","value":"1,350.0원","change":"+5.6원","note":"오후 3시 30분 기준"}],"source":"한국거래소"}`. rows 2~6개, name 8자·value 10자·change 7자·note 16자, text(표 머리글) 10자. 값이 0부터 세어 올라가고, change가 `+`면 빨강 `-`면 파랑.
+    - `kind:"score"`: `{"type":"screen","kind":"score","title":"최종 점수","score":{"league":"K리그1 38라운드","home":"울산","away":"포항","h":2,"a":1,"status":"경기 종료","events":[{"min":"88'","text":"결승골","side":"home"}]},"source":"한국프로축구연맹"}`. 팀 이름 5자 (로고 대신 첫 글자 동그라미), league 14자, status 8자, events 0~4개 각 12자 (선수 이름은 확인된 경우만).
+    - `kind:"alerts"`: `{"type":"screen","kind":"alerts","title":"속보 알림","date":"12월 16일 화요일","alerts":[{"app":"뉴스","title":"코스피 5,000선 회복","text":"외국인 매도에도 반등 마감","time":"15:31"}]}`. 알림 2~4개 (먼저 온 것부터 적으면 새 알림이 위로 쌓임), app은 `뉴스`·`증권`·`날씨`·`메시지`·`스포츠` 같은 일반 이름만 (실제 앱·언론사 이름 금지), title 16자·text 20자. 알림 글은 실제 보도·발표 내용을 우리 말로 요약한 것.
+  - `swarm`: 숫자를 동전·사람 알갱이로 보여 주는 장면. 큰 금액·비율을 실감 나게 할 때 쓴다.
+    - `mode:"stack"`: 항목마다 동전이 떨어져 탑이 쌓인다 (높이는 value 비율). `{"type":"swarm","mode":"stack","title":"16일 순매수","items":[{"label":"개인","value":6200,"text":"6,200억"},{"label":"기관","value":3200,"text":"3,200억"}]}`. items 2~4개, label 6자, text 7자.
+    - `mode:"flow"`: 첫 항목의 동전 더미가 나머지 항목으로 value 비율대로 날아간다. `{"type":"swarm","mode":"flow","title":"외국인 매도 9,400억","items":[{"label":"외국인","value":9400,"text":"9,400억"},{"label":"개인","value":6200,"text":"6,200억"},{"label":"기관","value":3200,"text":"3,200억"}]}`. 받는 쪽 1~3개. "누가 팔고 누가 샀나"처럼 출처가 주고받음을 말할 때만.
+    - `mode:"fill"`: total칸 중 part칸이 차례로 칠해진다. `{"type":"swarm","mode":"fill","title":"100명 중 38명","total":100,"part":38,"icon":"person"}`. total은 10·20·50·100, icon은 `person`·`coin`·`dot`. 칸이 화면 아래까지 차므로 `note`를 쓰지 않는다. 설문·비율 숫자에 쓴다.
+  - `scale`: 크기를 실제 비율로 나란히 세우고 카메라가 가장 작은 것에서 크레인처럼 올라가 가장 큰 것까지 보여 주는 장면. `{"type":"scale","title":"롯데월드타워 높이","items":[{"label":"사람","value":1.7,"text":"1.7m","shape":"person"},{"label":"아파트 30층","value":90,"text":"약 90m","shape":"building"},{"label":"롯데월드타워","value":555,"text":"555m","shape":"tower"}]}`.
+    - items 2~4개를 **작은 것부터** 적는다 (카메라가 첫 항목에서 시작). value는 같은 단위의 실제 크기, label 8자·text 8자. shape: `person`(사람), `building`(창문 있는 건물), `tower`(탑), `bills`(지폐 더미), `coins`(동전 기둥), `box`(정육면체), `bar`(막대).
+    - 금액 차이는 같은 지폐로 쌓은 높이로 바꿔 보여 줄 수 있다 (`bills`). 지폐 한 장 두께는 한국은행 같은 출처에서 확인한 값으로 계산하고, 계산식(장 수 × 두께)을 브리프 팩트체크에 적는다. 확인 못 하면 높이 대신 `swarm`이나 `compare`를 쓴다. 300배가 넘게 차이 나면 작은 것은 보이도록 최소 크기로 그려진다.
+
+**실제 자료 규칙**. 3D는 우리 채널의 얼굴이고, 실제 자료는 "진짜 있었던 일"이라는 믿음을 준다.
 - **짧게 끊는다.** 한 장면이 6초를 넘지 않게 장면 하나의 내레이션을 40자 안쪽으로 쓴다 (1초에 약 6.6자). 넘으면 같은 내용을 두 장면으로 나눈다 (예: 실제 자료로 "무슨 일" → 3D로 "왜"). 그래서 장면 수는 45초 영상이면 9~12개, 58초면 11~14개쯤 된다. 위의 구조(경제 1~7 등)는 단계마다 1~2장면으로 채운다.
 - **자료는 대본 쓸 때 같이 고른다.** 장면마다 보여 줄 실제 자료가 있는지 찾는다: 기사 제목(그 기사 주소), 공인의 실제 발언(출처 주소), 그래프로 그릴 실제 숫자(출처), 사진. 사진은 `python3 scripts/video/assets.py find "영어 검색어"`로 이용 조건이 맞는 위키미디어 공용 사진 후보를 받아, about(사진 설명)·taken(찍은 날)·size(세로/가로)를 보고 고른다 (인물은 설명에 그 사람 이름이 있는 것만, 세로 사진이 화면에 더 꽉 찬다). 이 명령이 네트워크 문제로 안 되면 사진 장면 없이 기사·발언·그래프 카드와 3D로 만든다. 무료 영상(`clip`)은 `python3 scripts/video/assets.py find "영어 검색어" --stock-video`로 후보 3개의 tags(꼬리말)를 보고 주제에 맞는 것의 `id`를 고른다 (명령이 안 되면 검색어만 적는다. 그러면 가장 맞는 것을 자동으로 고른다).
 - 영상의 볼거리를 짤 때: 사람이 한 행동(발표·사과·악수·서명·항의·슛·드리블 등)은 캐릭터가 따라 하는 장면(`act`), 뉴스에 나온 물건(차·로봇·기기·제품·건물)은 그 생김새를 3D 모형으로 재구성한 장면(`object`), 원인 → 결과는 단계가 이어지는 장면(`flow`), 기사의 핵심 한 문장은 큰 글자가 움직이는 장면(`headline`)으로 만든다. 장면 설명에 누가(직함·이름), 무엇을, 어떤 모습인지 적는다.
@@ -225,13 +246,14 @@ GitHub이 올린 영상마다 게시 1일·3일 뒤 성과를 모아 `data/analy
 
 ## 영상 스펙 형식
 
-예시: `examples/kospi.video.json`(시황), `examples/ai-tip.video.json`(AI 꿀팁), `examples/politics.video.json`(정치 제도 설명), `examples/sports.video.json`(스포츠 규칙 설명), `examples/econ-why.video.json`(이유를 푸는 시황: flow·headline), `examples/object.video.json`(물건 3D 모형), `examples/basketball.video.json`(농구 슛·드리블 재연). 영상은 코드가 3D 애니메이션으로 그리고(그림·영상 생성 없음) 이용 조건이 확인된 실제 자료를 섞는다. 화면 요소를 아래 유형(3D 열 가지 + 실제 자료 다섯 가지)으로만 쓴다. 장면 수와 순서는 대본과 같게 한다. 실제 자료 예시: `examples/real.video.json`.
+예시: `examples/kospi.video.json`(시황), `examples/ai-tip.video.json`(AI 꿀팁), `examples/politics.video.json`(정치 제도 설명), `examples/sports.video.json`(스포츠 규칙 설명), `examples/econ-why.video.json`(이유를 푸는 시황: flow·headline), `examples/object.video.json`(물건 3D 모형), `examples/basketball.video.json`(농구 슛·드리블 재연). 영상은 코드가 3D 애니메이션으로 그리고(그림·영상 생성 없음) 이용 조건이 확인된 실제 자료를 섞는다. 화면 요소를 아래 유형(3D 열 가지 + 코드로 그린 볼거리 다섯 가지 + 실제 자료 다섯 가지)으로만 쓴다. 장면 수와 순서는 대본과 같게 한다. 실제 자료 예시: `examples/real.video.json`, 코드로 그린 볼거리 예시: `examples/code-scenes.video.json`.
 
 **볼거리 규칙** (피드백: "정보만 나열하면 지루하다", "3D만 있으면 덜 사실적이다"):
 - **실제 자료 장면**(`photo`·`clip`·`source`·`quote`·`chart`)을 영상마다 **2~4개** 넣는다. 첫 장면은 가능하면 실제 자료로 연다: 큰 글자(`lines`)를 얹은 `photo`·`clip`, 또는 `source` 기사 카드. 맞는 자료가 없을 때만 `hook`으로 연다.
 - 3D 볼거리 장면(`act`·`object`·`flow`·`headline`)도 영상마다 **1~3개** 넣는다 (우리 그림체). 실제 자료와 3D를 번갈아 놓으면 3~5초마다 화면이 확 바뀐다.
 - 같은 유형을 연달아 쓰지 않는다 (`act`는 동작이 다르면 괜찮다). `points`는 영상당 최대 1개, 볼거리 장면으로 바꿀 수 있으면 바꾼다.
 - 뉴스에 물건이 나오면 `object`, 실제 행동이 나오면 `act`(스포츠는 종목 동작), 원인·파급은 `flow`, 결론·다음에 볼 지점은 `headline`을 먼저 떠올린다.
+- **코드로 그린 볼거리**(`map`·`place`·`screen`·`swarm`·`scale`)를 영상마다 **1~2개** 넣는다. AI 영상 생성 대신 쓰는 장면이다. 나라·지역 사이를 오가는 돈·물건·사람은 `map`, 뉴스가 벌어진 곳(거래소·경기장·반도체 공장·국회)은 `place`, 시세·점수·알림처럼 화면으로 보는 숫자는 `screen`, 큰 금액이 누구에게 얼마나 갔는지·몇 명 중 몇 명은 `swarm`, 높이·크기·금액 차이를 몸으로 느끼게 할 때는 `scale`을 먼저 떠올린다. 숫자·글은 전부 출처의 실제 값만 쓴다.
 
 ```json
 {
@@ -294,5 +316,5 @@ GitHub이 올린 영상마다 게시 1일·3일 뒤 성과를 모아 `data/analy
   - `chart`: 실제 숫자로 선 그래프가 그려지는 장면. `{"type":"chart","title":"코스피 최근 10일","series":[{"label":"12.4","value":5172.9},{"label":"12.5","value":5140.0}],"unit":"","marks":[{"i":7,"text":"금리 인하"}],"source":"한국거래소","url":"출처 주소","note":"12.17 마감 기준"}`. series 5~20개(시간 순서, label 6자, value 숫자), marks 0~2개(i는 series 순번 0부터, text 8자), title 12자, `source` 필수. 숫자는 출처의 실제 값만 (어림하거나 빈 날을 채우지 않는다). 시황·환율·금리 흐름, 선수의 경기별·시즌별 기록, 연도별 연봉·시청자 수 같은 데 쓴다. 상승·하락 색은 금융·테크에서만 빨강·파랑.
 
 - `prop` (선택, 모든 유형): 장면에 띄울 3D 소품. `coins`(동전 3개), `coin`, `arrow_up`, `arrow_down`, `candles`(캔들 차트), `chip`(AI 칩), `neural`(신경망 공), `phone`, `globe`(지구본), `pin`(지도 핀), `laptop`(노트북), `plane`(비행기), `battery`(배터리, 점점 닳는 연출), `bulb`(전구), `check`(체크 배지), `dome`(돔 지붕 의사당 건물), `ballot`(투표함, 종이가 들어가는 연출), `gavel`(받침을 두드리는 의사봉), `trophy`(금색 우승컵), `soccer`(축구공), `baseball`(야구공), `basketball`(농구공) 중 하나. 비우면 분야·유형에 맞는 기본값을 쓴다 (시황 훅: 캔들, AI: 칩, 테크: 휴대폰, 여가: 지구본, 정치 훅: 의사당, 스포츠 훅·수치: 트로피, 상승·하락 수치: 화살표, 테크 수치: 배터리, 정치 수치: 투표함, 마무리: 전구). 스포츠는 종목에 맞는 공(`soccer`·`baseball`)을 직접 적는다. `stat`에 trend가 up/down이면 화살표가 솟는 연출이 기본이다. 한 영상에서 같은 소품을 두 번 고르지 않는다 (겹치면 렌더러가 다른 소품으로 바꾼다).
-- 글자 길이 한도: photo·clip의 lines 각 9자, source의 headline 40자·quote 60자, quote의 text 70자, chart의 title 12자·label 6자·mark 8자, stat의 label 14자·note 22자, compare의 title 14자·note 22자·항목 label 8자·text 6자, points의 title 12자, act의 name 10자·title 12자, object의 title 12자·callout 12자, headline의 lines 각 8자·sub 18자, flow의 step text 12자·sub 20자. 넘치면 화면에서 겹친다.
+- 글자 길이 한도: photo·clip의 lines 각 9자, source의 headline 40자·quote 60자, quote의 text 70자, chart의 title 12자·label 6자·mark 8자, stat의 label 14자·note 22자, compare의 title 14자·note 22자·항목 label 8자·text 6자, points의 title 12자, act의 name 10자·title 12자, object의 title 12자·callout 12자, headline의 lines 각 8자·sub 18자, flow의 step text 12자·sub 20자, map의 flow text 10자·place name 6자, place의 board 각 18자, screen의 row name 8자·value 10자·change 7자·팀 이름 5자·알림 title 16자·text 20자, swarm의 label 6자·text 7자, scale의 label 8자·text 8자. 넘치면 화면에서 겹친다.
 - 브리프 대본과 내용이 달라지면 안 된다. 팩트체크에서 고친 최종 대본 기준으로 쓴다.

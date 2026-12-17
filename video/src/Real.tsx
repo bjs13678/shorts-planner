@@ -5,12 +5,13 @@ import {AbsoluteFill, Img, Loop, OffthreadVideo, Sequence, staticFile, useCurren
 import {back, clamp, easeIn, easeInOut, easeOut, EXIT, prog, sceneRange} from "./anim";
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
+import {ScreenCard} from "./Screens";
 import type {Media, Scene, ShortProps, Visual} from "./types";
 
 const W = 1080;
 const base: React.CSSProperties = {fontFamily: FONT, position: "absolute", letterSpacing: "-0.02em", wordBreak: "keep-all"};
 export const MEDIA_SCENES = ["photo", "clip"];
-export const REAL_SCENES = ["photo", "clip", "source", "quote", "chart"];
+export const REAL_SCENES = ["photo", "clip", "source", "quote", "chart", "screen"];
 
 // ---------- 사진·영상 층 ----------
 
@@ -378,6 +379,15 @@ export const RealText: React.FC<{scene: Scene; theme: Theme; lt: number; out: nu
         {v.title && <TitlePill text={v.title} a={a} theme={theme} />}
         <QuoteCard v={v} theme={theme} lt={lt} dur={dur} />
         {v.media && <Credit text={v.media.credit} theme={theme} a={a} />}
+      </div>
+    );
+  }
+  if (v.type === "screen") {
+    return (
+      <div style={{opacity: fade}}>
+        {v.title && <TitlePill text={v.title} a={a} theme={theme} />}
+        <ScreenCard v={v} theme={theme} lt={lt} />
+        <Credit text={v.source ? `자료: ${v.source}` : "실제 화면이 아니라 다시 그린 것"} theme={theme} a={easeOut(prog(lt, 0.4, 0.4)) * fade} tag="화면 재현" />
       </div>
     );
   }

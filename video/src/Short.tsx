@@ -11,6 +11,7 @@ import {headlineTimes} from "./Overlay";
 import {flowReveal} from "./three/FlowStage";
 import {calloutTimes} from "./three/ObjectStage";
 import {pointsReveal, World} from "./three/World";
+import {CHART_DRAW, MediaLayer, SOURCE_HL_AT} from "./Real";
 import type {ShortProps} from "./types";
 
 type Cue = {at: number; sfx: string; vol: number; len?: number};
@@ -58,6 +59,22 @@ function cues(p: ShortProps): Cue[] {
       const tm = headlineTimes(Math.min(3, v.lines?.length ?? 0));
       tm.lines.forEach((c) => out.push({at: start + c, sfx: "whoosh_soft", vol: 0.35}));
       if (v.highlight) out.push({at: start + tm.hl, sfx: "hit", vol: 0.5});
+    } else if (v.type === "photo") {
+      out.push({at: start + 0.02, sfx: "shutter", vol: 0.3, len: 0.5});
+      const n = v.lines?.length ?? 0;
+      for (let k = 0; k < n; k++) out.push({at: start + 0.15 + k * 0.3, sfx: "pop", vol: 0.45});
+    } else if (v.type === "clip") {
+      const n = v.lines?.length ?? 0;
+      for (let k = 0; k < n; k++) out.push({at: start + 0.15 + k * 0.3, sfx: "pop", vol: 0.45});
+    } else if (v.type === "source") {
+      out.push({at: start + 0.12, sfx: "pop", vol: 0.5});
+      if (v.highlight) out.push({at: start + SOURCE_HL_AT, sfx: "glint", vol: 0.4});
+    } else if (v.type === "quote") {
+      out.push({at: start + 0.1, sfx: "pop", vol: 0.5});
+      out.push({at: start + 0.5, sfx: "tick", vol: 0.25, len: 0.6});
+    } else if (v.type === "chart") {
+      out.push({at: start + CHART_DRAW.at, sfx: "whoosh_soft", vol: 0.35});
+      out.push({at: start + CHART_DRAW.at + CHART_DRAW.dur, sfx: "glint", vol: 0.4});
     } else if (v.type === "flow") {
       const steps = (v.steps ?? v.items ?? []).slice(0, 4);
       flowReveal(s, steps.length).forEach((c, k) => out.push({at: start + c, sfx: k === steps.length - 1 ? "glint" : "pop", vol: 0.45}));
@@ -117,6 +134,7 @@ export const Short: React.FC<ShortProps> = (p) => {
           </ThreeCanvas>
         </div>
       )}
+      <MediaLayer p={p} theme={theme} />
       {ready && <Overlay p={p} theme={theme} t={t} />}
       <Audio src={staticFile(p.voice)} />
       {p.music && <Audio src={staticFile(p.music)} loop volume={music} />}

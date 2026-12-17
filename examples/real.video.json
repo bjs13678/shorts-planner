@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-17",
+  "slug": "example-real",
+  "account": "econ",
+  "topic": "(형식 예시) 금리를 내렸는데 시장은 왜 덤덤했나 — 실제 자료 장면 섞기",
+  "niche": "market",
+  "label": "오늘의 시황",
+  "title_bar": "금리 내렸는데\n왜 덤덤했을까",
+  "footnote": "형식 예시 · 숫자·기사·발언은 실제 기획 때 출처에서 확인한 값으로",
+  "scenes": [
+    {
+      "say": "금리를 내렸는데, 시장은 놀라지 않았어요.",
+      "caption": "금리를 내렸는데, 시장은 놀라지 않았어요.",
+      "visual": {
+        "type": "photo",
+        "src": {"commons": "File:Bank of Korea Museum 20240219.jpg"},
+        "lines": ["금리 내렸는데", "시장은 덤덤?"],
+        "highlight": "덤덤?",
+        "focus": [0.5, 0.45],
+        "fallback": {"type": "hook", "lines": ["금리 내렸는데", "시장은 덤덤?"], "highlight": "덤덤?", "prop": "candles"}
+      }
+    },
+    {
+      "say": "기사 제목부터 이랬죠.",
+      "caption": "기사 제목부터 이랬죠.",
+      "visual": {
+        "type": "source",
+        "outlet": "OO일보",
+        "date": "12.17",
+        "headline": "실제 기사 제목을 한 글자도 바꾸지 않고 그대로",
+        "highlight": "그대로",
+        "url": "https://example.com/기사-주소"
+      }
+    },
+    {
+      "say": "이미 다들 예상하고 있었다는 거예요.",
+      "caption": "이미 다들 예상하고 있었다는 거예요.",
+      "visual": {
+        "type": "flow",
+        "title": "왜 덤덤했나",
+        "steps": [{"text": "인하 예상 이미 반영", "sub": "발표 전부터 값에 들어감"}, "발표는 확인일 뿐", "큰 움직임 없음"]
+      }
+    },
+    {
+      "say": "그래프로 보면 발표 전부터 이미 올라 있었어요.",
+      "caption": "그래프로 보면 발표 전부터 이미 올라 있었어요.",
+      "visual": {
+        "type": "chart",
+        "title": "지수 최근 8일",
+        "series": [
+          {"label": "12.8", "value": 100.0},
+          {"label": "12.9", "value": 100.8},
+          {"label": "12.10", "value": 101.9},
+          {"label": "12.11", "value": 102.4},
+          {"label": "12.12", "value": 103.1},
+          {"label": "12.15", "value": 103.0},
+          {"label": "12.16", "value": 103.2},
+          {"label": "12.17", "value": 103.3}
+        ],
+        "marks": [{"i": 7, "text": "금리 인하"}],
+        "source": "출처 기관 이름",
+        "url": "https://example.com/데이터-주소",
+        "note": "형식 예시 숫자"
+      }
+    },
+    {
+      "say": "중앙은행 총재도 이렇게 말했죠.",
+      "caption": "중앙은행 총재도 이렇게 말했죠.",
+      "visual": {
+        "type": "quote",
+        "speaker": "말한 사람",
+        "role": "직함",
+        "platform": "기자회견",
+        "date": "12.17",
+        "text": "출처에 나온 말 그대로 (외국어를 옮겼으면 translated: true)",
+        "url": "https://example.com/발언-출처"
+      }
+    },
+    {
+      "say": "그러니 다음엔 발표보다 예상과의 차이를 보세요.",
+      "caption": "그러니 다음엔 발표보다 예상과의 차이를 보세요.",
+      "visual": {
+        "type": "clip",
+        "src": {"pexels": "stock market screen"},
+        "lines": ["발표보다", "예상과의 차이"],
+        "highlight": "예상과의 차이",
+        "fallback": {"type": "message", "lines": ["발표보다", "예상과의 차이"], "highlight": "예상과의 차이"}
+      }
+    }
+  ]
+}

@@ -98,6 +98,7 @@ jobs:
       - name: 예시안 만들기 (스펙마다, 계정에 정해진 안만)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           ELEVENLABS_PYTHON: python
           OMNIVOICE_PYTHON: python
           HF_HUB_DISABLE_TELEMETRY: "1"

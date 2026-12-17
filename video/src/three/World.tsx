@@ -328,6 +328,9 @@ const MessageStage: React.FC<SP> = ({scene, theme, niche, lt}) => (
   </group>
 );
 
+// 실제 자료 장면: 사진·영상이 화면을 덮거나 2D 카드가 앞에 오므로 3D는 뒤에서 은은한 빛만
+const RealStage: React.FC<SP> = ({theme, lt}) => <Glow color={theme.accent} size={6 + Math.sin(lt * 0.8) * 0.4} opacity={0.22} z={-1.5} />;
+
 const STAGES: Record<string, React.FC<SP>> = {
   hook: HookStage,
   stat: StatStage,
@@ -339,6 +342,11 @@ const STAGES: Record<string, React.FC<SP>> = {
   object: ({scene, theme, lt}) => <ObjectStage scene={scene} theme={theme} lt={lt} />,
   headline: ({theme, lt}) => <HeadlineStage theme={theme} lt={lt} />,
   flow: ({scene, theme, lt}) => <FlowStage scene={scene} theme={theme} lt={lt} />,
+  photo: RealStage,
+  clip: RealStage,
+  source: RealStage,
+  quote: RealStage,
+  chart: RealStage,
 };
 
 export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {

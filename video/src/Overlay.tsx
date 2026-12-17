@@ -4,6 +4,7 @@ import {AbsoluteFill} from "remotion";
 import {back, clamp, easeIn, easeOut, EXIT, prog, sceneAt, sceneRange} from "./anim";
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
+import {REAL_SCENES, RealText} from "./Real";
 import {actFrame, actSlots} from "./three/ActStage";
 import type {Scene, ShortProps} from "./types";
 
@@ -369,7 +370,11 @@ export const Overlay: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, 
   return (
     <AbsoluteFill>
       <Header p={p} theme={theme} t={t} />
-      <SceneText key={i} scene={scene} theme={theme} lt={t - start} out={out} />
+      {REAL_SCENES.includes(scene.visual.type) ? (
+        <RealText key={i} scene={scene} theme={theme} lt={t - start} out={out} dur={end - start} niche={p.niche} />
+      ) : (
+        <SceneText key={i} scene={scene} theme={theme} lt={t - start} out={out} />
+      )}
       <Captions scene={scene} theme={theme} t={t} />
       {p.footnote && (
         <div style={{...base, left: 60, width: W - 120, top: 1548, textAlign: "center", fontWeight: 500, fontSize: 28, color: theme.sub, opacity: 0.9}}>{p.footnote}</div>

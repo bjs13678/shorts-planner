@@ -7,7 +7,8 @@
 장면 visual에 "src"가 있으면 여기서 찾아 받아 "media"를 붙인다. 쓸 수 있는 곳:
   {"commons": "File:이름.jpg"}            위키미디어 공용 사진 한 장 (이용 조건을 API로 다시 확인)
   {"commons_search": "Bank of Korea"}     위키미디어 공용에서 검색해 조건 맞는 첫 사진
-  {"stock": "stadium crowd night"}        무료 스톡 사진 검색 (clip 장면이면 영상). Pixabay 먼저, 없으면 Pexels
+  {"stock": "stadium crowd night", "id": 103462}   무료 스톡 (clip 장면이면 영상). Pixabay 먼저, 없으면 Pexels.
+                                          id는 find로 꼬리말을 보고 고른 Pixabay 번호 (없으면 검색해서 가장 맞는 것)
                                           ("pexels"도 같은 뜻으로 받는다)
   {"kogl": "정부 페이지 주소", "img": "그 페이지의 사진 주소"}   공공누리 제1유형 표시가 있는 정부 사진
 쓸 수 있는 이용 조건: 퍼블릭 도메인·CC0·CC BY·CC BY-SA (위키미디어), Pixabay·Pexels 라이선스, 공공누리 제1유형.
@@ -207,42 +208,82 @@ def pexels_video(q, need_s=0):
 # ---------- Pixabay (무료 사진·영상, Pixabay Content License: 상업 이용 가능, 출처 표기 요청) ----------
 # API 규칙: 결과를 쓰려면 내려받아 써야 하고(바로 링크 금지), 어디서 왔는지 보여 줘야 한다 → 내려받고 출처를 적는다.
 
-def pixabay_photo(q):
-    d = _get("https://pixabay.com/api/?" + urllib.parse.urlencode({
-        "key": _key("PIXABAY_API_KEY"), "q": q[:100], "image_type": "photo", "orientation": "vertical",
-        "safesearch": "true", "per_page": 10, "min_height": 1200}))
-    for h in d.get("hits", []):
-        url = h.get("largeImageURL") or h.get("webformatURL")
-        if url:
-            return {"url": url, "w": 0, "h": 0, "credit": f"사진: {_plain(h.get('user'), 30)} / Pixabay",
-                    "page": h.get("pageURL", ""), "license": "Pixabay Content License"}
-    raise AssetError(f"'{q}': Pixabay 사진 없음")
+BRANDS = re.compile(r"\b(logo|logos|brand|trademark|facebook|instagram|youtube|twitter|tiktok|whatsapp|google|apple|iphone|"
+                    r"samsung|microsoft|amazon|netflix|nike|adidas|coca|pepsi|mcdonald|starbucks|tesla)\b", re.I)
 
 
-def pixabay_video(q, need_s=0):
-    d = _get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({
-        "key": _key("PIXABAY_API_KEY"), "q": q[:100], "video_type": "film", "safesearch": "true", "per_page": 12}))
-    hits = sorted(d.get("hits", []), key=lambda v: (v.get("duration", 0) < need_s, -v.get("downloads", 0)))
-    for v in hits:
-        sizes = [f for f in (v.get("videos") or {}).values() if f.get("url") and f.get("width") and f.get("height")]
-        good = [f for f in sizes if 1000 <= max(f["width"], f["height"]) <= 2560] or sizes
-        if not good:
+def _rank(hits, q, need_s=0):
+    """검색 순서를 기본으로, 꼬리말(tags)에 검색어 낱말이 많은 것 먼저. 상표·로고 꼬리말은 뺀다."""
+    words = [w for w in re.split(r"\W+", q.lower()) if len(w) > 2]
+    out = []
+    for n, h in enumerate(hits):
+        tags = (h.get("tags") or "").lower()
+        if BRANDS.search(tags):
             continue
-        f = min(good, key=lambda f: abs(max(f["width"], f["height"]) - 1920))
-        return {"url": f["url"], "w": f["width"], "h": f["height"], "duration": v.get("duration", 0),
-                "credit": f"영상: {_plain(v.get('user'), 30)} / Pixabay", "page": v.get("pageURL", ""),
-                "license": "Pixabay Content License"}
-    raise AssetError(f"'{q}': Pixabay 영상 없음")
+        score = sum(w in tags for w in words)
+        out.append((-score, (h.get("duration") or 99) < need_s, n, h))
+    return [x[-1] for x in sorted(out, key=lambda x: x[:3])]
 
 
-def stock(q, kind, need_s=0):
-    """무료 스톡: 키가 있는 곳에서 찾는다 (Pixabay 먼저, 그다음 Pexels)."""
+def _pixabay(kind, q, pin=None):
+    base = "https://pixabay.com/api/videos/?" if kind == "clip" else "https://pixabay.com/api/?"
+    params = {"id": pin} if pin else {"q": q[:100], "safesearch": "true", "per_page": 20,
+                                      **({"video_type": "film"} if kind == "clip" else {"image_type": "photo", "orientation": "vertical", "min_height": 1200})}
+    return _get(base + urllib.parse.urlencode({**params, "key": _key("PIXABAY_API_KEY")})).get("hits", [])
+
+
+def _pixabay_video_file(v):
+    sizes = [f for f in (v.get("videos") or {}).values() if f.get("url") and f.get("width") and f.get("height")]
+    good = [f for f in sizes if 1000 <= max(f["width"], f["height"]) <= 2560] or sizes
+    return min(good, key=lambda f: abs(max(f["width"], f["height"]) - 1920)) if good else None
+
+
+def pixabay_candidates(q, kind, need_s=0, pin=None, n=3):
+    out = []
+    for h in _rank(_pixabay(kind, q, pin), q, need_s):
+        if kind == "clip":
+            f = _pixabay_video_file(h)
+            if not f:
+                continue
+            out.append({"id": h["id"], "url": f["url"], "w": f["width"], "h": f["height"], "duration": h.get("duration", 0),
+                        "credit": f"영상: {_plain(h.get('user'), 30)} / Pixabay", "page": h.get("pageURL", ""),
+                        "license": "Pixabay Content License", "tags": h.get("tags", "")})
+        else:
+            url = h.get("largeImageURL") or h.get("webformatURL")
+            if not url:
+                continue
+            out.append({"id": h["id"], "url": url, "w": 0, "h": 0, "credit": f"사진: {_plain(h.get('user'), 30)} / Pixabay",
+                        "page": h.get("pageURL", ""), "license": "Pixabay Content License", "tags": h.get("tags", "")})
+        if len(out) >= n:
+            break
+    return out
+
+
+def pixabay_photo(q, pin=None):
+    c = pixabay_candidates(q, "photo", pin=pin, n=1)
+    if not c:
+        raise AssetError(f"'{q}': Pixabay 사진 없음")
+    return c[0]
+
+
+def pixabay_video(q, need_s=0, pin=None):
+    c = pixabay_candidates(q, "clip", need_s, pin, n=1)
+    if not c:
+        raise AssetError(f"'{q}': Pixabay 영상 없음")
+    return c[0]
+
+
+def stock(q, kind, need_s=0, pin=None):
+    """무료 스톡: 키가 있는 곳에서 찾는다 (Pixabay 먼저, 그다음 Pexels). pin은 기획 때 고른 Pixabay 번호."""
     why = []
-    for name, photo, video in (("Pixabay", pixabay_photo, pixabay_video), ("Pexels", pexels_photo, pexels_video)):
-        try:
-            return video(q, need_s) if kind == "clip" else photo(q)
-        except AssetError as e:
-            why.append(str(e))
+    try:
+        return pixabay_video(q, need_s, pin) if kind == "clip" else pixabay_photo(q, pin)
+    except AssetError as e:
+        why.append(str(e))
+    try:
+        return pexels_video(q, need_s) if kind == "clip" else pexels_photo(q)
+    except AssetError as e:
+        why.append(str(e))
     raise AssetError(" / ".join(why))
 
 
@@ -276,7 +317,7 @@ def resolve(src, kind, need_s=0):
     if src.get("commons_search"):
         return commons_search(src["commons_search"])
     if src.get("stock") or src.get("pexels") or src.get("pixabay"):
-        return stock(src.get("stock") or src.get("pexels") or src.get("pixabay"), kind, need_s)
+        return stock(src.get("stock") or src.get("pexels") or src.get("pixabay") or "", kind, need_s, src.get("id"))
     if src.get("kogl") and src.get("img"):
         return kogl(src["kogl"], src["img"])
     raise AssetError(f"알 수 없는 src: {list(src)}")
@@ -386,11 +427,16 @@ def _cli():
         if flags & set(sys.argv):
             kind = "clip" if {"--stock-video", "--pexels-video"} & set(sys.argv) else "photo"
             try:
-                r = stock(q, kind)
-                print(json.dumps({"src": {"stock": q}, **{k: r[k] for k in ("credit", "page", "w", "h") if k in r},
-                                  **({"duration": r["duration"]} if r.get("duration") else {})}, ensure_ascii=False))
+                found = pixabay_candidates(q, kind)
             except AssetError as e:
                 print(f"없음: {e}")
+                return
+            if not found:
+                print("맞는 스톡이 없어요 (상표·로고가 붙은 것은 뺐어요). 다른 영어 검색어로 찾아 보세요.")
+            for r in found:   # 꼬리말을 보고 주제에 맞는 것의 id를 src에 넣는다
+                print(json.dumps({"src": {"stock": q, "id": r["id"]}, "tags": r["tags"][:160], "credit": r["credit"],
+                                  **({"size": f"{r['w']}x{r['h']}", "seconds": r["duration"]} if kind == "clip" else {})},
+                                 ensure_ascii=False))
             return
         try:
             found = commons_find(q)

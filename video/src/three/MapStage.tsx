@@ -103,10 +103,23 @@ function project(lon: number, lat: number, f: ReturnType<typeof framing>) {
 }
 
 // 나라 하나 → 두께 있는 판 + 윗면 테두리 점들
-function countryGeometry(c: Country, f: ReturnType<typeof framing>, keep: (x: number, y: number) => boolean) {
+// split: 강조 나라에서 작은 섬(가장 큰 조각의 3% 미만)은 솟지 않게 small로 따로 돌려준다
+function countryGeometry(c: Country, f: ReturnType<typeof framing>, keep: (x: number, y: number) => boolean, split = false) {
   const geos: THREE.BufferGeometry[] = [];
+  const smalls: THREE.BufferGeometry[] = [];
   const edges: number[] = [];
-  for (const poly of c.p) {
+  const area = (r: number[]) => {
+    let a = 0;
+    for (let i = 0; i < r.length; i += 2) {
+      const j = (i + 2) % r.length;
+      a += r[i] * mercY(r[j + 1]) - r[j] * mercY(r[i + 1]);
+    }
+    return Math.abs(a) / 2;
+  };
+  const areas = c.p.map((poly) => area(poly[0]));
+  const big = Math.max(...areas, 0);
+  c.p.forEach((poly, pi) => {
+    const tiny = split && areas[pi] < big * 0.03;
     const outer = poly[0];
     // 다각형 무게중심 경도로 감싸기 (날짜변경선 건너편 조각)
     let mx = 0;
@@ -121,19 +134,20 @@ function countryGeometry(c: Country, f: ReturnType<typeof framing>, keep: (x: nu
     const o = toXY(outer);
     let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
     for (const p of o) { bx0 = Math.min(bx0, p.x); bx1 = Math.max(bx1, p.x); by0 = Math.min(by0, p.y); by1 = Math.max(by1, p.y); }
-    if (!keep(bx0, by0) && !keep(bx1, by1) && !keep(bx0, by1) && !keep(bx1, by0) && !(bx0 < -9 && bx1 > 9)) continue;
+    if (!keep(bx0, by0) && !keep(bx1, by1) && !keep(bx0, by1) && !keep(bx1, by0) && !(bx0 < -9 && bx1 > 9)) return;
     const shape = new THREE.Shape(o);
     for (const hole of poly.slice(1)) shape.holes.push(new THREE.Path(toXY(hole)));
     const g = new THREE.ExtrudeGeometry(shape, {depth: TOP, bevelEnabled: false, curveSegments: 1});
     g.rotateX(-Math.PI / 2);
-    geos.push(g.toNonIndexed());
+    (tiny ? smalls : geos).push(g.toNonIndexed());
     g.dispose();
+    if (split && !tiny) return;
     for (let i = 0; i < o.length; i++) {
       const a = o[i], b = o[(i + 1) % o.length];
       edges.push(a.x, TOP + 0.002, -a.y, b.x, TOP + 0.002, -b.y);
     }
-  }
-  return {geo: geos.length ? mergeGeometries(geos) : null, edges};
+  });
+  return {geo: geos.length ? mergeGeometries(geos) : null, small: smalls.length ? mergeGeometries(smalls) : null, edges};
 }
 
 function dotTexture(color: string, bg: string | null) {
@@ -296,9 +310,12 @@ export const MapStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: numb
     const edges: number[] = [];
     for (const c of COUNTRIES) {
       if (c.c === "ATA" && !hiCodes.includes("ATA")) continue; // 남극은 화면만 차지해서 뺀다
-      const r = countryGeometry(c, fr, keep);
+      const isHi = hiCodes.includes(c.c);
+      const r = countryGeometry(c, fr, keep, isHi);
+      if (r.small) baseGeos.push(r.small);
+      for (const x of isHi ? r.edges : []) edges.push(x);
       if (!r.geo) continue;
-      if (hiCodes.includes(c.c)) hi.push({code: c.c, geo: r.geo});
+      if (isHi) hi.push({code: c.c, geo: r.geo});
       else {
         baseGeos.push(r.geo);
         for (const x of r.edges) edges.push(x);

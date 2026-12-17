@@ -2,6 +2,7 @@
 #   - 해외·국내 뉴스 피드 (BBC·CNBC·NYT·MarketWatch·연준·구글 뉴스 검색)
 #   - 텔레그램 공개 채널의 최근 글 (봇에게 채널 글을 전달하면 그 채널이 목록에 들어감)
 #   - 인스타그램 비교 계정의 릴스 아웃라이어 (메타 토큰은 여기에만 있어서 클라우드 기획 비서 대신 여기서 모은다)
+#   - 유튜브에서 터진 쇼츠 채널과 같은 아이디의 인스타 계정을 찾아 비교 목록에 자동으로 넣기
 # GitHub 예약 실행은 늦을 수 있어 05:35에 시작한다. 늦어서 06:00을 넘기면 기획 비서가 뉴스·텔레그램은 직접 모은다.
 name: 리서치 자료 모으기
 
@@ -28,6 +29,7 @@ jobs:
       IG_USER_AITECH: ${{ secrets.IG_USER_AITECH }}
       IG_USER_ECON: ${{ secrets.IG_USER_ECON }}
       IG_USER_SPORTS: ${{ secrets.IG_USER_SPORTS }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}  # 유튜브에서 터진 채널의 아이디로 인스타 계정을 찾을 때
     steps:
       - uses: actions/checkout@v4
         with:

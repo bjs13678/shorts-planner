@@ -8,5 +8,20 @@
   "status": "approved",
   "variant": "B",
   "at": "2026-12-12 11:21"
+ },
+ "2026-12-17-aitech": {
+  "status": "approved",
+  "variant": "B",
+  "at": "2026-12-17 14:23"
+ },
+ "2026-12-17-econ": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-17 14:23"
+ },
+ "2026-12-17-sports": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-17 14:23"
  }
 }

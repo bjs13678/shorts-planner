@@ -145,7 +145,8 @@ def next_wake(now=None):
             slug = f.name[:-len(".video.json")]
             acc = acc_of(slug, c)
             if slug not in approvals and acc:
-                soon = now < due_at(slug, now, acc, pc) <= now + timedelta(hours=2)
+                planned = due_at(slug, datetime(2000, 1, 1, tzinfo=KST), acc, pc)   # 승인 시각과 상관없는 원래 게시 시각
+                soon = abs(planned - now) <= timedelta(hours=2)   # 게시 시각 앞뒤 2시간은 승인을 15분마다 확인
                 wakes.append(now + timedelta(minutes=15 if soon else 60))
     try:   # 성과 수집(게시 1일·3일 뒤)도 같은 타이머로 깨운다
         import analytics

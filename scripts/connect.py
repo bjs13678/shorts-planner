@@ -191,7 +191,9 @@ def connect_pixabay():
     if not key:
         sys.exit(".env의 PIXABAY_API_KEY= 뒤에 키를 붙여 넣고 저장한 다음 다시 실행해 주세요.")
     try:
-        _, r = request("GET", "https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": key, "q": "city", "per_page": 3}))
+        # 파이썬 기본 이름으로 부르면 Pixabay(Cloudflare)가 1010으로 막는다 → 자료 받기 스크립트와 같은 이름
+        _, r = request("GET", "https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"q": "city", "per_page": 3, "key": key}),
+                       headers={"User-Agent": "shorts-asset-fetcher/1.0 (license-checked news visuals)"})
     except PublishError as e:
         sys.exit(f"Pixabay 키 확인 실패: {scrub_key(str(e), key)}")
     put_secret("PIXABAY_API_KEY", key)

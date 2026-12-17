@@ -1,4 +1,5 @@
-# 연결 확인: GitHub 비밀값으로 인스타 계정 이름과 유튜브 채널 이름, 성과 분석 권한(유튜브 분석·인스타 인사이트·Gemini)만 보여 준다.
+# 연결 확인: GitHub 비밀값으로 인스타 계정 이름과 유튜브 채널 이름, 성과 분석 권한(유튜브 분석·인스타 인사이트·Gemini),
+# 실제 자료 받기(위키미디어 공용·Pixabay 검색)만 보여 준다.
 # 아무것도 올리거나 저장하지 않는다.
 # Actions → 연결 확인 → Run workflow
 name: 연결 확인
@@ -27,6 +28,8 @@ jobs:
       YT_REFRESH_TOKEN_SPORTS: ${{ secrets.YT_REFRESH_TOKEN_SPORTS }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,3 +39,9 @@ jobs:
       - name: 성과 분석 권한 확인
         if: ${{ !cancelled() }}
         run: test -f scripts/analytics.py && python3 scripts/analytics.py check || echo "성과 수집 스크립트가 아직 이 브랜치에 없음"
+      - name: 실제 자료 받기 확인 (위키미디어 사진·무료 스톡 영상 검색)
+        if: ${{ !cancelled() }}
+        run: |
+          test -f scripts/video/assets.py || { echo "실제 자료 스크립트가 아직 이 브랜치에 없음"; exit 0; }
+          echo "위키미디어 공용:"; python3 scripts/video/assets.py find "Bank of Korea" | head -2
+          echo "무료 스톡 영상:"; python3 scripts/video/assets.py find "stock market screen" --stock-video | head -2

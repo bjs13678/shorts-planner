@@ -680,5 +680,93 @@
   "views": 690920,
   "ratio": 230.3,
   "verified": false
+ },
+ {
+  "saved_at": "2026-12-17T13:10:00+09:00",
+  "niche": "ai",
+  "hook": "'○○가 끝났다, 대신 △△가 온다'처럼 익숙한 기술의 종말을 먼저 선언하는 구조",
+  "hook_type": "경고형",
+  "source_title": "MCP Is Dying. Here's What's Replacing It 🤯 #shorts #ai #mcp #cloudflare #anthropic #ainews",
+  "url": "https://www.youtube.com/shorts/aEw4FgP8XZU",
+  "views": 925479,
+  "ratio": 830.0,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-17T13:10:00+09:00",
+  "niche": "ai",
+  "hook": "'953MB → 1.2MB'처럼 전후 숫자 대비를 제목에 그대로 박는 구조",
+  "hook_type": "숫자형",
+  "source_title": "Someone Rewrote Blender in Rust (953 MB → 1.2 MB) #shorts",
+  "url": "https://www.youtube.com/shorts/mi6KZYIZt3k",
+  "views": 238940,
+  "ratio": 84.6,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-17T13:10:00+09:00",
+  "niche": "ai",
+  "hook": "'아이를 혼자 태워 보낸다고?'처럼 상식 밖 장면을 질문으로 던지는 구조",
+  "hook_type": "질문형",
+  "source_title": "Toyota's Tiny AI Pod Drives Your Kids to School Alone?! 🤖🚗",
+  "url": "https://www.youtube.com/shorts/Sep4abNTIxA",
+  "views": 1813069,
+  "ratio": 76.1,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-17T13:10:00+09:00",
+  "niche": "market",
+  "hook": "'위기 다 버텨도 이것만은 못 버틴다'처럼 큰 사건을 나열한 뒤 숨은 위험 하나를 감추는 구조",
+  "hook_type": "경고형",
+  "source_title": "[박수영의 경제TV] IMF, 외환위기, 코로나 다버텨도 '이건' 못버틴다?",
+  "url": "https://www.youtube.com/shorts/PwKn_QzSc1I",
+  "views": 149876,
+  "ratio": 32.1,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-17T13:10:00+09:00",
+  "niche": "market",
+  "hook": "'안전하다던 ○○, N년 만에 최대 낙폭'처럼 믿음과 숫자를 부딪치는 구조",
+  "hook_type": "통념깨기형",
+  "source_title": "안전자산이라 믿었던 금, 12년 만에 최대 낙폭… 무슨 일이 벌어진 걸까?",
+  "url": "https://www.youtube.com/shorts/eGTJlzyR7_U",
+  "views": 57864,
+  "ratio": 30.6,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-17T13:10:00+09:00",
+  "niche": "market",
+  "hook": "질문 두 개를 따옴표로 대비시켜 긴장감을 만드는 구조 (갚을래, 물어낼래?)",
+  "hook_type": "비교형",
+  "source_title": "\"갚을래, 물어낼래?\" 삼성전자 공매도 세력 초비상",
+  "url": "https://www.youtube.com/shorts/PYd5IQippgU",
+  "views": 43944,
+  "ratio": 29.9,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-17T13:10:00+09:00",
+  "niche": "politics",
+  "hook": "제도 속 사람이 '배지를 떼고' 다른 모습을 보여 준다는 반전 예고 구조 (관점은 가져오지 않음)",
+  "hook_type": "결과먼저형",
+  "source_title": "[티저] 국회의원 배지 떼고 찐~하게 한판 붙어보겠습니다 | 배지 떼고 로그인 | 국회방송",
+  "url": "https://www.youtube.com/shorts/k0pWojtRtKU",
+  "views": 1576965,
+  "ratio": 1978.6,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-17T13:10:00+09:00",
+  "niche": "sports",
+  "hook": "'좋은 대우를 포기하고 도전 → 숫자로 증명'하는 선택·결과 스토리 구조",
+  "hook_type": "스토리형",
+  "source_title": "일본 스타 대우까지 포기한 이현중, 미국을 놀라게 한 36득점",
+  "url": "https://www.youtube.com/shorts/nLArAtMtFLo",
+  "views": 134146,
+  "ratio": 102.4,
+  "verified": false
  }
 ]

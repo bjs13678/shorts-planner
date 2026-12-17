@@ -21,6 +21,7 @@
 | `config.json` | 계정(accounts: 분야 묶음·예시안), 분야, 검색어, 아웃라이어 기준, 대본 길이 |
 | `scripts/research_youtube.py` | YouTube Data API로 최근 7일 쇼츠 중 평소보다 크게 터진 영상을 찾는다 (표준 라이브러리만 사용) |
 | `scripts/research_sources.py` · `.github/workflows/research-sources.yml` | **유튜브 말고 나머지 리서치 자료**를 매일 05:35에 모아 `data/sources/날짜.json`(7일 보관)에 둔다: 해외·국내 뉴스 피드(BBC·CNBC·NYT·MarketWatch·연준·구글 뉴스 검색, config `research.sources.news`), 텔레그램 공개 채널의 최근 글(t.me/s 미리보기), 인스타그램 비교 계정의 릴스 아웃라이어(Business Discovery API, 그 계정 평소 조회의 3배 이상), 봇에게 보낸 자료. 기획 비서는 `--show`로 읽는다 |
+| `research/instagram-날짜.md` | 사용자가 요청할 때 Claude가 앱 브라우저로 인스타그램 인기 키워드 페이지를 둘러보고 분야별로 잘 되는 형식·훅을 정리한 노트. 기획 비서가 참고한다 (인스타 robots.txt가 자동 접근을 막아 매일 자동으로 긁지는 않는다) |
 | `board/index.html` | 실행 보드 페이지 원본 |
 | `scripts/video/tts.py` | 장면별 내레이션 (VoiceStudio 기본 엔진 OmniVoice). `assets/voices/`의 기준 목소리를 복제해 매일 같은 목소리를 낸다 |
 | `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하고, 블록 캐릭터가 실제 있었던 행동을 재연하는(`act` 장면: 단상 인사·악수·서명 등, 동작은 `video/src/three/acting.ts`) 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |

@@ -193,9 +193,9 @@ const Exchange: React.FC<{v: Scene["visual"]; theme: Theme; lt: number}> = ({v, 
         )),
       )}
       {[0, 1, 2, 3].map((k) => (
-        <mesh key={k} position={[0, 6.2, 3 - k * 3]}>
+        <mesh key={k} position={[0, 8, 0 - k * 3]}>
           <boxGeometry args={[9, 0.06, 0.35]} />
-          <meshBasicMaterial color={dark ? "#9FB4FF" : "#FFFFFF"} toneMapped={false} />
+          <meshBasicMaterial color={dark ? "#5E6FA8" : "#FFFFFF"} toneMapped={false} />
         </mesh>
       ))}
       <Many geo={deskGeo} mat={deskMat} mats={desks} />

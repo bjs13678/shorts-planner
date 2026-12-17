@@ -335,6 +335,15 @@ def prune():
             f.unlink()
 
 
+TG_SHOW_FOR = ("market", "politics", "ai", "tech")   # 지금 채널은 증권사·애널리스트라 스포츠 영상에는 보이지 않는다
+TG_SHOW_PER, TG_SHOW_CHARS = 6, 200
+
+
+def one_line(text, n):
+    t = " ".join(text.split())
+    return t if len(t) <= n else t[:n - 1] + "…"
+
+
 def show(path, niches=None):
     d = load(path, None)
     if not d:
@@ -346,12 +355,14 @@ def show(path, niches=None):
             for x in f["items"]:
                 print(f"- [{x['at']}] {x['title']} · {x['outlet']}\n  {x['url']}" + (f"\n  {x['summary'][:140]}" if x.get("summary") else ""))
             print()
-    for u, c in d.get("telegram", {}).items():
-        if c["items"]:
-            print(f"## 텔레그램 · {c['title']} (@{u})")
-            for x in c["items"]:
-                print(f"- [{x['at']} · 조회 {x['views']}] {x['url']}\n  " + x["text"].replace("\n", "\n  "))
-            print()
+    tg = {u: c for u, c in d.get("telegram", {}).items() if c["items"]}
+    if tg and (not niches or niches & set(TG_SHOW_FOR)):
+        print(f"## 텔레그램 채널 (채널마다 최근 {TG_SHOW_PER}개, 한 줄로 줄임. 전문은 링크를 WebFetch)")
+        for u, c in tg.items():
+            print(f"### {c['title']} (@{u}) · 최근 {len(c['items'])}개")
+            for x in c["items"][:TG_SHOW_PER]:
+                print(f"- [{x['at']} · 조회 {x['views']}] {one_line(x['text'], TG_SHOW_CHARS)} {x['url']}")
+        print()
     for niche, xs in d.get("instagram", {}).items():
         if niches and niche not in niches and niche != "added":
             continue
@@ -362,7 +373,7 @@ def show(path, niches=None):
     if d.get("inbox"):
         print("## 사용자가 봇에게 보낸 자료")
         for x in d["inbox"]:
-            print(f"- [{x['at']}] {x.get('from', '')} {x.get('link', '')}\n  " + (x.get("text") or "").replace("\n", "\n  "))
+            print(f"- [{x['at']}] {x.get('from', '')} {x.get('link', '')}\n  {one_line(x.get('text') or '', 500)}")
         print()
     if d.get("errors"):
         print("## 못 모은 것\n" + "\n".join(f"- {e}" for e in d["errors"]))

@@ -217,5 +217,15 @@
   "hook_type": "통념깨기형",
   "status": "planned",
   "brief": "briefs/2026-12-18-aitech.md"
+ },
+ {
+  "date": "2026-12-18",
+  "account": "sports",
+  "niche": "sports",
+  "topic": "22경기 2도움 → 하루 2도움, 이강인 아틀레티코 이적 후 첫 멀티 도움",
+  "hook": "22경기 동안 도움 2개. 그런데 한 경기에서 2개를 더했어요.",
+  "hook_type": "숫자형",
+  "status": "planned",
+  "brief": "briefs/2026-12-18-sports.md"
  }
 ]

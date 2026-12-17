@@ -1,6 +1,7 @@
 import React from "react";
 import {CalculateMetadataFunction, Composition} from "remotion";
 import sample from "./sample.json";
+import {Profile, ProfileProps} from "./Profile";
 import {Short} from "./Short";
 import type {ShortProps} from "./types";
 
@@ -11,6 +12,7 @@ const metadata: CalculateMetadataFunction<ShortProps> = ({props}) => ({
 });
 
 export const Root: React.FC = () => (
+  <>
   <Composition
     id="Short"
     component={Short}
@@ -21,4 +23,15 @@ export const Root: React.FC = () => (
     defaultProps={sample as ShortProps}
     calculateMetadata={metadata}
   />
+  {/* 채널 프로필 사진 (1080×1080 한 장) */}
+  <Composition
+    id="Profile"
+    component={Profile}
+    width={1080}
+    height={1080}
+    fps={FPS}
+    durationInFrames={1}
+    defaultProps={{account: "aitech"} as ProfileProps}
+  />
+  </>
 );

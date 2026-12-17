@@ -66,3 +66,15 @@ python3 scripts/telegram_bot.py send output/2026-12-10-3
 ~/.cache/shorts-tts/render/bin/python scripts/video/render3d.py --spec examples/kospi.video.json --audio work/2026-12-10-3/omnivoice-female-1.05 --sample
 cd video && npm run studio
 ```
+
+## 채널 프로필 사진
+
+`assets/profiles/`에 계정별 프로필 사진(1080×1080 PNG)이 있다. "한스푼" 숟가락에 계정 주제 물건을 하나씩 담았다.
+
+| 계정 | 바탕 | 숟가락 위 |
+|---|---|---|
+| AI·테크 (`aitech.png`) | 보라 | AI 칩 |
+| 경제·시사 (`econ.png`) | 청록 (정당 색을 피함) | 금색 원화 동전 |
+| 스포츠 (`sports.png`) | 주황 | 축구공 |
+
+다시 만들려면 `video/`에서 `npx remotion still src/index.ts Profile ../assets/profiles/aitech.png --props='{"account":"aitech"}' --gl=angle --image-format=png`를 실행한다 (코드: `video/src/Profile.tsx`). 인스타그램과 유튜브 API로는 프로필 사진을 바꿀 수 없어서, 각 앱에서 직접 바꾼다.

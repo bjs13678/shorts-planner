@@ -183,5 +183,15 @@
   "hook_type": "통념깨기형",
   "status": "planned",
   "brief": "briefs/2026-12-17-econ.md"
+ },
+ {
+  "date": "2026-12-17",
+  "account": "sports",
+  "niche": "sports",
+  "topic": "3점 성공률 29%→45%, NBA 문 앞에 선 이현중",
+  "hook": "3점슛 성공률 29%가 45%로. 이현중이 NBA 문 앞에서 숫자로 증명하고 있어요.",
+  "hook_type": "숫자형",
+  "status": "planned",
+  "brief": "briefs/2026-12-17-sports.md"
  }
 ]

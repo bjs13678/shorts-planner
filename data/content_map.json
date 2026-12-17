@@ -193,5 +193,19 @@
   "hook_type": "숫자형",
   "status": "planned",
   "brief": "briefs/2026-12-17-sports.md"
+ },
+ {
+  "date": "2026-12-18",
+  "account": "econ",
+  "niche": "market",
+  "topic": "405 대 7, 미국 의회가 중국 차를 2042년까지 막는 법을 통과시킨 이유",
+  "hook": "미국 의회 405 대 7. 여야가 한목소리로 막은 건 중국 차예요.",
+  "hook_type": "숫자형",
+  "status": "planned",
+  "brief": "briefs/2026-12-18-econ.md",
+  "lens": [
+   "기술(커넥티드카 데이터)",
+   "한국 연결"
+  ]
  }
 ]

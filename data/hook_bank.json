@@ -768,5 +768,16 @@
   "views": 134146,
   "ratio": 102.4,
   "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T06:10:00+09:00",
+  "niche": "market",
+  "hook": "기업 매출 비중 숫자 하나(30%가 중국)로 열고 나라 대결 질문으로 잇는 구조",
+  "hook_type": "숫자형",
+  "source_title": "ASML 매출 30%가 중국, 네덜란드가 미국을 꺾을까?",
+  "url": "https://www.youtube.com/shorts/yoynQ5i6aYo",
+  "views": 39930,
+  "ratio": 13.3,
+  "verified": false
  }
 ]

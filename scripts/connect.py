@@ -4,6 +4,7 @@
     python3 scripts/connect.py yt <계정id>   # 구글 로그인 창을 열어 유튜브 채널을 고르면 그 채널 토큰을 GitHub에 저장
     python3 scripts/connect.py eleven        # .env의 ELEVENLABS_API_KEY를 확인(요금제·남은 크레딧)하고 GitHub에 저장
     python3 scripts/connect.py gemini        # .env의 GEMINI_API_KEY를 확인하고 GitHub에 저장 (성과 분석: 참고 영상 화면 비교)
+    python3 scripts/connect.py ytkey         # .env의 YOUTUBE_API_KEY를 확인하고 GitHub에 저장 (성과 분석: 댓글·참고 영상 숫자)
     python3 scripts/connect.py status        # GitHub에 어떤 비밀값이 들어 있는지 (이름만)
 
 필요한 것: .env에 YT_CLIENT_ID, YT_CLIENT_SECRET (유튜브), IG_TOKEN_AITECH 등 (인스타),
@@ -166,10 +167,23 @@ def connect_gemini():
     print(f"- Gemini 키 확인 (모델 {len(r.get('models', []))}개 사용 가능) → GitHub에 저장했어요")
 
 
+def connect_ytkey():
+    key = env("YOUTUBE_API_KEY")
+    if not key:
+        sys.exit(".env에 YOUTUBE_API_KEY가 없어요.")
+    try:
+        _, r = request("GET", "https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode(
+            {"part": "id", "id": "jNQXAC9IVRw", "key": key}))
+    except PublishError as e:
+        sys.exit(f"유튜브 API 키 확인 실패: {e}")
+    put_secret("YOUTUBE_API_KEY", key)
+    print(f"- 유튜브 API 키 확인 (시험 조회 {len(r.get('items', []))}건) → GitHub에 저장했어요")
+
+
 def status():
     have = secret_names()
     ids = [a["id"].upper() for a in cfg().get("accounts", [])]
-    rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ELEVENLABS_API_KEY", "GEMINI_API_KEY", "YT_CLIENT_ID",
+    rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ELEVENLABS_API_KEY", "GEMINI_API_KEY", "YOUTUBE_API_KEY", "YT_CLIENT_ID",
             "YT_CLIENT_SECRET", "GH_SECRETS_TOKEN"] + \
         [f"{k}_{i}" for i in ids for k in ("IG_TOKEN", "IG_USER", "YT_REFRESH_TOKEN")]
     for n in rows:
@@ -186,6 +200,8 @@ if __name__ == "__main__":
         connect_eleven()
     elif cmd == "gemini":
         connect_gemini()
+    elif cmd == "ytkey":
+        connect_ytkey()
     elif cmd == "status":
         status()
     else:

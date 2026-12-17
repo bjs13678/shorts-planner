@@ -154,6 +154,11 @@ def scope_missing(e):
 
 
 YT_OFF = "Google Cloud 프로젝트에서 'YouTube Analytics API'를 켜야 함"
+NO_KEY = "유튜브 댓글: 채널 토큰으로는 못 읽음 → 공개 데이터용 YOUTUBE_API_KEY를 GitHub 비밀값에 넣어야 함"
+
+
+def comment_note(e, what="유튜브 댓글"):
+    return NO_KEY if scope_missing(e) and not env("YOUTUBE_API_KEY") else f"{what} 읽기 실패: {scrub(str(e))[:150]}"
 
 
 def yt_video(cl, vid):
@@ -330,14 +335,18 @@ def collect_refs(cl, slug, own, ac):
     for vid in reference_ids(slug, own):
         try:
             v = yt_video(cl, vid)
-            if not v:
-                out.append({"id": vid, "note": "참고 영상이 지워졌거나 비공개"})
-                continue
-            v["url"] = f"https://www.youtube.com/watch?v={vid}"
-            v["top_comments"] = yt_comments(cl, vid, ac["ref_comments"])
-            out.append(v)
         except PublishError as e:
             out.append({"id": vid, "note": f"읽기 실패: {scrub(str(e))[:120]}"})
+            continue
+        if not v:
+            out.append({"id": vid, "note": "참고 영상이 지워졌거나 비공개"})
+            continue
+        v["url"] = f"https://www.youtube.com/watch?v={vid}"
+        try:
+            v["top_comments"] = yt_comments(cl, vid, ac["ref_comments"])
+        except PublishError as e:
+            v["top_comments"], v["note"] = [], comment_note(e, "참고 영상 댓글")
+        out.append(v)
     return out
 
 
@@ -449,20 +458,26 @@ def collect(slug, name, prec, c, gemini=True):
         if cl.can():
             try:
                 cp["yt"] = collect_yt(cl, prec, rec, missing)
-                comments["yt"] = yt_comments(cl, prec["yt"]["id"], ac["comments"])
-                if not rec.get("timeline") and cp["yt"].get("duration_s"):
-                    rec["timeline"] = estimate_timeline(slug, cp["yt"]["duration_s"])
             except PublishError as e:
                 missing.append(f"유튜브 읽기 실패: {scrub(str(e))[:150]}")
+            if not rec.get("timeline") and (cp.get("yt") or {}).get("duration_s"):
+                rec["timeline"] = estimate_timeline(slug, cp["yt"]["duration_s"])
+            try:
+                comments["yt"] = yt_comments(cl, prec["yt"]["id"], ac["comments"])
+            except PublishError as e:
+                missing.append(comment_note(e))
         else:
             missing.append("유튜브: 이 계정의 채널 토큰이 없음")
     if isinstance(prec.get("ig"), dict):
         if env(f"IG_TOKEN_{aid.upper()}"):
             try:
                 cp["ig"] = collect_ig(aid, prec, missing, pc)
-                comments["ig"] = ig_comments(aid, prec["ig"]["id"], ac["comments"], pc)
             except PublishError as e:
                 missing.append(f"인스타 읽기 실패: {scrub(str(e))[:150]}")
+            try:
+                comments["ig"] = ig_comments(aid, prec["ig"]["id"], ac["comments"], pc)
+            except PublishError as e:
+                missing.append(f"인스타 댓글 읽기 실패: {scrub(str(e))[:150]}")
         else:
             missing.append("인스타: 이 계정의 토큰이 없음")
     if cl.can():
@@ -487,6 +502,9 @@ def collect(slug, name, prec, c, gemini=True):
             missing.append("참고 영상 화면 비교: GEMINI_API_KEY가 없음")
     elif own and not refs:
         missing.append("참고 영상: 기획안에 유튜브 링크가 없거나 읽지 못함")
+    for r in rec.get("reference", []):
+        if r.get("note") and r["note"] not in missing:
+            missing.append(r["note"])
     rec["missing"] = missing
     rec.get("fail", {}).pop(name, None)
     return rec
@@ -655,6 +673,7 @@ def check():
             print("    인스타 인사이트: (아직 올린 영상이 없어 확인 못 함)")
         else:
             print("    인스타: ⬜ 토큰 없음")
+    print(f"- 댓글·참고 영상(공개 데이터): {'✅ YOUTUBE_API_KEY 있음' if env('YOUTUBE_API_KEY') else '⬜ YOUTUBE_API_KEY 없음 (채널 토큰으로는 댓글을 못 읽음)'}")
     key = env("GEMINI_API_KEY")
     if key:
         try:

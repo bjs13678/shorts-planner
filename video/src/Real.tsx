@@ -311,13 +311,16 @@ const Chart: React.FC<{v: Visual; theme: Theme; lt: number; niche: string}> = ({
         <polyline points={line} fill="none" stroke={col} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" style={{filter: theme.dark ? `drop-shadow(0 0 14px ${col})` : "none"}} />
         {(v.marks ?? []).slice(0, 2).map((mk, k) => {
           const i = Math.max(0, Math.min(pts.length - 1, mk.i));
-          const on = easeOut(prog(upto, i, 0.6));
+          // 선이 그 점에 닿기 직전부터 나타남 (마지막 점에 단 표시도 보이게)
+          const on = easeOut(prog(upto, i - 0.5, 0.5));
           if (on <= 0) return null;
+          // 떨어지는 그래프는 오른쪽 위에 등락률이 있어, 오른쪽 끝 표시 글자는 그 아래로
+          const ty = lastV < first && X(i) > cw - pad.r - 200 ? pad.t + 44 : pad.t - 22;
           return (
             <g key={k} opacity={on}>
               <line x1={X(i)} x2={X(i)} y1={pad.t - 10} y2={ch - pad.b} stroke={ink} strokeOpacity={0.45} strokeWidth={3} strokeDasharray="8 8" />
               <circle cx={X(i)} cy={Y(pts[i].value)} r={12} fill="#fff" stroke={col} strokeWidth={6} />
-              <text x={X(i)} y={pad.t - 22} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={30} fill={ink}>{mk.text}</text>
+              <text x={X(i)} y={ty} textAnchor={X(i) > cw - pad.r - 120 ? "end" : "middle"} stroke={theme.dark ? "#0B0B14" : "#FFFFFF"} strokeWidth={8} paintOrder="stroke" fontFamily={FONT} fontWeight={800} fontSize={30} fill={ink}>{mk.text}</text>
             </g>
           );
         })}

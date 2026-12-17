@@ -22,6 +22,7 @@
 토큰은 출력하지 않는다.
 """
 import json
+import time
 import re
 import statistics
 import sys
@@ -39,6 +40,8 @@ EARLY = 1                            # 18시 게시 확인 때 같이 모으도�
 MAX_TRIES = 3
 YT = "https://www.googleapis.com/youtube/v3"
 YTA = "https://youtubeanalytics.googleapis.com/v2/reports"
+STARTED = time.time()
+GEMINI_BUDGET_S = 15 * 60   # 한 번 실행에서 이만큼 지나면 Gemini 비교는 다음 수집으로 미룬다 (게시가 밀리지 않게)
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models"
 DEFAULTS = {"enabled": True, "gemini": True, "gemini_models": ["gemini-flash-latest", "gemini-3.8-flash"],
             "comments": 40, "ref_comments": 20}
@@ -384,14 +387,22 @@ def gemini_compare(rec, ref, ours_vid, ac):
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}
     last = None
     for model in ac["gemini_models"]:
-        try:
-            _, r = http("POST", f"{GEMINI}/{model}:generateContent", data=json.dumps(body).encode(),
-                        headers={"x-goog-api-key": key, "Content-Type": "application/json"}, timeout=600)
-        except PublishError as e:
-            last = e
-            if any(k in str(e) for k in ("HTTP 404", "HTTP 429", "RESOURCE_EXHAUSTED")) or "not found" in str(e).lower():
-                continue   # 모델이 없거나 무료 한도가 없음/다 씀 → 다음 후보
-            raise
+        r = None
+        for wait in (0, 30, 90):   # 붐빔(503)·일시 오류면 잠깐 쉬고 다시, 그래도 안 되면 다음 후보
+            time.sleep(wait)
+            try:
+                _, r = http("POST", f"{GEMINI}/{model}:generateContent", data=json.dumps(body).encode(),
+                            headers={"x-goog-api-key": key, "Content-Type": "application/json"}, timeout=600)
+                break
+            except PublishError as e:
+                last = e
+                if any(k in str(e) for k in ("HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504", "UNAVAILABLE")):
+                    continue
+                if any(k in str(e) for k in ("HTTP 404", "HTTP 429", "RESOURCE_EXHAUSTED")) or "not found" in str(e).lower():
+                    break   # 모델이 없거나 무료 한도가 없음/다 씀 → 다음 후보
+                raise
+        if r is None:
+            continue
         text = "".join(p.get("text", "") for p in r.get("candidates", [{}])[0].get("content", {}).get("parts", []))
         try:
             result = json.loads(text)
@@ -491,7 +502,9 @@ def collect(slug, name, prec, c, gemini=True):
     # Gemini: 참고 영상과 우리 영상(유튜브)을 직접 보고 비교. 한 번 성공하면 다시 하지 않는다.
     refs = [r["id"] for r in rec.get("reference", []) if r.get("views") is not None]
     g_done = (rec.get("gemini") or {}).get("result")
-    if gemini and ac["gemini"] and not g_done and own and refs:
+    if gemini and ac["gemini"] and not g_done and own and refs and time.time() - STARTED > GEMINI_BUDGET_S:
+        missing.append("Gemini 비교: 이번 실행 시간이 모자라 다음 수집 때 다시")
+    elif gemini and ac["gemini"] and not g_done and own and refs:
         if env("GEMINI_API_KEY"):
             try:
                 rec["gemini"] = gemini_compare(rec, refs[0], own[0], ac)

@@ -49,7 +49,8 @@
       "variants": [
         "B"
       ],
-      "yt_category": 28
+      "yt_category": 28,
+      "yt_channel": "테크한스푼"
     },
     {
       "id": "econ",
@@ -61,7 +62,8 @@
       "variants": [
         "A"
       ],
-      "yt_category": 25
+      "yt_category": 25,
+      "yt_channel": "시사한스푼"
     },
     {
       "id": "sports",
@@ -72,7 +74,8 @@
       "variants": [
         "A"
       ],
-      "yt_category": 17
+      "yt_category": 17,
+      "yt_channel": "스포츠한스푼"
     }
   ],
   "publish": {

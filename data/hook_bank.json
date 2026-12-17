@@ -779,5 +779,60 @@
   "views": 39930,
   "ratio": 13.3,
   "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T06:30:00+09:00",
+  "niche": "ai",
+  "hook": "유명인의 폭로 프레임으로 '한 나라 AI의 현실'을 고발하는 구조",
+  "hook_type": "경고형",
+  "source_title": "Ashneer Grover Exposes India's AI Reality 😱",
+  "url": "https://www.youtube.com/shorts/de125c432dQ",
+  "views": 3945582,
+  "ratio": 433.7,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T06:30:00+09:00",
+  "niche": "ai",
+  "hook": "'믿기 힘든 실험' 한 문장(쥐의 뇌를 AI에 연결)으로 바로 결과를 던지는 구조",
+  "hook_type": "결과먼저형",
+  "source_title": "Uma empresa russa ligou o cérebro de uma rata numa IA",
+  "url": "https://www.youtube.com/shorts/PBFTWQTSv2M",
+  "views": 433191,
+  "ratio": 82.9,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T06:30:00+09:00",
+  "niche": "tech",
+  "hook": "'욕먹는 이유는 따로 있다' — 겉 논란 뒤 진짜 이유를 묻는 구조",
+  "hook_type": "통념깨기형",
+  "source_title": "아이폰 베꼈다고 욕먹는 갤럭시 S27 정작 팬들이 분노한 진짜 이유",
+  "url": "https://www.youtube.com/shorts/Y1bFAccwOcM",
+  "views": 135141,
+  "ratio": 18.9,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T06:30:00+09:00",
+  "niche": "sports",
+  "hook": "'역사상 가장 낭만적인' 최상급 수식어로 여는 스토리",
+  "hook_type": "스토리형",
+  "source_title": "KBO 역사상 가장 낭만적인 소원 #kbo #야구 #삼성라이온즈",
+  "url": "https://www.youtube.com/shorts/bU8frRdd4WM",
+  "views": 1226750,
+  "ratio": 133.4,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T06:30:00+09:00",
+  "niche": "sports",
+  "hook": "작별 장면의 감정(눈물)을 결과로 먼저 보여 주는 구조",
+  "hook_type": "결과먼저형",
+  "source_title": "손흥민 작별인사!! 결국 눈물 바다",
+  "url": "https://www.youtube.com/shorts/X6iHqh5BobQ",
+  "views": 499655,
+  "ratio": 98.8,
+  "verified": false
  }
 ]

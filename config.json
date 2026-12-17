@@ -181,7 +181,13 @@
   ],
   "script": {
     "target_seconds": 45,
-    "max_chars": 320
+    "max_chars": 320,
+    "by_account": {
+      "econ": {
+        "target_seconds": 58,
+        "max_chars": 380
+      }
+    }
   },
   "balance": {
     "max_same_niche_in_7_days": 5

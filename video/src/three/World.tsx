@@ -6,7 +6,10 @@ import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.j
 import {back, clamp, easeIn, easeOut, EXIT, lerp, prog, rand, sceneAt, sceneRange, spring} from "../anim";
 import {Theme, trendColor3 as trendColor} from "../theme";
 import type {Scene, ShortProps} from "../types";
-import {ActStage} from "./ActStage";
+import {ActStage, actFrame} from "./ActStage";
+import {FlowStage} from "./FlowStage";
+import {HeadlineStage} from "./HeadlineStage";
+import {ObjectStage} from "./ObjectStage";
 import {Bar, Coin, defaultProp, Glow, Phone, Prop, resolveProps, useRoundedBox} from "./props";
 import {cardTexture, drawChat, glowTexture, textTexture} from "./textures";
 
@@ -22,6 +25,9 @@ const LAYOUT: Record<string, {y: number; s: number}> = {
   chat: {y: -0.56, s: 1.07},
   message: {y: 0.16, s: 0.72},
   act: {y: -1.9, s: 0.8}, // 캐릭터 발이 원점: 발이 자막 바로 위(화면 1250px 근처)에 오게
+  object: {y: -0.35, s: 0.85},
+  headline: {y: -0.1, s: 1},
+  flow: {y: -0.55, s: 0.85},
 };
 
 const Env: React.FC<{theme: Theme}> = ({theme}) => {
@@ -221,7 +227,7 @@ const CompareStage: React.FC<SP> = ({scene, theme, lt}) => {
         return (
           <group key={i} position={[x, base, 0]}>
             <Bar h={h} color={col} w={w} theme={theme} />
-            <Sprite lines={[it.text ?? String(it.value)]} w={512} h={160} size={110} color={theme.dark ? "#ffffff" : "#1F1A2E"} position={[0, h + 0.32, 0]} scale={1.15} opacity={vis} />
+            <Sprite lines={[it.text ?? String(it.value)]} w={512} h={160} size={110} color={theme.dark ? "#ffffff" : "#1F1A2E"} position={[0, h + 0.32, 0]} scale={n >= 3 ? 0.88 : 1.15} opacity={vis} />
             <Sprite lines={[it.label]} w={512} h={140} size={84} weight={800} color={theme.dark ? "#C9D2E8" : "#4A4560"} position={[0, -0.42, 0.75]} scale={1.05} opacity={clamp((lt - 0.1 - i * 0.2) / 0.3)} />
           </group>
         );
@@ -330,6 +336,9 @@ const STAGES: Record<string, React.FC<SP>> = {
   chat: ChatStage,
   message: MessageStage,
   act: ({scene, theme, lt, t}) => <ActStage scene={scene} theme={theme} lt={lt} t={t} />,
+  object: ({scene, theme, lt}) => <ObjectStage scene={scene} theme={theme} lt={lt} />,
+  headline: ({theme, lt}) => <HeadlineStage theme={theme} lt={lt} />,
+  flow: ({scene, theme, lt}) => <FlowStage scene={scene} theme={theme} lt={lt} />,
 };
 
 export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
@@ -343,8 +352,8 @@ export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, th
   const inn = prog(lt, 0, 0.6);
   const s = back(inn, 1.4) * (1 - out);
   const Stage = STAGES[scene.visual.type] ?? HookStage;
-  const lay = LAYOUT[scene.visual.type] ?? LAYOUT.hook;
-  const spin = scene.visual.type === "act" ? 0 : 1; // 캐릭터는 돌면서 나오지 않게
+  const lay = scene.visual.type === "act" ? actFrame(scene.visual) : LAYOUT[scene.visual.type] ?? LAYOUT.hook;
+  const spin = ["act", "object", "headline"].includes(scene.visual.type) ? 0 : 1; // 캐릭터·모형은 돌면서 나오지 않게 (모형은 스스로 돈다)
   const punch = scene.visual.type === "hook" ? spring(lt - 0.9, 1.6, 4) * 0.4 * (1 - out) : 0;
   return (
     <>

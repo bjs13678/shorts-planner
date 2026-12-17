@@ -92,10 +92,21 @@
 
 ## 5. 대본 에이전트 (`script`)
 
-- 45초 안팎, 한국어 구어체, 320자 이내 (config의 script).
+- 45초 안팎, 한국어 구어체, 320자 이내 (config의 script). 경제·시사 계정(econ)은 아래 '이유를 푸는 구조' 때문에 58초·380자 안팎까지 쓴다 (config의 script.by_account, 내레이션이 1초에 약 6.6자라 380자 ≈ 58초. 60초를 넘기지 않는다).
 - 구조: 0~3초 훅 (검증된 유형을 새 문장으로) → 핵심 2~3개 → 마무리 한 줄 (저장·팔로우 유도는 자연스럽게).
+- **사실 나열 금지.** 장면마다 "왜?" 또는 "그래서?"에 답해야 한다. 숫자·날짜만 이어 말하는 장면은 고친다. 시청자가 "아, 그래서 그랬구나"를 느끼는 한 문장이 영상마다 있어야 한다.
+- **경제(시황·경제 뉴스)는 이유를 푸는 구조로 쓴다** (6~7장면):
+  1. 훅: 의외의 결과나 질문 (예: 외국인은 팔았는데 왜 올랐나)
+  2. 무슨 일: 핵심 수치 하나 (`stat`)
+  3. 원인: 왜 그런 일이 났나. 출처가 밝힌 이유를 원인 → 결과 사슬로 (`flow`)
+  4. 파급: 그래서 돈과 수요가 어떻게 움직였나. 누가 사고 팔았나, 어떤 업종·가격·환율·소비자가 영향을 받나 (`compare`·`flow`)
+  5. 맥락: 미국(연준·미국 증시·달러·미국 상장 상품)과 한국이 어떻게 이어지는지, 한국에 왜 중요한지. 출처가 있는 연결만 쓴다
+  6. 다음에 볼 지점: 앞으로 확인할 지표·일정·조건 (`headline`). "사라·팔아라"나 종목 추천이 아니라 "무엇을 지켜보면 흐름을 알 수 있나"로 쓴다
+  7. 마무리 (정보 제공 목적 고지 포함)
+- **정치**는 무슨 일 → 왜 (배경·각 측 공식 입장) → 누구에게 어떤 영향 → 다음 일정 순으로 쓴다. **스포츠**는 기록 → 그 기록이 왜 대단한가(이전과 비교) → 실제 장면 재연 → 다음 경기·일정 순으로 쓴다.
 - 장면별로 `[장면 1] 화면: ... / 자막: ... / 내레이션: ...` 형식을 쓴다. 다음 단계(영상 제작)에서 그대로 쓸 수 있게 한다.
-- 영상은 블록 3D 캐릭터 그림체로 만든다. 사람이 한 행동(발표·사과·악수·서명·항의 등)이 나오는 대목은 캐릭터가 그 행동을 따라 하는 장면(`act`)으로, 기술·꿀팁 설명은 캐릭터가 소품을 가리키거나 직접 해 보는 장면으로 구성한다. 장면 설명에 누가(직함), 어떤 행동을 하는지 적는다.
+- 영상은 블록 3D 그림체로 만든다. **보는 재미가 있게** 장면을 짠다: 사람이 한 행동(발표·사과·악수·서명·항의·슛·드리블 등)은 캐릭터가 따라 하는 장면(`act`), 뉴스에 나온 물건(차·로봇·기기·제품·건물)은 그 생김새를 3D 모형으로 재구성한 장면(`object`), 원인 → 결과는 단계가 이어지는 장면(`flow`), 기사의 핵심 한 문장은 큰 글자가 움직이는 장면(`headline`)으로 만든다. 장면 설명에 누가(직함·이름), 무엇을, 어떤 모습인지 적는다.
+- 물건이 나오면 리서치 때 **실제 생김새**(공식 발표·보도에 나온 모양, 색, 크기, 특징 부품)를 확인해 `object`에 반영한다. 사진은 쓰지 않는다 (저작권). 실존 인물은 아래 `act`의 캐리커처 규칙을 따른다.
 - running으로 시작할 때 `attempt: 1`을 넣는다. 팩트체크에서 다시 쓰게 되면 script 문서를 update로 `{"status": "running", "attempt": 2, "started_at": 지금, "finished_at": {"__delete__": true}}`로 바꾼다 (보드의 되돌아가는 화살표가 켜진다). 이때 passes 문서는 running으로 두고 summary에 `수정 N개 → 대본 재작성`을 쓴다.
 - done 기록: summary `{유형} 훅 · {글자수}자`, text = 대본 전체.
 
@@ -155,7 +166,12 @@
 
 ## 영상 스펙 형식
 
-예시: `examples/kospi.video.json`(시황), `examples/ai-tip.video.json`(AI 꿀팁), `examples/politics.video.json`(정치 제도 설명), `examples/sports.video.json`(스포츠 규칙 설명). 영상은 코드가 3D 애니메이션으로 그리므로(그림·영상 생성 없음) 화면 요소를 아래 일곱 유형으로만 쓴다. 장면 수와 순서는 대본과 같게 한다.
+예시: `examples/kospi.video.json`(시황), `examples/ai-tip.video.json`(AI 꿀팁), `examples/politics.video.json`(정치 제도 설명), `examples/sports.video.json`(스포츠 규칙 설명), `examples/econ-why.video.json`(이유를 푸는 시황: flow·headline), `examples/object.video.json`(물건 3D 모형), `examples/basketball.video.json`(농구 슛·드리블 재연). 영상은 코드가 3D 애니메이션으로 그리므로(그림·영상 생성 없음) 화면 요소를 아래 열 유형으로만 쓴다. 장면 수와 순서는 대본과 같게 한다.
+
+**볼거리 규칙** (피드백: "정보만 나열하면 지루하다"):
+- 볼거리 장면(`act`·`object`·`flow`·`headline`)을 영상마다 **2~3개** 넣는다. 첫 장면 훅과 마지막 마무리 장면 사이에 둔다.
+- 같은 유형을 연달아 쓰지 않는다 (`act`는 동작이 다르면 괜찮다). `points`는 영상당 최대 1개, 볼거리 장면으로 바꿀 수 있으면 바꾼다.
+- 뉴스에 물건이 나오면 `object`, 실제 행동이 나오면 `act`(스포츠는 종목 동작), 원인·파급은 `flow`, 결론·다음에 볼 지점은 `headline`을 먼저 떠올린다.
 
 ```json
 {
@@ -182,15 +198,24 @@
   - `points`: `{"type":"points","title":"제목","items":["항목1","항목2","항목3"]}`. 항목 2~4개, 각 20자 이내. 꿀팁·순서 설명에 쓴다.
   - `message`: `{"type":"message","lines":["줄1","줄2","줄3"],"highlight":"강조할 부분"}`. 마무리 장면에 쓴다. 한 줄 10자 이내.
   - `chat`: `{"type":"chat","app":"ChatGPT","messages":[{"from":"me","text":"질문"},{"from":"ai","text":"답"}]}`. 휴대폰 화면에 채팅이 뜨는 장면. AI·테크 분야에서 "이렇게 물어보세요" 같은 예시를 보여 줄 때만 쓴다. 메시지 2~3개, 각 30자 이내. 실제 서비스가 그렇게 답했다고 주장하지 말고 누가 봐도 예시인 짧은 문장으로 쓴다.
-  - `act`: 블록 3D 캐릭터가 나오는 장면. **영상마다 1~2개 넣는다** (첫 장면 훅과 마지막 마무리 장면 사이). `{"type":"act","who":"politician","name":"국무총리","do":"bow","mood":"serious","set":"podium","reenact":true}`.
-    - `who` 외모: `politician`(남, 남색 정장·빨간 넥타이), `politician_f`(여, 정장·올림머리), `elder`(흰머리·안경 원로), `official`(검은 정장·안경 공무원·대변인), `ceo`(정장 경영자), `tech_ceo`(검은 옷 테크 기업 대표), `engineer`(후드티·안경 개발자), `worker`(흰 셔츠 직장인), `student`(학생), `investor`(투자자), `reporter`(기자, 마이크 듦), `traveler`(모자 쓴 여행자), `host`(채널 진행자, 테마 색 후드티), `athlete`(운동선수, 테마 색 유니폼), `athlete_cap`(모자 쓴 야구 선수, 흰 유니폼), `coach`(감독, 트레이닝복). 선수는 `"number":"7"`로 가슴에 등번호(2자리 이내)를 넣을 수 있다. 실존 인물을 닮게 그리지 않는다. 옷 색은 `"colors":{"jacket":"#7A1F2B","tie":"#2F5FB3","hair":"#B9BCC4"}`로 바꿀 수 있지만 정당 색으로 소속을 암시하지 않는다.
-    - `do` 동작: `talk`(손짓하며 말하기), `point`(소품을 가리키며 설명, `prop`과 함께), `bow`(고개 숙여 인사·사과), `walk_in`(걸어 들어와 말하기), `wave`(손 흔들기), `cheer`(만세·환호), `clap`(박수), `nod`(끄덕임), `listen`(듣기), `shake_head`(고개 저음·부인), `shrug`(어깨 으쓱), `think`(턱 괴고 고민), `facepalm`(이마 짚기), `worry`(머리 감싸기), `angry`(주먹 내리치며 항의), `surprised`(깜짝 놀람), `sign`(책상에서 서명, `set:"desk"`), `phone`(전화 통화), `type`(노트북 작업, `set:"desk"`), `hold_up`(휴대폰·서류를 들어 보여 주기), `handshake`(악수, `with`와 함께), `gavel`(의사봉 세 번 두드려 가결·의결 선포, `set:"desk"`), `kick`(옆으로 서서 공을 차면 축구공이 날아감), `swing`(방망이를 휘둘러 날아온 공을 맞힘, 방망이는 자동), `throw`(야구 투구, 공이 손을 떠나 날아감).
+  - `object`: 뉴스 속 물건을 기본 도형 조각으로 지은 3D 모형이 받침 위에서 돌거나(또는 달려 들어오며) 부분 설명 꼬리표가 하나씩 붙는 장면. `{"type":"object","title":"토요타 키즈 모비","motion":"turntable","parts":[...],"callouts":[{"text":"위로 열리는 캐노피","at":[0,1.7,0]}]}`.
+    - 좌표: 모형의 앞(얼굴)이 **+x**, 위가 +y, 카메라는 +z 쪽에서 본다. 바닥이 y=0. 크기 단위는 자유 (렌더러가 화면에 맞게 키운다)지만 조각끼리 비율은 실제 물건과 맞춘다.
+    - `parts` (4~30개): `{"shape":"...","size":[...],"pos":[x,y,z],"rot":[도,도,도],"color":"#RRGGBB","finish":"..."}`. shape: `box`·`round`(모서리 둥근 상자) [가로,세로,깊이], `sphere` [반지름], `capsule`·`cylinder`·`cone` [반지름, 길이] (기본은 세로로 섬, 눕히려면 rot), `torus` [반지름, 굵기], `wheel` [반지름, 폭] (옆면이 카메라를 보는 바퀴, `drive`면 굴러감), `screen` [가로, 세로] (빛나는 화면, `text`에 짧은 글자나 `"face"`(깜빡이는 웃는 눈), `rot:[0,90,0]`이면 앞(+x)을 봄). finish: `gloss`(기본, 반짝이는 도장), `matte`, `metal`, `glass`(반투명), `glow`(스스로 빛남), `rubber`.
+    - `motion`: `turntable`(한 바퀴 돌며 등장 후 비스듬히 흔들림, 기본), `drive`(왼쪽에서 도로를 달려 들어옴: 차·로봇청소기·배송로봇), `fly`(날아 들어와 떠 있음: 드론·비행기·로켓), `float`(떠서 천천히 돎: 칩·기기·작은 제품).
+    - `callouts` (0~3개, 각 12자 이내): `at`은 가리킬 부분의 모형 좌표. 출처로 확인된 특징만 쓴다.
+    - `title`(12자 이내), `note`(선택, 22자 이내). 실제 생김새를 리서치해 색·모양·특징 부품을 맞추고, `footnote`에 `3D 모형은 공개 자료를 바탕으로 한 재구성`을 붙인다 (다른 고지가 있으면 ` · `로 이어 붙임). 로고·상표 글자는 넣지 않는다.
+  - `headline`: 기사 핵심 한 문장을 큰 글자로 한 줄씩 밀어 올리고, 강조 단어에 색 상자가 쳐지는 키네틱 타이포 장면. `{"type":"headline","kicker":"다음에 볼 지점","lines":["분배금 매도","끝난 뒤에도","외국인이 팔까"],"highlight":"외국인이 팔까","sub":"반등은 반도체 저가 매수 영향"}`. kicker 12자, lines 2~3줄 각 8자 이내, highlight는 한 줄 안의 글자, sub 18자 이내. 기사 제목을 그대로 베끼지 말고 직접 요약한 문장으로 쓰며, 특정 언론사 이름·제목 모양을 흉내 내지 않는다.
+  - `flow`: 원인 → 결과 단계 카드가 하나씩 나오고 빛나는 관으로 이어지는 장면. 마지막 카드(결과)가 강조된다. `{"type":"flow","title":"외국인은 왜 팔았나","steps":[{"text":"EWY 연말 분배금","sub":"주당 16.08달러 · 작년의 약 8배"},"분배금 마련용 매도","외국인 9,400억 순매도"]}`. steps 2~4개, text 12자·sub 20자 이내, title 12자.
+  - `act`: 블록 3D 캐릭터가 나오는 장면. `{"type":"act","who":"politician","name":"국무총리","do":"bow","mood":"serious","set":"podium","reenact":true}`.
+    - `who` 외모: `politician`(남, 남색 정장·빨간 넥타이), `politician_f`(여, 정장·올림머리), `elder`(흰머리·안경 원로), `official`(검은 정장·안경 공무원·대변인), `ceo`(정장 경영자), `tech_ceo`(검은 옷 테크 기업 대표), `engineer`(후드티·안경 개발자), `worker`(흰 셔츠 직장인), `student`(학생), `investor`(투자자), `reporter`(기자, 마이크 듦), `traveler`(모자 쓴 여행자), `host`(채널 진행자, 테마 색 후드티), `athlete`(운동선수, 테마 색 유니폼), `athlete_cap`(모자 쓴 야구 선수, 흰 유니폼), `basketball`(농구 선수: 민소매 유니폼·반바지·흰 양말), `soccer`(축구 선수: 유니폼·반바지), `coach`(감독, 트레이닝복). 선수는 `"number":"7"`로 가슴에 등번호(2자리 이내, 확인된 번호만)를 넣을 수 있다. 옷 색은 `"colors":{"jacket":"#7A1F2B","tie":"#2F5FB3","hair":"#B9BCC4"}`로 바꿀 수 있지만 정당 색으로 소속을 암시하지 않는다.
+    - **실존 공인 캐리커처** (`look`, `height`): 정치인·운동선수·기업인이 보도된 공식 활동을 하는 장면은 그 사람을 알아볼 수 있게 `look`으로 특징을 살린다. 정장 차림 예: `{"who":"politician","look":{"hairStyle":"swoop","hair":"#E9C46A","jacket":"#1B2541","tie":"#D21F2B","longTie":true}}`, 큰 농구 선수 예: `{"who":"basketball","look":{"hairStyle":"short","hair":"#141010"},"height":1.08}`. look 항목: `hairStyle`, `hair`(머리색), `skin`, `glasses`(true/false), `beard`·`mustache`(수염 색), `jacket`, `shirt`, `tie`, `longTie`, `pants`, `shoes`, `jersey`(민소매), `shorts`(반바지). hairStyle: `short`·`side`(옆가르마)·`parted`(가운데 가르마)·`buzz`(아주 짧게)·`swoop`(숱 많은 앞머리를 넘긴 볼륨)·`curly`·`spiky`·`ponytail`·`long`·`bun`·`bald`·`cap`. `height`는 키 배율(0.9~1.15, 큰 선수 1.08). 사진처럼 닮게 하려 하지 말고 블록 그림체 안에서 머리 모양·색, 안경, 수염, 넥타이·옷 색, 키 같은 특징만 살린다. 외모를 우스꽝스럽게 과장하거나 비하하지 않고, 진영·정당에 따라 다르게 그리지 않는다. 이름표(`name`)에 이름이나 직함을 쓰고 실제 있었던 일이면 `reenact:true`. 일반인(사건 당사자·피해자·제보자)은 닮게 그리지 않는다.
+    - `do` 동작: `talk`(손짓하며 말하기), `point`(소품을 가리키며 설명, `prop`과 함께), `bow`(고개 숙여 인사·사과), `walk_in`(걸어 들어와 말하기), `wave`(손 흔들기), `cheer`(만세·환호), `clap`(박수), `nod`(끄덕임), `listen`(듣기), `shake_head`(고개 저음·부인), `shrug`(어깨 으쓱), `think`(턱 괴고 고민), `facepalm`(이마 짚기), `worry`(머리 감싸기), `angry`(주먹 내리치며 항의), `surprised`(깜짝 놀람), `sign`(책상에서 서명, `set:"desk"`), `phone`(전화 통화), `type`(노트북 작업, `set:"desk"`), `hold_up`(휴대폰·서류를 들어 보여 주기), `handshake`(악수, `with`와 함께), `gavel`(의사봉 세 번 두드려 가결·의결 선포, `set:"desk"`), `kick`(옆으로 서서 공을 차면 축구공이 날아감), `swing`(방망이를 휘둘러 날아온 공을 맞힘, 방망이는 자동), `throw`(야구 투구, 공이 손을 떠나 날아감), `dribble`(낮은 자세로 농구공을 튀김, `set:"court"`), `shoot`(점프슛: 뛰어올라 던진 공이 림을 통과하고 그물이 출렁임, `set:"court"`).
     - `mood` 표정: `calm`, `happy`, `serious`, `worried`, `angry`, `surprised`. `hold`: `phone`·`paper`·`mic`·`gavel`·`bat`·`trophy`·`ball` (손에 들 물건, 선택. 우승 장면은 `cheer`+`trophy`).
-    - `set`: `podium`(마이크 단상, 기자회견·브리핑, 카메라 플래시 연출), `desk`(책상), `none`(기본). 
+    - `set`: `podium`(마이크 단상, 기자회견·브리핑, 카메라 플래시 연출), `desk`(책상), `court`(농구 코트 바닥과 골대, 한 명만), `none`(기본). 
     - `with`: 두 번째 캐릭터 `{"who":"...","name":"...","do":"..."}`. 회담·악수·토론처럼 두 사람이 나올 때만. 두 명일 때는 `prop`을 쓰지 않는다.
     - `name`: 캐릭터 발밑 이름표, 10자 이내. 실존 인물은 보도에 나온 직함(예: `국무총리`, `연준 의장`)이나 이름을 쓴다. `reenact`: 실제 있었던 일을 따라 한 장면이면 `true` (화면에 "재연" 꼬리표가 붙는다). 일반 설명·예시 장면이면 빼거나 `false`.
     - `title`(선택, 12자 이내): 화면 위쪽에 뜨는 장면 제목 (예: `12월 9일 국회`).
-    - 쓰임새: 정치 분야 영상은 act 장면을 보통 2개 넣는다. 정치·경제 뉴스는 발표·회담·사과·의결처럼 **출처에 나온 행동만** 재연한다. 선거 후보자가 나오는 재연은 선거일 90일 전부터 쓰지 않는다. 스포츠는 `athlete`·`athlete_cap`이 종목에 맞는 동작(축구 `kick`, 야구 `swing`·`throw`, 우승 `cheer`+`trophy`)을 하거나 `coach`가 `point`+`prop`으로 규칙·기록을 설명한다. 유니폼 색은 `colors.jacket`(야구 모자는 `colors.cap`)으로 바꿀 수 있지만 특정 구단 유니폼을 그대로 따라 하지 않는다. AI·테크·여가는 `host`나 `engineer`·`worker`·`traveler`가 `point`+`prop`으로 소품을 설명하거나, `type`·`phone`·`hold_up`으로 직접 써 보는 모습을 보여 준다.
-- `prop` (선택, 모든 유형): 장면에 띄울 3D 소품. `coins`(동전 3개), `coin`, `arrow_up`, `arrow_down`, `candles`(캔들 차트), `chip`(AI 칩), `neural`(신경망 공), `phone`, `globe`(지구본), `pin`(지도 핀), `laptop`(노트북), `plane`(비행기), `battery`(배터리, 점점 닳는 연출), `bulb`(전구), `check`(체크 배지), `dome`(돔 지붕 의사당 건물), `ballot`(투표함, 종이가 들어가는 연출), `gavel`(받침을 두드리는 의사봉), `trophy`(금색 우승컵), `soccer`(축구공), `baseball`(야구공) 중 하나. 비우면 분야·유형에 맞는 기본값을 쓴다 (시황 훅: 캔들, AI: 칩, 테크: 휴대폰, 여가: 지구본, 정치 훅: 의사당, 스포츠 훅·수치: 트로피, 상승·하락 수치: 화살표, 테크 수치: 배터리, 정치 수치: 투표함, 마무리: 전구). 스포츠는 종목에 맞는 공(`soccer`·`baseball`)을 직접 적는다. `stat`에 trend가 up/down이면 화살표가 솟는 연출이 기본이다. 한 영상에서 같은 소품을 두 번 고르지 않는다 (겹치면 렌더러가 다른 소품으로 바꾼다).
-- 글자 길이 한도: stat의 label 14자·note 22자, compare의 title 14자·note 22자·항목 label 8자·text 6자, points의 title 12자, act의 name 10자·title 12자. 넘치면 화면에서 겹친다.
+    - 쓰임새: 정치 분야 영상은 act 장면을 보통 2개 넣는다. 정치·경제 뉴스는 발표·회담·사과·의결처럼 **출처에 나온 행동만** 재연한다. 선거 후보자가 나오는 재연은 선거일 90일 전부터 쓰지 않는다. 스포츠는 `athlete`·`athlete_cap`·`basketball`·`soccer`가 종목에 맞는 동작(축구 `kick`, 야구 `swing`·`throw`, 농구 `shoot`·`dribble`+`set:"court"`, 우승 `cheer`+`trophy`)을 하거나 `coach`가 `point`+`prop`으로 규칙·기록을 설명한다. 유니폼 색은 `colors.jacket`(야구 모자는 `colors.cap`)으로 바꿀 수 있지만 특정 구단 유니폼을 그대로 따라 하지 않는다. AI·테크·여가는 `host`나 `engineer`·`worker`·`traveler`가 `point`+`prop`으로 소품을 설명하거나, `type`·`phone`·`hold_up`으로 직접 써 보는 모습을 보여 준다.
+- `prop` (선택, 모든 유형): 장면에 띄울 3D 소품. `coins`(동전 3개), `coin`, `arrow_up`, `arrow_down`, `candles`(캔들 차트), `chip`(AI 칩), `neural`(신경망 공), `phone`, `globe`(지구본), `pin`(지도 핀), `laptop`(노트북), `plane`(비행기), `battery`(배터리, 점점 닳는 연출), `bulb`(전구), `check`(체크 배지), `dome`(돔 지붕 의사당 건물), `ballot`(투표함, 종이가 들어가는 연출), `gavel`(받침을 두드리는 의사봉), `trophy`(금색 우승컵), `soccer`(축구공), `baseball`(야구공), `basketball`(농구공) 중 하나. 비우면 분야·유형에 맞는 기본값을 쓴다 (시황 훅: 캔들, AI: 칩, 테크: 휴대폰, 여가: 지구본, 정치 훅: 의사당, 스포츠 훅·수치: 트로피, 상승·하락 수치: 화살표, 테크 수치: 배터리, 정치 수치: 투표함, 마무리: 전구). 스포츠는 종목에 맞는 공(`soccer`·`baseball`)을 직접 적는다. `stat`에 trend가 up/down이면 화살표가 솟는 연출이 기본이다. 한 영상에서 같은 소품을 두 번 고르지 않는다 (겹치면 렌더러가 다른 소품으로 바꾼다).
+- 글자 길이 한도: stat의 label 14자·note 22자, compare의 title 14자·note 22자·항목 label 8자·text 6자, points의 title 12자, act의 name 10자·title 12자, object의 title 12자·callout 12자, headline의 lines 각 8자·sub 18자, flow의 step text 12자·sub 20자. 넘치면 화면에서 겹친다.
 - 브리프 대본과 내용이 달라지면 안 된다. 팩트체크에서 고친 최종 대본 기준으로 쓴다.

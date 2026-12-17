@@ -40,7 +40,7 @@ MAX_TRIES = 3
 YT = "https://www.googleapis.com/youtube/v3"
 YTA = "https://youtubeanalytics.googleapis.com/v2/reports"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULTS = {"enabled": True, "gemini": True, "gemini_models": ["gemini-flash-latest", "gemini-2.5-flash"],
+DEFAULTS = {"enabled": True, "gemini": True, "gemini_models": ["gemini-flash-latest", "gemini-3.8-flash"],
             "comments": 40, "ref_comments": 20}
 IG_CORE = ["views", "reach", "saved", "shares", "likes", "comments", "total_interactions",
            "ig_reels_avg_watch_time", "ig_reels_video_view_total_time"]
@@ -389,8 +389,8 @@ def gemini_compare(rec, ref, ours_vid, ac):
                         headers={"x-goog-api-key": key, "Content-Type": "application/json"}, timeout=600)
         except PublishError as e:
             last = e
-            if "HTTP 404" in str(e) or "not found" in str(e).lower():
-                continue   # 그 이름의 모델이 없음 → 다음 후보
+            if any(k in str(e) for k in ("HTTP 404", "HTTP 429", "RESOURCE_EXHAUSTED")) or "not found" in str(e).lower():
+                continue   # 모델이 없거나 무료 한도가 없음/다 씀 → 다음 후보
             raise
         text = "".join(p.get("text", "") for p in r.get("candidates", [{}])[0].get("content", {}).get("parts", []))
         try:
@@ -635,6 +635,9 @@ def dry(slug, gemini=False):
                 {"result_keys": list(rec["gemini"]["result"])} if (rec.get("gemini") or {}).get("result") else {}),
             "missing": rec["missing"]}
     print(json.dumps(show, ensure_ascii=False, indent=1)[:6000])
+    if (rec.get("gemini") or {}).get("result"):
+        print(f"\n--- Gemini 비교 ({rec['gemini']['model']}) ---")
+        print(json.dumps(rec["gemini"]["result"], ensure_ascii=False, indent=1)[:12000])
     print("\n--- 텔레그램 요약 미리보기 ---")
     rec["checkpoints"]["d3"] = cp
     print(summary(rec, "d3"))

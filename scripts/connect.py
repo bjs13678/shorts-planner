@@ -3,6 +3,7 @@
     python3 scripts/connect.py ig            # .env의 IG_TOKEN_<ID>(통합 로그인이면 IG_USER_<ID>도)를 확인하고 GitHub에 저장
     python3 scripts/connect.py yt <계정id>   # 구글 로그인 창을 열어 유튜브 채널을 고르면 그 채널 토큰을 GitHub에 저장
     python3 scripts/connect.py eleven        # .env의 ELEVENLABS_API_KEY를 확인(요금제·남은 크레딧)하고 GitHub에 저장
+    python3 scripts/connect.py gemini        # .env의 GEMINI_API_KEY를 확인하고 GitHub에 저장 (성과 분석: 참고 영상 화면 비교)
     python3 scripts/connect.py status        # GitHub에 어떤 비밀값이 들어 있는지 (이름만)
 
 필요한 것: .env에 YT_CLIENT_ID, YT_CLIENT_SECRET (유튜브), IG_TOKEN_AITECH 등 (인스타),
@@ -22,7 +23,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer  # noqa: E402
 from publish import PublishError, cfg, env, gh, ig_me, pub_cfg, repo, unified  # noqa: E402
 from publish import http as request  # noqa: E402
 
-SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
+# 올리기 + 채널 읽기 + 유튜브 분석(평균 시청·이탈 곡선, 성과 분석용)
+SCOPES = ("https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly "
+          "https://www.googleapis.com/auth/yt-analytics.readonly")
 
 
 def put_secret(name, value):
@@ -150,11 +153,24 @@ def connect_eleven():
     print(f"- ElevenLabs {sub.get('tier', '?')} 요금제, 이번 달 {used:,} / {limit:,} 크레딧 사용 → GitHub에 저장했어요")
 
 
+def connect_gemini():
+    key = env("GEMINI_API_KEY")
+    if not key:
+        sys.exit(".env의 GEMINI_API_KEY= 뒤에 키를 붙여 넣고 저장한 다음 다시 실행해 주세요.")
+    try:
+        _, r = request("GET", "https://generativelanguage.googleapis.com/v1beta/models?pageSize=50",
+                       headers={"x-goog-api-key": key})
+    except PublishError as e:
+        sys.exit(f"Gemini 키 확인 실패: {e}")
+    put_secret("GEMINI_API_KEY", key)
+    print(f"- Gemini 키 확인 (모델 {len(r.get('models', []))}개 사용 가능) → GitHub에 저장했어요")
+
+
 def status():
     have = secret_names()
     ids = [a["id"].upper() for a in cfg().get("accounts", [])]
-    rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ELEVENLABS_API_KEY", "YT_CLIENT_ID", "YT_CLIENT_SECRET",
-            "GH_SECRETS_TOKEN"] + \
+    rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ELEVENLABS_API_KEY", "GEMINI_API_KEY", "YT_CLIENT_ID",
+            "YT_CLIENT_SECRET", "GH_SECRETS_TOKEN"] + \
         [f"{k}_{i}" for i in ids for k in ("IG_TOKEN", "IG_USER", "YT_REFRESH_TOKEN")]
     for n in rows:
         print(f"{'✅' if n in have else '⬜'} {n}")
@@ -168,6 +184,8 @@ if __name__ == "__main__":
         connect_yt(sys.argv[2])
     elif cmd == "eleven":
         connect_eleven()
+    elif cmd == "gemini":
+        connect_gemini()
     elif cmd == "status":
         status()
     else:

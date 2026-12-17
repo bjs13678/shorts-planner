@@ -103,7 +103,8 @@ def main():
         if r is None:
             r = render(spec, audio, v["template"], mp4, sheet)
         print(f"{v['id']} ({name}): {r['duration']}초 영상, 렌더 {time.time() - t:.0f}초")
-        results.append({**v, "name": name, "file": mp4.name, "sheet": sheet.name, "duration": r["duration"]})
+        results.append({**v, "name": name, "file": mp4.name, "sheet": sheet.name, "duration": r["duration"],
+                        **({"timeline": r["timeline"]} if r.get("timeline") else {})})
 
     manifest = {"slug": slug, "topic": spec.get("topic"), "account": spec.get("account"),
                 "account_name": account["name"] if account else None, "variants": results}

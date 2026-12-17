@@ -243,5 +243,15 @@
         }
       }
     ]
+  },
+  "analytics": {
+    "enabled": true,
+    "gemini": true,
+    "gemini_models": [
+      "gemini-flash-latest",
+      "gemini-2.5-flash"
+    ],
+    "comments": 40,
+    "ref_comments": 20
   }
 }

@@ -67,6 +67,16 @@ python3 scripts/telegram_bot.py send output/2026-12-10-3
 cd video && npm run studio
 ```
 
+## 성과 분석: 올릴수록 똑똑해지기
+
+게시 1일·3일 뒤 GitHub이 영상마다 성과를 모은다 (`scripts/analytics.py` → `data/analytics/`).
+- 모으는 것: 조회, 이탈 곡선(장면별), 댓글, 기획 때 참고한 인기 영상의 숫자와 댓글, Gemini의 화면 비교
+- 다음 날 아침 기획 비서가 분석 노트(`data/analysis/`)를 쓴다: 어디서 왜 나갔나, 댓글로 본 문제, 참고 영상과의 영상적·내용적 차이, 고칠 점
+- 교훈은 `data/lessons.md`에 가설에서 규칙으로 쌓이고, 매일 기획안의 `## 적용한 교훈`에 반영된다
+- 분석 노트와 새 교훈은 텔레그램으로 온다
+
+설정(인스타 인사이트 권한, 유튜브 분석 권한, Gemini 키)과 자세한 흐름은 [docs/성과-분석.md](docs/성과-분석.md).
+
 ## 채널 프로필 사진
 
 `assets/profiles/`에 계정별 프로필 사진(1080×1080 PNG)이 있다. "한스푼" 숟가락에 계정 주제 물건을 하나씩 담았다.

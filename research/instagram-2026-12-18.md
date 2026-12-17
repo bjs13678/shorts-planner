@@ -15,7 +15,7 @@
 | AI·테크 | "모르면 손해인 숨은 기능" (아이폰 비밀 버튼 363만, 애플이 숨긴 설정 100만), 일자리 전망 (95만) | 챗GPT 설정 팁 (10만~30만: 꾸준하지만 크게 안 터짐) |
 | 스포츠 | 공식·해외 하이라이트 (우리는 못 씀), **날짜로 시작하는 과거 명장면 이야기** (박지성 248만, 기성용 89만), 체감형 ("실제 투수 공은 이렇게 날아온다" 318만), 이적·작별 소식 (91만) | 팬 일상·짤 |
 
-## 주식·기업 편 (econ, 07:00)
+## 미국·한국 주식 편 (econ 07:00, econ-kr 18:00)
 
 - **기술을 보여 주면 터진다.** 반도체 공정 해설 계정들: 웨이퍼 세정 [97만](https://www.instagram.com/reel/DeTH-6JSDQn/)·[75만](https://www.instagram.com/reel/Db0Bc6Kyw95/) (@hw_anatomy), 웨이퍼 가장자리 홈의 이유 [139만](https://www.instagram.com/reel/Dd8SNy_ALt_/) (@wtm_waltechman), 삼성·SK하이닉스 공장 내부 구조 [35만](https://www.instagram.com/reel/Db4CX5tFFpE/) (@archcutaway). 공통점: "수돗물도 못 쓰는 공장" 같은 **의외의 사실 한 줄**로 열고, 공정 하나만 깊게 보여 준다. → 깊이 보기 렌즈 중 '기술'을 고를 때 `place`(반도체 공장)·`object` 장면으로 한 공정을 보여 주는 형식이 맞다.
 - **CEO 이야기.** 젠슨 황이 2007년 TV에서 말한 성공의 뿌리 [39만](https://www.instagram.com/reel/DguUmi8zarb/), 젠슨 황 해임 가능성 보도 정리 [41만](https://www.instagram.com/reel/DfoEIPHNAtH/), 엔비디아 내부자 거래 이야기 [100만](https://www.instagram.com/reel/DgKLOmhxpRM/) (@tommy.park). → 'CEO' 렌즈는 결정 한 장면을 이야기로 (`act` 재연 + `quote`).
@@ -24,12 +24,12 @@
 - **생활 연결.** "환율 1500원 가면 네 월급 가치가 떨어진다" [122만](https://www.instagram.com/reel/DRbxymdExQM/) (@attention.econ). 반말·경고형. → 시사점 사다리의 '내 생활' 칸을 훅으로 끌어올리면 강하다.
 - 약한 것: 실적 숫자 요약 [5.8만](https://www.instagram.com/reel/Df4ZGPnzH_k/). 사용자 피드백("표면적인 주가 상황")과 같은 방향이다.
 
-## 정치·시사 편 (econ-2, 18:00)
+## 정치 편 (econ-pol, 18:00)
 
 - **생활 정책이 압도적.** 2026 정부지원금 7가지 [524만](https://www.instagram.com/reel/DZgjdWWRbpd/) (@1top.pick), 청년 지원 정책 총정리 [147만](https://www.instagram.com/reel/DTreV_oDwn0/) (@gg24_kr), 연말정산 체크리스트 [125만](https://www.instagram.com/reel/Df3ZOiaTeSQ/) (@tpv_tax), "홈택스 연말정산 미리보기는 12월 18일까지" [46만, 12/11](https://www.instagram.com/reel/DgzXNRhplsa/) (@homedirector.kr). 공통점: 대상(나이·소득)·금액·마감일을 숫자로, 캡션에 "(저장)" "(공유)".
 - **숫자 넣은 정치 뉴스 카드**도 크다: 국민동의청원 57만 명 [234만](https://www.instagram.com/reel/DbVAcEVT735/) (@modu.magazine), 대통령 간담회 [292만](https://www.instagram.com/reel/DZEa8qnxp2N/) (@picknews_kr). 단 같은 계정의 지지율 카드는 수천~20만으로 들쭉날쭉. 논쟁적 주제는 댓글이 진영 싸움으로 흐르기 쉽다.
 - 대통령들을 AI로 합성한 밈이 500만까지 나오지만 실존 인물 사실적 합성이라 우리는 하지 않는다.
-- → 정치·시사 편은 "무엇이 통과·발표됐나"에서 멈추지 말고 **누가·얼마를·언제까지·어디서 신청**까지. 마감이 임박한 제도는 D-day 훅. 같은 주에 정책 해설과 정치 사건이 겹치면 생활 정책을 먼저 검토.
+- → 정치 편은 "무엇이 통과·발표됐나"에서 멈추지 말고 **누가·얼마를·언제까지·어디서 신청**까지. 마감이 임박한 제도는 D-day 훅. 같은 주에 정책 해설과 정치 사건이 겹치면 생활 정책을 먼저 검토.
 
 ## AI·테크 (aitech)
 

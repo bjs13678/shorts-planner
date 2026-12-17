@@ -90,14 +90,27 @@ def ready(aid, pc=None):
     return [p for p in out if p in pc["platforms"]]
 
 
+def slot_of(slug, acc):
+    """config 계정 daily 중 이 slug의 편 (econ: '' 미국 주식 07:00 자동, '-kr' 한국 주식, '-pol' 정치). 없으면 {}.
+    다시 만든 기획은 끝에 번호가 붙는다 (econ-2, econ-kr-2): 번호를 떼고 찾는다."""
+    if not acc:
+        return {}
+    rest = slug[len(f"{slug[:10]}-{acc['id']}"):]
+    for r in (rest, re.sub(r"-\d+$", "", rest)):
+        for d in acc.get("daily", []):
+            if d.get("slug_suffix", "") == r:
+                return d
+    return {}
+
+
 def post_time(slug, acc, pc):
-    """이 영상을 올릴 시각(HH:MM). 영상 스펙의 post_time → 계정의 post_time → 기본값 순.
-    (경제·시사의 주식·기업 편은 밤사이 미국 소식이라 07:00, 나머지는 보통 18:00)"""
+    """이 영상을 올릴 시각(HH:MM). 영상 스펙의 post_time → 그 편(daily)의 post_time → 계정의 post_time → 기본값 순.
+    (경제·시사의 미국 주식 편은 07:00, 나머지는 18:00)"""
     try:
         t = json.loads((ROOT / "briefs" / f"{slug}.video.json").read_text(encoding="utf-8")).get("post_time") or ""
     except (FileNotFoundError, json.JSONDecodeError):
         t = ""
-    for cand in (t, acc.get("post_time"), pc["post_time"]):
+    for cand in (t, slot_of(slug, acc).get("post_time"), acc.get("post_time"), pc["post_time"]):
         if cand and re.fullmatch(r"\d{1,2}:\d{2}", str(cand)):
             return str(cand)
     return "18:00"
@@ -110,11 +123,99 @@ def due_at(slug, approved_at, acc, pc):
     return max(t, approved_at)
 
 
+# ---------- 승인 없이 올리는 편 (config daily의 "approval": false) ----------
+# 사람이 보지 않고 올라가므로, 기획 비서의 표시(auto_publish)와 아래 자동 검사를 모두 통과해야 한다.
+# 하나라도 걸리면 평소처럼 텔레그램 승인을 기다린다. 사용자는 '올리지 않기' 버튼으로 언제든 멈출 수 있다.
+AUTO_LATE_HOURS = 3   # 게시 시각보다 이만큼 늦게 영상이 준비되면 자동으로 올리지 않는다 (아침 소식이 낡음)
+BANNED = ["매수 추천", "매도 추천", "추천 종목", "사세요", "파세요", "담으세요", "매수하세요", "매도하세요", "목표주가",
+          "수익 보장", "무조건 오", "무조건 수익", "확실한 수익", "따라 사", "지금 사야", "놓치면 손해"]
+FACT_BAD = ["❌", "미확인", "확인 못 함", "확인 안 됨", "확인되지 않"]
+
+
+def is_auto(slug, c=None):
+    c = c or cfg()
+    acc = acc_of(slug, c)
+    return bool(acc) and slot_of(slug, acc).get("approval") is False
+
+
+def auto_check(slug, c=None):
+    """승인 없이 올려도 되는지 자동 검사. (통과 여부, 걸린 이유 목록)"""
+    c = c or cfg()
+    why = []
+    if not is_auto(slug, c):
+        return False, ["승인 없이 올리는 편이 아님"]
+    try:
+        spec = json.loads((ROOT / "briefs" / f"{slug}.video.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return False, ["영상 스펙을 읽지 못함"]
+    if spec.get("auto_publish") is not True:
+        why.append("기획 비서가 자동 게시 표시를 하지 않음 (팩트체크에서 확인 못 한 것이 있다는 뜻)")
+    scenes = spec.get("scenes", [])
+    said = " ".join(str(x.get("say", "")) for x in scenes)
+    shown = " ".join(str(x.get("caption", "")) for x in scenes)
+    ig_cap, yt_title, yt_desc = texts(slug)
+    allt = " ".join([said, shown, spec.get("topic", ""), spec.get("title_bar", ""), ig_cap, yt_title, yt_desc])
+    hit = sorted({w for w in BANNED if w in allt})
+    if hit:
+        why.append("투자 권유처럼 들리는 표현: " + ", ".join(hit))
+    if spec.get("niche") in ("market", None) and "투자 권유" not in (spec.get("footnote", "") + ig_cap + yt_desc):
+        why.append("'투자 권유가 아닌 정보 제공 목적' 고지가 없음")
+    if len(said) > 420:
+        why.append(f"내레이션이 너무 김 ({len(said)}자, 60초 넘을 수 있음)")
+    if not ig_cap or not yt_title:
+        why.append("기획안에서 인스타 캡션이나 유튜브 제목을 찾지 못함")
+    brief = ROOT / "briefs" / f"{slug}.md"
+    fc = ""
+    if brief.exists():
+        m = re.search(r"^## 팩트체크\s*$(.*?)(?=^## |\Z)", brief.read_text(encoding="utf-8"), re.S | re.M)
+        fc = m.group(1) if m else ""
+    # 표의 줄마다: 최종 대본에 남은 주장 하나, 결과 ✅, 출처 주소. (고치거나 뺀 주장은 표 아래 '고친 것:' 줄에 적는다)
+    rows = [ln.strip() for ln in fc.splitlines() if ln.strip().startswith("|")]
+    rows = [r for r in rows if not re.fullmatch(r"\|[\s:\-|]+\|?", r) and not ("주장" in r and "결과" in r)]
+    if len(rows) < 3:
+        why.append(f"팩트체크 표에 확인한 주장이 {len(rows)}개뿐임 (3개 이상이어야 함)")
+    bad = [r for r in rows if "✅" not in r or "http" not in r or any(w in r for w in FACT_BAD)]
+    if bad:
+        why.append(f"팩트체크 표에서 ✅·출처 주소가 없거나 확인 못 한 주장 {len(bad)}개: " + bad[0][:80])
+    return not why, why
+
+
+def planned_at(slug, acc, pc):
+    return due_at(slug, datetime(2000, 1, 1, tzinfo=KST), acc, pc)
+
+
+def auto_approve(approvals, now, c, pc):
+    """오늘 기획 중 승인 없이 올리는 편을 검사해 통과하면 승인 기록을 대신 남긴다. 알릴 말 목록을 돌려준다."""
+    msgs, changed = [], False
+    for f in sorted((ROOT / "briefs").glob(f"{now:%Y-%m-%d}-*.video.json")):
+        slug = f.name[:-len(".video.json")]
+        acc = acc_of(slug, c)
+        if slug in approvals or not acc or not is_auto(slug, c):
+            continue   # 이미 승인·취소·만료 기록이 있으면 건드리지 않는다
+        tag = f"[{acc['name']}] {slug}"
+        if now > planned_at(slug, acc, pc) + timedelta(hours=AUTO_LATE_HOURS):
+            approvals[slug] = {"status": "expired", "at": now.strftime("%Y-%m-%d %H:%M"), "by": "auto"}
+            msgs.append(f"⏭ {tag}: 게시 시각보다 {AUTO_LATE_HOURS}시간 넘게 늦어 자동으로 올리지 않았어요. "
+                        "올리려면 영상 아래 '✅ 그대로 올리기'(또는 승인) 버튼을 눌러 주세요.")
+            changed = True
+            continue
+        ok, why = auto_check(slug, c)
+        if ok:
+            v0 = (acc.get("variants") or ["A"])[0]   # 계정 예시안 (지금은 계정마다 1개)
+            vid = v0.get("id", "A") if isinstance(v0, dict) else str(v0)
+            approvals[slug] = {"status": "approved", "variant": vid, "at": now.strftime("%Y-%m-%d %H:%M"), "by": "auto"}
+            changed = True
+    if changed:
+        save(APPROVALS, approvals)
+    return msgs
+
+
 def next_wake(now=None):
     """승인 확인을 다시 깨울 때까지 남은 초. 기다릴 것이 없으면 None.
     - 승인했지만 아직 안 올린 영상: 올릴 시각 (실패한 적이 있으면 한 시간 뒤 다시, 최대 MAX_TRIES번)
+    - 승인 없이 올리는 편(07:00 미국 주식)인데 영상이 아직 준비 중이면 10분 뒤 (게시 시각 3시간 뒤까지)
     - 오늘 기획인데 아직 승인·거절이 없는 영상: 한 시간 뒤 (06~23시 사이에만, 승인을 빨리 기록하려고).
-      올릴 시각이 두 시간 안으로 다가온 영상(예: 07:00 주식·기업 편)이면 15분 뒤
+      올릴 시각이 앞뒤 두 시간 안인 영상이면 15분 뒤
     비밀값을 보지 않으므로 게시 대기 워크플로처럼 토큰 없는 곳에서도 돈다."""
     c = cfg()
     pc = pub_cfg(c)
@@ -138,6 +239,8 @@ def next_wake(now=None):
         t = due_at(slug, datetime.strptime(ap["at"], "%Y-%m-%d %H:%M").replace(tzinfo=KST), acc, pc)
         if t > now:
             wakes.append(t)
+        elif ap.get("by") == "auto" and now < planned_at(slug, acc, pc) + timedelta(hours=AUTO_LATE_HOURS):
+            wakes.append(now + timedelta(minutes=10))   # 자동 게시 편인데 영상이 아직 준비 중
         elif any(rec.get("fail", {}).get(p) for p in left):
             wakes.append(now + timedelta(hours=1))
     if 6 <= now.hour < 23:
@@ -528,6 +631,8 @@ def run(force=None):
     approvals, posts = load(APPROVALS), load(POSTS)
     now = datetime.now(KST)
     msgs = [] if force else refresh_ig()
+    if not force:
+        msgs += auto_approve(approvals, now, c, pc)
     work = Path(tempfile.mkdtemp(prefix="publish-"))
     try:
         for slug, ap in sorted(approvals.items()):
@@ -562,6 +667,10 @@ def run(force=None):
                 src = fetch_video(slug, vid, work)
             except PublishError as e:
                 src, why = None, str(e)
+            if src is None and ap.get("by") == "auto" and not force \
+                    and now < planned_at(slug, acc, pc) + timedelta(hours=AUTO_LATE_HOURS):
+                print(f"{tag}: 영상이 아직 준비 중이라 다음 확인 때 다시 봐요 ({why})")
+                continue   # 실패로 세지 않는다
             if src is not None:
                 keep_timeline(slug, vid, src)
             for p in plats:

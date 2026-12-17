@@ -116,7 +116,11 @@ def send(bot, out_dir):
     acc = f"[{m['account_name']}] " if m.get("account_name") else ""
     n = len(m["variants"])
     ask = "아래 영상이 괜찮으면 승인해 주세요." if n == 1 else f"아래 {n}개 중 마음에 드는 안을 골라 주세요."
-    bot.call("sendMessage", {"chat_id": cid, "text": f"🎬 {acc}{slug} 영상\n주제: {m.get('topic', '')}\n\n{ask}"})
+    used = ""
+    if m.get("credits"):
+        used = "\n\n🖼 넣은 실제 자료 (게시 글에 출처가 붙어요)\n" + "\n".join(f"· {c['scene']}번 장면: {c['credit']}" for c in m["credits"])[:1500]
+    bot.call("sendMessage", {"chat_id": cid, "text": f"🎬 {acc}{slug} 영상\n주제: {m.get('topic', '')}{used}\n\n{ask}",
+                             "disable_web_page_preview": "true"})
     mids = {}
     for v in m["variants"]:
         r = bot.call("sendVideo", {"chat_id": cid, "caption": f"{acc}{v['id']}안 · {v['name']} · {v['duration']}초",
@@ -219,7 +223,8 @@ def kit(bot, slug, vid, video_msg=None, video_path=None, brief=None):
     if not t:
         bot.call("sendMessage", {"chat_id": cid, "text": f"기획안(briefs/{slug}.md)에서 캡션을 찾지 못했어요. 문구는 기획안에서 직접 복사해 주세요."})
     if not all_auto:
-        bot.call("sendMessage", {"chat_id": cid, "text": "올리는 법: 영상을 길게 눌러 저장 → 인스타·유튜브 앱에서 새 릴스/쇼츠로 올리기 → 위 회색 칸을 눌러 복사해 붙여넣기"})
+        bot.call("sendMessage", {"chat_id": cid, "text": "올리는 법: 영상을 길게 눌러 저장 → 인스타·유튜브 앱에서 새 릴스/쇼츠로 올리기 → 위 회색 칸을 눌러 복사해 붙여넣기\n"
+                                 "영상 소개 메시지에 '넣은 실제 자료'가 있었다면 그 출처 줄도 글 끝에 같이 붙여 주세요."})
     print(f"꾸러미 보냄: {slug} {vid}안")
 
 

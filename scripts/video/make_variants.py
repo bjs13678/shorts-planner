@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from render import render  # noqa: E402
 import render3d  # noqa: E402
+import assets  # noqa: E402
 import traceback  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,6 +84,21 @@ def main():
             raise SystemExit(f"음성 만들기 실패: {v['engine']}/{v['voice']}")
         voices[key] = audio
 
+    # 실제 자료(사진·영상·기사·발언·그래프): 이용 조건을 다시 확인하고 내려받는다. 못 쓰는 장면은 3D 장면으로 바뀐다
+    credits, spec2d = [], assets.fallback_spec(spec)
+    try:
+        first = json.loads((next(iter(voices.values())) / "timing.json").read_text(encoding="utf-8"))
+        secs = {i + 1: s["end"] - s["start"] for i, s in enumerate(first["scenes"])}
+        spec, credits, notes = assets.prepare(spec, slug, secs)
+        for n in notes:
+            print(f"::warning::{n}")
+        if credits:
+            print("자료 출처:\n" + assets.credit_text(credits))
+    except Exception:  # noqa: BLE001 — 자료 단계가 통째로 실패하면 전부 3D 장면으로
+        traceback.print_exc()
+        print("::warning::실제 자료 받기 실패 → 그 장면들은 3D 장면으로 만듭니다")
+        spec, credits = assets.fallback_spec(spec), []
+
     results = []
     for v in variants:
         t = time.time()
@@ -101,13 +117,14 @@ def main():
                 print(f"::warning::{v['id']}안 3D 렌더 실패 → 기존 렌더러로 대신 만듭니다")
                 name = f"{name} (3D 실패, 기본형)"
         if r is None:
-            r = render(spec, audio, v["template"], mp4, sheet)
+            r = render(spec2d, audio, v["template"], mp4, sheet)
         print(f"{v['id']} ({name}): {r['duration']}초 영상, 렌더 {time.time() - t:.0f}초")
         results.append({**v, "name": name, "file": mp4.name, "sheet": sheet.name, "duration": r["duration"],
                         **({"timeline": r["timeline"]} if r.get("timeline") else {})})
 
     manifest = {"slug": slug, "topic": spec.get("topic"), "account": spec.get("account"),
-                "account_name": account["name"] if account else None, "variants": results}
+                "account_name": account["name"] if account else None, "variants": results,
+                **({"credits": credits} if credits else {})}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "output" / "LAST").write_text(str(out_dir.relative_to(ROOT)), encoding="utf-8")
     print(f"완료: {out_dir.relative_to(ROOT)}")

@@ -46,8 +46,20 @@ export type Callout = {text: string; at: [number, number, number]};
 
 export type Step = string | {text: string; sub?: string};
 
+// 실제 자료: scripts/video/assets.py가 이용 조건을 확인하고 내려받아 붙인다
+export type Media = {
+  file: string; // public/ 아래 경로 (runs/<slug>/assets/s3.jpg)
+  kind: "photo" | "video";
+  w: number;
+  h: number;
+  credit: string; // 화면 구석에 쓰는 출처 (사진: 작가 / CC BY 4.0 / 위키미디어 공용)
+  duration?: number; // 영상 길이(초)
+};
+export type SeriesPoint = {label: string; value: number};
+export type ChartMark = {i: number; text: string};
+
 export type Visual = ActorSpec & {
-  type: "hook" | "stat" | "compare" | "points" | "message" | "chat" | "act" | "object" | "headline" | "flow";
+  type: "hook" | "stat" | "compare" | "points" | "message" | "chat" | "act" | "object" | "headline" | "flow" | "photo" | "clip" | "source" | "quote" | "chart";
   prop?: string;
   lines?: string[];
   highlight?: string;
@@ -70,6 +82,22 @@ export type Visual = ActorSpec & {
   kicker?: string; // headline: 위쪽 작은 꼬리표 (예: 12월 16일 마감)
   sub?: string; // headline: 아래 한 줄
   steps?: Step[]; // flow: 원인 → 결과 단계 (2~4개)
+  // ---- 실제 자료 장면 ----
+  media?: Media; // photo·clip: 화면 전체 사진·영상, quote: 말한 사람 사진
+  live?: boolean; // photo·clip: 그 일이 있었던 현장 자료면 true ("자료사진"·"자료화면" 꼬리표 대신 "현장")
+  focus?: [number, number]; // photo: 사진에서 중심이 될 곳 (0~1, 0~1)
+  outlet?: string; // source: 언론사 이름 (글자만, 로고 없음)
+  date?: string; // source·quote: 날짜 (12.17)
+  headline?: string; // source: 기사 제목 그대로 (따옴표로 인용)
+  quote?: string; // source: 본문 한 문장 인용 (선택)
+  speaker?: string; // quote: 말한 사람
+  role?: string; // quote: 직함
+  platform?: string; // quote: X·기자회견·인터뷰 …
+  text?: string; // quote: 한 말 (한두 문장)
+  translated?: boolean; // quote: 번역한 말이면 true
+  series?: SeriesPoint[]; // chart: 실제 숫자 (시간 순서)
+  marks?: ChartMark[]; // chart: 특정 점에 붙일 설명 (최대 2개)
+  source?: string; // chart: 데이터 출처 (한국거래소 등)
 };
 
 export type Scene = {

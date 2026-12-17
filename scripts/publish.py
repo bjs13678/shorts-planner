@@ -464,6 +464,21 @@ def keep_timeline(slug, vid, src):
         print(f"장면 시각표 저장 건너뜀: {e}", file=sys.stderr)
 
 
+def with_credits(text, src, limit):
+    """영상에 넣은 실제 자료의 출처(manifest credits)를 게시 글 끝에 붙인다. 글자 수 제한을 넘으면 링크를 빼고 줄인다."""
+    try:
+        cr = json.loads((src.parent / "manifest.json").read_text(encoding="utf-8")).get("credits") or []
+    except Exception:  # noqa: BLE001
+        cr = []
+    if not cr or not text:
+        return text
+    lines = [f"· {c['credit']}" + (f" {c['page']}" if c.get("page") else "") for c in cr]
+    tail = "\n\n자료 출처\n" + "\n".join(lines)
+    if len(text) + len(tail) > limit:
+        tail = "\n\n자료 출처\n" + "\n".join(f"· {c['credit']}" for c in cr)
+    return text + tail if len(text) + len(tail) <= limit else text
+
+
 # ---------- 알림 ----------
 
 def notify(lines):
@@ -540,9 +555,9 @@ def run(force=None):
                     if not (ig_cap if p == "ig" else yt_title):
                         raise PublishError(f"briefs/{slug}.md에서 {NAMES[p]} 문구를 찾지 못했어요")
                     if p == "ig":
-                        res = ig_publish(acc["id"], for_instagram(src, work, slug, vid), ig_cap, pc)
+                        res = ig_publish(acc["id"], for_instagram(src, work, slug, vid), with_credits(ig_cap, src, 2150), pc)
                     else:
-                        res = yt_publish(acc, src, yt_title, yt_desc, pc)
+                        res = yt_publish(acc, src, yt_title, with_credits(yt_desc, src, 4800) or with_credits(" ", src, 4800).strip(), pc)
                     rec[p] = {**res, "at": datetime.now(KST).strftime("%Y-%m-%d %H:%M")}
                     rec.get("error", {}).pop(p, None)
                     done.append(f"{NAMES[p]}: {res['url']}")

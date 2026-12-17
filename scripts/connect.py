@@ -5,6 +5,7 @@
     python3 scripts/connect.py eleven        # .env의 ELEVENLABS_API_KEY를 확인(요금제·남은 크레딧)하고 GitHub에 저장
     python3 scripts/connect.py gemini        # .env의 GEMINI_API_KEY를 확인하고 GitHub에 저장 (성과 분석: 참고 영상 화면 비교)
     python3 scripts/connect.py ytkey         # .env의 YOUTUBE_API_KEY를 확인하고 GitHub에 저장 (성과 분석: 댓글·참고 영상 숫자)
+    python3 scripts/connect.py pexels        # .env의 PEXELS_API_KEY를 확인하고 GitHub에 저장 (영상에 넣을 무료 스톡 영상·사진)
     python3 scripts/connect.py status        # GitHub에 어떤 비밀값이 들어 있는지 (이름만)
 
 필요한 것: .env에 YT_CLIENT_ID, YT_CLIENT_SECRET (유튜브), IG_TOKEN_AITECH 등 (인스타),
@@ -184,10 +185,22 @@ def connect_ytkey():
     print(f"- 유튜브 API 키 확인 (시험 조회 {len(r.get('items', []))}건) → GitHub에 저장했어요")
 
 
+def connect_pexels():
+    key = env("PEXELS_API_KEY")
+    if not key:
+        sys.exit(".env의 PEXELS_API_KEY= 뒤에 키를 붙여 넣고 저장한 다음 다시 실행해 주세요.")
+    try:
+        _, r = request("GET", "https://api.pexels.com/videos/search?query=city&per_page=1", headers={"Authorization": key})
+    except PublishError as e:
+        sys.exit(f"Pexels 키 확인 실패: {e}")
+    put_secret("PEXELS_API_KEY", key)
+    print(f"- Pexels 키 확인 (시험 검색 결과 {r.get('total_results', 0):,}개) → GitHub에 저장했어요")
+
+
 def status():
     have = secret_names()
     ids = [a["id"].upper() for a in cfg().get("accounts", [])]
-    rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ELEVENLABS_API_KEY", "GEMINI_API_KEY", "YOUTUBE_API_KEY", "YT_CLIENT_ID",
+    rows = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ELEVENLABS_API_KEY", "GEMINI_API_KEY", "YOUTUBE_API_KEY", "PEXELS_API_KEY", "YT_CLIENT_ID",
             "YT_CLIENT_SECRET", "GH_SECRETS_TOKEN"] + \
         [f"{k}_{i}" for i in ids for k in ("IG_TOKEN", "IG_USER", "YT_REFRESH_TOKEN")]
     for n in rows:
@@ -206,6 +219,8 @@ if __name__ == "__main__":
         connect_gemini()
     elif cmd == "ytkey":
         connect_ytkey()
+    elif cmd == "pexels":
+        connect_pexels()
     elif cmd == "status":
         status()
     else:

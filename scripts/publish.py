@@ -5,6 +5,8 @@
     python scripts/publish.py check         # 계정마다 어느 플랫폼이 연결됐는지 (값은 안 보여 줌)
     python scripts/publish.py check --live  # 위 + 토큰으로 인스타 계정 이름·유튜브 채널 이름까지 확인 (아무것도 올리지 않음)
     python scripts/publish.py refresh-ig    # 인스타 토큰 연장 (due가 7일에 한 번 알아서 부름)
+    python scripts/publish.py next          # 승인 확인을 다시 깨울 때까지 남은 초 (기다릴 것이 없으면 빈 줄)
+                                            # GitHub 예약 실행이 자주 건너뛰어서, 게시 대기 워크플로가 이 시각까지 자다가 승인 확인을 부른다
 
 비밀값 (계정 id를 대문자로: AITECH, ECON, SPORTS). 없으면 .env에서 찾는다.
     IG_TOKEN_<ID>                    인스타 토큰. 두 가지를 다 받는다:
@@ -93,6 +95,46 @@ def due_at(slug, approved_at, acc, pc):
     hh, mm = map(int, (acc.get("post_time") or pc["post_time"]).split(":"))
     t = datetime.strptime(slug[:10], "%Y-%m-%d").replace(hour=hh, minute=mm, tzinfo=KST)
     return max(t, approved_at)
+
+
+def next_wake(now=None):
+    """승인 확인을 다시 깨울 때까지 남은 초. 기다릴 것이 없으면 None.
+    - 승인했지만 아직 안 올린 영상: 올릴 시각 (실패한 적이 있으면 한 시간 뒤 다시, 최대 MAX_TRIES번)
+    - 오늘 기획인데 아직 승인·거절이 없는 영상: 한 시간 뒤 (07~23시 사이에만, 승인을 빨리 기록하려고)
+    비밀값을 보지 않으므로 게시 대기 워크플로처럼 토큰 없는 곳에서도 돈다."""
+    c = cfg()
+    pc = pub_cfg(c)
+    if not pc["enabled"]:
+        return None
+    now = now or datetime.now(KST)
+    approvals, posts = load(APPROVALS), load(POSTS)
+    wakes = []
+    for slug, ap in approvals.items():
+        if ap.get("status") != "approved" or not ap.get("variant"):
+            continue
+        acc = acc_of(slug, c)
+        rec = posts.get(slug, {})
+        if not acc or rec.get("skipped"):
+            continue
+        if (now.date() - datetime.strptime(slug[:10], "%Y-%m-%d").date()).days > pc["max_age_days"]:
+            continue
+        left = [p for p in pc["platforms"] if p not in rec and rec.get("fail", {}).get(p, 0) < MAX_TRIES]
+        if not left:
+            continue
+        t = due_at(slug, datetime.strptime(ap["at"], "%Y-%m-%d %H:%M").replace(tzinfo=KST), acc, pc)
+        if t > now:
+            wakes.append(t)
+        elif any(rec.get("fail", {}).get(p) for p in left):
+            wakes.append(now + timedelta(hours=1))
+    if 7 <= now.hour < 23:
+        for f in sorted((ROOT / "briefs").glob(f"{now:%Y-%m-%d}-*.video.json")):
+            slug = f.name[:-len(".video.json")]
+            if slug not in approvals and acc_of(slug, c):
+                wakes.append(now + timedelta(hours=1))
+                break
+    if not wakes:
+        return None
+    return max(0, int((min(wakes) - now).total_seconds()))
 
 
 def when_text(slug, acc, approved_at=None):
@@ -559,6 +601,9 @@ if __name__ == "__main__":
         check(live="--live" in sys.argv)
     elif cmd == "selftest" and len(sys.argv) > 3:
         selftest(sys.argv[2], sys.argv[3])
+    elif cmd == "next":
+        w = next_wake()
+        print("" if w is None else w)
     elif cmd == "refresh-ig":
         notify(refresh_ig(force=True))
     else:

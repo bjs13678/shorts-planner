@@ -19,7 +19,7 @@ concurrency:
 
 permissions:
   contents: read
-  actions: write  # 승인 확인 워크플로를 한 번 깨우는 데만 쓴다
+  actions: write  # 승인 확인을 한 번 깨우고, 영상을 보낸 뒤 실시간 듣기를 켜는 데만 쓴다
 
 jobs:
   render:
@@ -125,6 +125,15 @@ jobs:
           fi
           test -s output/DONE || { echo "보낼 영상이 없습니다."; exit 0; }
           while read -r d; do [ -n "$d" ] && python scripts/telegram_bot.py send "$d"; done < output/DONE
+
+      - name: 텔레그램 실시간 듣기 켜기 (승인 버튼에 바로 답함)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s output/DONE || { echo "보낸 영상이 없어 켜지 않음"; exit 0; }
+          gh workflow run telegram-listen.yml --repo "$GITHUB_REPOSITORY" --ref main
 
       - name: 영상 보관 (14일)
         if: always()

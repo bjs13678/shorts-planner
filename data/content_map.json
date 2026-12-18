@@ -276,5 +276,15 @@
   "hook_type": "숫자형",
   "status": "planned",
   "brief": "briefs/2026-12-19-aitech.md"
+ },
+ {
+  "date": "2026-12-19",
+  "account": "sports",
+  "niche": "sports",
+  "topic": "손·김·이 세대인데 아시안컵 우승은 1960년이 마지막, 모레노 '한 번은 우승했어야 할 세대'",
+  "hook": "손흥민·김민재·이강인이 있어도, 아시안컵 우승은 1960년이 마지막.",
+  "hook_type": "통념깨기형",
+  "status": "planned",
+  "brief": "briefs/2026-12-19-sports.md"
  }
 ]

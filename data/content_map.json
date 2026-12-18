@@ -251,5 +251,20 @@
   "hook_type": "숫자형",
   "status": "planned",
   "brief": "briefs/2026-12-18-econ-pol.md"
+ },
+ {
+  "date": "2026-12-19",
+  "account": "econ",
+  "niche": "market",
+  "topic": "매출 4.7배 마이크론, 고객이 미리 맡긴 돈이 석 달 새 2배 된 이유",
+  "hook": "메모리 받으려고 미국 회사에 맡긴 돈, 석 달 새 2배 됐어요.",
+  "hook_type": "숫자형",
+  "status": "planned",
+  "brief": "briefs/2026-12-19-econ.md",
+  "lens": [
+   "사업부 매출",
+   "수요(고객 보증금·장기 계약)",
+   "한국 연결"
+  ]
  }
 ]

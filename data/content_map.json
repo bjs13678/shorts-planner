@@ -227,5 +227,19 @@
   "hook_type": "숫자형",
   "status": "planned",
   "brief": "briefs/2026-12-18-sports.md"
+ },
+ {
+  "date": "2026-12-18",
+  "account": "econ",
+  "niche": "market",
+  "topic": "6천억에 팔려다 1조 6천억이 나간다, 현대모비스 주가가 뛴 이유",
+  "hook": "6천억에 팔려던 사업 탓에 1조 6천억이 나가요. 근데 주가는 뛰었죠.",
+  "hook_type": "숫자형",
+  "status": "planned",
+  "brief": "briefs/2026-12-18-econ-kr.md",
+  "lens": [
+   "재무 체력(현금 유출)",
+   "제도(주식매수청구권·자사주 소각)"
+  ]
  }
 ]

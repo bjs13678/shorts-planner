@@ -834,5 +834,108 @@
   "views": 499655,
   "ratio": 98.8,
   "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T16:30:00+09:00",
+  "niche": "market",
+  "hook": "대통령의 해외 방송 발언을 인용해 '한국 주식 세일'이라는 의외의 표현으로 여는 구조",
+  "hook_type": "통념깨기형",
+  "source_title": "미국 방송에서 한국 주식 세일을 언급한 이재명 대통령의 발언",
+  "url": "https://www.youtube.com/shorts/AuMDnxkyqeU",
+  "views": 584302,
+  "ratio": 8.6,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T16:30:00+09:00",
+  "niche": "market",
+  "hook": "급감한 숫자(거래대금 12조)를 먼저 던지고 '오히려 반전 신호일까?'로 뒤집는 질문",
+  "hook_type": "질문형",
+  "source_title": "거래대금 12조까지 급감한 국장, 오히려 반전 신호일까?",
+  "url": "https://www.youtube.com/shorts/IdlfMiFvV_g",
+  "views": 33565,
+  "ratio": 6.0,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T16:30:00+09:00",
+  "niche": "market",
+  "hook": "@oneview_economy: 순위·현황표를 첫 줄 제목으로 바로 보여 주는 데이터 공개형 (행정고시 대학별 합격자)",
+  "hook_type": "숫자형",
+  "source_title": "@oneview_economy",
+  "url": "https://www.instagram.com/reel/DhC2TD2vVvq/",
+  "views": 120630,
+  "ratio": 16.2,
+  "verified": false,
+  "platform": "instagram"
+ },
+ {
+  "saved_at": "2026-12-18T16:30:00+09:00",
+  "niche": "market",
+  "hook": "@hw_anatomy: '아무도 안 썼는데 밤새 36GB가 쓰였다'처럼 일상 속 이상한 숫자로 여는 관찰형",
+  "hook_type": "숫자형",
+  "source_title": "@hw_anatomy",
+  "url": "https://www.instagram.com/reel/Dg3U9SDS1ma/",
+  "views": 410813,
+  "ratio": 6.7,
+  "verified": false,
+  "platform": "instagram"
+ },
+ {
+  "saved_at": "2026-12-18T16:30:00+09:00",
+  "niche": "politics",
+  "hook": "제도가 무너지면 '내게 생기는 소름 돋는 일'로 결과를 먼저 경고하는 제도 설명",
+  "hook_type": "경고형",
+  "source_title": "삼권분립 무너지면 생기는 소름 돋는 일 #Shorts",
+  "url": "https://www.youtube.com/shorts/_SDRTNRpOPk",
+  "views": 206567,
+  "ratio": 141.6,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T16:30:00+09:00",
+  "niche": "politics",
+  "hook": "청문회 속 한 문장 질문을 따옴표로 바로 여는 발언 클립형 (관점은 가져오지 않음)",
+  "hook_type": "질문형",
+  "source_title": "\"그게 협박 아닙니까?\" 전용기 vs 정일권 검사 #shorts",
+  "url": "https://www.youtube.com/shorts/MGAjEnDeP4c",
+  "views": 385877,
+  "ratio": 137.6,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T16:30:00+09:00",
+  "niche": "politics",
+  "hook": "'헌정사 처음'처럼 기록을 앞세워 절차(탄핵소추단 구성)를 다루는 구조 (관점은 가져오지 않음)",
+  "hook_type": "결과먼저형",
+  "source_title": "역대급 코미디 기대되는 국회 탄핵소추단 구성#Shorts",
+  "url": "https://www.youtube.com/shorts/B8W9mMWllVY",
+  "views": 248197,
+  "ratio": 45.4,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-18T16:30:00+09:00",
+  "niche": "politics",
+  "hook": "@kbsnews: '사상 처음 700만 명'처럼 기록 숫자를 첫 문장에 두는 결과먼저형",
+  "hook_type": "숫자형",
+  "source_title": "@kbsnews",
+  "url": "https://www.instagram.com/reel/DhB8uzQEVLG/",
+  "views": 3969478,
+  "ratio": 18.2,
+  "verified": false,
+  "platform": "instagram"
+ },
+ {
+  "saved_at": "2026-12-18T16:30:00+09:00",
+  "niche": "politics",
+  "hook": "@bbcnews: 미국 하원이 대통령 거부권을 뒤집었다는 결과를 첫 문장에 두는 속보형",
+  "hook_type": "결과먼저형",
+  "source_title": "@bbcnews",
+  "url": "https://www.instagram.com/reel/DhDlgF9hLv6/",
+  "views": 3590455,
+  "ratio": 10.0,
+  "verified": false,
+  "platform": "instagram"
  }
 ]

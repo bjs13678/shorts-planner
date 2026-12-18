@@ -1,0 +1,50 @@
+# 영상이 텔레그램으로 온 뒤 GitHub이 봇을 계속 듣다가, 승인·전부 별로·올리지 않기 버튼이나 글이 오면
+# 몇 초 안에 답하고 바로 기록한다 (scripts/telegram_bot.py listen). 승인하면 게시 시각도 바로 다시 맞춘다.
+# - '영상 예시안 만들기'가 영상을 보낸 뒤 켜고, '텔레그램 승인 확인'(한 시간마다)이 아직 정해지지 않은 영상이 있으면 다시 켠다.
+# - 오늘 영상이 모두 정해지면 끝나고, 길어도 5시간 40분이면 끝난다 (GitHub 작업 한도 6시간).
+# - 이게 도는 동안 '텔레그램 승인 확인'은 텔레그램을 읽지 않는다 (둘이 같이 읽으면 텔레그램이 한쪽을 끊는다).
+# 공개 저장소라 기다리는 시간도 실행 시간 비용이 없다.
+name: 텔레그램 실시간 듣기
+
+on:
+  workflow_dispatch:
+
+# 한 번에 하나만 듣는다. 도는 중에 또 불리면 하나만 대기했다가 앞의 것이 끝나면 이어서 듣는다.
+concurrency:
+  group: telegram-listen
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # 승인·피드백 기록 올리기
+  actions: write   # 승인하면 '텔레그램 승인 확인'을 불러 게시 시각을 다시 맞춘다
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+      # 아래는 꾸러미 메시지에 '몇 시에 자동으로 올려요'를 알맞게 쓰려고 있는지만 본다 (여기서 게시는 하지 않음)
+      IG_TOKEN_AITECH: ${{ secrets.IG_TOKEN_AITECH }}
+      IG_TOKEN_ECON: ${{ secrets.IG_TOKEN_ECON }}
+      IG_TOKEN_SPORTS: ${{ secrets.IG_TOKEN_SPORTS }}
+      IG_USER_AITECH: ${{ secrets.IG_USER_AITECH }}
+      IG_USER_ECON: ${{ secrets.IG_USER_ECON }}
+      IG_USER_SPORTS: ${{ secrets.IG_USER_SPORTS }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_AITECH: ${{ secrets.YT_REFRESH_TOKEN_AITECH }}
+      YT_REFRESH_TOKEN_ECON: ${{ secrets.YT_REFRESH_TOKEN_ECON }}
+      YT_REFRESH_TOKEN_SPORTS: ${{ secrets.YT_REFRESH_TOKEN_SPORTS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/daily-briefs
+          fetch-depth: 0
+
+      - name: 텔레그램 듣기 (버튼에 바로 답함)
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "텔레그램 비밀값 없음"; exit 0; fi
+          python3 scripts/telegram_bot.py listen 340

@@ -4,6 +4,8 @@
     python scripts/telegram_bot.py send output/<slug>      # 예시안 영상 + 승인 버튼 보내기
     python scripts/telegram_bot.py poll                    # 버튼·답장 읽어서 data/에 기록 (승인하면 꾸러미도 보냄, 게시는 publish.py)
                                                            # 채널 글을 전달하거나 링크를 보내면 리서치 자료로 저장 (data/sources/)
+    python scripts/telegram_bot.py listen [분]             # 계속 들으며 버튼·글에 바로 답하고 바로 기록 (telegram-listen.yml)
+    python scripts/telegram_bot.py waiting                 # 오늘 아직 승인·별로·멈춤이 정해지지 않은 영상
     python scripts/telegram_bot.py kit <slug> <안> [--video 파일] [--brief 기획안.md]   # 올리기 꾸러미만 따로 보내기
 
 토큰과 채팅 ID는 환경변수 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (없으면 .env)에서 읽는다.
@@ -15,6 +17,7 @@ import mimetypes
 import re
 import os
 import ssl
+import subprocess
 import sys
 import time
 import urllib.error
@@ -342,10 +345,25 @@ def kit(bot, slug, vid, video_msg=None, video_path=None, brief=None):
     print(f"꾸러미 보냄: {slug} {vid}안")
 
 
-def poll(bot):
+def poll(bot, wait=0, before=None):
+    """버튼·글을 읽어 기록한다. 처리한 업데이트 수를 돌려준다.
+    wait: 새 버튼·글을 최대 몇 초 기다릴지 (0이면 지금 쌓인 것만). before: 받은 게 있을 때 기록 파일을 읽기 전에 부를 함수."""
     cid = str(env("TELEGRAM_CHAT_ID"))
+    try:
+        ups = bot.call("getUpdates", {"timeout": wait, "allowed_updates": json.dumps(["message", "callback_query"])},
+                       timeout=wait + 30)
+    except RuntimeError as e:
+        if "Conflict" not in str(e):
+            raise
+        print("다른 작업(실시간 듣기)이 텔레그램을 읽는 중이라 이번엔 건너뛰어요")
+        return 0
+    if not ups:
+        if not wait:
+            print("업데이트 0개 처리, 피드백 0개, 자료 0개, 인스타 계정 0개")
+        return 0
+    if before:
+        before()
     approvals = json.loads(APPROVALS.read_text(encoding="utf-8")) if APPROVALS.exists() else {}
-    ups = bot.call("getUpdates", {"timeout": 0, "allowed_updates": json.dumps(["message", "callback_query"])})
     notes, kits, last = [], [], None
     materials, ig_users = [], []
     for u in ups:
@@ -423,7 +441,79 @@ def poll(bot):
         elif ig_users:
             lines.append("📸 이미 비교 중인 인스타 계정이에요.")
         bot.call("sendMessage", {"chat_id": cid, "text": "\n".join(lines)})
-    print(f"업데이트 {len(ups)}개 처리, 피드백 {len(notes)}개, 자료 {len(materials)}개, 인스타 계정 {len(ig_users)}개")
+    print(f"{datetime.now(KST):%H:%M:%S} 업데이트 {len(ups)}개 처리, 피드백 {len(notes)}개, 자료 {len(materials)}개, 인스타 계정 {len(ig_users)}개",
+          flush=True)
+    return len(ups)
+
+
+DECIDED = {"approved", "rejected", "cancelled", "expired"}
+
+
+def waiting(now=None):
+    """오늘 영상 중 아직 정해지지 않은 것 (승인·별로·멈춤·만료 전).
+    자동 게시 편은 자동 승인된 뒤에도 올라가기 전까지는 '올리지 않기'를 누를 수 있으니 기다린다."""
+    now = now or datetime.now(KST)
+    approvals, posts = _jload(APPROVALS, {}), _jload(ROOT / "data" / "posts.json", {})
+    out = []
+    for p in sorted((ROOT / "briefs").glob(f"{now:%Y-%m-%d}-*.video.json")):
+        slug = p.name[: -len(".video.json")]
+        r = approvals.get(slug, {})
+        posted = any(k in posts.get(slug, {}) for k in ("ig", "yt"))
+        if r.get("status") not in DECIDED or (r.get("by") == "auto" and r.get("status") == "approved" and not posted):
+            out.append(slug)
+    return out
+
+
+def _wake_poll():
+    """승인이 바뀌면 '텔레그램 승인 확인'을 불러 게시 시각 기다리기를 새로 맞추게 한다."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo:
+        return
+    r = subprocess.run(["gh", "workflow", "run", "telegram-poll.yml", "--repo", repo, "--ref", "main"],
+                       capture_output=True, text=True)
+    print("게시 시각 다시 맞추기: " + ("승인 확인을 불렀어요" if r.returncode == 0 else f"부르기 실패 {r.stderr.strip()[:150]}"), flush=True)
+
+
+def listen(bot, minutes=340):
+    """영상이 텔레그램으로 온 뒤 봇을 계속 들으며, 버튼·글에 몇 초 안에 답하고 바로 기록한다 (telegram-listen.yml).
+    오늘 영상이 모두 정해지면(승인·별로·올리지 않기·게시 끝) 마친다. 길어도 minutes분 뒤엔 마친다."""
+    import git_sync
+    end = time.time() + minutes * 60
+    snap, errors, checked = {}, 0, 0.0
+
+    def fresh():   # 다른 작업이 올린 최신 기록(새 영상·자동 승인·게시)을 받고, 지금 승인 기록을 기억해 둔다
+        git_sync.pull()
+        if git_sync.unpushed():   # 앞서 올리기가 실패해 남은 기록이 있으면 다시 올린다
+            git_sync.sync()
+        snap["a"] = APPROVALS.read_text(encoding="utf-8") if APPROVALS.exists() else ""
+
+    fresh()
+    print(f"{datetime.now(KST):%H:%M} 텔레그램 듣기 시작 · 기다리는 영상: {', '.join(waiting()) or '없음'}", flush=True)
+    while time.time() < end - 90:
+        try:
+            if time.time() - checked > 300:   # 5분마다 최신 기록을 받아 끝낼지 본다
+                fresh()
+                checked = time.time()
+                if not waiting():
+                    print(f"{datetime.now(KST):%H:%M} 오늘 영상이 모두 정해져서 듣기를 마쳐요", flush=True)
+                    return
+            n = poll(bot, wait=50, before=fresh)
+            errors = 0
+        except Exception as e:  # noqa: BLE001  잠깐 끊겨도 계속 듣는다
+            errors += 1
+            print(f"듣기 오류 {errors}번째: {e.__class__.__name__}: {str(e)[:200]}", file=sys.stderr, flush=True)
+            if errors >= 10:
+                sys.exit("오류가 계속돼 듣기를 멈춰요. 한 시간마다 도는 승인 확인이 대신 읽어요.")
+            time.sleep(min(60, 5 * errors))
+            continue
+        if not n:
+            continue
+        decided = (APPROVALS.read_text(encoding="utf-8") if APPROVALS.exists() else "") != snap.get("a")
+        git_sync.sync("telegram: 승인·피드백 기록 (실시간)")
+        if decided:
+            _wake_poll()
+        checked = 0.0   # 바로 끝낼지 다시 본다
+    print(f"{datetime.now(KST):%H:%M} 듣는 시간이 끝났어요. 남은 영상({', '.join(waiting()) or '없음'})은 승인 확인이 다시 듣기를 켜요", flush=True)
 
 
 if __name__ == "__main__":
@@ -435,6 +525,10 @@ if __name__ == "__main__":
         send(b, sys.argv[2])
     elif cmd == "poll":
         poll(b)
+    elif cmd == "listen":
+        listen(b, int(sys.argv[2]) if len(sys.argv) > 2 else 340)
+    elif cmd == "waiting":   # 오늘 아직 정해지지 않은 영상 (워크플로가 듣기를 켤지 정할 때)
+        print("\n".join(waiting()))
     elif cmd == "kit" and len(sys.argv) >= 4:
         opt = dict(zip(sys.argv[4::2], sys.argv[5::2]))
         kit(b, sys.argv[2], sys.argv[3], video_path=opt.get("--video"), brief=opt.get("--brief"))

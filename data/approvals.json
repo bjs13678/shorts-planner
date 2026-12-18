@@ -29,5 +29,15 @@
   "variant": "A",
   "at": "2026-12-18 06:07",
   "by": "auto"
+ },
+ "2026-12-18-econ-pol": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-18 17:03"
+ },
+ "2026-12-18-econ-kr": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-18 17:03"
  }
 }

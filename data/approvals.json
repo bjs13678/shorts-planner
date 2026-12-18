@@ -39,5 +39,15 @@
   "status": "approved",
   "variant": "A",
   "at": "2026-12-18 17:03"
+ },
+ "2026-12-18-sports": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-18 17:28"
+ },
+ "2026-12-18-aitech": {
+  "status": "approved",
+  "variant": "B",
+  "at": "2026-12-18 17:28"
  }
 }

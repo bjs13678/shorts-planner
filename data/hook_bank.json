@@ -937,5 +937,49 @@
   "ratio": 10.0,
   "verified": false,
   "platform": "instagram"
+ },
+ {
+  "saved_at": "2026-12-19T06:15:00+09:00",
+  "niche": "ai",
+  "hook": "유명 회사 엔지니어들이 하던 걸 그만뒀다는 소식으로 통념을 깨고 대신 할 것을 제시하는 구조",
+  "hook_type": "통념깨기형",
+  "source_title": "Thomas Smith | Anthropic's Engineers Quit Building AI Agents. Do This Instead",
+  "url": "https://www.youtube.com/shorts/Zrpo131UXjo",
+  "views": 171228,
+  "ratio": 271.4,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-19T06:15:00+09:00",
+  "niche": "tech",
+  "hook": "새 폰이 눈앞에서 실제로 망가지는 결과를 먼저 보여 주는 구조",
+  "hook_type": "결과먼저형",
+  "source_title": "미츼겠다 | 애플스토어 직원 손에 실시간으로 화면파손되는 아이폰 듀오",
+  "url": "https://www.youtube.com/shorts/GWFvzCs-T5Y",
+  "views": 337722,
+  "ratio": 129.8,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-19T06:15:00+09:00",
+  "niche": "tech",
+  "hook": "신제품이 극한 상황에서 어떻게 됐는지 \"최후\"로 결과를 예고하는 구조",
+  "hook_type": "결과먼저형",
+  "source_title": "잇튜브 | 갤럭시 S26이 가스불에 녹은 최후",
+  "url": "https://www.youtube.com/shorts/o3_syOlyYwk",
+  "views": 343400,
+  "ratio": 110.5,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-19T06:15:00+09:00",
+  "niche": "sports",
+  "hook": "기록이 깨지는 순간 당사자의 표정·반응에 초점을 맞추는 구조",
+  "hook_type": "스토리형",
+  "source_title": "야구짤츠 | 눈앞에서 자기 기록 깨지자 류현진이 보인 찐 반응",
+  "url": "https://www.youtube.com/shorts/G0gmubmwnG0",
+  "views": 547201,
+  "ratio": 124.9,
+  "verified": false
  }
 ]

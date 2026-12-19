@@ -1,0 +1,87 @@
+{
+ "slug": "2026-12-19-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 50.76,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 6.13,
+    "type": "clip",
+    "caption": "무료 AI에 하루 203만 명이 왔는데, 질문한 건 63만 명뿐이에요."
+   },
+   {
+    "n": 2,
+    "start": 6.13,
+    "end": 10.68,
+    "type": "source",
+    "caption": "15일 나온 정부의 '모두의 AI', 사흘 성적이에요."
+   },
+   {
+    "n": 3,
+    "start": 10.68,
+    "end": 15.01,
+    "type": "swarm",
+    "caption": "10명 중 3명꼴만 물은 셈. 쓰는 법 정리할게요."
+   },
+   {
+    "n": 4,
+    "start": 15.01,
+    "end": 20.76,
+    "type": "act",
+    "caption": "제일 쉬운 건 전화. 1532-1000에 걸면 바로 대화해요."
+   },
+   {
+    "n": 5,
+    "start": 20.76,
+    "end": 24.15,
+    "type": "chat",
+    "caption": "문자도 되고, 앱·가입도 필요 없어요."
+   },
+   {
+    "n": 6,
+    "start": 24.15,
+    "end": 29.58,
+    "type": "points",
+    "caption": "카톡은 '톡톡박사', KT는 100번 전화·TV로도 돼요."
+   },
+   {
+    "n": 7,
+    "start": 29.58,
+    "end": 33.49,
+    "type": "stat",
+    "caption": "증명서 발급은 하루 평균 1만 5천 건 넘었어요."
+   },
+   {
+    "n": 8,
+    "start": 33.49,
+    "end": 38.77,
+    "type": "flow",
+    "caption": "SKT 앱에선 79종을 떼고, 인증은 PASS로 직접 해요."
+   },
+   {
+    "n": 9,
+    "start": 38.77,
+    "end": 43.42,
+    "type": "screen",
+    "caption": "SKT 고객은 내가 승인하면 AI가 대신 전화도 걸어요."
+   },
+   {
+    "n": 10,
+    "start": 43.42,
+    "end": 47.19,
+    "type": "headline",
+    "caption": "계산·역사 질문엔 오답이 나와 고치는 중이래요."
+   },
+   {
+    "n": 11,
+    "start": 47.19,
+    "end": 50.76,
+    "type": "message",
+    "caption": "부모님 폰에 이 번호 저장해 드려도 좋겠죠?"
+   }
+  ]
+ }
+}

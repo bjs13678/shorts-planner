@@ -325,5 +325,15 @@
       "재무 체력(영업이익률)",
       "한국 연결(메모리)"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "account": "aitech",
+    "niche": "tech",
+    "topic": "MS가 이번 달 고친 보안 구멍, 작년 1년 치보다 많다 + 내 PC 업데이트 습관",
+    "hook": "이번 달 MS가 고친 보안 구멍, 작년 1년 치보다 많아요.",
+    "hook_type": "비교형",
+    "status": "planned",
+    "brief": "briefs/2026-12-20-aitech.md"
   }
 ]

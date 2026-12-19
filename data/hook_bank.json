@@ -1049,5 +1049,16 @@
     "views": 23170,
     "ratio": 16.0,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T06:30:00+09:00",
+    "niche": "ai",
+    "hook": "'AI 에이전트가 내 메일·일정·파일에 들어가면 무슨 일이?' 결과를 궁금하게 만드는 질문형",
+    "hook_type": "질문형",
+    "source_title": "Anmol Madan | What happens when AI agents access your inbox, calendar, and files",
+    "url": "https://www.youtube.com/shorts/wOwMdHPxKxE",
+    "views": 176222,
+    "ratio": 150.0,
+    "verified": false
   }
 ]

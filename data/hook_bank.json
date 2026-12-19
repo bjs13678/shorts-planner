@@ -981,5 +981,62 @@
   "views": 547201,
   "ratio": 124.9,
   "verified": false
+ },
+ {
+  "saved_at": "2026-12-19T16:25:00+09:00",
+  "niche": "market",
+  "hook": "'소송까지 걸고도 탐낸다'처럼 상대의 모순된 행동으로 한국 산업의 가치를 드러내는 구조",
+  "hook_type": "통념깨기형",
+  "source_title": "경제블랙홀 | 러시아가 소송 걸고도 탐내는 한국 선박",
+  "url": "https://www.youtube.com/shorts/LpEMMfTGajs",
+  "views": 73294,
+  "ratio": 8.6,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-19T16:25:00+09:00",
+  "niche": "politics",
+  "hook": "제도의 분류 결과가 상식과 어긋나는 사례 하나를 먼저 던지는 구조 (관점은 가져오지 않음)",
+  "hook_type": "결과먼저형",
+  "source_title": "정치뭐봄 | 나라 지키다 양팔 잃은 군인을 '전시 동원 대상'으로 분류한 군…",
+  "url": "https://www.youtube.com/shorts/wH3SCk2ir-A",
+  "views": 577741,
+  "ratio": 46.2,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-19T16:25:00+09:00",
+  "niche": "politics",
+  "hook": "'사진 한 장 찍으려다'처럼 사소한 장면으로 시작해 외교 현장의 뒷이야기로 끄는 스토리 구조 (관점은 가져오지 않음)",
+  "hook_type": "스토리형",
+  "source_title": "여의도 엑스레이 | 사진한장 찍으려다 구석탱이로 튕겨나간 사연…",
+  "url": "https://www.youtube.com/shorts/wleTfaH_sqs",
+  "views": 174320,
+  "ratio": 71.2,
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-19T16:25:00+09:00",
+  "niche": "market",
+  "hook": "'내 직장은 몇 티어일까?'처럼 시청자를 순위표 안에 넣는 질문으로 여는 데이터 공개형",
+  "hook_type": "질문형",
+  "source_title": "@oneview_economy",
+  "url": "https://www.instagram.com/reel/DhFeRp1tVDd/",
+  "views": 58684,
+  "ratio": 18.9,
+  "platform": "instagram",
+  "verified": false
+ },
+ {
+  "saved_at": "2026-12-19T16:25:00+09:00",
+  "niche": "politics",
+  "hook": "'\"용기 있다\" vs \"모순이다\"'처럼 엇갈린 두 반응을 따옴표로 맞세워 여는 구조",
+  "hook_type": "비교형",
+  "source_title": "@sbsnews",
+  "url": "https://www.instagram.com/reel/DhFR6MRqM5T/",
+  "views": 896536,
+  "ratio": 10.4,
+  "platform": "instagram",
+  "verified": false
  }
 ]

@@ -1,0 +1,561 @@
+{
+ "date": "2026-12-19",
+ "slug": "2026-12-19-econ-kr",
+ "account": "econ",
+ "topic": "자기자본 2배를 기판에, 한국 기판 회사들이 이번 주 AI 칩 '받침'에 돈을 쏟은 이유",
+ "niche": "market",
+ "label": "이번 주 한국 장",
+ "post_time": "18:00",
+ "title_bar": "자기자본 2배\n기판에 붓는다",
+ "footnote": "2026.12.18 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "자기자본의 약 이 배를 올해 투자하기로 한 회사가 있어요.",
+   "caption": "자기자본의 약 2배를 올해 투자하기로 한 회사가 있어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "circuit board macro"
+    },
+    "lines": [
+     "자기자본 2배",
+     "기판에 붓는다"
+    ],
+    "highlight": "2배",
+    "fallback": {
+     "type": "hook",
+     "lines": [
+      "자기자본 2배",
+      "기판에 붓는다"
+     ],
+     "highlight": "2배"
+    }
+   }
+  },
+  {
+   "say": "대덕전자가 십팔일 오천사십억 추가 투자를 공시했죠.",
+   "caption": "대덕전자가 18일 5,040억 추가 투자를 공시했죠.",
+   "visual": {
+    "type": "source",
+    "outlet": "지디넷코리아",
+    "date": "12.18",
+    "headline": "대덕전자, 반도체기판 5040억원 추가투자...올해만 1.8조원 투자발표",
+    "highlight": "올해만 1.8조원",
+    "url": "https://zdnet.co.kr/view/?no=20261218203410"
+   }
+  },
+  {
+   "say": "올해만 네 번에 걸쳐 일조 팔천이백구십억 투자를 정했어요.",
+   "caption": "올해만 네 번에 걸쳐 1조 8,290억 투자를 정했어요.",
+   "visual": {
+    "type": "compare",
+    "title": "대덕전자 올해 투자 결정",
+    "trend": "up",
+    "items": [
+     {
+      "label": "자기자본",
+      "value": 8973,
+      "text": "8,973억"
+     },
+     {
+      "label": "올해 투자",
+      "value": 18290,
+      "text": "1.83조"
+     }
+    ],
+    "note": "자기자본: 2025년 말 연결 기준"
+   }
+  },
+  {
+   "say": "같은 주 엘지이노텍 삼조, 삼성전기는 엔비디아용 샘플 생산.",
+   "caption": "같은 주 LG이노텍 3조, 삼성전기는 엔비디아용 샘플 생산.",
+   "visual": {
+    "type": "screen",
+    "kind": "alerts",
+    "title": "이번 주 기판 소식",
+    "date": "12월 15~18일",
+    "alerts": [
+     {
+      "app": "증권",
+      "title": "LG이노텍, 기판에 3조 투자",
+      "text": "국내 1.8조·베트남 1.2조",
+      "time": "12.15"
+     },
+     {
+      "app": "증권",
+      "title": "대덕전자 5,040억 투자",
+      "text": "올해 누적 1조 8,290억",
+      "time": "12.18"
+     },
+     {
+      "app": "뉴스",
+      "title": "엔비디아, 삼성전기 방문",
+      "text": "루빈 GPU용 기판 샘플 투입",
+      "time": "12.18"
+     }
+    ]
+   }
+  },
+  {
+   "say": "기판은 에이아이 칩을 받치고 메인보드와 이어 주는 부품이에요.",
+   "caption": "기판은 AI 칩을 받치고 메인보드와 이어 주는 부품이에요.",
+   "visual": {
+    "type": "object",
+    "title": "FC-BGA 기판",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "box",
+      "size": [
+       2.4,
+       0.05,
+       2.4
+      ],
+      "pos": [
+       0,
+       0.1,
+       0
+      ],
+      "color": "#2E6B4F",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       2.4,
+       0.05,
+       2.4
+      ],
+      "pos": [
+       0,
+       0.15000000000000002,
+       0
+      ],
+      "color": "#C9974A",
+      "finish": "metal"
+     },
+     {
+      "shape": "box",
+      "size": [
+       2.4,
+       0.05,
+       2.4
+      ],
+      "pos": [
+       0,
+       0.2,
+       0
+      ],
+      "color": "#2E6B4F",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       2.4,
+       0.05,
+       2.4
+      ],
+      "pos": [
+       0,
+       0.25,
+       0
+      ],
+      "color": "#C9974A",
+      "finish": "metal"
+     },
+     {
+      "shape": "box",
+      "size": [
+       2.4,
+       0.05,
+       2.4
+      ],
+      "pos": [
+       0,
+       0.30000000000000004,
+       0
+      ],
+      "color": "#2E6B4F",
+      "finish": "matte"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       -0.9,
+       0.04,
+       -0.9
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       -0.9,
+       0.04,
+       -0.3
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       -0.9,
+       0.04,
+       0.3
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       -0.9,
+       0.04,
+       0.9
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       -0.3,
+       0.04,
+       -0.9
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       -0.3,
+       0.04,
+       -0.3
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       -0.3,
+       0.04,
+       0.3
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       -0.3,
+       0.04,
+       0.9
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       0.3,
+       0.04,
+       -0.9
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       0.3,
+       0.04,
+       -0.3
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       0.3,
+       0.04,
+       0.3
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       0.3,
+       0.04,
+       0.9
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       0.9,
+       0.04,
+       -0.9
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       0.9,
+       0.04,
+       -0.3
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       0.9,
+       0.04,
+       0.3
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.06
+      ],
+      "pos": [
+       0.9,
+       0.04,
+       0.9
+      ],
+      "color": "#C8CCD4",
+      "finish": "metal"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.2,
+       0.12,
+       1.2
+      ],
+      "pos": [
+       0,
+       0.4,
+       0
+      ],
+      "color": "#15181F",
+      "finish": "gloss"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.8,
+       0.02,
+       0.8
+      ],
+      "pos": [
+       0,
+       0.47,
+       0
+      ],
+      "color": "#6C7A92",
+      "finish": "metal"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "AI 칩",
+      "at": [
+       0,
+       0.48,
+       0
+      ]
+     },
+     {
+      "text": "여러 층 기판",
+      "at": [
+       1.2,
+       0.2,
+       0
+      ]
+     },
+     {
+      "text": "솔더볼 연결 단자",
+      "at": [
+       0.9,
+       0.04,
+       0.9
+      ]
+     }
+    ],
+    "note": "칩과 메인보드를 잇고 칩을 받침"
+   }
+  },
+  {
+   "say": "근데 칩이 커지면 원판 한 장에서 나오는 기판 수가 줄어요.",
+   "caption": "근데 칩이 커지면 원판 한 장에서 나오는 기판 수가 줄어요.",
+   "visual": {
+    "type": "flow",
+    "title": "왜 모자라나",
+    "steps": [
+     {
+      "text": "AI 칩이 커짐",
+      "sub": "기판 면적·층수도 함께 늘어"
+     },
+     {
+      "text": "원판당 개수 감소",
+      "sub": "같은 라인서 뽑는 수 줄어"
+     },
+     {
+      "text": "기판 공급 부족",
+      "sub": "업계, 2028년 이후 가능성"
+     }
+    ]
+   }
+  },
+  {
+   "say": "서버용 기판은 피씨용보다 면적 사 배 이상, 층 이 배 이상.",
+   "caption": "서버용 기판은 PC용보다 면적 4배 이상, 층 2배 이상.",
+   "visual": {
+    "type": "compare",
+    "title": "기판 면적 비교",
+    "trend": "up",
+    "items": [
+     {
+      "label": "PC용",
+      "value": 1,
+      "text": "1"
+     },
+     {
+      "label": "서버용",
+      "value": 4,
+      "text": "4배+"
+     }
+    ],
+    "note": "층수는 2배 이상 · 12.16 보도"
+   }
+  },
+  {
+   "say": "엔비디아 부사장도 대규모 공급망이 필요하다고 했죠.",
+   "caption": "엔비디아 부사장도 대규모 공급망이 필요하다고 했죠.",
+   "visual": {
+    "type": "quote",
+    "speaker": "데보라 쇼퀴스트",
+    "role": "엔비디아 운영 수석부사장",
+    "platform": "샘플 투입식",
+    "date": "12.18",
+    "text": "지능화 시대를 위한 인프라를 구축하려면 첨단 기술을 대규모로 공급할 수 있는 글로벌 공급망이 필요하다",
+    "translated": true,
+    "url": "https://www.econovill.com/news/articleView.html?idxno=761534"
+   }
+  },
+  {
+   "say": "대덕전자 현금과 금융자산은 약 천칠백억, 외부 조달도 해요.",
+   "caption": "대덕전자 현금·금융자산은 약 1,700억, 외부 조달도 해요.",
+   "visual": {
+    "type": "stat",
+    "label": "대덕전자 현금·유동금융자산",
+    "value": "1,699",
+    "unit": "억 원",
+    "note": "별도 기준 · 이번 투자 5,040억"
+   }
+  },
+  {
+   "say": "새 라인을 지어 양산까지는 보통 이 년에서 사 년이 걸려요.",
+   "caption": "새 라인을 지어 양산까지는 보통 2~4년이 걸려요.",
+   "visual": {
+    "type": "place",
+    "place": "factory",
+    "title": "새 라인 짓는 시간",
+    "board": [
+     "라인 구축~양산 2~4년",
+     "공급 부족 장기화 전망"
+    ]
+   }
+  },
+  {
+   "say": "볼 지점은 내년 루빈 기판 양산과 새 공장 완공 시점.",
+   "caption": "볼 지점은 내년 루빈 기판 양산과 새 공장 완공 시점.",
+   "visual": {
+    "type": "headline",
+    "kicker": "다음에 볼 지점",
+    "lines": [
+     "루빈 기판",
+     "내년 양산",
+     "공장 완공"
+    ],
+    "highlight": "내년 양산",
+    "sub": "삼성전기 2027년 양산 예정"
+   }
+  },
+  {
+   "say": "판을 보면 흐름이 보여요. 투자 권유 아닌 정보 제공 목적.",
+   "caption": "'판'을 보면 흐름이 보여요. 투자 권유 아닌 정보 제공 목적.",
+   "visual": {
+    "type": "message",
+    "lines": [
+     "칩 아래",
+     "'판'을 보면",
+     "흐름이 보여"
+    ],
+    "highlight": "'판'"
+   }
+  }
+ ]
+}

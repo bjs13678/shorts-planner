@@ -286,5 +286,19 @@
   "hook_type": "통념깨기형",
   "status": "planned",
   "brief": "briefs/2026-12-19-sports.md"
+ },
+ {
+  "date": "2026-12-19",
+  "account": "econ",
+  "niche": "market",
+  "topic": "자기자본 2배를 기판에, 한국 기판 회사들이 이번 주 AI 칩 '받침'에 돈을 쏟은 이유",
+  "hook": "자기자본의 약 2배를 올해 투자하기로 한 회사가 있어요.",
+  "hook_type": "숫자형",
+  "status": "planned",
+  "brief": "briefs/2026-12-19-econ-kr.md",
+  "lens": [
+   "기술(FC-BGA 기판)",
+   "재무 체력(자기자본 대비 투자·외부 조달)"
+  ]
  }
 ]

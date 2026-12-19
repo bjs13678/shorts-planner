@@ -163,5 +163,35 @@
    "url": "https://youtube.com/shorts/fS9a1YHFjSk",
    "at": "2026-12-19 18:03"
   }
+ },
+ "2026-12-19-econ-kr": {
+  "account": "econ",
+  "variant": "A",
+  "ig": {
+   "id": "18124283614971985",
+   "url": "https://www.instagram.com/reel/DhH-gV2wRbd/",
+   "who": "sisa_onespoon",
+   "at": "2026-12-19 18:12"
+  },
+  "yt": {
+   "id": "bHiK11ASAr8",
+   "url": "https://youtube.com/shorts/bHiK11ASAr8",
+   "at": "2026-12-19 18:12"
+  }
+ },
+ "2026-12-19-econ-pol": {
+  "account": "econ",
+  "variant": "A",
+  "ig": {
+   "id": "18172651687471134",
+   "url": "https://www.instagram.com/reel/DhH-ohIBfgb/",
+   "who": "sisa_onespoon",
+   "at": "2026-12-19 18:13"
+  },
+  "yt": {
+   "id": "XaD-PNIYJHM",
+   "url": "https://youtube.com/shorts/XaD-PNIYJHM",
+   "at": "2026-12-19 18:13"
+  }
  }
 }

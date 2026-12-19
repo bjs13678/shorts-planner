@@ -1060,5 +1060,16 @@
     "views": 176222,
     "ratio": 150.0,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T06:30:00+09:00",
+    "niche": "sports",
+    "hook": "'다시 봐도 소름 돋는 역대급 장면 TOP5' 순위로 묶은 회상형",
+    "hook_type": "숫자형",
+    "source_title": "PTGG | 다시 봐도 소름 돋는 WBC 역대급 명장면 TOP5",
+    "url": "https://www.youtube.com/shorts/HvBe6ewLvjc",
+    "views": 532882,
+    "ratio": 361.3,
+    "verified": false
   }
 ]

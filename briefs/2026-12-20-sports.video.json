@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-20",
+  "slug": "2026-12-20-sports",
+  "account": "sports",
+  "topic": "1년 전 메시 팀에 졌던 뮐러의 밴쿠버, MLS컵 창단 첫 우승",
+  "niche": "sports",
+  "label": "어제 경기",
+  "title_bar": "1년 전 졌던 결승\n이번엔 첫 우승",
+  "footnote": "2026.12.19 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출",
+  "scenes": [
+    {
+      "say": "일 년 전 결승에서 메시 팀에 졌던 밴쿠버, 올해는 우승했어요.",
+      "caption": "1년 전 결승에서 메시 팀에 졌던 밴쿠버, 올해는 우승했어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "stadium crowd night"
+        },
+        "lines": [
+          "1년 전 졌던",
+          "결승에서 우승"
+        ],
+        "highlight": "우승",
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "1년 전 졌던",
+            "결승에서 우승"
+          ],
+          "highlight": "우승"
+        }
+      }
+    },
+    {
+      "say": "엠엘에스컵 결승, 밴쿠버가 뉴잉글랜드를 일 대 영으로 꺾었어요.",
+      "caption": "MLS컵 결승, 밴쿠버가 뉴잉글랜드를 1대 0으로 꺾었어요.",
+      "visual": {
+        "type": "place",
+        "place": "stadium",
+        "sport": "soccer",
+        "title": "MLS컵 결승",
+        "board": [
+          "밴쿠버 1 : 0 뉴잉글랜드",
+          "후반 63분 결승골"
+        ]
+      }
+    },
+    {
+      "say": "후반 육십삼 분, 라보르다가 크로스를 받아 낮게 깔아 넣은 결승골.",
+      "caption": "후반 63분, 라보르다가 크로스를 받아 낮게 깔아 넣은 결승골.",
+      "visual": {
+        "type": "act",
+        "who": "soccer",
+        "name": "라보르다",
+        "do": "kick",
+        "mood": "happy",
+        "colors": {
+          "jacket": "#2F5FB3"
+        },
+        "reenact": true,
+        "title": "후반 63분"
+      }
+    },
+    {
+      "say": "창단 첫 엠엘에스컵 우승을 홈 관중 오만 사천육백이십 명 앞에서 했어요.",
+      "caption": "창단 첫 MLS컵 우승을 홈 관중 5만 4,620명 앞에서 했어요.",
+      "visual": {
+        "type": "stat",
+        "label": "결승 홈 관중",
+        "value": "54,620",
+        "unit": "명",
+        "note": "매진 · 창단 첫 MLS컵 우승"
+      }
+    },
+    {
+      "say": "일 년 전 졌던 날, 독일 레전드 뮐러는 이렇게 말했죠. 우리는 올라가는 중이라고.",
+      "caption": "1년 전 졌던 날, 독일 레전드 뮐러는 이렇게 말했죠. \"우리는 올라가는 중\"이라고.",
+      "visual": {
+        "type": "quote",
+        "speaker": "토마스 뮐러",
+        "role": "밴쿠버 공격수",
+        "platform": "경기 후 인터뷰",
+        "date": "2025.12.6",
+        "text": "우리는 올라가는 중입니다.",
+        "translated": true,
+        "url": "https://www.mlssoccer.com/playoffs/2025/news/thomas-muller-vancouver-whitecaps-on-our-way-up"
+      }
+    },
+    {
+      "say": "그리고 일 년 만에, 그 말대로 우승 트로피를 들어 올렸어요.",
+      "caption": "그리고 1년 만에, 그 말대로 우승 트로피를 들어 올렸어요.",
+      "visual": {
+        "type": "act",
+        "who": "soccer",
+        "name": "밴쿠버",
+        "do": "cheer",
+        "hold": "trophy",
+        "mood": "happy",
+        "colors": {
+          "jacket": "#2F5FB3"
+        },
+        "reenact": true,
+        "title": "창단 첫 우승"
+      }
+    },
+    {
+      "say": "상대 뉴잉글랜드는 결승에만 여섯 번 올라 여섯 번 모두 준우승이에요.",
+      "caption": "상대 뉴잉글랜드는 결승에만 6번 올라 6번 모두 준우승이에요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "또 다른 기록",
+        "lines": [
+          "결승 6번",
+          "모두 준우승"
+        ],
+        "highlight": "6번",
+        "sub": "뉴잉글랜드 2002~2026"
+      }
+    },
+    {
+      "say": "한 번 진 결승을 일 년 만에 다시 밟고 우승. 이런 반전 좋아하면 팔로우.",
+      "caption": "한 번 진 결승을 1년 만에 다시 밟고 우승. 이런 반전 좋아하면 팔로우.",
+      "visual": {
+        "type": "message",
+        "lines": [
+          "졌던 결승",
+          "1년 만에",
+          "첫 우승"
+        ],
+        "highlight": "첫 우승",
+        "prop": "soccer"
+      }
+    }
+  ]
+}

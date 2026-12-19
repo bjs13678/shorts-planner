@@ -335,5 +335,15 @@
     "hook_type": "비교형",
     "status": "planned",
     "brief": "briefs/2026-12-20-aitech.md"
+  },
+  {
+    "date": "2026-12-20",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "1년 전 메시 팀에 졌던 뮐러의 밴쿠버, MLS컵 창단 첫 우승",
+    "hook": "1년 전 결승에서 메시 팀에 졌던 밴쿠버, 올해는 우승했어요.",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-20-sports.md"
   }
 ]

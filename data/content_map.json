@@ -345,5 +345,20 @@
     "hook_type": "결과먼저형",
     "status": "planned",
     "brief": "briefs/2026-12-20-sports.md"
+  },
+  {
+    "date": "2026-12-20",
+    "account": "econ",
+    "niche": "market",
+    "topic": "11월엔 절반이 '3배 ETF'였는데, 12월 서학개미 돈은 왜 엔비디아·채권으로 갔나",
+    "hook": "지난달 서학개미 돈, 절반 넘게가 ETF 하나로 갔어요.",
+    "hook_type": "숫자형",
+    "status": "planned",
+    "brief": "briefs/2026-12-20-econ-kr.md",
+    "lens": [
+      "수요(서학개미 자금 이동)",
+      "상품 구조(3배 레버리지 ETF)",
+      "한국 연결(환율)"
+    ]
   }
 ]

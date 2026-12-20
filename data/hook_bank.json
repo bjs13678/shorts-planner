@@ -1071,5 +1071,107 @@
     "views": 532882,
     "ratio": 361.3,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T16:30:00+09:00",
+    "niche": "market",
+    "hook": "'요즘 다들 사는 그 종목, 지금 사도 될까?' 서학개미 관심 종목을 질문으로 여는 질문형 (권유 질문은 피하고 구조만 참고)",
+    "hook_type": "질문형",
+    "source_title": "위키타카 | 엔비디아 지금 사도 될까? 곽상준 \"실적 대비 본 이래 가장 저렴합니다!\"",
+    "url": "https://www.youtube.com/shorts/j2z9shwlHFc",
+    "views": 42510,
+    "ratio": 7.2,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T16:30:00+09:00",
+    "niche": "market",
+    "hook": "'외국 방송에서 대통령이 던진 한마디' 무슨 말인지 감춰 궁금하게 만드는 스토리형",
+    "hook_type": "스토리형",
+    "source_title": "경제블랙홀 | 미국 방송에서 이재명 대통령이 던진 한마디",
+    "url": "https://www.youtube.com/shorts/gnxxGs6BQQM",
+    "views": 56655,
+    "ratio": 6.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T16:30:00+09:00",
+    "niche": "market",
+    "hook": "'일정을 마치고 굳이 지구 반대편까지 가는 이유는?' 의외의 행동에 이유를 묻는 질문형",
+    "hook_type": "질문형",
+    "source_title": "경제블랙홀 | G20 정상회의를 마친 이재명 대통령이 굳이 지구 반대편 페루까지 가려는 이유는?",
+    "url": "https://www.youtube.com/shorts/UGfhVvyaEG4",
+    "views": 54432,
+    "ratio": 5.8,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T16:30:00+09:00",
+    "niche": "market",
+    "hook": "'○○별 ○○량 계급도' 한 화면에 순위를 쌓아 보여 주는 비교형 (캡션 첫 줄)",
+    "hook_type": "비교형",
+    "source_title": "@oneview_economy | 대학생들의 숨겨진 고충, 전공별 공부량 계급도",
+    "url": "https://www.instagram.com/reel/DhHz5OZtxqI/",
+    "views": 81983,
+    "ratio": 12.1,
+    "platform": "instagram",
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T16:30:00+09:00",
+    "niche": "politics",
+    "hook": "실제 통화 음성의 한 문장을 따옴표로 먼저 들려주는 스토리형 (진영 클립 채널, 구조만 참고)",
+    "hook_type": "스토리형",
+    "source_title": "대한민주만세 | \"문짝 뿌셔서라도 다 끄집어내\" 계엄 당시 특전사 실제 통화 공개",
+    "url": "https://www.youtube.com/shorts/gCni-Eya5Qw",
+    "views": 306981,
+    "ratio": 99.2,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T16:30:00+09:00",
+    "niche": "politics",
+    "hook": "질의응답 중 한쪽이 되물어 판이 뒤집히는 장면으로 여는 결과먼저형 (진영 클립 채널, 구조만 참고)",
+    "hook_type": "결과먼저형",
+    "source_title": "국회반격 | 답변 못 할 것 같다며 오만하게 대답 말라던 김민석, 영어 잘한다는 답을 원하냐고 되물은 한동훈",
+    "url": "https://www.youtube.com/shorts/jFJZJfVYz4M",
+    "views": 552877,
+    "ratio": 36.2,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T16:30:00+09:00",
+    "niche": "politics",
+    "hook": "'올해 안에 안 하면 ○○만 원 날립니다' 기한과 손해 금액을 먼저 말하는 경고형",
+    "hook_type": "경고형",
+    "source_title": "슬이뷰 | 올해 안에 안하면 17만 원 날립니다! 2027년 새해부터 바뀌는 정부정책 꿀팁 10가지",
+    "url": "https://www.youtube.com/shorts/q4clB0lbb6k",
+    "views": 311346,
+    "ratio": 24.3,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T16:30:00+09:00",
+    "niche": "politics",
+    "hook": "'경찰이 탈옥범 2명을 찾는다' 공개 수배로 여는 스토리형 (캡션 첫 줄, 해외 뉴스 계정)",
+    "hook_type": "스토리형",
+    "source_title": "@bbcnews | Belgian police have issued a public appeal to help locate two men who escaped from a prison in Mons.",
+    "url": "https://www.instagram.com/reel/DhGZLoxRZIK/",
+    "views": 8183801,
+    "ratio": 16.6,
+    "platform": "instagram",
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-20T16:30:00+09:00",
+    "niche": "politics",
+    "hook": "'당사자도 모르는 소송이 진행되고 있다면?' 황당한 상황을 가정해 묻는 질문형 (캡션 첫 줄)",
+    "hook_type": "질문형",
+    "source_title": "@jtbcnews | 당사자도 모르는 소송을 변호사 사무실이 진행하고 있다면 얼마나 황당할까요?",
+    "url": "https://www.instagram.com/reel/DhFwe_9DAim/",
+    "views": 603748,
+    "ratio": 7.1,
+    "platform": "instagram",
+    "verified": false
   }
 ]

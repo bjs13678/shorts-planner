@@ -208,5 +208,65 @@
    "url": "https://youtube.com/shorts/BfPheULzKio",
    "at": "2026-12-20 07:02"
   }
+ },
+ "2026-12-20-aitech": {
+  "account": "aitech",
+  "variant": "B",
+  "ig": {
+   "id": "18225565840358258",
+   "url": "https://www.instagram.com/reel/DhKiL_HBM_j/",
+   "who": "tech_onespoon",
+   "at": "2026-12-20 18:02"
+  },
+  "yt": {
+   "id": "A6K3vQvi0SI",
+   "url": "https://youtube.com/shorts/A6K3vQvi0SI",
+   "at": "2026-12-20 18:02"
+  }
+ },
+ "2026-12-20-econ-kr": {
+  "account": "econ",
+  "variant": "A",
+  "ig": {
+   "id": "18135377899831815",
+   "url": "https://www.instagram.com/reel/DhKibI5MJCl/",
+   "who": "sisa_onespoon",
+   "at": "2026-12-20 18:04"
+  },
+  "yt": {
+   "id": "MVnU-Y8Tme0",
+   "url": "https://youtube.com/shorts/MVnU-Y8Tme0",
+   "at": "2026-12-20 18:04"
+  }
+ },
+ "2026-12-20-econ-pol": {
+  "account": "econ",
+  "variant": "A",
+  "ig": {
+   "id": "18164033698509480",
+   "url": "https://www.instagram.com/reel/DhKil_sB1nc/",
+   "who": "sisa_onespoon",
+   "at": "2026-12-20 18:06"
+  },
+  "yt": {
+   "id": "ewBRaL5NtvQ",
+   "url": "https://youtube.com/shorts/ewBRaL5NtvQ",
+   "at": "2026-12-20 18:06"
+  }
+ },
+ "2026-12-20-sports": {
+  "account": "sports",
+  "variant": "A",
+  "ig": {
+   "id": "17960232525031861",
+   "url": "https://www.instagram.com/reel/DhKivGUtQvn/",
+   "who": "sports_onespoon",
+   "at": "2026-12-20 18:07"
+  },
+  "yt": {
+   "id": "4Z0iTLH3wL0",
+   "url": "https://youtube.com/shorts/4Z0iTLH3wL0",
+   "at": "2026-12-20 18:07"
+  }
  }
 }

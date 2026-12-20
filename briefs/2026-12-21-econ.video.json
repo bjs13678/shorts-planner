@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-21",
+  "slug": "2026-12-21-econ",
+  "account": "econ",
+  "topic": "매출 11% 줄었는데 할인을 줄이겠다는 나이키, 인턴 출신 CEO의 '덜 팔기' 전략",
+  "niche": "market",
+  "label": "기업 해부",
+  "post_time": "07:00",
+  "auto_publish": true,
+  "title_bar": "매출 줄어도\n할인 줄이는 나이키",
+  "footnote": "2026.12.17 발표 기준 · 투자 권유가 아닌 정보 제공 목적",
+  "scenes": [
+    {
+      "say": "나이키는 매출이 줄어도 할인은 줄이겠대요.",
+      "caption": "나이키는 매출이 줄어도 할인은 줄이겠대요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "sneaker store shelves"
+        },
+        "lines": [
+          "매출 줄어도",
+          "할인 줄인다"
+        ],
+        "highlight": "할인 줄인다",
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "매출 줄어도",
+            "할인 줄인다"
+          ],
+          "highlight": "할인 줄인다"
+        }
+      }
+    },
+    {
+      "say": "석 달 매출이 백십억 달러, 일 년 새 십일 퍼센트 줄었어요.",
+      "caption": "석 달 매출이 110억 달러, 1년 새 11% 줄었어요.",
+      "visual": {
+        "type": "stat",
+        "label": "나이키 9~11월 매출",
+        "value": "110",
+        "unit": "억 달러",
+        "delta": "-11%",
+        "trend": "down",
+        "note": "12/17(현지) 실적 발표"
+      }
+    },
+    {
+      "say": "중국은 이십구 퍼센트 줄어 가장 컸고, 십 분기째 감소예요.",
+      "caption": "중국은 29% 줄어 가장 컸고, 10분기째 감소예요.",
+      "visual": {
+        "type": "screen",
+        "kind": "ticker",
+        "title": "지역별 매출",
+        "text": "9~11월",
+        "date": "12.17",
+        "rows": [
+          {
+            "name": "전체",
+            "value": "110억 달러",
+            "change": "-11%"
+          },
+          {
+            "name": "북미",
+            "value": "52.1억 달러",
+            "change": "-8%"
+          },
+          {
+            "name": "중국",
+            "value": "10.1억 달러",
+            "change": "-29%",
+            "note": "10분기 연속 감소"
+          }
+        ],
+        "source": "나이키 실적 발표"
+      }
+    },
+    {
+      "say": "재무 책임자는 매출의 질을 높이려는 의도적 선택이래요.",
+      "caption": "재무 책임자는 '매출의 질을 높이려는 의도적 선택'이래요.",
+      "visual": {
+        "type": "quote",
+        "speaker": "데이브 덴턴",
+        "role": "나이키 CFO",
+        "platform": "실적 발표문",
+        "date": "12.17",
+        "text": "우리는 매출의 질을 높이기 위해 의도적인 선택을 하고 있습니다",
+        "translated": true,
+        "url": "https://about.nike.com/newsroom/releases/nike-inc-reports-fiscal-2027-second-quarter-results"
+      }
+    },
+    {
+      "say": "할인을 줄이고 판매처를 정리하니, 당장 매출이 빠지는 거죠.",
+      "caption": "할인을 줄이고 판매처를 정리하니, 당장 매출이 빠지는 거죠.",
+      "visual": {
+        "type": "flow",
+        "title": "왜 덜 팔까",
+        "steps": [
+          {
+            "text": "할인 줄이기",
+            "sub": "제값 판매 늘리기"
+          },
+          {
+            "text": "판매처 정리",
+            "sub": "도매 매출 -12%"
+          },
+          {
+            "text": "당장 매출 감소",
+            "sub": "9~11월 전체 -11%"
+          }
+        ]
+      }
+    },
+    {
+      "say": "팔십팔 년 인턴 입사, 은퇴 후 돌아온 엘리엇 힐 대표의 전략이에요.",
+      "caption": "88년 인턴 입사, 은퇴 후 돌아온 엘리엇 힐 대표의 전략이에요.",
+      "visual": {
+        "type": "act",
+        "who": "ceo",
+        "name": "엘리엇 힐",
+        "title": "나이키 CEO",
+        "do": "talk",
+        "mood": "calm",
+        "set": "none",
+        "reenact": false
+      }
+    },
+    {
+      "say": "나이키와 신발을 공동 개발하는 협력사 네 곳 중 두 곳이 한국 회사예요.",
+      "caption": "나이키와 신발을 공동 개발하는 협력사 4곳 중 2곳이 한국 회사예요.",
+      "visual": {
+        "type": "source",
+        "outlet": "한국경제",
+        "date": "2025.02.16",
+        "headline": "마라톤 세계신기록 쓴 육상화…기술·노하우 갖춘 '韓 ODM 작품'",
+        "highlight": "韓 ODM 작품",
+        "quote": "이 가운데 나이키 본사 R&D 직원이 상주해 신발을 공동 개발하는 ODM 파트너사는 네 곳뿐이다.",
+        "url": "https://www.hankyung.com/article/2025021686161"
+      }
+    },
+    {
+      "say": "창신과 티케이지 태광인데, 창신 한 곳이 한 해 육천구백만 켤레를 만들어요.",
+      "caption": "창신INC와 TKG태광인데, 창신 한 곳이 한 해 6,900만 켤레를 만들어요.",
+      "visual": {
+        "type": "stat",
+        "label": "창신INC 연간 생산",
+        "value": "6,900",
+        "unit": "만 켤레",
+        "note": "2025.2 한국경제 보도 기준",
+        "prop": "check"
+      }
+    },
+    {
+      "say": "나이키가 덜 팔면 한국 협력사 주문도 영향을 받을 수 있죠.",
+      "caption": "나이키가 덜 팔면 한국 협력사 주문도 영향을 받을 수 있죠.",
+      "visual": {
+        "type": "map",
+        "title": "한국 협력사와 나이키",
+        "countries": [
+          "KOR",
+          "USA"
+        ],
+        "places": [
+          {
+            "name": "부산",
+            "at": [
+              129.07,
+              35.18
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "from": "KOR",
+            "to": "USA",
+            "text": "신발 공동 개발",
+            "kind": "data"
+          }
+        ],
+        "note": "창신INC 본사·R&D센터 부산"
+      }
+    },
+    {
+      "say": "다음 볼 건 회사가 내건 영업이익률 약 육 퍼센트를 지킬지예요.",
+      "caption": "다음 볼 건 회사가 내건 영업이익률 약 6%를 지킬지예요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "다음에 볼 지점",
+        "lines": [
+          "할인 줄이고",
+          "이익률 6%",
+          "지킬까"
+        ],
+        "highlight": "이익률 6%",
+        "sub": "조정 영업이익률 회사 전망"
+      }
+    },
+    {
+      "say": "덜 팔고 제값 받기, 통할지 볼 때예요. 투자 권유가 아닌 정보 제공 목적이에요.",
+      "caption": "덜 팔고 제값 받기, 통할지 볼 때예요. 투자 권유가 아닌 정보 제공 목적이에요.",
+      "visual": {
+        "type": "message",
+        "lines": [
+          "덜 팔고",
+          "제값 받기",
+          "통할까"
+        ],
+        "highlight": "제값 받기"
+      }
+    }
+  ]
+}

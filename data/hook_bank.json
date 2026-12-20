@@ -1173,5 +1173,38 @@
     "ratio": 7.1,
     "platform": "instagram",
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-21T06:15:00+09:00",
+    "niche": "market",
+    "hook": "'라이벌을 왜 직접 샀을까?' 기업의 의외의 결정을 '왜'로 묻는 질문형 (제목 기준)",
+    "hook_type": "질문형",
+    "source_title": "기업탐정 | 라이벌 항공사를 왜 직접 샀을까? (대한항공·아시아나)",
+    "url": "https://www.youtube.com/shorts/4cWLrM1REcs",
+    "views": 53797,
+    "ratio": 25.9,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-21T06:15:00+09:00",
+    "niche": "market",
+    "hook": "'적자 청구서, 주범은 OO' 결과를 먼저 던지고 범인을 지목하는 통념깨기형 (제목 기준)",
+    "hook_type": "통념깨기형",
+    "source_title": "나야, 반친자 | 트럼프 적자 청구서, 주범은 반도체 수출",
+    "url": "https://www.youtube.com/shorts/9serUuPVId0",
+    "views": 28150,
+    "ratio": 20.4,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-21T06:15:00+09:00",
+    "niche": "market",
+    "hook": "'한국이 망설이자 OO가 꺼낸 뜻밖의 제안' 강대국 사이 한국의 선택을 이야기로 여는 스토리형 (제목 기준)",
+    "hook_type": "스토리형",
+    "source_title": "경제블랙홀 | 한국이 알래스카 가스 투자를 망설이자 푸틴이 트럼프에게 꺼낸 뜻밖의 제안",
+    "url": "https://www.youtube.com/shorts/q1I4dRHy5XM",
+    "views": 148340,
+    "ratio": 17.8,
+    "verified": false
   }
 ]

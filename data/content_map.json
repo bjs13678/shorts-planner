@@ -370,5 +370,20 @@
     "hook_type": "숫자형",
     "status": "planned",
     "brief": "briefs/2026-12-20-econ-pol.md"
+  },
+  {
+    "date": "2026-12-21",
+    "account": "econ",
+    "niche": "market",
+    "topic": "매출 11% 줄었는데 할인을 줄이겠다는 나이키, 인턴 출신 CEO의 '덜 팔기' 전략",
+    "hook": "나이키는 매출이 줄어도 할인은 줄이겠대요.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-21-econ.md",
+    "lens": [
+      "대표(CEO)",
+      "지역 매출(중국)",
+      "한국 연결(신발 공동 개발 협력사)"
+    ]
   }
 ]

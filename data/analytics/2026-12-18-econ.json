@@ -106,7 +106,7 @@
    "channel": "경제썰픽",
    "published": "2026-12-13",
    "duration_s": 85,
-   "views": 40004,
+   "views": 40114,
    "likes": 351,
    "comments": 61,
    "url": "https://www.youtube.com/watch?v=yoynQ5i6aYo",
@@ -154,12 +154,6 @@
      "replies": 0
     },
     {
-     "text": "미국과 독일이  원천기술을 가지고  있고  미국계 지분이 35프로 정도로  최대지주인데  그게  말이 될까",
-     "likes": 0,
-     "at": "2026-12-14 06:43",
-     "replies": 0
-    },
-    {
      "text": "중국에 팔아버리면 중국이 경지ㅣㅣ 주도권잡는거 아닌가??\n미국이 이걸 막으려고 하는거 아닌가 싶네",
      "likes": 1,
      "at": "2026-12-13 12:39",
@@ -172,9 +166,9 @@
      "replies": 0
     },
     {
-     "text": "ASML이 마음먹는다고 해서 중국에 못팔아요.  네덜란드의 기술만으로는 어림도 없는 여러나라의 정교한 부품이 필요하고 특허도 걸려있고...",
+     "text": "미국과 독일이  원천기술을 가지고  있고  미국계 지분이 35프로 정도로  최대지주인데  그게  말이 될까",
      "likes": 0,
-     "at": "2026-12-15 12:54",
+     "at": "2026-12-14 06:43",
      "replies": 0
     },
     {
@@ -184,9 +178,27 @@
      "replies": 0
     },
     {
+     "text": "ASML이 마음먹는다고 해서 중국에 못팔아요.  네덜란드의 기술만으로는 어림도 없는 여러나라의 정교한 부품이 필요하고 특허도 걸려있고...",
+     "likes": 0,
+     "at": "2026-12-15 12:54",
+     "replies": 0
+    },
+    {
      "text": "Asml이 못한다고 봄  특허로 죠져버리면 asml은 아무것도 못함  미국이 이래서 무서운거임",
      "likes": 2,
      "at": "2026-12-13 22:23",
+     "replies": 0
+    },
+    {
+     "text": "미국이 못만들게하면?",
+     "likes": 0,
+     "at": "2026-12-14 06:23",
+     "replies": 0
+    },
+    {
+     "text": "글세",
+     "likes": 1,
+     "at": "2026-12-13 21:17",
      "replies": 0
     },
     {
@@ -202,33 +214,21 @@
      "replies": 0
     },
     {
-     "text": "저거팔면 한국도 개박살남 이제 메모리 반도체 하나남았는데 그것마저 박살나면 한국은 다시 중진국 간다고봄\n한국 사업중에 캐시카우 할만한건 중국에 다뺏기고 메모리 하나남음 근데 그것도 노동자들이 기술팔아서 이제 곳임",
-     "likes": 6,
-     "at": "2026-12-13 19:31",
-     "replies": 0
-    },
-    {
-     "text": "미국이 못만들게하면?",
-     "likes": 0,
-     "at": "2026-12-14 06:23",
-     "replies": 0
-    },
-    {
      "text": "이 사람은 단순 친중이 아니라 중국을 위해 일하는 사람 아닌가? 요즘 유튜브 보면 한국말 하는 중국인들 정말 많아 보이던데. ASML을 중국에 수출 못하면 우리나라에 좋은 일인데 참나",
      "likes": 1,
      "at": "2026-12-14 00:03",
      "replies": 0
     },
     {
-     "text": "글세",
-     "likes": 1,
-     "at": "2026-12-13 21:17",
-     "replies": 0
-    },
-    {
      "text": "천조국이 만만한가보네 ㅎ",
      "likes": 0,
      "at": "2026-12-15 09:02",
+     "replies": 0
+    },
+    {
+     "text": "드럼픛느기까지 팔앟자나요",
+     "likes": 0,
+     "at": "2026-12-13 23:39",
      "replies": 0
     }
    ]
@@ -239,7 +239,7 @@
    "channel": "60초핫이슈",
    "published": "2026-12-13",
    "duration_s": 75,
-   "views": 60801,
+   "views": 60836,
    "likes": 451,
    "comments": 16,
    "url": "https://www.youtube.com/watch?v=eGTJlzyR7_U",
@@ -287,12 +287,6 @@
      "replies": 0
     },
     {
-     "text": "내년에도 떨어진다  미국 연준이  금리를 더 올린다잖아",
-     "likes": 3,
-     "at": "2026-12-14 15:15",
-     "replies": 0
-    },
-    {
      "text": "오를까요?",
      "likes": 2,
      "at": "2026-12-13 14:09",
@@ -302,6 +296,12 @@
      "text": "앞으로떨어지비다",
      "likes": 3,
      "at": "2026-12-14 03:17",
+     "replies": 0
+    },
+    {
+     "text": "내년에도 떨어진다  미국 연준이  금리를 더 올린다잖아",
+     "likes": 3,
+     "at": "2026-12-14 15:15",
      "replies": 0
     },
     {
@@ -335,6 +335,49 @@
     "likes": 0,
     "comments": 0,
     "duration_s": 64,
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhENCxqy7bL/",
+    "likes": 1,
+    "comments": 0,
+    "insights": {
+     "views": 5,
+     "reach": 1,
+     "saved": 0,
+     "shares": 0,
+     "likes": 1,
+     "comments": 0,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 20322,
+     "ig_reels_video_view_total_time": 60968,
+     "reels_skip_rate": 0,
+     "avg_watch_s": 20.3
+    }
+   },
+   "vs_usual": {
+    "note": "평소와 비교하려면 이 계정 영상이 3편 이상 쌓여야 함"
+   }
+  },
+  "d3": {
+   "at": "2026-12-21 06:03",
+   "hours_after": 71.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/_GIdn_7I_B0",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 64,
+    "analytics": {
+     "views": 0,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
     "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
    },
    "ig": {

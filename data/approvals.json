@@ -107,5 +107,10 @@
   "variant": "A",
   "at": "2026-12-21 06:11",
   "by": "auto"
+ },
+ "2026-12-21-aitech": {
+  "status": "approved",
+  "variant": "B",
+  "at": "2026-12-21 07:54"
  }
 }

@@ -1206,5 +1206,49 @@
     "views": 148340,
     "ratio": 17.8,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-21T06:20:00+09:00",
+    "niche": "ai",
+    "hook": "'AI가 시험 문제를 맞힐 수 있을까?' 7년 치 기출로 직접 시험해 보는 질문형 (제목 기준)",
+    "hook_type": "질문형",
+    "source_title": "Chandan Yadav | ChatGPT Can Predict Your Exam Questions? (7 Years of PYQs Test)",
+    "url": "https://www.youtube.com/shorts/aNNEVkHqzfI",
+    "views": 2078476,
+    "ratio": 1300.3,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-21T06:20:00+09:00",
+    "niche": "ai",
+    "hook": "'AI가 면접 준비를 대신 해 준다' 결과 장면부터 보여 주는 결과먼저형 (제목 기준)",
+    "hook_type": "결과먼저형",
+    "source_title": "Monika Saroj | ai is doing interview prep",
+    "url": "https://www.youtube.com/shorts/OusBsvGsXRE",
+    "views": 10359687,
+    "ratio": 148.5,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-21T06:20:00+09:00",
+    "niche": "tech",
+    "hook": "'폰을 엎어야 뽑힌다는 프린터' 신기한 사용법 하나로 여는 통념깨기형 (제목 기준)",
+    "hook_type": "통념깨기형",
+    "source_title": "골방수집가 | 잉크없이 폰을 엎어야 뽑힌다는 프린터",
+    "url": "https://www.youtube.com/shorts/mPMFyiBdAG0",
+    "views": 171158,
+    "ratio": 82.3,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-21T06:20:00+09:00",
+    "niche": "tech",
+    "hook": "'충전할 때마다 케이블이 먼지를 단자 안으로 밀어 넣어요' 매일 하는 행동의 숨은 위험을 알리는 경고형 (제목 기준)",
+    "hook_type": "경고형",
+    "source_title": "올모아 | 폰을 충전할 때마다, 케이블이 주머니 속 먼지를 단자 안쪽으로 더 깊이 밀어 넣어요",
+    "url": "https://www.youtube.com/shorts/JOFDXMAY6_g",
+    "views": 46455,
+    "ratio": 36.2,
+    "verified": false
   }
 ]

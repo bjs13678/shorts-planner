@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-21",
+  "slug": "2026-12-21-aitech",
+  "account": "aitech",
+  "topic": "통화 속 녹음 목소리에 남의 맥이 움직였다, 오픈AI '스카이다이브' 시연과 안전하게 쓰는 법",
+  "niche": "ai",
+  "label": "AI 보안 꿀팁",
+  "title_bar": "통화 목소리에\nPC가 움직였다",
+  "footnote": "2026.12.20 기준",
+  "scenes": [
+    {
+      "say": "영상통화로 튼 녹음 목소리에, 상대 컴퓨터가 웹페이지를 열었어요.",
+      "caption": "영상통화로 튼 녹음 목소리에, 상대 컴퓨터가 웹페이지를 열었어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "laptop video call screen"
+        },
+        "lines": [
+          "통화 목소리에",
+          "PC가 움직였다"
+        ],
+        "highlight": "PC가 움직였다",
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "통화 목소리에",
+            "PC가 움직였다"
+          ],
+          "highlight": "PC가 움직였다"
+        }
+      }
+    },
+    {
+      "say": "오픈에이아이가 십사 일 낸 스카이다이브는 말로 시키면 피씨를 조작해요.",
+      "caption": "오픈AI가 14일 낸 스카이다이브는 말로 시키면 PC를 조작해요.",
+      "visual": {
+        "type": "screen",
+        "kind": "alerts",
+        "title": "이번 주 AI 소식",
+        "date": "12월 14일~18일",
+        "alerts": [
+          {
+            "app": "뉴스",
+            "title": "오픈AI 스카이다이브 출시",
+            "text": "말로 시키면 맥을 대신 조작",
+            "time": "12.14"
+          },
+          {
+            "app": "뉴스",
+            "title": "윈도 앱에도 추가",
+            "text": "맥에 이어 18일 업데이트",
+            "time": "12.18"
+          }
+        ]
+      }
+    },
+    {
+      "say": "화면 전체를 실시간으로 보며, 기존보다 십 배 넘게 빠르대요.",
+      "caption": "화면 전체를 실시간으로 보며, 기존보다 10배 넘게 빠르대요.",
+      "visual": {
+        "type": "stat",
+        "label": "기존 컴퓨터 조작 대비",
+        "value": "10",
+        "unit": "배 이상 빠름",
+        "trend": "up",
+        "note": "오픈AI 발표 · 12.14",
+        "prop": "laptop"
+      }
+    },
+    {
+      "say": "줌의 연구원은 녹음 하나면 상대 맥을 움직일 수 있다고 했어요.",
+      "caption": "줌의 연구원은 녹음 하나면 상대 맥을 움직일 수 있다고 했어요.",
+      "visual": {
+        "type": "quote",
+        "speaker": "위항 야오",
+        "role": "줌 선임 연구원",
+        "platform": "SNS 게시글",
+        "date": "12.17",
+        "text": "줌 통화 속 누군가가 간단한 녹음만으로 당신의 맥을 조종할 수 있습니다",
+        "translated": true,
+        "url": "https://www.digit.in/news/general/openai-skydive-can-let-hackers-take-control-of-your-mac-through-a-zoom-call-here-is-how.html"
+      }
+    },
+    {
+      "say": "에이아이가 통화 속 소리를 명령처럼 따라, 이 점 육 초 만에 페이지를 열었죠.",
+      "caption": "AI가 통화 속 소리를 명령처럼 따라, 2.6초 만에 페이지를 열었죠.",
+      "visual": {
+        "type": "flow",
+        "title": "시연에서 일어난 일",
+        "steps": [
+          {
+            "text": "통화로 녹음 재생",
+            "sub": "다른 방 노트북 두 대"
+          },
+          {
+            "text": "AI가 명령으로 들음",
+            "sub": "스카이다이브 켜진 맥"
+          },
+          {
+            "text": "웹페이지 열림",
+            "sub": "2.6초 · 아무도 안 만짐"
+          }
+        ]
+      }
+    },
+    {
+      "say": "다만 시연은 웹페이지 열기까지, 정보 유출까진 아니었어요.",
+      "caption": "다만 시연은 웹페이지 열기까지, 정보 유출까진 아니었어요.",
+      "visual": {
+        "type": "act",
+        "who": "host",
+        "do": "point",
+        "mood": "calm",
+        "prop": "laptop",
+        "reenact": false
+      }
+    },
+    {
+      "say": "보내기나 영구 삭제 전엔 확인을 받고, 마우스를 움직이면 멈춘대요.",
+      "caption": "보내기·영구 삭제 전엔 확인을 받고, 마우스를 움직이면 멈춘대요.",
+      "visual": {
+        "type": "points",
+        "title": "오픈AI 안전장치",
+        "items": [
+          "보내기·영구 삭제 전 확인",
+          "마우스 움직이면 내가 조종",
+          "Esc 두 번 누르면 종료"
+        ]
+      }
+    },
+    {
+      "say": "통화나 영상을 틀 땐 꺼 두고, 급하면 이에스씨를 두 번 누르세요.",
+      "caption": "통화나 영상을 틀 땐 꺼 두고, 급하면 Esc를 두 번 누르세요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "내가 할 일",
+        "lines": [
+          "통화할 땐",
+          "AI 조작",
+          "꺼 두기"
+        ],
+        "highlight": "꺼 두기",
+        "sub": "급할 땐 Esc 두 번"
+      }
+    },
+    {
+      "say": "에이아이에게 내 마우스, 맡길 수 있나요? 댓글로 알려 주세요.",
+      "caption": "AI에게 내 마우스, 맡길 수 있나요? 댓글로 알려 주세요.",
+      "visual": {
+        "type": "message",
+        "lines": [
+          "AI에게",
+          "내 마우스",
+          "맡길까?"
+        ],
+        "highlight": "내 마우스"
+      }
+    }
+  ]
+}

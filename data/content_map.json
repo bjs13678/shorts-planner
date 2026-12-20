@@ -395,5 +395,15 @@
     "hook_type": "결과먼저형",
     "status": "planned",
     "brief": "briefs/2026-12-21-aitech.md"
+  },
+  {
+    "date": "2026-12-21",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "올림픽 10위였던 그 트랙에서 0.01초 차 1위, 정승기 월드컵 2주 연속 우승",
+    "hook": "올림픽 10위였던 그 트랙에서, 10달 만에 정승기가 1위를 했어요.",
+    "hook_type": "비교형",
+    "status": "planned",
+    "brief": "briefs/2026-12-21-sports.md"
   }
 ]

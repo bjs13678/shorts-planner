@@ -283,5 +283,35 @@
    "url": "https://youtube.com/shorts/564X6AhWKaQ",
    "at": "2026-12-21 07:02"
   }
+ },
+ "2026-12-21-aitech": {
+  "account": "aitech",
+  "variant": "B",
+  "ig": {
+   "id": "18028320266707059",
+   "url": "https://www.instagram.com/reel/DhNG8KmBGcf/",
+   "who": "tech_onespoon",
+   "at": "2026-12-21 18:02"
+  },
+  "yt": {
+   "id": "ziejUYyeHRc",
+   "url": "https://youtube.com/shorts/ziejUYyeHRc",
+   "at": "2026-12-21 18:02"
+  }
+ },
+ "2026-12-21-sports": {
+  "account": "sports",
+  "variant": "A",
+  "ig": {
+   "id": "18117523835135705",
+   "url": "https://www.instagram.com/reel/DhNHCW7F39m/",
+   "who": "sports_onespoon",
+   "at": "2026-12-21 18:03"
+  },
+  "yt": {
+   "id": "M4Jrdq-eBT4",
+   "url": "https://youtube.com/shorts/M4Jrdq-eBT4",
+   "at": "2026-12-21 18:03"
+  }
  }
 }

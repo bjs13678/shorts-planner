@@ -69,5 +69,311 @@
     "caption": "업데이트 미루는 습관, 오늘 끊어요. 저장해 두고 가족에게도 보내 주세요."
    }
   ]
- }
+ },
+ "account": "aitech",
+ "account_name": "AI·테크",
+ "topic": "MS가 이번 달 고친 보안 구멍, 작년 1년 치보다 많다 + 내 PC 업데이트 습관",
+ "variant": "B",
+ "posted": {
+  "ig": "2026-12-20 18:02",
+  "yt": "2026-12-20 18:02"
+ },
+ "reference": [
+  {
+   "id": "Fb70qa1xd2g",
+   "title": "갤럭시 1년 이상 사용했다면 알아두면 좋은 설정 3가지",
+   "channel": "서울휴대폰성지 폰플릭스",
+   "published": "2026-12-18",
+   "duration_s": 31,
+   "views": 48583,
+   "likes": 489,
+   "comments": 2,
+   "url": "https://www.youtube.com/watch?v=Fb70qa1xd2g",
+   "top_comments": [
+    {
+     "text": "전 이미 1테라를 사서  아직 반도 쓰지 못해서 앞을ㆍ도 더 쓸듯요!",
+     "likes": 0,
+     "at": "2026-12-20 15:02",
+     "replies": 0
+    },
+    {
+     "text": "아니 근데 온도를 오리는게 아니라 내려야하는거 아니에요?",
+     "likes": 0,
+     "at": "2026-12-21 04:01",
+     "replies": 0
+    }
+   ]
+  },
+  {
+   "id": "wOwMdHPxKxE",
+   "title": "What happens when AI agents access your inbox, calendar, and files and what permissions to hold back",
+   "channel": "Anmol Madan",
+   "published": "2026-12-17",
+   "duration_s": 7,
+   "views": 319153,
+   "likes": 3575,
+   "comments": 91,
+   "url": "https://www.youtube.com/watch?v=wOwMdHPxKxE",
+   "top_comments": [
+    {
+     "text": "Here it is\nhttps://youtu.be/nU2a2lm6vDE?si=OgHWW8rW10GakMJA\nsorry but automation stopped working.",
+     "likes": 132,
+     "at": "2026-12-19 05:04",
+     "replies": 3
+    },
+    {
+     "text": "Stanford CS193T Lecture 5 with Cynthia Bailey on the Stanford Online channel, Thank me later",
+     "likes": 68,
+     "at": "2026-12-18 12:09",
+     "replies": 4
+    },
+    {
+     "text": "Link please",
+     "likes": 0,
+     "at": "2026-12-21 02:32",
+     "replies": 0
+    },
+    {
+     "text": "Link please…",
+     "likes": 0,
+     "at": "2026-12-21 03:34",
+     "replies": 0
+    },
+    {
+     "text": "Link please.",
+     "likes": 1,
+     "at": "2026-12-20 12:48",
+     "replies": 0
+    },
+    {
+     "text": "Stanford, thanks!",
+     "likes": 0,
+     "at": "2026-12-20 20:26",
+     "replies": 0
+    },
+    {
+     "text": "Pls share link of this lecture",
+     "likes": 1,
+     "at": "2026-12-20 14:23",
+     "replies": 1
+    },
+    {
+     "text": "Bhai link",
+     "likes": 1,
+     "at": "2026-12-20 07:53",
+     "replies": 1
+    },
+    {
+     "text": "Is this a technical course ?",
+     "likes": 2,
+     "at": "2026-12-19 01:23",
+     "replies": 1
+    },
+    {
+     "text": "Stanford link",
+     "likes": 1,
+     "at": "2026-12-19 08:14",
+     "replies": 1
+    },
+    {
+     "text": "Give me link",
+     "likes": 1,
+     "at": "2026-12-18 14:58",
+     "replies": 2
+    },
+    {
+     "text": "Thanks",
+     "likes": 1,
+     "at": "2026-12-20 15:18",
+     "replies": 1
+    },
+    {
+     "text": "Link",
+     "likes": 1,
+     "at": "2026-12-18 22:26",
+     "replies": 1
+    },
+    {
+     "text": "Anyone can suggest me...which tech will be good , secure plus good salary\nData Analyst \nData Engineer \nAl/ml\nCybersecurity \n?",
+     "likes": 2,
+     "at": "2026-12-19 16:53",
+     "replies": 2
+    },
+    {
+     "text": "Ok",
+     "likes": 0,
+     "at": "2026-12-20 23:46",
+     "replies": 0
+    },
+    {
+     "text": "STANFORD",
+     "likes": 2,
+     "at": "2026-12-17 17:04",
+     "replies": 1
+    },
+    {
+     "text": "Stanford",
+     "likes": 1,
+     "at": "2026-12-18 13:53",
+     "replies": 1
+    },
+    {
+     "text": "STANDFORD",
+     "likes": 0,
+     "at": "2026-12-20 22:04",
+     "replies": 0
+    },
+    {
+     "text": "Stamford",
+     "likes": 0,
+     "at": "2026-12-20 18:29",
+     "replies": 0
+    },
+    {
+     "text": "Standord",
+     "likes": 1,
+     "at": "2026-12-20 13:46",
+     "replies": 0
+    }
+   ]
+  }
+ ],
+ "checkpoints": {
+  "d1": {
+   "at": "2026-12-21 17:03",
+   "hours_after": 23.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/A6K3vQvi0SI",
+    "views": 1,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 49,
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhKiL_HBM_j/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 10,
+     "reach": 9,
+     "saved": 0,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 3494,
+     "ig_reels_video_view_total_time": 34942,
+     "reels_skip_rate": 88.9,
+     "avg_watch_s": 3.5
+    }
+   },
+   "vs_usual": {
+    "yt": 1.0,
+    "ig": null,
+    "base": {
+     "yt_views": {
+      "median": 1,
+      "n": 3
+     },
+     "ig_views": {
+      "median": 0,
+      "n": 3
+     }
+    }
+   }
+  }
+ },
+ "comments": {
+  "yt": [],
+  "ig": []
+ },
+ "gemini": {
+  "model": "gemini-flash-latest",
+  "at": "2026-12-21 17:07",
+  "ref": "Fb70qa1xd2g",
+  "ours": "A6K3vQvi0SI",
+  "result": {
+   "ref": {
+    "hook_0_3s": "화자(인물)가 정면을 응시하며 '휴대폰 1년 이상 쓰면 이거 무조건 하셔야 됩니다!'라고 단언하고, 화면에 다양한 스마트폰 기종 그래픽을 띄움",
+    "pace": "약 2~4초마다 스마트폰 화면 조작, 앱 그래픽, 열화상 이미지 등으로 컷이 빠르게 전환됨",
+    "visuals": "실제 매장 배경의 인물 촬영본과 실제 스마트폰 화면 녹화(굿 가디언즈, 부스터, 서멀 가디언 등 앱 구동 화면), 강조 그래픽(원형 포인터, 열화상 카메라 효과) 활용",
+    "text_on_screen": "상단에 '느려진 휴대폰 이렇게 정리하세요' 고정 배너, 중앙 하단에 굵고 노란색/흰색 강조 자막을 짧고 큼직하게 배치",
+    "narration": "신뢰감 있고 단호하며 빠른 템포의 남성 음성 (~하세요, ~돼요)",
+    "structure": [
+     "0~4초: 1년 이상 쓴 휴대폰 필수 조치 및 삼성 공식 방법 언급(후킹)",
+     "4~11초: 1단계 앱 부스터 실행 및 최적화 안내",
+     "11~19초: 2단계 서멀 가디언으로 발열 기준 온도 설정 안내",
+     "19~26초: 3단계 메모리 가디언으로 백그라운드 정리 및 속도 향상 안내",
+     "26~30초: 그래도 느린 3년 이상 사용자 대상 문의 유도(엔딩)"
+    ],
+    "ending": "나무늘보 짤을 띄우며 '3년 이상 되신 분들은 DM으로 문의주시면 최저가 상담'으로 마무리",
+    "why_it_works": [
+     "모든 스마트폰 사용자가 겪는 '휴대폰 느려짐'이라는 강력한 개인적 페인 포인트를 즉각 자극함",
+     "시청자가 즉시 따라 할 수 있는 3단계 실천 팁을 실제 앱 조작 화면으로 직관적으로 보여줌",
+     "말이 빠르고 군더더기가 없어 이탈할 틈을 주지 않음"
+    ]
+   },
+   "ours": {
+    "hook_0_3s": "어두운 보라색 네트워크 그래픽 배경 위에 '한 달 만에 작년 1년 치' 텍스트와 'MS가 고친 보안 구멍' 내레이션",
+    "pace": "장면당 5~6초 수준으로 전환 템포가 느리고 정적인 편",
+    "visuals": "파스텔톤 3D 그래픽(기둥 그래프, 프로세스 박스, 인용 카드, 3D 블록 캐릭터, 알림창 목업, 전구)",
+    "text_on_screen": "상단 태그(보안 꿀팁), 중앙 큰 글자 카드와 하단 자막(파란색 하이라이트 적용)",
+    "narration": "차분하고 또박또박하지만 긴박감이 덜한 여성 TTS 음성",
+    "structure": [
+     "0.0~5.5초: 한 달 만에 작년 1년 치 보안 구멍 고침(후킹)",
+     "5.5~12.2초: 1,300개 vs 1,196개 수치 비교(3D 그래프)",
+     "12.2~18.1초: AI로 버그 찾아 구멍이 급증한 원인 설명",
+     "18.1~23.8초: MS 관계자 발언 카드 인용",
+     "23.8~29.9초: 해커도 AI를 쓴다는 통계 제시",
+     "29.9~35.1초: 윈도우 업데이트 확인 실천 안내",
+     "35.1~39.8초: 재시작 미루지 말라는 알림창 예시",
+     "39.8~42.7초: 스마트폰 자동 업데이트 권장",
+     "42.7~48.8초: 업데이트 미루지 말자는 습관 정리 및 공유 유도"
+    ],
+    "ending": "전구 3D 오브젝트와 함께 '저장해 두고 가족에게도 보내 주세요' 문구로 공유 유도",
+    "weak_points": [
+     {
+      "at": "0:00~0:05",
+      "scene": 1,
+      "what": "후킹이 'MS 보안 구멍'이라는 거시적 뉴스 중심이라 '당장 내 기기가 위험하다'는 개인적 위기감 전달이 약함"
+     },
+     {
+      "at": "0:12~0:24",
+      "scene": 3,
+      "what": "AI 버그 탐색과 MS 발언 인용 등 배경 설명이 10초 이상 이어져 시청자가 행동 요령을 보기 전에 지루함을 느끼고 이탈할 가능성 높음"
+     },
+     {
+      "at": "0:29",
+      "scene": 6,
+      "what": "영상 시작 후 30초가 지나서야 시청자가 취해야 할 행동(업데이트 방법)이 등장하여 팁 영상으로서 템포가 늦음"
+     }
+    ]
+   },
+   "diff": {
+    "visual": [
+     "참고 영상은 실제 인물 출연과 실제 스마트폰 앱 구동 화면을 보여주어 직관적이고 현장감이 높은 반면, 우리 영상은 3D 그래픽과 추상적인 다이어그램 위주로 구성됨",
+     "참고 영상은 컷당 2~3초로 화면 전환과 포인터 강조가 매우 빠른 반면, 우리 영상은 컷당 5~6초로 전환 속도가 상대적으로 느림",
+     "참고 영상은 열화상 효과나 짤방 등 다채로운 시각 요소를 섞었으나, 우리 영상은 일관된 톤앤매너의 파스텔톤 그래픽으로만 채워져 단조로울 수 있음"
+    ],
+    "content": [
+     "참고 영상은 시청자 관점의 문제('휴대폰 느려짐')로 시작해 바로 3가지 해결책을 제시하는 '액션 중심' 구조인 반면, 우리 영상은 전반부 30초간 보안 뉴스 배경 지식을 설명한 뒤 후반부에 행동 요령이 나오는 '설명형 뉴스' 구조임",
+     "참고 영상은 '이거 무조건 하셔야 됩니다'처럼 단호한 명령조로 몰입을 이끄는 반면, 우리 영상은 차분한 설명조로 긴박감이 덜함"
+    ]
+   },
+   "fixes": {
+    "visual": [
+     "도입부(0~3초)에 '업데이트 알림'이 잔뜩 쌓여 있는 실제 스마트폰/PC 목업 화면이나 위험 경고 키네틱 타이포를 강렬하게 배치하여 시각적 충격 주기",
+     "한 장면에 머무는 시간을 최대 2~3초로 줄이고, 윈도우 설정 진입 경로(설정 → Windows 업데이트)를 텍스트 나열 대신 클릭 모션이 들어간 단계별 카드 그래픽으로 빠르게 전환",
+     "해커 위협(23초대) 부분에 경고 사이렌 애니메이션이나 붉은색 강조 컬러를 강하게 적용해 시각적 텐션 올리기"
+    ],
+    "content": [
+     "초반 후킹을 뉴스형('이번 달 MS가 고친...') 대신 개인화된 경고('지금 폰이랑 PC 업데이트 알림 무시하고 계신가요? 당장 털릴 수 있습니다')로 수정",
+     "원인 설명(AI 버그 탐색, MS 인용 카드) 구간을 대폭 압축하거나 과감히 덜어내고, 5초 이내에 곧바로 '지금 당장 켜야 할 설정 2가지'로 진입",
+     "내레이션 어조를 더 단호하고 긴박하게 바꾸고, '1단계: 윈도우 재부팅, 2단계: 휴대폰 자동 업데이트 켜기'처럼 번호를 매겨 직관적인 팁 형태로 재구성"
+    ]
+   }
+  }
+ },
+ "missing": []
 }

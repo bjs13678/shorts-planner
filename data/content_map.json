@@ -474,5 +474,15 @@
     "hook_type": "질문형",
     "status": "planned",
     "brief": "briefs/2026-12-23-aitech.md"
+  },
+  {
+    "date": "2026-12-23",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "2년 뒤 은퇴보다 4년, 포수 박동원이 잠실 라이벌 두산을 고른 이유 (4년 최대 50억)",
+    "hook": "포수 박동원, 왜 잠실 라이벌 두산으로 갔을까요?",
+    "hook_type": "질문형",
+    "status": "planned",
+    "brief": "briefs/2026-12-23-sports.md"
   }
 ]

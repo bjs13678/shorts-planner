@@ -122,5 +122,20 @@
   "status": "approved",
   "variant": "A",
   "at": "2026-12-22 20:01"
+ },
+ "2026-12-22-econ-kr": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-22 20:01"
+ },
+ "2026-12-22-sports": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-22 20:01"
+ },
+ "2026-12-22-aitech": {
+  "status": "approved",
+  "variant": "B",
+  "at": "2026-12-22 20:01"
  }
 }

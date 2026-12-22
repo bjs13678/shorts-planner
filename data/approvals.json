@@ -148,5 +148,10 @@
   "status": "approved",
   "variant": "A",
   "at": "2026-12-23 07:49"
+ },
+ "2026-12-23-aitech": {
+  "status": "approved",
+  "variant": "B",
+  "at": "2026-12-23 07:49"
  }
 }

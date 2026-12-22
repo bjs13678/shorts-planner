@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-22",
+  "slug": "2026-12-22-econ-pol",
+  "account": "econ",
+  "topic": "100만 원을 연 4.5%로 10년, 내년 민생 50조에서 내 생활에 닿는 것 (2027 경제정책방향)",
+  "niche": "politics",
+  "label": "달라지는 제도",
+  "post_time": "18:00",
+  "title_bar": "내년 민생 50조\n내 몫은?",
+  "footnote": "2026.12.22 보도 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출",
+  "scenes": [
+    {
+      "say": "저신용 저소득층에 백만 원을 연 사 점 오 퍼센트로 빌려줘요.",
+      "caption": "저신용·저소득층에 100만 원을 연 4.5%로 빌려줘요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "korean won money wallet"
+        },
+        "lines": [
+          "100만 원",
+          "연 4.5%"
+        ],
+        "highlight": "연 4.5%",
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "100만 원",
+            "연 4.5%"
+          ],
+          "highlight": "연 4.5%"
+        }
+      }
+    },
+    {
+      "say": "오늘 국무회의에 보고된 내년 경제정책방향에 들어 있어요.",
+      "caption": "오늘 국무회의에 보고된 내년 경제정책방향에 들어 있어요.",
+      "visual": {
+        "type": "act",
+        "who": "politician",
+        "name": "부총리",
+        "do": "talk",
+        "mood": "calm",
+        "set": "desk",
+        "reenact": true,
+        "title": "12월 22일 국무회의",
+        "colors": {
+          "jacket": "#2B2F3A",
+          "tie": "#4A6FA5"
+        }
+      }
+    },
+    {
+      "say": "일자리, 서민금융, 주거 세 곳에 올해보다 십육조 많은 오십조를 써요.",
+      "caption": "일자리·서민금융·주거 세 곳에 올해보다 16조 많은 50조를 써요.",
+      "visual": {
+        "type": "stat",
+        "label": "3대 민생 재정",
+        "value": "50",
+        "unit": "조 원",
+        "delta": "+16조",
+        "trend": "up",
+        "note": "2027년 · 일자리·서민금융·주거",
+        "prop": "coins"
+      }
+    },
+    {
+      "say": "성장률은 삼 점 구 퍼센트로 보면서, 내건 목표는 양극화 해소예요.",
+      "caption": "성장률은 3.9%로 보면서, 내건 목표는 양극화 해소예요.",
+      "visual": {
+        "type": "source",
+        "outlet": "이투데이",
+        "date": "12.22",
+        "headline": "내년 3.9% 성장…민생 안정·양극화 해소 총력[2027경제정책]",
+        "highlight": "양극화 해소",
+        "url": "https://www.etoday.co.kr/news/view/2663736"
+      }
+    },
+    {
+      "say": "일자리 이백삼십구만 명, 서민금융 이백칠만 명, 주거 이백오십일만 가구 이상.",
+      "caption": "일자리 239만 명, 서민금융 207만 명, 주거 251만 가구 이상.",
+      "visual": {
+        "type": "swarm",
+        "mode": "stack",
+        "title": "내년 지원 대상",
+        "items": [
+          {
+            "label": "일자리",
+            "value": 239,
+            "text": "239만명"
+          },
+          {
+            "label": "서민금융",
+            "value": 207,
+            "text": "207만명"
+          },
+          {
+            "label": "주거",
+            "value": 251,
+            "text": "251만가구"
+          }
+        ]
+      }
+    },
+    {
+      "say": "앞의 대출 이름은 민생지킴크레딧, 최장 십 년에 나눠 갚아요.",
+      "caption": "앞의 대출 이름은 '민생지킴크레딧', 최장 10년에 나눠 갚아요.",
+      "visual": {
+        "type": "stat",
+        "label": "민생지킴크레딧 금리",
+        "value": "4.5",
+        "unit": "%",
+        "note": "100만 원 · 최장 10년 분할 상환",
+        "prop": "phone"
+      }
+    },
+    {
+      "say": "다만 연체 관리가 숙제라는 지적도 있어요.",
+      "caption": "다만 연체 관리가 숙제라는 지적도 있어요.",
+      "visual": {
+        "type": "source",
+        "outlet": "뉴스토마토",
+        "date": "11.05",
+        "headline": "민생지킴대출 6천억 푼다는데…상환 부실 관리 숙제",
+        "highlight": "상환 부실 관리 숙제",
+        "url": "https://newstomato.com/ReadNews.aspx?no=1319388"
+      }
+    },
+    {
+      "say": "집은 내년에 공적주택 약 이십이만 호를 공급해요.",
+      "caption": "집은 내년에 공적주택 약 22만 호를 공급해요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "apartment construction crane"
+        },
+        "lines": [
+          "공적주택",
+          "약 22만 호"
+        ],
+        "highlight": "22만 호",
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "공적주택",
+            "약 22만 호"
+          ],
+          "highlight": "22만 호"
+        }
+      }
+    },
+    {
+      "say": "기름값에 씌운 최고가격제는 유가가 안정되면 내년 중 단계적으로 풀어요.",
+      "caption": "기름값에 씌운 최고가격제는 유가가 안정되면 내년 중 단계적으로 풀어요.",
+      "visual": {
+        "type": "flow",
+        "title": "석유 최고가격제",
+        "steps": [
+          {
+            "text": "지금은 상한",
+            "sub": "석유류 최고가격제"
+          },
+          {
+            "text": "유가 안정 땐",
+            "sub": "내년 중 단계적 해제"
+          },
+          {
+            "text": "충격 완화책",
+            "sub": "유류세 탄력 적용 등"
+          }
+        ]
+      }
+    },
+    {
+      "say": "볼 지점은 대출 출시일과 신청 자격, 기름값 해제 시점이에요.",
+      "caption": "볼 지점은 대출 출시일과 신청 자격, 기름값 해제 시점이에요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "다음에 볼 지점",
+        "lines": [
+          "출시일",
+          "신청 자격",
+          "기름값 해제"
+        ],
+        "highlight": "신청 자격",
+        "sub": "세부 시행 공고 확인"
+      }
+    },
+    {
+      "say": "내 생활엔 이 셋 중 무엇이 가장 크게 닿을까요?",
+      "caption": "내 생활엔 이 셋 중 무엇이 가장 크게 닿을까요?",
+      "visual": {
+        "type": "message",
+        "lines": [
+          "내 생활엔",
+          "무엇이 닿나"
+        ],
+        "highlight": "무엇이",
+        "prop": "bulb"
+      }
+    }
+  ]
+}

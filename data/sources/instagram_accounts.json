@@ -10,5 +10,11 @@
   "niche": "tech",
   "auto": true,
   "note": "유튜브 '폰꿀팁' 채널과 같은 아이디 (자동으로 찾음)"
+ },
+ "naongimae": {
+  "added_at": "2026-12-22 11:21",
+  "niche": "leisure",
+  "auto": true,
+  "note": "유튜브 '나온기매 | 집순이의 여행 정복' 채널과 같은 아이디 (자동으로 찾음)"
  }
 }

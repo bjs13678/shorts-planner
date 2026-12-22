@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-23",
+  "slug": "2026-12-23-aitech",
+  "account": "aitech",
+  "topic": "채팅만 끄면 안심? 미국 FTC가 로블록스를 고소한 이유와 부모가 오늘 켤 설정 2가지",
+  "niche": "tech",
+  "label": "테크 해부",
+  "title_bar": "아이 로블록스\n채팅만 끄면 끝?",
+  "footnote": "2026.12.22(현지) FTC 발표 기준 · 소송 속 주장은 법원 판단 전",
+  "scenes": [
+    {
+      "say": "아이가 로블록스 할 때, 채팅만 꺼 두면 안심일까요?",
+      "caption": "아이가 로블록스 할 때, 채팅만 꺼 두면 안심일까요?",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "child playing video game tablet hands"
+        },
+        "lines": [
+          "채팅만 끄면",
+          "안심일까?"
+        ],
+        "highlight": "안심일까?",
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "채팅만 끄면",
+            "안심일까?"
+          ],
+          "highlight": "안심일까?"
+        }
+      }
+    },
+    {
+      "say": "미국 연방거래위원회는 그걸론 다 안 막힌다며 로블록스를 고소했어요.",
+      "caption": "미국 연방거래위원회(FTC)는 그걸론 다 안 막힌다며 로블록스를 고소했어요.",
+      "visual": {
+        "type": "screen",
+        "kind": "alerts",
+        "title": "22일(현지) 소식",
+        "date": "12월 22일 월요일",
+        "alerts": [
+          {
+            "app": "뉴스",
+            "title": "미 FTC, 로블록스 고소",
+            "text": "주 2곳과 함께, CEO도 피고"
+          },
+          {
+            "app": "뉴스",
+            "title": "\"안전 기능 설명 달라\"",
+            "text": "채팅 끄기가 전부 못 막아"
+          }
+        ]
+      }
+    },
+    {
+      "say": "그래서 부모가 할 일 두 가지. 첫째, 부모 계정 연결이에요.",
+      "caption": "그래서 부모가 할 일 두 가지. 첫째, 부모 계정 연결이에요.",
+      "visual": {
+        "type": "flow",
+        "title": "부모 계정 연결",
+        "steps": [
+          {
+            "text": "아이 계정 설정",
+            "sub": "자녀 보호 기능 탭"
+          },
+          "부모 추가 누르기",
+          {
+            "text": "내 메일로 연결",
+            "sub": "메일 속 안내대로 가입"
+          }
+        ]
+      }
+    },
+    {
+      "say": "연결하면 하루 시간, 한 달 결제 한도, 채팅, 게임 등급을 정해요.",
+      "caption": "연결하면 하루 시간, 한 달 결제 한도, 채팅, 게임 등급을 정해요.",
+      "visual": {
+        "type": "points",
+        "title": "부모가 정하는 것",
+        "items": [
+          "하루 이용 시간",
+          "한 달 결제 한도",
+          "채팅 켜기·끄기",
+          "게임 등급 상한"
+        ]
+      }
+    },
+    {
+      "say": "둘째, 친구 목록을 직접 보고, 부모 화면에서 차단·신고해요.",
+      "caption": "둘째, 친구 목록을 직접 보고, 부모 화면에서 차단·신고해요.",
+      "visual": {
+        "type": "act",
+        "who": "worker",
+        "name": "부모",
+        "do": "hold_up",
+        "hold": "phone",
+        "mood": "serious"
+      }
+    },
+    {
+      "say": "채팅을 꺼도 모든 채팅이 꺼지진 않는데, 이걸 제대로 안 알렸다는 거예요.",
+      "caption": "채팅을 꺼도 모든 채팅이 꺼지진 않는데, 이걸 제대로 안 알렸다는 거예요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "FTC 주장",
+        "lines": [
+          "채팅 꺼도",
+          "다 꺼지진",
+          "않는다"
+        ],
+        "highlight": "않는다",
+        "sub": "제대로 안 알렸다는 주장"
+      }
+    },
+    {
+      "say": "이천이십사 년 십일월 전엔 누구와도 채팅되는 게 기본값이었대요.",
+      "caption": "2024년 11월 전엔 누구와도 채팅되는 게 기본값이었대요.",
+      "visual": {
+        "type": "stat",
+        "label": "누구와나 채팅 기본값",
+        "value": "2024",
+        "unit": "년 11월까지",
+        "note": "FTC 소장 주장 · 성인 포함"
+      }
+    },
+    {
+      "say": "어디까지나 소송 속 주장이고, 판단은 법원이 해요.",
+      "caption": "어디까지나 소송 속 주장이고, 판단은 법원이 해요.",
+      "visual": {
+        "type": "quote",
+        "speaker": "미국 FTC",
+        "role": "연방거래위원회",
+        "platform": "보도자료",
+        "date": "12.22",
+        "text": "사건은 법원이 판단합니다.",
+        "translated": true,
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety"
+      }
+    },
+    {
+      "say": "오늘 아이 계정에서 '부모 추가'부터 눌러 보세요.",
+      "caption": "오늘 아이 계정에서 '부모 추가'부터 눌러 보세요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "parent smartphone settings hands"
+        },
+        "lines": [
+          "오늘 할 일",
+          "부모 추가"
+        ],
+        "highlight": "부모 추가",
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "오늘 할 일",
+            "부모 추가"
+          ],
+          "highlight": "부모 추가"
+        }
+      }
+    }
+  ]
+}

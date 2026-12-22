@@ -99,7 +99,7 @@
    "channel": "경제썰픽",
    "published": "2026-12-13",
    "duration_s": 85,
-   "views": 40114,
+   "views": 40174,
    "likes": 351,
    "comments": 61,
    "url": "https://www.youtube.com/watch?v=yoynQ5i6aYo",
@@ -183,18 +183,6 @@
      "replies": 0
     },
     {
-     "text": "미국이 못만들게하면?",
-     "likes": 0,
-     "at": "2026-12-14 06:23",
-     "replies": 0
-    },
-    {
-     "text": "글세",
-     "likes": 1,
-     "at": "2026-12-13 21:17",
-     "replies": 0
-    },
-    {
      "text": "ㅋㅋ \n중국에 판다?\n네들란드 베네수엘라\n이란 이라크 꼴 난다\n그게 패권 국가야\n트럼프가 원직을 따지나\n원칙을 만들어서 두들겨\n패버리는데..왜 알량한\n아는거가꼬 잘난척 하나",
      "likes": 2,
      "at": "2026-12-13 19:01",
@@ -204,6 +192,18 @@
      "text": "미국이 공장을 폭파하겠네",
      "likes": 0,
      "at": "2026-12-14 08:31",
+     "replies": 0
+    },
+    {
+     "text": "미국이 못만들게하면?",
+     "likes": 0,
+     "at": "2026-12-14 06:23",
+     "replies": 0
+    },
+    {
+     "text": "글세",
+     "likes": 1,
+     "at": "2026-12-13 21:17",
      "replies": 0
     },
     {
@@ -219,9 +219,9 @@
      "replies": 0
     },
     {
-     "text": "드럼픛느기까지 팔앟자나요",
-     "likes": 0,
-     "at": "2026-12-13 23:39",
+     "text": "이채널은 헛소리에 참...",
+     "likes": 2,
+     "at": "2026-12-14 00:07",
      "replies": 0
     }
    ]
@@ -232,7 +232,7 @@
    "channel": "박프로의 심층분석",
    "published": "2026-12-13",
    "duration_s": 46,
-   "views": 37841,
+   "views": 37858,
    "likes": 140,
    "comments": 7,
    "url": "https://www.youtube.com/watch?v=GZchiClxSCI",
@@ -268,15 +268,15 @@
      "replies": 0
     },
     {
-     "text": "바보냐 ㅋㅋ",
-     "likes": 0,
-     "at": "2026-12-13 14:37",
-     "replies": 0
-    },
-    {
      "text": "화 수욜에 닉스는 흔들리것지",
      "likes": 0,
      "at": "2026-12-13 15:32",
+     "replies": 0
+    },
+    {
+     "text": "바보냐 ㅋㅋ",
+     "likes": 0,
+     "at": "2026-12-13 14:37",
      "replies": 0
     }
    ]
@@ -292,6 +292,60 @@
     "likes": 0,
     "comments": 0,
     "duration_s": 59,
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhJWmyuhWFq/",
+    "likes": 1,
+    "comments": 0,
+    "insights": {
+     "views": 5,
+     "reach": 1,
+     "saved": 0,
+     "shares": 0,
+     "likes": 1,
+     "comments": 0,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 5480,
+     "ig_reels_video_view_total_time": 16442,
+     "reels_skip_rate": 100,
+     "avg_watch_s": 5.5
+    }
+   },
+   "vs_usual": {
+    "yt": null,
+    "ig": 2.5,
+    "base": {
+     "yt_views": {
+      "median": 0,
+      "n": 7
+     },
+     "ig_views": {
+      "median": 2,
+      "n": 7
+     }
+    }
+   }
+  },
+  "d3": {
+   "at": "2026-12-23 06:03",
+   "hours_after": 71.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/BfPheULzKio",
+    "views": 1,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 59,
+    "analytics": {
+     "views": 1,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
     "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
    },
    "ig": {

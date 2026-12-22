@@ -449,5 +449,20 @@
     "hook_type": "결과먼저형",
     "status": "planned",
     "brief": "briefs/2026-12-22-sports.md"
+  },
+  {
+    "date": "2026-12-23",
+    "account": "econ",
+    "niche": "market",
+    "topic": "코로나 백신 회사가 올해 S&P500 1위, 모더나 매출 10분의 1인데 오른 이유는 맞춤형 암 백신",
+    "hook": "코로나 백신 회사 모더나가, 올해 S&P500 상승 1등이에요.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-23-econ.md",
+    "lens": [
+      "기술(맞춤형 mRNA 암 백신)",
+      "사업부 매출(코로나 의존·흑자 전환)",
+      "한국 연결(키트루다 피하주사형 효소)"
+    ]
   }
 ]

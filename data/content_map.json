@@ -429,5 +429,15 @@
     "hook_type": "숫자형",
     "status": "planned",
     "brief": "briefs/2026-12-22-econ-pol.md"
+  },
+  {
+    "date": "2026-12-22",
+    "account": "aitech",
+    "niche": "tech",
+    "topic": "실험실에선 100만 번 접어도 멀쩡, 그런데 20번 만에 깨졌다는 아이폰 듀오 — 왜 다르고, 오래 쓰려면",
+    "hook": "329만 원 주고 산 접는 아이폰, 금방 망가질까요?",
+    "hook_type": "질문형",
+    "status": "planned",
+    "brief": "briefs/2026-12-22-aitech.md"
   }
 ]

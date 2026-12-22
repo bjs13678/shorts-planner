@@ -1,0 +1,422 @@
+{
+  "date": "2026-12-22",
+  "slug": "2026-12-22-sports",
+  "account": "sports",
+  "topic": "로봇에게 4대21로 진 세계 챔피언 시위치, 약점을 찾아 2대1로 뒤집다",
+  "niche": "sports",
+  "label": "기록의 순간",
+  "title_bar": "세계 챔피언 vs\n배드민턴 로봇",
+  "footnote": "2026.12.22 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "세계 챔피언 시위치가 로봇에게 첫 게임을 사 대 이십일로 졌어요.",
+      "caption": "세계 챔피언 시위치가 로봇에게 첫 게임을 4대 21로 졌어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "badminton court arena"
+        },
+        "lines": [
+          "세계 챔피언",
+          "4점"
+        ],
+        "highlight": "4점",
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "세계 챔피언",
+            "4점"
+          ],
+          "highlight": "4점"
+        }
+      }
+    },
+    {
+      "say": "상대는 바퀴 네 개 위에 라켓 팔을 단 중국 로봇 위룽 원이에요.",
+      "caption": "상대는 바퀴 4개 위에 라켓 팔을 단 중국 로봇 '위룽 원'이에요.",
+      "visual": {
+        "type": "object",
+        "title": "로봇 위룽 원",
+        "motion": "drive",
+        "parts": [
+          {
+            "shape": "round",
+            "size": [
+              1.2,
+              0.3,
+              0.9
+            ],
+            "pos": [
+              0,
+              0.35,
+              0
+            ],
+            "color": "#2E3440",
+            "finish": "matte"
+          },
+          {
+            "shape": "wheel",
+            "size": [
+              0.2,
+              0.12
+            ],
+            "pos": [
+              0.45,
+              0.2,
+              0.5
+            ],
+            "color": "#1A1A1A",
+            "finish": "rubber"
+          },
+          {
+            "shape": "wheel",
+            "size": [
+              0.2,
+              0.12
+            ],
+            "pos": [
+              -0.45,
+              0.2,
+              0.5
+            ],
+            "color": "#1A1A1A",
+            "finish": "rubber"
+          },
+          {
+            "shape": "wheel",
+            "size": [
+              0.2,
+              0.12
+            ],
+            "pos": [
+              0.45,
+              0.2,
+              -0.5
+            ],
+            "color": "#1A1A1A",
+            "finish": "rubber"
+          },
+          {
+            "shape": "wheel",
+            "size": [
+              0.2,
+              0.12
+            ],
+            "pos": [
+              -0.45,
+              0.2,
+              -0.5
+            ],
+            "color": "#1A1A1A",
+            "finish": "rubber"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.5
+            ],
+            "pos": [
+              0,
+              0.75,
+              0
+            ],
+            "color": "#D8DEE9",
+            "finish": "metal"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.13
+            ],
+            "pos": [
+              0,
+              1.02,
+              0
+            ],
+            "color": "#88C0D0",
+            "finish": "gloss"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.07,
+              0.7
+            ],
+            "pos": [
+              0.25,
+              1.27,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              -45
+            ],
+            "color": "#D8DEE9",
+            "finish": "metal"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.09
+            ],
+            "pos": [
+              0.5,
+              1.52,
+              0
+            ],
+            "color": "#88C0D0",
+            "finish": "gloss"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.6
+            ],
+            "pos": [
+              0.6,
+              1.8,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              -20
+            ],
+            "color": "#D8DEE9",
+            "finish": "metal"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.35
+            ],
+            "pos": [
+              0.7,
+              2.17,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              -10
+            ],
+            "color": "#3B4252",
+            "finish": "matte"
+          },
+          {
+            "shape": "torus",
+            "size": [
+              0.22,
+              0.025
+            ],
+            "pos": [
+              0.75,
+              2.55,
+              0
+            ],
+            "color": "#ECEFF4",
+            "finish": "metal"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.06,
+              0.12
+            ],
+            "pos": [
+              1.15,
+              2.7,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              90
+            ],
+            "color": "#FFFFFF",
+            "finish": "matte"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.04
+            ],
+            "pos": [
+              1.08,
+              2.7,
+              0
+            ],
+            "color": "#FFFFFF",
+            "finish": "gloss"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "바퀴 4개로 이동",
+            "at": [
+              0.45,
+              0.2,
+              0.5
+            ]
+          },
+          {
+            "text": "관절 팔 끝 라켓",
+            "at": [
+              0.75,
+              2.55,
+              0
+            ]
+          }
+        ],
+        "note": "사람 모양이 아닌 바퀴형 로봇"
+      }
+    },
+    {
+      "say": "시위치는 이천이십오 년 세계선수권 남자 단식 우승자인데 말이죠.",
+      "caption": "시위치는 2025년 세계선수권 남자 단식 우승자인데 말이죠.",
+      "visual": {
+        "type": "stat",
+        "label": "시위치 세계선수권",
+        "value": "2025",
+        "unit": "년 우승",
+        "note": "남자 단식 세계 챔피언",
+        "prop": "trophy"
+      }
+    },
+    {
+      "say": "일 게임은 드롭샷과 강한 드라이브에 밀려 사 점에 그쳤죠.",
+      "caption": "1게임은 드롭샷과 강한 드라이브에 밀려 4점에 그쳤죠.",
+      "visual": {
+        "type": "screen",
+        "kind": "score",
+        "title": "1게임 결과",
+        "score": {
+          "league": "공개 경기 1게임",
+          "home": "시위치",
+          "away": "로봇",
+          "h": 4,
+          "a": 21,
+          "status": "1게임 종료",
+          "events": []
+        },
+        "source": "지디넷코리아·디지털투데이"
+      }
+    },
+    {
+      "say": "그런데 시위치가 약점을 찾았어요. 팔 휘두르는 데 걸리는 시간.",
+      "caption": "그런데 시위치가 약점을 찾았어요. 팔 휘두르는 데 걸리는 시간.",
+      "visual": {
+        "type": "quote",
+        "speaker": "시위치",
+        "role": "2025 세계 챔피언",
+        "platform": "경기 후 인터뷰",
+        "text": "셔틀콕이 너무 빠르면 반응하지 못할 수도 있어요. 팔을 휘두르는 데 아직 시간이 걸리니까요.",
+        "translated": true,
+        "url": "https://officechai.com/ai/chinese-ai-robot-beats-badminton-world-champion-shi-yuqi-21-4-in-first-game-before-losing/"
+      }
+    },
+    {
+      "say": "빠른 공과 속도 변화로 흔들자 로봇 팔이 따라오지 못했죠.",
+      "caption": "빠른 공과 속도 변화로 흔들자 로봇 팔이 따라오지 못했죠.",
+      "visual": {
+        "type": "flow",
+        "title": "역전 공식",
+        "steps": [
+          {
+            "text": "빠른 공",
+            "sub": "팔 휘두르기 전에 통과"
+          },
+          {
+            "text": "속도·위치 바꾸기",
+            "sub": "네트 앞·멈칫까지 섞기"
+          },
+          {
+            "text": "팔이 못 따라옴",
+            "sub": "방향 바꾸는 데 시간"
+          }
+        ]
+      }
+    },
+    {
+      "say": "이 게임 이십일 대 십삼, 삼 게임 이십삼 대 이십일. 결국 이 대 일로 뒤집었어요.",
+      "caption": "2게임 21대 13, 3게임 23대 21. 결국 2대 1로 뒤집었어요.",
+      "visual": {
+        "type": "compare",
+        "title": "게임별 점수",
+        "trend": "up",
+        "items": [
+          {
+            "label": "1게임",
+            "value": 4,
+            "text": "4:21"
+          },
+          {
+            "label": "2게임",
+            "value": 21,
+            "text": "21:13"
+          },
+          {
+            "label": "3게임",
+            "value": 23,
+            "text": "23:21"
+          }
+        ],
+        "note": "시위치 점수 기준 · 최종 2대1"
+      }
+    },
+    {
+      "say": "땀을 닦으려 멈춘 동작에도 로봇이 속았대요.",
+      "caption": "땀을 닦으려 멈춘 동작에도 로봇이 속았대요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "로봇의 착각",
+        "lines": [
+          "땀 닦는 동작도",
+          "속임수로"
+        ],
+        "highlight": "속임수로",
+        "sub": "잠깐 멈추자 로봇이 반응"
+      }
+    },
+    {
+      "say": "시위치는 이 게임부터 봐준 것 같다고 농담했어요.",
+      "caption": "시위치는 2게임부터 봐준 것 같다고 농담했어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "badminton shuttlecock slow motion"
+        },
+        "lines": [
+          "2게임부터",
+          "봐줬다?"
+        ],
+        "highlight": "봐줬다?",
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "2게임부터",
+            "봐줬다?"
+          ],
+          "highlight": "봐줬다?"
+        }
+      }
+    },
+    {
+      "say": "다음 대결, 로봇이 이길까요, 사람이 이길까요?",
+      "caption": "다음 대결, 로봇이 이길까요, 사람이 이길까요?",
+      "visual": {
+        "type": "message",
+        "lines": [
+          "다음엔",
+          "누가 이길까?"
+        ],
+        "highlight": "누가",
+        "prop": "bulb"
+      }
+    }
+  ]
+}

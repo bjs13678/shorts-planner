@@ -439,5 +439,15 @@
     "hook_type": "질문형",
     "status": "planned",
     "brief": "briefs/2026-12-22-aitech.md"
+  },
+  {
+    "date": "2026-12-22",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "로봇에게 4대21로 진 세계 챔피언 시위치, 약점을 찾아 2대1로 뒤집다",
+    "hook": "세계 챔피언 시위치가 로봇에게 첫 게임을 4대 21로 졌어요.",
+    "hook_type": "결과먼저형",
+    "status": "planned",
+    "brief": "briefs/2026-12-22-sports.md"
   }
 ]

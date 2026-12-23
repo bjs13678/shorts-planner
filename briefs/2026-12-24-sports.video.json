@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-24",
+  "slug": "2026-12-24-sports",
+  "account": "sports",
+  "topic": "10년 310억, 프로야구 역대 최고액인데 메이저리그 가면 무효: NC 김주원 비FA 다년계약",
+  "niche": "sports",
+  "label": "계약 해부",
+  "title_bar": "10년 310억인데\nMLB 가면 무효?",
+  "footnote": "2026.12.24 기준",
+  "scenes": [
+    {
+      "say": "엔씨 김주원이 십 년 삼백십억 원, 프로야구 역대 최고액 계약을 했어요.",
+      "caption": "NC 김주원이 10년 310억 원, 프로야구 역대 최고액 계약을 했어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "baseball stadium night crowd"
+        },
+        "lines": [
+          "10년 310억",
+          "역대 최고액"
+        ],
+        "highlight": "310억",
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "10년 310억",
+            "역대 최고액"
+          ],
+          "highlight": "310억"
+        }
+      }
+    },
+    {
+      "say": "그런데 메이저리그에 진출하면, 이 계약은 무효가 돼요.",
+      "caption": "그런데 메이저리그에 진출하면, 이 계약은 무효가 돼요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "단, 이런 조건",
+        "lines": [
+          "MLB 가면",
+          "계약 무효"
+        ],
+        "highlight": "계약 무효",
+        "sub": "2027·2028 시즌 뒤 포스팅"
+      }
+    },
+    {
+      "say": "올해만 최고액이 세 번 바뀌었고, 구자욱 기록은 이십 일 만에 깨졌죠.",
+      "caption": "올해만 최고액이 세 번 바뀌었고, 구자욱 기록은 20일 만에 깨졌죠.",
+      "visual": {
+        "type": "compare",
+        "title": "올해 바뀐 최고액",
+        "trend": "up",
+        "items": [
+          {
+            "label": "노시환",
+            "value": 307,
+            "text": "307억"
+          },
+          {
+            "label": "구자욱",
+            "value": 308,
+            "text": "308억"
+          },
+          {
+            "label": "김주원",
+            "value": 310,
+            "text": "310억"
+          }
+        ],
+        "note": "2월 23일 → 12월 3일 → 12월 23일"
+      }
+    },
+    {
+      "say": "김주원은 양쪽 타석에 다 서는 스물네 살 스위치 타자예요.",
+      "caption": "김주원은 양쪽 타석에 다 서는 24살 스위치 타자예요.",
+      "visual": {
+        "type": "act",
+        "who": "athlete_cap",
+        "name": "김주원",
+        "do": "swing",
+        "mood": "serious",
+        "look": {
+          "hairStyle": "short",
+          "hair": "#141010"
+        },
+        "colors": {
+          "jacket": "#1F3A68",
+          "cap": "#1F3A68"
+        },
+        "number": "7"
+      }
+    },
+    {
+      "say": "올해 타율 이 할 팔 푼, 홈런 열여덟 개, 도루 서른 개예요.",
+      "caption": "올해 타율 0.280, 홈런 18개, 도루 30개예요.",
+      "visual": {
+        "type": "screen",
+        "kind": "ticker",
+        "title": "2026 정규시즌",
+        "text": "김주원 기록",
+        "date": "2026",
+        "rows": [
+          {
+            "name": "타율",
+            "value": "0.280"
+          },
+          {
+            "name": "홈런",
+            "value": "18"
+          },
+          {
+            "name": "타점",
+            "value": "61"
+          },
+          {
+            "name": "도루",
+            "value": "30"
+          }
+        ],
+        "source": "KBO 기록실"
+      }
+    },
+    {
+      "say": "작년엔 유격수 골든글러브와 수비상을 함께 받았어요.",
+      "caption": "작년엔 유격수 골든글러브와 수비상을 함께 받았어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "stock": "baseball glove infield dirt"
+        },
+        "lines": [
+          "골든글러브",
+          "+ 수비상"
+        ],
+        "highlight": "골든글러브",
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "작년",
+            "골든글러브",
+            "+ 수비상"
+          ],
+          "highlight": "골든글러브"
+        }
+      }
+    },
+    {
+      "say": "올해는 더블유비씨와 아시안게임 대표팀 주전 유격수였죠.",
+      "caption": "올해는 WBC와 아시안게임 대표팀 주전 유격수였죠.",
+      "visual": {
+        "type": "place",
+        "place": "stadium",
+        "sport": "baseball",
+        "title": "2026 국가대표",
+        "board": [
+          "WBC 주전 유격수",
+          "아시안게임 주전 유격수"
+        ]
+      }
+    },
+    {
+      "say": "엔씨 단장은 선수의 메이저리그 도전 의지를 존중한다고 했어요.",
+      "caption": "NC 단장은 선수의 메이저리그 도전 의지를 존중한다고 했어요.",
+      "visual": {
+        "type": "quote",
+        "speaker": "임선남",
+        "role": "NC 다이노스 단장",
+        "platform": "구단 발표",
+        "date": "12.23",
+        "text": "선수의 메이저리그 도전 의지를 존중하며, 향후 포스팅을 통한 도전에도 적극 협조할 계획이다",
+        "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1026351"
+      }
+    },
+    {
+      "say": "첫 도전 기회는 내년 시즌 뒤예요.",
+      "caption": "첫 도전 기회는 내년 시즌 뒤예요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "다음에 볼 지점",
+        "lines": [
+          "내년 시즌 뒤",
+          "포스팅?"
+        ],
+        "highlight": "포스팅?",
+        "sub": "2027·2028 시즌 종료 후 가능"
+      }
+    },
+    {
+      "say": "여러분이라면 삼백십억을 두고, 메이저리그에 도전할까요?",
+      "caption": "여러분이라면 310억을 두고, 메이저리그에 도전할까요?",
+      "visual": {
+        "type": "message",
+        "lines": [
+          "310억이냐",
+          "메이저리그냐"
+        ],
+        "highlight": "메이저리그냐"
+      }
+    }
+  ]
+}

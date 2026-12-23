@@ -532,5 +532,15 @@
     "hook_type": "경고형",
     "status": "planned",
     "brief": "briefs/2026-12-24-aitech.md"
+  },
+  {
+    "date": "2026-12-24",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "10년 310억, 프로야구 역대 최고액인데 메이저리그 가면 무효: NC 김주원 비FA 다년계약",
+    "hook": "NC 김주원이 10년 310억 원, 프로야구 역대 최고액 계약을 했어요.",
+    "hook_type": "숫자형",
+    "status": "planned",
+    "brief": "briefs/2026-12-24-sports.md"
   }
 ]

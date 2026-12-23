@@ -1479,5 +1479,104 @@
     "views": 64020,
     "ratio": 62.5,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T06:40:00+09:00",
+    "niche": "ai",
+    "hook": "'AI가 OO의 비밀 언어를 풀고 있다' 사람이 몰랐던 세계를 AI가 연다는 결과먼저형",
+    "hook_type": "결과먼저형",
+    "source_title": "Ole Lehmann · AI is cracking secret animal languages",
+    "url": "https://www.youtube.com/shorts/UZCZiUc1SkU",
+    "views": 2080654,
+    "ratio": 286.7,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T06:40:00+09:00",
+    "niche": "ai",
+    "hook": "'OO를 애플처럼 디자인하게 만드는 법' 유명 브랜드 수준의 결과를 약속하는 방법형 숫자 없는 결과먼저형",
+    "hook_type": "결과먼저형",
+    "source_title": "Owen Meridian · Make Claude design like Apple",
+    "url": "https://www.youtube.com/shorts/xtbP6F52TI8",
+    "views": 246107,
+    "ratio": 149.5,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T06:40:00+09:00",
+    "niche": "ai",
+    "hook": "'AI가 이미 사람을 넘었나?' 시청자에게 판단을 묻는 질문형",
+    "hook_type": "질문형",
+    "source_title": "Pavan Aditya · Has AI Already Surpassed Humans?",
+    "url": "https://www.youtube.com/shorts/PQ7rCi--GgU",
+    "views": 173638,
+    "ratio": 65.6,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T06:40:00+09:00",
+    "niche": "tech",
+    "hook": "'OO가 디자인한 화면 빠지는 폰' 의외의 생김새를 한 줄로 던지는 결과먼저형",
+    "hook_type": "결과먼저형",
+    "source_title": "테크쀼 · 삼성이 디자인한 화면 빠지는 폰",
+    "url": "https://www.youtube.com/shorts/Fr0wn0GtTlw",
+    "views": 35826,
+    "ratio": 22.2,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T06:40:00+09:00",
+    "niche": "tech",
+    "hook": "'A 유저도 B 손 들어 준 조사' 경쟁 제품 사용자마저 인정했다는 비교형",
+    "hook_type": "비교형",
+    "source_title": "디랜고 · 아이폰 유저도 갤럭시 손 들어 준 폴더블 조사",
+    "url": "https://www.youtube.com/shorts/RHMzw9BPf54",
+    "views": 37638,
+    "ratio": 17.9,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T06:40:00+09:00",
+    "niche": "tech",
+    "hook": "'OO 쓰는 사람들이 업데이트하면 안 되는 이유' 하던 습관을 멈추게 하는 경고형",
+    "hook_type": "경고형",
+    "source_title": "핫뜨뜨 · 갤럭시 쓰는 사람들이 업데이트하면 안 되는 이유",
+    "url": "https://www.youtube.com/shorts/Zr6v0bdyb-I",
+    "views": 65968,
+    "ratio": 15.7,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T06:40:00+09:00",
+    "niche": "sports",
+    "hook": "'연봉 0원에 한 골당 N억 받던 선수가 감독과 싸우는 이유' 특이한 계약 조건과 갈등을 붙인 스토리형",
+    "hook_type": "스토리형",
+    "source_title": "잠깐, 속마음 · 연봉 0원에 한 골당 1억 받던 축구 선수",
+    "url": "https://www.youtube.com/shorts/GFOCGmmnosg",
+    "views": 938294,
+    "ratio": 184.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T06:40:00+09:00",
+    "niche": "sports",
+    "hook": "'OO이 그때 3루까지 갔다면?' 실제 장면을 가정으로 다시 보는 질문형",
+    "hook_type": "질문형",
+    "source_title": "터_닝 · 김도영이 그때 3루까지 갔다면?",
+    "url": "https://www.youtube.com/shorts/NnucqsKtZlg",
+    "views": 920428,
+    "ratio": 152.4,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T06:40:00+09:00",
+    "niche": "sports",
+    "hook": "'10년 전 MLB 164km를 상대한 한국인 타자' 숫자 하나로 과거 장면을 소환하는 숫자형",
+    "hook_type": "숫자형",
+    "source_title": "MAJOR FRAME · 10년전 MLB 164km 상대한 한국인 타자",
+    "url": "https://www.youtube.com/shorts/xj8oZ0f8h8k",
+    "views": 738350,
+    "ratio": 59.9,
+    "verified": false
   }
 ]

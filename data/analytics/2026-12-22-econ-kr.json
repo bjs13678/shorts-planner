@@ -97,5 +97,176 @@
     "caption": "숫자 옆 허가 소식도 보세요. 정보 제공 목적이에요."
    }
   ]
- }
+ },
+ "account": "econ",
+ "account_name": "경제·시사",
+ "topic": "수출 절반이 반도체인데, 오늘 코스피는 왜 2% 넘게 빠졌나 (미국 반도체 수출통제 법안과 삼성·SK 중국 공장)",
+ "variant": "A",
+ "posted": {
+  "ig": "2026-12-22 20:05",
+  "yt": "2026-12-22 20:05"
+ },
+ "reference": [
+  {
+   "id": "9serUuPVId0",
+   "title": "트럼프 적자 청구서, 주범은 반도체 수출",
+   "channel": "나야, 반친자",
+   "published": "2026-12-19",
+   "duration_s": 41,
+   "views": 31417,
+   "likes": 624,
+   "comments": 13,
+   "url": "https://www.youtube.com/watch?v=9serUuPVId0",
+   "top_comments": [
+    {
+     "text": "트럼프는 한국이 적자나면 손익보전 해줄텐가??  상거래가 서로 필요에의해 거래되고 쌍방 손익이 발생하는데 그걸 그렇게 따지면 되는가? 완전 날강도다!!~",
+     "likes": 8,
+     "at": "2026-12-20 02:51",
+     "replies": 0
+    },
+    {
+     "text": "미국  요구 들어주단 나라 거덜난다 . 힘빠진 미국요구  거절해라.미국에다 공장지어봐야 그거 미국이 빼앗는다",
+     "likes": 10,
+     "at": "2026-12-19 21:42",
+     "replies": 0
+    },
+    {
+     "text": "억울하면 반도체 만들어, 아님  관세 때려  ㅋ ㅋ ㅋ",
+     "likes": 6,
+     "at": "2026-12-19 23:50",
+     "replies": 0
+    },
+    {
+     "text": "유투브며 넷플이며 디즈니에 내는돈~ 아이폰 나이키 테슬라 쿠팡에 주는 돈~ 미국땅에 생산한 제품이 아니라 미국 기업에 갖다 주는 돈이 어딘데ㅜㅜ 미국 기업들에게 따져라",
+     "likes": 3,
+     "at": "2026-12-20 03:54",
+     "replies": 0
+    },
+    {
+     "text": "디램은 무조건 한국에서만 생산해야지 어딜 넘봐",
+     "likes": 2,
+     "at": "2026-12-20 12:53",
+     "replies": 0
+    },
+    {
+     "text": "한미관계가 주식장 같네. 수익나면 세금떼고. 손해보면 본인책임.",
+     "likes": 2,
+     "at": "2026-12-20 11:58",
+     "replies": 0
+    },
+    {
+     "text": "한국에서 싸게 반도체 공급받어서 애플은 순이익만 일 천억 달러 흑자를 냈다. 공급재 안정적으로 수급받어서 미국 매출, 경상흑자 냈으면 오히려 성과금 한국한테 줘야지 ! 내년부터는 공급재 가격 확 올려야지 !",
+     "likes": 1,
+     "at": "2026-12-21 04:46",
+     "replies": 0
+    },
+    {
+     "text": "C8, 자랑질을 자꾸 해대니까, 벌어들인 돈,  미국으로 가져오라고 하지ᆢ",
+     "likes": 0,
+     "at": "2026-12-20 08:03",
+     "replies": 0
+    },
+    {
+     "text": "미국반도체수출50%감액해라",
+     "likes": 0,
+     "at": "2026-12-19 22:15",
+     "replies": 0
+    }
+   ]
+  },
+  {
+   "id": "i7bUpNWwPW8",
+   "title": "트럼프 대중 반도체 수출 확대에 미 의회 여야 “기존 허가도 취소”",
+   "channel": "1분정리",
+   "published": "2026-12-18",
+   "duration_s": 17,
+   "views": 35527,
+   "likes": 484,
+   "comments": 4,
+   "url": "https://www.youtube.com/watch?v=i7bUpNWwPW8",
+   "top_comments": [
+    {
+     "text": "하여간 도람푸 다른.나라는.못팔게.하더니 지가 팔아먹을려고하네",
+     "likes": 4,
+     "at": "2026-12-18 09:03",
+     "replies": 0
+    },
+    {
+     "text": "저인간 어떻게 좀 안될까요ㅠㅠ",
+     "likes": 4,
+     "at": "2026-12-18 16:24",
+     "replies": 0
+    },
+    {
+     "text": "아 ~~얼마나 트럼프에게 당해야만 하나? ㅋㅋ",
+     "likes": 3,
+     "at": "2026-12-18 16:10",
+     "replies": 0
+    },
+    {
+     "text": "도람핑",
+     "likes": 1,
+     "at": "2026-12-18 21:02",
+     "replies": 0
+    }
+   ]
+  }
+ ],
+ "checkpoints": {
+  "d1": {
+   "at": "2026-12-23 19:27",
+   "hours_after": 23.4,
+   "yt": {
+    "url": "https://youtube.com/shorts/v5YEEP_CT_A",
+    "views": 1,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 57,
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhP51cQOjRI/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 4,
+     "reach": 1,
+     "saved": 0,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 3533,
+     "ig_reels_video_view_total_time": 7066,
+     "reels_skip_rate": 100,
+     "avg_watch_s": 3.5
+    }
+   },
+   "vs_usual": {
+    "yt": 2.0,
+    "ig": 2.0,
+    "base": {
+     "yt_views": {
+      "median": 0.5,
+      "n": 12
+     },
+     "ig_views": {
+      "median": 2.0,
+      "n": 12
+     }
+    }
+   }
+  }
+ },
+ "comments": {
+  "yt": [],
+  "ig": []
+ },
+ "gemini": {
+  "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativela",
+  "at": "2026-12-23 19:34"
+ },
+ "missing": [
+  "Gemini 비교 실패: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+ ]
 }

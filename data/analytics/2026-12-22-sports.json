@@ -76,5 +76,338 @@
     "caption": "다음 대결, 로봇이 이길까요, 사람이 이길까요?"
    }
   ]
- }
+ },
+ "account": "sports",
+ "account_name": "스포츠",
+ "topic": "로봇에게 4대21로 진 세계 챔피언 시위치, 약점을 찾아 2대1로 뒤집다",
+ "variant": "A",
+ "posted": {
+  "ig": "2026-12-22 20:07",
+  "yt": "2026-12-22 20:07"
+ },
+ "reference": [
+  {
+   "id": "AgHhn-f15ss",
+   "title": "투구 직전 포수가 오타니 앞으로 뛰어나온 이유",
+   "channel": "한끗플레이",
+   "published": "2026-12-19",
+   "duration_s": 40,
+   "views": 1742681,
+   "likes": 9092,
+   "comments": 70,
+   "url": "https://www.youtube.com/watch?v=AgHhn-f15ss",
+   "top_comments": [
+    {
+     "text": "절대 하면 안되는 행동임. 타자가 휘두르거나 투수가 던지거나 이러면 대형참사남.",
+     "likes": 195,
+     "at": "2026-12-21 10:27",
+     "replies": 3
+    },
+    {
+     "text": "6회의 킹브랄이라니 무상한 세월",
+     "likes": 336,
+     "at": "2026-12-19 14:25",
+     "replies": 3
+    },
+    {
+     "text": "타자는 풀스윙 갈길 준비 하고있는데 갑자기 사람 튀어나오면 ㅋㅋ ㅈㄴ놀랄듯",
+     "likes": 287,
+     "at": "2026-12-20 18:49",
+     "replies": 3
+    },
+    {
+     "text": "포수가 영리한거네",
+     "likes": 33,
+     "at": "2026-12-19 21:58",
+     "replies": 6
+    },
+    {
+     "text": "쇼츠는 뭔 소릴 하는질 모르겠네 간단히 요약하면 공을 던질 시간이 다 지나기 전에 포수가 심핀에게 타임 요청을 한거고 심판이 받아줘서 투수보고 공을 던지지 말라고 한 상황아닌가",
+     "likes": 5,
+     "at": "2026-12-23 04:47",
+     "replies": 0
+    },
+    {
+     "text": "오타니 트리플점프하는거 개웃기네",
+     "likes": 7,
+     "at": "2026-12-21 06:24",
+     "replies": 0
+    },
+    {
+     "text": "싀브렬\n나 이대나온 남자야\n이거 왜 이래?",
+     "likes": 18,
+     "at": "2026-12-19 17:36",
+     "replies": 0
+    },
+    {
+     "text": "1초, 버저비터다",
+     "likes": 8,
+     "at": "2026-12-20 03:09",
+     "replies": 0
+    },
+    {
+     "text": "저거 보크 아닌가요? 주가없을때 보크를 하면 1볼이 올라가는데 저건 타임적용되는건가?",
+     "likes": 58,
+     "at": "2026-12-19 23:57",
+     "replies": 18
+    },
+    {
+     "text": "그냩 피치클락 위반 아닌가...\n타임을 받아준다고?",
+     "likes": 3,
+     "at": "2026-12-20 18:43",
+     "replies": 0
+    },
+    {
+     "text": "심판이 타임을 받아준거?\n안받아줬다면 보크 아닌가?",
+     "likes": 24,
+     "at": "2026-12-19 14:10",
+     "replies": 2
+    },
+    {
+     "text": "저거 악용할 수 있지 않나??\n저런걸 왜 봐주지??",
+     "likes": 9,
+     "at": "2026-12-19 14:48",
+     "replies": 1
+    },
+    {
+     "text": "김불알씨 빨리빨리 던집시다",
+     "likes": 4,
+     "at": "2026-12-20 05:57",
+     "replies": 0
+    },
+    {
+     "text": "이런건 타임 하지말고 사이렌으로 만들면 되지않나.. 부상방지 차원에서 조치가 필요할듯.. 사이렌은 던져도 어차피 볼로 인정될건데",
+     "likes": 2,
+     "at": "2026-12-20 05:06",
+     "replies": 0
+    },
+    {
+     "text": "홈스틸하는줄알았네",
+     "likes": 0,
+     "at": "2026-12-22 01:15",
+     "replies": 0
+    },
+    {
+     "text": "뭔말인지 모르겠네 시간상 어차피 볼인데\n타임이 적용될일없지않나",
+     "likes": 0,
+     "at": "2026-12-22 04:58",
+     "replies": 0
+    },
+    {
+     "text": "육회 맛있겠다",
+     "likes": 0,
+     "at": "2026-12-21 19:14",
+     "replies": 0
+    },
+    {
+     "text": "킹부랄",
+     "likes": 0,
+     "at": "2026-12-20 12:25",
+     "replies": 0
+    },
+    {
+     "text": "20년 가까이 축구만 본 사람이라 야구 전혀 모르는데 그럼 6초 지나서 던져도 볼인거임?",
+     "likes": 0,
+     "at": "2026-12-23 01:16",
+     "replies": 0
+    },
+    {
+     "text": "와아\n오타니 인성.\n\n저 상황에서 웃어주네",
+     "likes": 1,
+     "at": "2026-12-21 06:58",
+     "replies": 0
+    }
+   ]
+  },
+  {
+   "id": "HvBe6ewLvjc",
+   "title": "다시 봐도 소름 돋는 WBC 역대급 명장면 TOP5 #WBC #한국야구 #야구국가대표#한일전 #명장면 #TOP5 #이종범 #이범호 #이진영 #최희섭 #오승환 #태극기 #야구 #쇼츠",
+   "channel": "PTGG",
+   "published": "2026-12-16",
+   "duration_s": 134,
+   "views": 814284,
+   "likes": 5531,
+   "comments": 426,
+   "url": "https://www.youtube.com/watch?v=HvBe6ewLvjc",
+   "top_comments": [
+    {
+     "text": "준우승을 했냐? 우승권이었나? 일본을 이겼나? 미국을 이겼나? 로 열광한게 아니다, 저 투지! 화면을 뚫을듯한 눈빛,, 같은팀을 몇번이나 붙이는 바람에 일본이 덕은 많이 봤지만, 야구뿐 아니라 요즘 모든 구기종목에 국민들이 바라는 바다...이 불경기에 최근 몇년 구기스포츠에서 저런 투지들을 보여줬으면 얼마나 고마웠을까?",
+     "likes": 463,
+     "at": "2026-12-17 05:54",
+     "replies": 27
+    },
+    {
+     "text": "이치로 빡친건 잊을수없다ㅋㅋ저때 너무신났는데",
+     "likes": 321,
+     "at": "2026-12-17 01:10",
+     "replies": 13
+    },
+    {
+     "text": "솔직히 오늘날의 크보인기는 저시절 wbc 국가대표팀 공이 9할 이상임.",
+     "likes": 149,
+     "at": "2026-12-17 21:28",
+     "replies": 8
+    },
+    {
+     "text": "2006 WBC 벌써 20년이 지났네요.... 시간이 빠르네요",
+     "likes": 158,
+     "at": "2026-12-16 16:21",
+     "replies": 6
+    },
+    {
+     "text": "그땐 정말 투지도 있었고 선수들도 다들 악물고 경기했는데.. 져도 원없이 싸우고 낭만이 있었는데..\n요즘은 국대선수들이 그닥... ㅠㅠ",
+     "likes": 155,
+     "at": "2026-12-17 01:02",
+     "replies": 0
+    },
+    {
+     "text": "나 태극기 꽂은 경기 경기장에서 봄. 지금 한국 야구는. 😢",
+     "likes": 46,
+     "at": "2026-12-16 23:58",
+     "replies": 0
+    },
+    {
+     "text": "이제 이런 일들은 일어나지 않을거다",
+     "likes": 33,
+     "at": "2026-12-17 01:53",
+     "replies": 0
+    },
+    {
+     "text": "꽃동님 적시타때 종박 이악물고 죽어라 달리는 장면이 진짜 다시봐도 감동이다",
+     "likes": 10,
+     "at": "2026-12-20 13:02",
+     "replies": 0
+    },
+    {
+     "text": "이종욱 뛰는거 진짜 멋있네",
+     "likes": 19,
+     "at": "2026-12-17 06:43",
+     "replies": 0
+    },
+    {
+     "text": "공통점은 투지가 보인다는거.. 배울점이 아닌가 합니다..\n축구든 야구든.. 모든 스포츠는 지던 이기던 끝까지 싸우는 투지.,.\n그것이 팬에 대한 선물이 아닐까 합니다",
+     "likes": 16,
+     "at": "2026-12-17 08:24",
+     "replies": 0
+    },
+    {
+     "text": "얼마나 좋아...  유튜브가 있어서 ㅜㅜ\n역사 속 사실을 다시 볼 수 있다는게",
+     "likes": 14,
+     "at": "2026-12-17 06:54",
+     "replies": 0
+    },
+    {
+     "text": "요즘 국대들은 병역특례만 바라고 게임하는거지 ㅋㅋ 저때는 의지 투지라도 있었지만",
+     "likes": 104,
+     "at": "2026-12-17 02:01",
+     "replies": 14
+    },
+    {
+     "text": "그립다. 잘하기도 했지만 선수들 투지가 어마어마 했다.  죽어도 질수없다는게 경기내내 보여졌다. 진짜 그립다.",
+     "likes": 33,
+     "at": "2026-12-17 05:32",
+     "replies": 0
+    },
+    {
+     "text": "저게 대한민국 야구의 투지엿지 😢😢😢",
+     "likes": 19,
+     "at": "2026-12-17 03:30",
+     "replies": 0
+    },
+    {
+     "text": "눈물나네요",
+     "likes": 18,
+     "at": "2026-12-17 00:37",
+     "replies": 1
+    },
+    {
+     "text": "이젠 이런 경기 못한다. 축국부터 야구까지 이 행복을 느낀 나는 진짜 행운아~~~~😂😂😂",
+     "likes": 7,
+     "at": "2026-12-17 06:31",
+     "replies": 0
+    },
+    {
+     "text": "마지막은 역시 서박수의 태극기 꽂기",
+     "likes": 9,
+     "at": "2026-12-17 01:48",
+     "replies": 0
+    },
+    {
+     "text": "제 생각에는 저 때는 선수들이 “자존심”이 있었어요. 같은 선수로써의 자존심이요. 물론 애국심도 있지만 그 자존심이 정말 멋졌습니다.",
+     "likes": 4,
+     "at": "2026-12-17 10:43",
+     "replies": 0
+    },
+    {
+     "text": "열정, 패기, 투지, 자긍심\n그런 야구를 다시 보고싶습니다\n대한민국 화이팅~~",
+     "likes": 3,
+     "at": "2026-12-17 04:43",
+     "replies": 0
+    },
+    {
+     "text": "저게 진짜 야구고 진짜 야구선수인데...요즘은 저런 눈빛과 투지가 없다...",
+     "likes": 3,
+     "at": "2026-12-17 07:21",
+     "replies": 0
+    }
+   ]
+  }
+ ],
+ "checkpoints": {
+  "d1": {
+   "at": "2026-12-23 19:34",
+   "hours_after": 23.5,
+   "yt": {
+    "url": "https://youtube.com/shorts/9CpdTTkjFNw",
+    "views": 337,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 51,
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhP59bpyA6-/",
+    "likes": 1,
+    "comments": 0,
+    "insights": {
+     "views": 162,
+     "reach": 139,
+     "saved": 0,
+     "shares": 0,
+     "likes": 1,
+     "comments": 0,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 17688,
+     "ig_reels_video_view_total_time": 2458657,
+     "reels_skip_rate": 39.1,
+     "avg_watch_s": 17.7
+    }
+   },
+   "vs_usual": {
+    "yt": 0.28,
+    "ig": 1.23,
+    "base": {
+     "yt_views": {
+      "median": 1185,
+      "n": 5
+     },
+     "ig_views": {
+      "median": 132,
+      "n": 5
+     }
+    }
+   }
+  }
+ },
+ "comments": {
+  "yt": [],
+  "ig": []
+ },
+ "gemini": {
+  "error": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativela",
+  "at": "2026-12-23 19:37"
+ },
+ "missing": [
+  "Gemini 비교 실패: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+ ]
 }

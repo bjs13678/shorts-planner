@@ -16,5 +16,11 @@
   "niche": "leisure",
   "auto": true,
   "note": "유튜브 '나온기매 | 집순이의 여행 정복' 채널과 같은 아이디 (자동으로 찾음)"
+ },
+ "aikathekedaar": {
+  "added_at": "2026-12-23 09:41",
+  "niche": "ai",
+  "auto": true,
+  "note": "유튜브 'Vipul Maran | AI Ka Thekedaar' 채널과 같은 아이디 (자동으로 찾음)"
  }
 }

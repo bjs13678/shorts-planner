@@ -484,5 +484,19 @@
     "hook_type": "질문형",
     "status": "planned",
     "brief": "briefs/2026-12-23-sports.md"
+  },
+  {
+    "date": "2026-12-23",
+    "account": "econ",
+    "niche": "market",
+    "topic": "체코 원전 공사비 최대 43조 원, 체코 정부가 빌려준다: EU 승인에 원전주가 뛴 이유와 아직 남은 시공사 선정",
+    "hook": "한국이 따낸 체코 원전, 공사비 최대 43조 원은 누가 빌려줄까요?",
+    "hook_type": "질문형",
+    "status": "planned",
+    "brief": "briefs/2026-12-23-econ-kr.md",
+    "lens": [
+      "자금 구조(국가 대출·40년 차액 정산)",
+      "한국 연결(시공사 재선정·보조기기 입찰)"
+    ]
   }
 ]

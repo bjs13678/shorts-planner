@@ -1401,5 +1401,72 @@
     "ratio": 4.2,
     "verified": false,
     "platform": "instagram"
+  },
+  {
+    "saved_at": "2026-12-23T16:30:00+09:00",
+    "niche": "market",
+    "hook": "유명인의 큰 숫자(기부액)와 의외의 작은 숫자(남은 대출)를 한 문장에 맞붙이는 숫자 대비 (제목 기준)",
+    "hook_type": "숫자형",
+    "source_title": "트리플경제 | 200억 기부한 장나라 25년째 사는 집 대출 3억8000만원 작년에야 갚았다",
+    "url": "https://www.youtube.com/shorts/HXb9hKSzxHo",
+    "views": 38691,
+    "ratio": 38.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-23T16:30:00+09:00",
+    "niche": "market",
+    "hook": "'유명 AI 회사 대표도 말한' 권위 인용으로 '남들이 모르는 방법'을 여는 통념깨기 (제목 기준)",
+    "hook_type": "통념깨기형",
+    "source_title": "부코드, AI 활용해서 투자하기 | 클로드 CEO도 폭로한 주식 분석 스킬",
+    "url": "https://www.youtube.com/shorts/eSYPuvPwF7Y",
+    "views": 86350,
+    "ratio": 24.2,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-23T16:30:00+09:00",
+    "niche": "market",
+    "hook": "외국 압박 → 우리 정부의 대응을 한 줄로 먼저 말하는 결과먼저 (제목 기준)",
+    "hook_type": "결과먼저형",
+    "source_title": "1분정리 | 트럼프 무역적자 압박에 정부, 미국산 에너지 구매 확대 검토",
+    "url": "https://www.youtube.com/shorts/OtL7xtUI5Fs",
+    "views": 28430,
+    "ratio": 14.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-23T16:30:00+09:00",
+    "niche": "politics",
+    "hook": "논란의 당사자가 의혹을 반박했다는 결과를 먼저 말하는 구조 (제목 기준, 관점은 가져오지 않음)",
+    "hook_type": "결과먼저형",
+    "source_title": "1분정리 | 국회 행사 참석한 대학생들, 정파 연관성 부인하고 복붙 의혹 반박",
+    "url": "https://www.youtube.com/shorts/_9akRtReA8E",
+    "views": 350287,
+    "ratio": 173.2,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-23T16:30:00+09:00",
+    "niche": "politics",
+    "hook": "권력자가 예상 밖의 평범한 사람(학생)에게 반박당하는 역할 뒤집힘 스토리 (제목 기준, 조롱 표현·관점은 가져오지 않음)",
+    "hook_type": "스토리형",
+    "source_title": "정치웃긴다 | 고3 학생한테 혼난 국회의원",
+    "url": "https://www.youtube.com/shorts/oapJoO62ItA",
+    "views": 873964,
+    "ratio": 141.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-23T16:30:00+09:00",
+    "niche": "market",
+    "hook": "'같은 직업인데 숫자는 N배 차이?' 같은 이름 속 큰 격차를 묻는 비교 질문 (캡션 첫 줄)",
+    "hook_type": "비교형",
+    "source_title": "@oneview_economy",
+    "url": "https://www.instagram.com/reel/DhPws1KtT7t/",
+    "views": 27947,
+    "ratio": 3.8,
+    "verified": false,
+    "platform": "instagram"
   }
 ]

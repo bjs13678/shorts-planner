@@ -508,5 +508,19 @@
     "hook_type": "숫자형",
     "status": "planned",
     "brief": "briefs/2026-12-23-econ-pol.md"
+  },
+  {
+    "date": "2026-12-24",
+    "account": "econ",
+    "niche": "market",
+    "topic": "미국 전력망 PJM '내년 여름 데이터센터 전기부터 끊을 수도', 한국 변압기 회사가 받은 614억 원 미국 주문",
+    "hook": "미국 전력망 PJM이, 내년 여름 데이터센터 전기부터 끊을 수 있대요.",
+    "hook_type": "경고형",
+    "status": "planned",
+    "brief": "briefs/2026-12-24-econ.md",
+    "lens": [
+      "수요(데이터센터 전력·정전 순서·요금)",
+      "한국 연결(배전 변압기 수입·제룡전기 수주)"
+    ]
   }
 ]

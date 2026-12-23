@@ -1468,5 +1468,16 @@
     "ratio": 3.8,
     "verified": false,
     "platform": "instagram"
+  },
+  {
+    "saved_at": "2026-12-24T06:10:00+09:00",
+    "niche": "market",
+    "hook": "'한국 회사 OO, 해외 N조 원 수주전' 큰 금액과 경쟁 구도를 제목 첫머리에 거는 숫자형",
+    "hook_type": "숫자형",
+    "source_title": "주주살롱 | 기업·산업 분석 · 삼성중공업 호주 16조 수주전",
+    "url": "https://www.youtube.com/shorts/H3_8293nnyo",
+    "views": 64020,
+    "ratio": 62.5,
+    "verified": false
   }
 ]

@@ -174,5 +174,10 @@
   "status": "approved",
   "variant": "B",
   "at": "2026-12-24 11:12"
+ },
+ "2026-12-24-sports": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-24 11:12"
  }
 }

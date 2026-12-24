@@ -13,7 +13,7 @@ export type Slot = {actor: Actor; x: number; toward: 1 | -1; yaw: number};
 
 // 재연 장면 무대 위치·크기: 코트는 골대까지 보이게 멀리서 본다 (Overlay 이름표도 같은 값으로 맞춘다)
 export function actFrame(v: Scene["visual"]) {
-  return v.set === "court" ? {y: -1.72, s: 0.6} : {y: -1.9, s: 0.8};
+  return v.set === "court" ? {y: -1.78, s: 0.57} : {y: -1.92, s: 0.72}; // 머리가 맨 위 제목 띠(404px)에 닿지 않는 크기
 }
 
 // 농구 코트: 선수는 왼쪽, 림은 오른쪽

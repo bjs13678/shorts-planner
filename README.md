@@ -1,6 +1,8 @@
 # 쇼츠 기획 비서
 
-인스타그램 릴스·유튜브 쇼츠 계정 3개에 올릴 영상의 기획안을 계정마다 하루 1편씩(경제·시사는 미국 주식 07:00 + 한국 주식 18:00 + 정치 18:00, 하루 3편) 매일 자동으로 만든다. 다섯 편 모두 자동 검사를 통과하면 **승인 없이** 게시 시각에 올라간다 (2026-12-24부터). 계정은 **AI·테크**(AI, 테크), **경제·시사**(미국·한국 주식, 정치), **스포츠**이고 `config.json`의 accounts에 있다. 여가 생활 분야는 쉬는 중이다(`enabled: false`). 기획안에는 주제, 훅, 45초 대본, 팩트체크, 캡션이 들어간다.
+인스타그램 릴스·유튜브 쇼츠 계정 3개에 올릴 영상의 기획안을 계정마다 하루 1편씩(경제·시사는 미국 주식 07:00 + 한국 주식 18:00 + 정치 18:00, 하루 3편) 매일 자동으로 만든다. 다섯 편 모두 자동 검사를 통과하면 **승인 없이** 게시 시각에 올라간다 (2026-12-24부터). 계정은 **AI·테크**(AI, 테크), **경제·시사**(미국·한국 주식, 정치), **스포츠**이고 `config.json`의 accounts에 있다. 여가 생활 분야는 쉬는 중이다(`enabled: false`). 기획안에는 주제, 이야기 설계(시작·답·반전·결말), 33초 대본(경제·시사는 37초), 팩트체크, 캡션이 들어간다.
+
+**영상 방식 (2026-12-24부터):** 사실을 차례로 읽지 않고 이야기 한 편으로 만든다. 시작은 인지충돌·비주얼 훅·호기심갭을 한꺼번에, 반전은 답이 나온 바로 그 자리에 하나, 결말은 카타르시스·클리프행어·미러링 중 하나. 규칙은 `PLANNER.md` 맨 앞 절과 5절, 본보기는 `examples/story-sports.video.json`·`story-tech.video.json`, 검사는 `scripts/video/story_check.py`.
 
 - **실행:** 클라우드 예약 작업이 매일 두 번 `PLANNER.md`를 따라 돈다 (config `planner_runs`). 06:00 아침 실행: 미국 주식 → AI·테크 → 스포츠. 16:00 오후 실행(한국 증시 15:30 마감 뒤): 한국 주식 → 정치.
 - **결과:** `claude/daily-briefs` 브랜치의 `briefs/YYYY-MM-DD-{계정id}.md`에 쌓인다 (계정마다 따로 커밋·푸시). 주제 기록은 `data/content_map.json`, 훅 기록은 `data/hook_bank.json`, 교훈은 `data/lessons.md`에 남는다.
@@ -25,14 +27,16 @@
 | `scripts/research_sources.py` · `.github/workflows/research-sources.yml` | **유튜브 말고 나머지 리서치 자료**를 매일 05:35(오후 기획용으로 15:35에 뉴스·텔레그램만 한 번 더)에 모아 `data/sources/날짜.json`(7일 보관)에 둔다: 해외·국내 뉴스 피드(BBC·CNBC·NYT·MarketWatch·연준·구글 뉴스 검색, config `research.sources.news`), 텔레그램 공개 채널의 최근 글(t.me/s 미리보기), 인스타그램 비교 계정의 릴스 아웃라이어(Business Discovery API, 그 계정 평소 조회의 3배 이상, 오래 안 본 계정부터·메타 앱 사용량 85%에서 멈추고 다음 날 이어서), 봇에게 보낸 자료. 비교 계정은 유튜브에서 터진 쇼츠 채널과 같은 아이디·이름의 인스타 계정을 하루 8개까지 찾아 자동으로 늘린다(`instagram_accounts.json`, 확인 기록 `instagram_candidates.json`). 기획 비서는 `--show`로 읽는다 |
 | `research/instagram-날짜.md` | 사용자가 요청할 때 Claude가 앱 브라우저로 인스타그램 인기 키워드 페이지를 둘러보고 분야별로 잘 되는 형식·훅을 정리한 노트. 기획 비서가 참고한다 (인스타 robots.txt가 자동 접근을 막아 매일 자동으로 긁지는 않는다) |
 | `board/index.html` | 실행 보드 페이지 원본 |
-| `scripts/video/tts.py` | 장면별 내레이션 (VoiceStudio 기본 엔진 OmniVoice). `assets/voices/`의 기준 목소리를 복제해 매일 같은 목소리를 낸다 |
+| `scripts/video/tts.py` | 장면별 내레이션 (VoiceStudio 기본 엔진 OmniVoice). `assets/voices/`의 기준 목소리를 복제해 매일 같은 목소리를 낸다. 녹음 뒤 `--tempo`로 말을 당기고, 반전 장면 앞에는 한 박자 쉼을 넣는다 |
+| `scripts/video/shots.py` | 말 하나가 이어지는 동안 바뀌는 그림(`shots`)을 그림마다 한 장면으로 풀고, 자막 속 말에 맞춰 바뀌는 시각을 정한다. 첫 장면 되감기(`again`)도 여기서 푼다 |
+| `scripts/video/story_check.py` | **이야기 검사**: 길이, 첫 문장·첫 그림, 답·반전·결말 자리, 그림 바뀌는 빠르기, 진짜 사진 수, 7일 안 겹친 자료를 보고 '고칠 것'과 '살펴볼 것'을 알려 준다: `python3 scripts/video/story_check.py <slug>`. 게시를 막지는 않는다 |
 | `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하고, 블록 캐릭터가 실제 있었던 행동을 재연하는(`act` 장면: 단상 인사·악수·서명 등, 동작은 `video/src/three/acting.ts`) 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |
 | `scripts/video/assets.py` | **실제 자료** 내려받기. 영상 만들기 전에 장면의 사진·영상을 이용 조건(위키미디어 공용 PD·CC0·CC BY·CC BY-SA, Pixabay·Pexels, 공공누리 제1유형)을 다시 확인하고 받는다. 못 쓰면 그 장면은 3D로 바뀐다. 기획 때 사진 후보 찾기: `python3 scripts/video/assets.py find "검색어"` |
 | `video/src/Real.tsx` | 실제 자료 장면: 사진(`photo`), 무료 영상(`clip`), 기사 인용 카드(`source`), 발언 카드(`quote`), 실제 숫자 그래프(`chart`). 출처는 화면 아래에 작게, 게시 글 끝에 "자료 출처"로 자동으로 붙는다 |
 | `video/src/three/MapStage.tsx` · `PlaceStage.tsx` · `SwarmStage.tsx` · `ScaleStage.tsx` · `TacticStage.tsx` · `video/src/Screens.tsx` | **코드로 그린 볼거리** (AI 영상 생성 대신): 3D 세계 지도 위 돈·물건 흐름(`map`), 거래소·경기장·반도체 공장·본회의장 무대(`place`), 시세표·점수판·알림·휴대폰과 컴퓨터 설정 화면 재현(`screen`), 동전 탑·흘러가는 동전·100명 중 몇 명(`swarm`), 실제 비율 크기 비교(`scale`), 패스와 슛을 차례로 그리는 축구 전술판(`tactic`) |
 | `video/src/sound.ts` | **효과음과 배경 소리**: 장면에 맞춰 자동으로 넣고(관중·공장·동전·타자·함성 등), 기획의 `sfx`로 더하거나 끈다. 말하는 동안에는 배경 소리를 낮춘다. 소리 파일은 `video/public/sfx/` (모두 earshot으로 만든 무료 소리) |
 | `scripts/video/make_map.py` | 지도 데이터 만들기: Natural Earth 1:50m 나라 경계(퍼블릭 도메인)를 줄여 `video/src/three/mapdata.json`으로 저장. 다시 만들 때만: `python3 scripts/video/make_map.py ne_50m_admin_0_countries.geojson video/src/three/mapdata.json` |
-| `video/public/cine/` · `scripts/video/make_cine.py` | **실사풍 3D 창고**: 자주 나오는 물건 22가지(축구공·금화·반도체·변전소 등)를 미리 구운 6초 영상. 설명과 쓰임은 `cine.json`, 장면 코드는 `video/src/three/real/`. 새로 구울 때만 그래픽 장치가 있는 맥에서 `python3 scripts/video/make_cine.py 이름` |
+| `video/public/cine/` · `scripts/video/make_cine.py` | **실사풍 3D 창고**: 자주 나오는 물건 22가지(축구공·금화·반도체·변전소 등)와 사건 14가지(도장 쾅·정전·터지는 자물쇠·무너지는 동전 탑·골망 등)를 미리 구운 영상. 설명과 쓰임은 `cine.json`, 장면 코드는 `video/src/three/real/`. 새로 구울 때만 그래픽 장치가 있는 맥에서 `python3 scripts/video/make_cine.py 이름` |
 | `scripts/video/real_objects.py` | **새 물건을 실사풍으로 굽기**: 기획 비서가 부품으로 조립한 물건(`object`)을 GitHub 맥 서버(그래픽 장치 있음)에서 진짜 같은 재질·빛으로 굽는다. 못 구웠거나 게시 시각이 가까우면 보통 3D 모형으로 만든다 |
 | `scripts/video/model_view.py` | 조립한 물건을 푸시하기 전에 네 방향에서 그려 보고 형식 잘못·떠 있는 부품을 찾는다: `python3 scripts/video/model_view.py briefs/<slug>.video.json` → `output/preview/` |
 | `scripts/video/render3d.py` | 영상 스펙 + 내레이션 → 3D 렌더러 실행 → 소리 크기 맞춤(-14 LUFS) → mp4 |
@@ -41,7 +45,7 @@
 | `scripts/video/make_variants.py` | config의 예시안을 한 번에 만든다 → `output/<slug>/` |
 | `scripts/daily_report.py` | 하루 한 번 보내는 소식: 올린 영상 · 배운 점 · 클로드에 맡길 일. `show [날짜]`로 보내지 않고 볼 수 있다 |
 | `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록과 올리기 꾸러미(`poll`), 계속 들으며 바로 답하기(`listen`), 아직 안 정한 오늘 영상(`waiting`), 꾸러미만 다시 보내기(`kit <slug> <안> [--video 파일]`), 채팅 ID 찾기(`chat-id`). 봇에게 **채널 글을 전달**하면 리서치 자료(`data/sources/inbox.json`)로 저장하고 그 공개 채널을 매일 읽는 목록(`telegram_channels.json`)에 넣는다. **인스타 프로필 주소나 @아이디**를 보내면 릴스 비교 계정(`instagram_accounts.json`)에 넣는다. 답장이 아닌 메시지에 링크가 있으면 자료로 저장한다 |
-| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`, 실사풍 3D `real3d.video.json`) |
+| `examples/*.video.json` | 영상 스펙 예시. **새 방식 본보기는 `story-sports.video.json`(클리프행어)·`story-tech.video.json`(미러링)** 이고, 나머지는 장면 종류를 보는 예시다 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`, 실사풍 3D `real3d.video.json`) |
 
 ## 비밀값
 
@@ -55,7 +59,7 @@ YouTube API 키는 저장소에 넣지 않는다.
 
 ## 주의
 
-- **음성:** 내레이션은 ElevenLabs `eleven_v4` 모델의 Matilda 목소리로 녹음한다 (GitHub 비밀값 `ELEVENLABS_API_KEY`, 계정당 하루 약 300자 = 약 300 크레딧). 키가 없거나 크레딧이 떨어지는 등 ElevenLabs가 실패하면 OmniVoice로 대신 녹음하고, 텔레그램 영상 이름에 "기본 목소리 (ElevenLabs 실패)"라고 붙는다. **라이선스:** ElevenLabs는 스타터 요금제(2026-12-13 가입, 상업 이용 포함, 매달 13일쯤 3만 크레딧 충전, 초과 결제 없음)라 v4 음성 영상은 수익화해도 된다. 크레딧이 떨어지면 결제되지 않고 그냥 실패해 OmniVoice로 대신 녹음된다. OmniVoice(CC-BY-NC)는 비상업용이라, 수익화한 뒤에는 "기본 목소리" 영상을 올리지 말고 다시 만든다.
+- **음성:** 내레이션은 ElevenLabs `eleven_v4` 모델로 녹음한다. AI·테크는 Matilda(여자), 경제·시사와 스포츠는 Brian(남자) 목소리이고, 녹음한 뒤 1.2배 안팎으로 당긴다 (`config.json`의 accounts[].voice `tempo`; v4는 속도 설정을 따르지 않는다). GitHub 비밀값 `ELEVENLABS_API_KEY`, 하루 다섯 편에 약 1,400자. 키가 없거나 크레딧이 떨어지는 등 ElevenLabs가 실패하면 OmniVoice로 대신 녹음하고, 텔레그램 영상 이름에 "기본 목소리 (ElevenLabs 실패)"라고 붙는다. **라이선스:** ElevenLabs는 스타터 요금제(2026-12-13 가입, 상업 이용 포함, 매달 13일쯤 3만 크레딧 충전, 초과 결제 없음)라 v4 음성 영상은 수익화해도 된다. 크레딧이 떨어지면 결제되지 않고 그냥 실패해 OmniVoice로 대신 녹음된다. OmniVoice(CC-BY-NC)는 비상업용이라, 수익화한 뒤에는 "기본 목소리" 영상을 올리지 말고 다시 만든다.
 - **워크플로 파일 변경:** `.github/workflows/`를 고치면 main에 올린 뒤 `claude/daily-briefs`에도 직접 합쳐 푸시한다. 클라우드 예약 실행(Claude GitHub App)이 워크플로 파일이 바뀐 병합을 푸시하지 못할 수 있다.
 
 ## 직접 돌려보기
@@ -71,7 +75,7 @@ python3 scripts/research_youtube.py --niche ai # 한 분야만
 
 ```bash
 export PATH=~/.local/node24/bin:$PATH
-~/.cache/shorts-tts/render/bin/python scripts/video/make_variants.py examples/kospi.video.json
+~/.cache/shorts-tts/render/bin/python scripts/video/make_variants.py examples/story-sports.video.json
 python3 scripts/telegram_bot.py send output/2026-12-10-3
 ```
 

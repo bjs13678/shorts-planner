@@ -2,7 +2,7 @@
 // 실제 앱·방송 화면을 흉내 내지 않은 일반 모양만 쓰고(로고·상표 없음), 숫자와 글은 기획안 값만 쓴다.
 // 화면 구석에는 늘 "화면 재현"이라고 적는다 (Real.tsx의 RealText가 붙임).
 import React from "react";
-import {back, clamp, easeInOut, easeOut, prog} from "./anim";
+import {alertAt, back, clamp, easeInOut, easeOut, prog} from "./anim";
 import {FONT} from "./fonts";
 import {DOWN, Theme, UP} from "./theme";
 import type {SettingsItem, SettingsPage, Visual} from "./types";
@@ -149,14 +149,14 @@ const ScoreScreen: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme,
   );
 };
 
-const AlertsScreen: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme, lt}) => {
+const AlertsScreen: React.FC<{v: Visual; theme: Theme; lt: number; dur: number}> = ({v, theme, lt, dur}) => {
   const list = (v.alerts ?? []).slice(0, 4);
   const dark = theme.dark;
   const hOf = (al: {text?: string}) => (al.text ? 196 : 132);
-  const ons = list.map((_, i) => easeOut(prog(lt, 0.45 + i * 0.55, 0.45)));
+  const ons = list.map((_, i) => easeOut(prog(lt, alertAt(i, list.length, dur), 0.45)));
   const wall = dark ? `linear-gradient(165deg, #222B5A 0%, #0B0E1C 55%, ${theme.accent}66 120%)` : `linear-gradient(165deg, #FFE6D2 0%, #ECE6FF 60%, ${theme.accent}55 130%)`;
   return (
-    <Tilt lt={lt} top={470} left={170} width={740}>
+    <Tilt lt={lt} top={500} left={170} width={740}>
       <div style={{position: "relative", height: 820, borderRadius: 84, border: `14px solid ${dark ? "#05060B" : "#1D1B26"}`, background: wall, overflow: "hidden", boxShadow: palette(theme).shadow}}>
         <div style={{position: "absolute", left: "50%", top: 18, width: 170, height: 46, marginLeft: -85, borderRadius: 99, background: "#05060B"}} />
         <div style={{position: "absolute", left: 0, right: 0, top: 92, textAlign: "center", fontWeight: 800, fontSize: 30, color: dark ? "rgba(255,255,255,0.75)" : "rgba(30,25,50,0.6)"}}>{v.date ?? ""}</div>
@@ -223,7 +223,7 @@ export function settingsTaps(path: SettingsPage[], span: number): Tap[] {
   return taps.map(({pg, i}, k) => ({page: i, at: t0 + slot * (k + 0.62), toggle: !!rowsOf(pg).rows[rowsOf(pg).hit].toggle}));
 }
 
-const SettingsScreen: React.FC<{v: Visual; theme: Theme; lt: number; span: number}> = ({v, theme, lt, span}) => {
+const SettingsScreen: React.FC<{v: Visual; theme: Theme; lt: number; span: number; first?: boolean}> = ({v, theme, lt, span, first}) => {
   const path = (v.path ?? []).slice(0, 4);
   const taps = settingsTaps(path, span);
   const pc = v.device === "pc";
@@ -259,7 +259,7 @@ const SettingsScreen: React.FC<{v: Visual; theme: Theme; lt: number; span: numbe
   const wave = next ? prog(lt, next.at, 0.45) : 0;
   const settle = next ? easeOut(prog(lt, next.at - 0.34, 0.2)) * (1 - easeOut(prog(lt, next.at + 0.3, 0.15))) : 0; // 빨간 동그라미
   return (
-    <Tilt lt={lt} top={pc ? 870 - height / 2 : 468} left={(W - width) / 2} width={width}>
+    <Tilt lt={first ? lt + 1 : lt} top={pc ? 900 - height / 2 : 500} left={(W - width) / 2} width={width}>
       <div style={{position: "relative", height, borderRadius: pc ? 26 : 84, border: pc ? `3px solid ${dark ? "#2C3552" : "#D9D4E8"}` : `14px solid ${dark ? "#39445F" : "#1D1B26"}`, background: back0, overflow: "hidden", boxShadow: palette(theme).shadow, boxSizing: "border-box"}}>
         {pc ? (
           <div style={{position: "absolute", left: 0, right: 0, top: 0, height: 56, background: dark ? "#161C30" : "#E6E2F1", display: "flex", alignItems: "center", gap: 12, paddingLeft: 24}}>
@@ -325,10 +325,10 @@ const SettingsScreen: React.FC<{v: Visual; theme: Theme; lt: number; span: numbe
 
 export const screenKind = (v: Visual) => v.kind ?? (v.path ? "settings" : v.score ? "score" : v.alerts ? "alerts" : "ticker");
 
-export const ScreenCard: React.FC<{v: Visual; theme: Theme; lt: number; span: number}> = ({v, theme, lt, span}) => {
+export const ScreenCard: React.FC<{v: Visual; theme: Theme; lt: number; span: number; dur: number; first?: boolean}> = ({v, theme, lt, span, dur, first}) => {
   const kind = screenKind(v);
   if (kind === "score") return <ScoreScreen v={v} theme={theme} lt={lt} />;
-  if (kind === "alerts") return <AlertsScreen v={v} theme={theme} lt={lt} />;
-  if (kind === "settings") return <SettingsScreen v={v} theme={theme} lt={lt} span={span} />;
+  if (kind === "alerts") return <AlertsScreen v={v} theme={theme} lt={lt} dur={dur} />;
+  if (kind === "settings") return <SettingsScreen v={v} theme={theme} lt={lt} span={span} first={first} />;
   return <TickerScreen v={v} theme={theme} lt={lt} />;
 };

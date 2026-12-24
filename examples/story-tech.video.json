@@ -1,0 +1,552 @@
+{
+  "date": "2026-12-24",
+  "slug": "story-tech",
+  "account": "aitech",
+  "topic": "충전이 안 되는데 충전기는 멀쩡하다: 충전 단자 속 먼지 (본보기: 인지충돌·비주얼 훅·호기심갭 → 답 → 반전 → 미러링)",
+  "niche": "tech",
+  "label": "생활 테크",
+  "auto_publish": false,
+  "title_bar": "충전기 사기 전에\n여기부터 보세요",
+  "footnote": "2026.12.24 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "story": {
+    "clash": "충전이 안 되면 충전기 고장이라고 생각하는데 충전기는 멀쩡할 수 있다",
+    "gap": "그럼 어디가 문제인가",
+    "answer": "단자 속에 다져진 주머니 먼지가 충전을 막는다",
+    "twist": "물기·이물 감지 알림이 떴다면 사라질 때까지 꽂으면 안 된다",
+    "ending": "mirror"
+  },
+  "scenes": [
+    {
+      "say": "충전이 안 되는데, 충전기는 멀쩡할 수 있어요.",
+      "caption": "충전이 안 되는데, 충전기는 멀쩡할 수 있어요.",
+      "pop": [],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:USB-C port of iPhone 15 Pro - 2.jpg"
+        },
+        "focus": [
+          0.57,
+          0.5
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.567,
+            0.503
+          ],
+          "size": 0.62
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "plug"
+          }
+        }
+      }
+    },
+    {
+      "say": "케이블을 바꿔도 됐다 안 됐다 하죠? 그럼 이 구멍 속을 보세요.",
+      "caption": "케이블을 바꿔도 됐다 안 됐다 하죠? 그럼 이 구멍 속을 보세요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "plug"
+        },
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "됐다",
+            "안 됐다"
+          ]
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Nokia 8-USB-C port PNr°0490.jpg"
+          },
+          "focus": [
+            0.45,
+            0.5
+          ],
+          "mark": {
+            "shape": "arrow",
+            "at": [
+              0.45,
+              0.42
+            ],
+            "size": 0.3
+          },
+          "cue": "그럼",
+          "fallback": {
+            "type": "message",
+            "lines": [
+              "구멍 속을",
+              "보세요"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "say": "폰을 끄고, 손전등으로 안쪽을 비춰 보는 거예요.",
+      "caption": "폰을 끄고, 손전등으로 안쪽을 비춰 보는 거예요.",
+      "visual": {
+        "type": "act",
+        "who": "host",
+        "do": "hold_up",
+        "hold": "phone",
+        "mood": "calm",
+        "title": "전원 끄고 비추기"
+      }
+    },
+    {
+      "say": "먼지가 뭉쳐 있다면 그게 범인. 주머니 먼지가, 꽂을 때마다 안으로 다져지거든요. 바람을 불어 빼세요.",
+      "caption": "먼지가 뭉쳐 있다면 그게 범인. 주머니 먼지가, 꽂을 때마다 안으로 다져지거든요. 바람을 불어 빼세요.",
+      "beat": "answer",
+      "pop": [
+        "주머니 먼지"
+      ],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Nokia 8-USB-C port PNr°0490.jpg"
+        },
+        "focus": [
+          0.45,
+          0.7
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.45,
+            0.68
+          ],
+          "size": 0.5
+        },
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "먼지가",
+            "범인"
+          ]
+        }
+      },
+      "shots": [
+        {
+          "type": "object",
+          "title": "단자 속 단면",
+          "stage": "dark",
+          "motion": "turntable",
+          "view": "push",
+          "cue": "주머니",
+          "parts": [
+            {
+              "shape": "round",
+              "size": [
+                2.3,
+                3.4,
+                1.5
+              ],
+              "pos": [
+                -1.9,
+                4.75,
+                -0.55
+              ],
+              "color": "#39404D",
+              "finish": "brushed"
+            },
+            {
+              "shape": "round",
+              "size": [
+                2.3,
+                3.4,
+                1.5
+              ],
+              "pos": [
+                1.9,
+                4.75,
+                -0.55
+              ],
+              "color": "#39404D",
+              "finish": "brushed"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.7,
+                0.95,
+                1.4
+              ],
+              "pos": [
+                0,
+                5.95,
+                -0.55
+              ],
+              "color": "#20242D",
+              "finish": "matte"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.6,
+                2.7,
+                0.12
+              ],
+              "pos": [
+                0,
+                4.4,
+                -1.2
+              ],
+              "color": "#15181E",
+              "finish": "matte"
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.2,
+                1.75,
+                1.0
+              ],
+              "pos": [
+                0,
+                4.65,
+                -0.45
+              ],
+              "color": "#23262D",
+              "finish": "plastic"
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.05,
+                0.16,
+                0.9
+              ],
+              "pos": [
+                -0.13,
+                4.0,
+                -0.42
+              ],
+              "color": "#E0B552",
+              "finish": "gold",
+              "repeat": {
+                "n": 5,
+                "step": [
+                  0,
+                  0.3,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.05,
+                0.16,
+                0.9
+              ],
+              "pos": [
+                0.13,
+                4.0,
+                -0.42
+              ],
+              "color": "#E0B552",
+              "finish": "gold",
+              "repeat": {
+                "n": 5,
+                "step": [
+                  0,
+                  0.3,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.21
+              ],
+              "pos": [
+                -0.3,
+                3.55,
+                -0.09999999999999998
+              ],
+              "color": "#A9A6A0",
+              "finish": "fabric",
+              "group": "dust"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.19
+              ],
+              "pos": [
+                0.28,
+                3.5,
+                -0.04999999999999999
+              ],
+              "color": "#8F8C88",
+              "finish": "fabric",
+              "group": "dust"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.17
+              ],
+              "pos": [
+                -0.34,
+                3.82,
+                -0.24999999999999997
+              ],
+              "color": "#B7B3AC",
+              "finish": "fabric",
+              "group": "dust"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.2
+              ],
+              "pos": [
+                0.33,
+                3.8,
+                -0.3
+              ],
+              "color": "#9A958F",
+              "finish": "fabric",
+              "group": "dust"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.16
+              ],
+              "pos": [
+                -0.12,
+                3.62,
+                0.20000000000000007
+              ],
+              "color": "#C2BEB6",
+              "finish": "fabric",
+              "group": "dust"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.18
+              ],
+              "pos": [
+                0.14,
+                3.72,
+                0.15000000000000002
+              ],
+              "color": "#A19D96",
+              "finish": "fabric",
+              "group": "dust"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.14
+              ],
+              "pos": [
+                0.02,
+                3.45,
+                0.07
+              ],
+              "color": "#87847F",
+              "finish": "fabric",
+              "group": "dust"
+            },
+            {
+              "shape": "round",
+              "size": [
+                1.25,
+                1.7,
+                0.95
+              ],
+              "pos": [
+                0,
+                1.95,
+                -0.4
+              ],
+              "color": "#C9CED6",
+              "finish": "steel",
+              "group": "plug"
+            },
+            {
+              "shape": "round",
+              "size": [
+                2.3,
+                1.5,
+                1.5
+              ],
+              "pos": [
+                0,
+                0.5,
+                -0.35
+              ],
+              "color": "#EDEFF2",
+              "finish": "plastic",
+              "group": "plug"
+            },
+            {
+              "shape": "capsule",
+              "size": [
+                0.34,
+                1.0
+              ],
+              "pos": [
+                0,
+                -0.7,
+                -0.35
+              ],
+              "color": "#DDE0E5",
+              "finish": "rubber",
+              "group": "plug"
+            }
+          ],
+          "joints": [
+            {
+              "group": "plug",
+              "at": 0.25,
+              "secs": 0.85,
+              "shift": [
+                0,
+                1.75,
+                0
+              ]
+            },
+            {
+              "group": "dust",
+              "at": 0.42,
+              "secs": 0.68,
+              "shift": [
+                0,
+                1.45,
+                0
+              ]
+            }
+          ],
+          "callouts": [
+            {
+              "text": "다져진 먼지",
+              "at": [
+                0.3,
+                3.75,
+                0.1
+              ],
+              "group": "dust"
+            }
+          ],
+          "note": "모형 · 실제 크기 아님",
+          "fallback": {
+            "type": "flow",
+            "title": "왜 막힐까",
+            "steps": [
+              "주머니 먼지",
+              "꽂을 때 밀림",
+              "안쪽에 다져짐"
+            ]
+          }
+        },
+        {
+          "type": "act",
+          "who": "host",
+          "do": "point",
+          "prop": "phone",
+          "mood": "happy",
+          "title": "바람으로 빼기",
+          "cue": "바람을"
+        }
+      ]
+    },
+    {
+      "say": "근데 이 알림이 떴다면, 꽂으면 안 돼요. 사라질 때까지요.",
+      "caption": "근데 이 알림이 떴다면, 꽂으면 안 돼요. 사라질 때까지요.",
+      "beat": "twist",
+      "pop": "꽂으면 안 돼요",
+      "visual": {
+        "type": "screen",
+        "kind": "alerts",
+        "title": "이 알림이 뜨면",
+        "date": "갤럭시 화면 예시",
+        "alerts": [
+          {
+            "app": "설정",
+            "title": "충전 중",
+            "text": "케이블이 연결됐어요",
+            "time": "21:58"
+          },
+          {
+            "app": "설정",
+            "title": "물기/이물 감지",
+            "text": "사라질 때까지 충전 대기",
+            "time": "21:59"
+          }
+        ]
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "siren"
+          },
+          "cue": "꽂으면",
+          "fallback": {
+            "type": "message",
+            "lines": [
+              "꽂으면",
+              "안 돼요"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "say": "그러니까 새로 살 건, 충전기가 아니에요. 이 구멍부터 보세요.",
+      "caption": "그러니까 새로 살 건, 충전기가 아니에요. 이 구멍부터 보세요.",
+      "pop": "이 구멍부터",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "plug"
+        },
+        "mark": {
+          "shape": "x",
+          "at": [
+            0.42,
+            0.62
+          ],
+          "size": 0.6,
+          "when": "충전기가"
+        },
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "충전기가",
+            "아니에요"
+          ]
+        }
+      },
+      "shots": [
+        {
+          "type": "again",
+          "mark": {
+            "shape": "circle",
+            "at": [
+              0.567,
+              0.503
+            ],
+            "size": 0.62
+          },
+          "cue": "이 구멍부터"
+        }
+      ]
+    }
+  ]
+}

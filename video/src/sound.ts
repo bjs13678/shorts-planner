@@ -1,10 +1,11 @@
 // 소리: 장면 전환·글자에 맞춘 짧은 효과음(cues)과 장면 내내 깔리는 배경 소리(beds).
 // 파일은 public/sfx/. 모두 earshot(퍼블릭 도메인 녹음에서 배운 소리를 코드로 만듦, 상업 이용 가능·출처 표기 불필요)으로 만들었다.
 // 목소리는 약 -21 LUFS로 들어온다. 배경 소리는 -24 LUFS로 맞춰 두고 0.2~0.3배로 깔아, 말보다 14dB쯤 작게 들린다.
-import {sceneRange} from "./anim";
+import {alertAt, HUSH, leadOf, sceneRange, twistAt} from "./anim";
 import {headlineTimes} from "./Overlay";
-import {CHART_DRAW, SOURCE_HL_AT} from "./Real";
+import {CHART_DRAW, cinePlay, SOURCE_HL_AT} from "./Real";
 import {screenKind, settingsTaps} from "./Screens";
+import {markTimes, marksOf} from "./Marks";
 import {flashTimes} from "./three/ActStage";
 import {bballHits, GAVEL_HITS, KICK_AT, SWING_AT, THROW_AT} from "./three/acting";
 import {flowReveal} from "./three/FlowStage";
@@ -19,7 +20,7 @@ export type Cue = {at: number; sfx: string; vol: number; len?: number};
 export type Bed = {start: number; end: number; sfx: string; vol: number};
 
 // 새로 만든 소리는 mp3, 처음부터 있던 것은 wav
-const MP3 = ["whistle", "coins", "coin", "cash", "typing", "tap", "switch", "stamp", "paper", "vibrate", "boo", "heartbeat", "drumroll", "boom", "riser", "jet", "siren", "roar", "crowd", "city", "factory", "room", "rain", "clock"];
+const MP3 = ["whistle", "coins", "coin", "cash", "typing", "tap", "switch", "stamp", "paper", "vibrate", "boo", "heartbeat", "drumroll", "boom", "riser", "jet", "siren", "roar", "crowd", "city", "factory", "room", "rain", "clock", "rewind"];
 export const sfxFile = (name: string) => `sfx/${name}.${MP3.includes(name) ? "mp3" : "wav"}`;
 
 // 장면 내내 깔리는 소리와 크기
@@ -115,13 +116,56 @@ export function beds(p: ShortProps): Bed[] {
   return out;
 }
 
+// 3D 사건 영상(cine)의 소리: 사건이 일어나는 때(hit)를 장면 안의 때로 바꿔 놓는다
+const CINE_SFX: Record<string, {sfx: string; vol: number; len?: number}> = {
+  gavel: {sfx: "gavel", vol: 0.6, len: 0.4}, baseball: {sfx: "hit", vol: 0.4}, basketball: {sfx: "bounce", vol: 0.45, len: 0.4}, soccer: {sfx: "kick", vol: 0.4, len: 0.4},
+  stamp: {sfx: "stamp", vol: 0.95, len: 0.5}, blackout: {sfx: "switch", vol: 0.8, len: 0.5}, lock: {sfx: "hit", vol: 0.6, len: 0.6}, domino: {sfx: "boom", vol: 0.55, len: 1.2}, coins_fall: {sfx: "coins", vol: 0.7, len: 2.2}, crack: {sfx: "hit", vol: 0.7, len: 0.6},
+  siren: {sfx: "siren", vol: 0.16, len: 4}, gate: {sfx: "boom", vol: 0.55, len: 1}, vote: {sfx: "tick", vol: 0.5}, balance: {sfx: "boom", vol: 0.4, len: 0.9}, goal: {sfx: "roar", vol: 0.42, len: 3.5}, swish: {sfx: "swish", vol: 0.75}, bat_hit: {sfx: "bat", vol: 0.8}, plug: {sfx: "switch", vol: 0.7, len: 0.4},
+};
+function cineSounds(s: Scene, dur: number): Cue[] {
+  const m = s.visual.media;
+  const c = m?.cine && m.asset?.id ? CINE_SFX[String(m.asset.id)] : undefined;
+  if (!m || !c || m.hit === undefined) return [];
+  const {rate, skip} = cinePlay(m, dur);
+  const at = (m.hit - skip) / rate;
+  return at >= 0 && at < dur - 0.1 ? [{at: Math.max(0, at - 0.03), sfx: c.sfx, vol: c.vol, len: c.len}] : [];
+}
+
 // 효과음 자리: 장면 전환 휙, 글자·카드 등장 톡, 강조 쿵
 export function cues(p: ShortProps): Cue[] {
   const out: Cue[] = [];
-  p.scenes.forEach((s, i) => {
+  const twist = twistAt(p);
+  // 장면 종류와 상관없이 붙는 소리
+  const more = (s: Scene, i: number) => {
     const {start, end} = sceneRange(p.scenes, i, p.duration);
-    if (i > 0) out.push({at: start - 0.05, sfx: "whoosh", vol: 0.5});
     const v = s.visual;
+    if (v.type === "clip" && v.media && !(s.sfx && s.sfx.length === 0)) {
+      const hit = CLIP_SHOT.find(([re]) => re.test(v.media?.asset?.query ?? ""));
+      if (hit) out.push({at: start + 0.5, sfx: hit[1], vol: SHOTS[hit[1]] * 0.8, len: LENGTH[hit[1]] ?? 1.5});
+    }
+    // 만들어 둔 3D 사건 영상: 사건이 일어나는 순간의 소리
+    cineSounds(s, end - start).forEach((c) => out.push({...c, at: start + c.at}));
+    // 자막의 핵심 단어가 큰 글자로 찍히는 순간 (그림만 바뀐 장면들은 같은 자막을 나눠 가지므로 제 시간의 것만)
+    (s.pops ?? []).forEach((k) => k && s.words[k.a].s >= start - 0.05 && s.words[k.a].s < end - 0.05 && out.push({at: s.words[k.a].s + 0.05, sfx: "stamp", vol: 0.5, len: 0.36}));
+    // 기획이 장면에 직접 넣은 소리
+    asked(s).forEach((q) => {
+      if (!BEDS[q.name]) out.push({at: q.at, sfx: q.name, vol: q.vol ?? SHOTS[q.name] ?? 0.45, len: LENGTH[q.name] ?? 1.5});
+    });
+  };
+  p.scenes.forEach((s, i) => {
+    const {start: t0, end} = sceneRange(p.scenes, i, p.duration);
+    const start = t0 - leadOf(s); // 화면 동작이 앞당겨진 만큼 소리도 앞당긴다
+    const v = s.visual;
+    if (v.rewind) out.push({at: t0 - 0.03, sfx: "rewind", vol: 0.75, len: 0.62}); // 첫 장면으로 되감기
+    else if (i > 0 && t0 === twist) out.push({at: t0 - 0.02, sfx: "boom", vol: 1, len: 1.4}, {at: t0 - 0.02, sfx: "hit", vol: 0.4, len: 0.6}); // 반전: 조용해졌다가 쿵
+    else if (i > 0) out.push(s.cut ? {at: t0 - 0.04, sfx: "whoosh_soft", vol: 0.16} : {at: t0 - 0.05, sfx: "whoosh", vol: 0.38});
+    // 표시가 찍히는 소리: 도장·X는 쿵, 동그라미·화살표는 톡
+    const mt = markTimes(s, i === 0);
+    marksOf(v).forEach((m, k) => mt[k] >= 0 && out.push(m.shape === "stamp" || m.shape === "x" ? {at: t0 + mt[k] + 0.1, sfx: "stamp", vol: 0.8, len: 0.4} : {at: t0 + mt[k], sfx: "pop", vol: 0.45}));
+    if (i === 0) {
+      out.push({at: 0, sfx: "boom", vol: 0.75}); // 첫 화면은 0초에 완성돼 있고 쿵 하고 시작한다
+      if (["hook", "message", "stat", "headline", "photo", "clip", "source", "quote"].includes(v.type)) return more(s, i);
+    }
     const sports = p.niche === "sports";
     if (v.type === "hook" || v.type === "message") {
       const n = v.lines?.length ?? 0;
@@ -206,7 +250,7 @@ export function cues(p: ShortProps): Cue[] {
         });
       } else {
         out.push({at: start + 0.35, sfx: "vibrate", vol: 0.3, len: 0.9});
-        (v.alerts ?? []).slice(0, 4).forEach((_, k) => out.push({at: start + 0.45 + k * 0.55, sfx: "glint", vol: 0.35}));
+        (v.alerts ?? []).slice(0, 4).forEach((_, k, all) => out.push({at: start + alertAt(k, all.length, end - t0), sfx: "glint", vol: 0.35}));
       }
     } else if (v.type === "swarm") {
       const mode = v.mode ?? (v.total ? "fill" : "stack");
@@ -243,16 +287,9 @@ export function cues(p: ShortProps): Cue[] {
       const steps = (v.steps ?? v.items ?? []).slice(0, 4);
       flowReveal(s, steps.length).forEach((c, k) => out.push({at: start + c, sfx: k === steps.length - 1 ? "glint" : "pop", vol: 0.45}));
     }
-    if (v.type === "clip" && v.media && !(s.sfx && s.sfx.length === 0)) {
-      const hit = CLIP_SHOT.find(([re]) => re.test(v.media?.asset?.query ?? ""));
-      if (hit) out.push({at: start + 0.5, sfx: hit[1], vol: SHOTS[hit[1]] * 0.8, len: LENGTH[hit[1]] ?? 1.5});
-    }
-    // 자막의 핵심 단어가 큰 글자로 찍히는 순간
-    (s.pops ?? []).forEach((k) => k && out.push({at: s.words[k.a].s + 0.05, sfx: "stamp", vol: 0.55, len: 0.36}));
-    // 기획이 장면에 직접 넣은 소리
-    asked(s).forEach((q) => {
-      if (!BEDS[q.name]) out.push({at: q.at, sfx: q.name, vol: q.vol ?? SHOTS[q.name] ?? 0.45, len: LENGTH[q.name] ?? 1.5});
-    });
+    more(s, i);
   });
-  return out.map((c) => ({...c, at: Math.max(0, c.at)})).filter((c) => c.at < p.duration - 0.05);
+  // 반전 직전 한 박자에는 새 소리가 나지 않는다
+  const quiet = (at: number) => twist !== null && at > twist - HUSH && at < twist - 0.06;
+  return out.map((c) => ({...c, at: Math.max(0, c.at)})).filter((c) => c.at < p.duration - 0.05 && !quiet(c.at));
 }

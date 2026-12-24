@@ -1,10 +1,11 @@
 // 3D 위에 얹는 글자들: 머리말, 장면 글자(숫자·문장), 단어 자막, 진행 막대
 import React from "react";
 import {AbsoluteFill} from "remotion";
-import {back, clamp, easeIn, easeOut, EXIT, prog, sceneAt, sceneRange} from "./anim";
+import {back, clamp, easeIn, easeOut, leadOf, leaving, prog, sceneAt, sceneRange, settled} from "./anim";
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
-import {REAL_SCENES, RealText} from "./Real";
+import {MARK_LOW, MarkView, markTimes, marksOf} from "./Marks";
+import {Credit, hasMedia, HEAD_END, MEDIA_SCENES, PILL_TOP, REAL_SCENES, RealText, sameAsTitle} from "./Real";
 import {actFrame, actSlots} from "./three/ActStage";
 import {teamColor} from "./three/TacticStage";
 import type {Scene, ShortProps} from "./types";
@@ -12,43 +13,25 @@ import type {Scene, ShortProps} from "./types";
 const W = 1080;
 const base: React.CSSProperties = {fontFamily: FONT, position: "absolute", letterSpacing: "-0.02em", wordBreak: "keep-all"};
 
-// ---------- 머리말 ----------
-const Header: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
-  const a = easeOut(prog(t, 0.05, 0.5));
-  const lines = p.title_bar.split("\n");
-  const d = new Date(p.date + "T00:00:00");
-  const dateTxt = isNaN(d.getTime()) ? "" : `${d.getMonth() + 1}.${d.getDate()} (${"일월화수목금토"[d.getDay()]})`;
-  if (theme.id === "news") {
-    return (
-      <div style={{...base, left: 56, top: 118, width: W - 112, opacity: a, transform: `translateX(${(1 - a) * -40}px)`}}>
-        <div style={{display: "flex", gap: 12, alignItems: "center"}}>
-          <div style={{background: "#E8233B", color: "#fff", fontWeight: 900, fontSize: 30, padding: "6px 16px", borderRadius: 6}}>LIVE</div>
-          <div style={{background: theme.accent, color: "#04122B", fontWeight: 800, fontSize: 32, padding: "6px 18px", borderRadius: 6}}>{p.label}</div>
-          <div style={{color: theme.sub, fontWeight: 700, fontSize: 30, marginLeft: 6}}>{dateTxt}</div>
-        </div>
-        <div style={{marginTop: 18, background: "rgba(255,255,255,0.96)", borderLeft: `14px solid ${theme.accent}`, padding: "14px 24px", borderRadius: 8, boxShadow: "0 18px 40px rgba(0,0,0,0.35)"}}>
-          {lines.map((l, i) => (
-            <div key={i} style={{color: "#071A3A", fontWeight: 900, fontSize: 56, lineHeight: 1.16}}>{l}</div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-  const chip: React.CSSProperties = theme.id === "clay"
-    ? {background: "#fff", color: theme.accent, boxShadow: "0 8px 24px rgba(80,60,140,0.16)"}
-    : {background: theme.accent, color: "#0A0D1A", boxShadow: `0 0 30px ${theme.accent}66`};
+// ---------- 머리말: 맨 위 두 줄 큰 제목 ----------
+// 0초부터 끝까지 그대로 붙어 있다. 넘기다 멈춘 사람이 소리 없이도 무슨 이야기인지 알게 하는 유일한 큰 글자.
+const HEAD_TOP = 146;
+const HEAD_HOT: Record<string, string> = {politics: "#6BF7C8"}; // 정당 색과 겹치지 않게. 나머지는 노랑
+const Header: React.FC<{p: ShortProps; onMedia: boolean}> = ({p, onMedia}) => {
+  const raw = p.title_bar.split("\n").map((l) => l.trim()).filter(Boolean);
+  const lines = raw.length > 2 ? [raw[0], raw.slice(1).join(" ")] : raw;
+  const hot = HEAD_HOT[p.niche] ?? "#FFE234";
+  const size = Math.min(lines.length === 1 ? 132 : 114, ...lines.map((l) => 1010 / Math.max(1, emWidth(l))));
   return (
-    <div style={{...base, left: 64, top: 126, width: W - 128, opacity: a, transform: `translateY(${(1 - a) * -30}px)`}}>
-      <div style={{display: "flex", gap: 14, alignItems: "center"}}>
-        <div style={{...chip, fontWeight: 800, fontSize: 32, padding: "8px 20px", borderRadius: 999}}>{p.label}</div>
-        <div style={{color: theme.sub, fontWeight: 700, fontSize: 30}}>{dateTxt}</div>
-      </div>
-      <div style={{marginTop: 18}}>
+    <>
+      {/* 그림 위에서는 칼같이 끊고, 3D 장면에서는 부드럽게 이어지는 검은 띠 */}
+      <div style={{position: "absolute", left: 0, top: 0, width: W, height: HEAD_END + (onMedia ? 0 : 90), background: onMedia ? "#000" : `linear-gradient(180deg, #000 0%, #000 ${(100 * (HEAD_END - 24)) / (HEAD_END + 90)}%, transparent 100%)`}} />
+      <div style={{...base, left: 0, width: W, top: HEAD_TOP, height: HEAD_END - HEAD_TOP - 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center"}}>
         {lines.map((l, i) => (
-          <div key={i} style={{color: theme.text, fontWeight: 900, fontSize: 60, lineHeight: 1.14, textShadow: theme.dark ? "0 4px 24px rgba(0,0,0,0.5)" : "none"}}>{l}</div>
+          <div key={i} style={{color: i === lines.length - 1 ? hot : "#fff", fontWeight: 900, fontSize: size, lineHeight: 1.13, letterSpacing: "-0.035em", whiteSpace: "nowrap", WebkitTextStroke: `${size * 0.016}px ${i === lines.length - 1 ? hot : "#fff"}`}}>{l}</div>
         ))}
       </div>
-    </div>
+    </>
   );
 };
 
@@ -169,14 +152,18 @@ const Headline: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}> 
 };
 
 // ---------- 장면 글자 ----------
-const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}> = ({scene, theme, lt, out}) => {
+const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number; first: boolean; title: string}> = ({scene, theme: base0, lt: clock, out, first, title}) => {
   const v = scene.visual;
+  const onMedia = hasMedia(v);
+  const theme = onMedia ? {...base0, dark: true, text: "#FFFFFF", sub: "#D5DAE6"} : base0;
+  const lt = settled(first && ["hook", "message", "stat", "act", "headline"].includes(v.type), clock);
   const fade = 1 - out;
   const shadow = theme.dark ? "0 6px 30px rgba(0,0,0,0.65)" : "0 6px 24px rgba(255,255,255,0.8)";
   if (v.type === "hook" || v.type === "message") {
+    if (sameAsTitle(v.lines, title)) return null;
     const lines = v.lines ?? [];
     const big = v.type === "hook" ? (lines.length >= 3 ? 104 : 124) : 100;
-    const top = v.type === "hook" ? (lines.length >= 3 ? 975 : 1025) : 905;
+    const top = onMedia ? 860 - lines.length * 60 : v.type === "hook" ? (lines.length >= 3 ? 975 : 1025) : 940;
     const hlAt = 0.15 + lines.length * 0.32 + 0.15;
     return (
       <div style={{...base, left: 0, width: W, top, textAlign: "center", opacity: fade}}>
@@ -205,16 +192,16 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
   }
   if (v.type === "stat") {
     const col = trendColor(v.trend, theme);
-    const p = easeOut(prog(lt, 0.1, 0.9));
-    const pill = back(prog(lt, 1.1, 0.4));
+    const p = easeOut(prog(lt, 0.05, 0.6));
+    const pill = back(prog(lt, 0.7, 0.3));
     return (
-      <div style={{...base, left: 0, width: W, top: 960, textAlign: "center", opacity: fade}}>
-        <div style={{fontWeight: 800, fontSize: 46, color: theme.sub, opacity: easeOut(prog(lt, 0.1, 0.4))}}>{v.label}</div>
+      <div style={{...base, left: 0, width: W, top: onMedia ? 660 : 976, textAlign: "center", opacity: fade}}>
+        <div style={{fontWeight: 800, fontSize: onMedia ? 58 : 46, color: onMedia ? "#fff" : theme.sub, textShadow: onMedia ? shadow : "none", opacity: easeOut(prog(lt, 0.05, 0.25))}}>{v.label}</div>
         <div style={{display: "flex", justifyContent: "center", alignItems: "baseline", gap: 10, marginTop: 4}}>
-          <span style={{fontWeight: 900, fontSize: 158, lineHeight: 1.05, color: v.trend ? col : theme.text, textShadow: theme.dark ? `0 0 40px ${col}66, ${shadow}` : shadow, fontVariantNumeric: "tabular-nums"}}>
+          <span style={{fontWeight: 900, fontSize: onMedia ? Math.min(270, 760 / Math.max(1, emWidth(v.value ?? "") + emWidth(v.unit ?? "") * 0.5)) : 158, lineHeight: 1.05, color: v.trend ? col : theme.text, textShadow: theme.dark ? `0 0 40px ${col}66, ${shadow}` : shadow, fontVariantNumeric: "tabular-nums"}}>
             {countUp(v.value ?? "", p)}
           </span>
-          {v.unit && <span style={{fontWeight: 900, fontSize: 80, color: v.trend ? col : theme.text}}>{v.unit}</span>}
+          {v.unit && <span style={{fontWeight: 900, fontSize: onMedia ? 112 : 80, color: v.trend ? col : theme.text, textShadow: onMedia ? shadow : "none"}}>{v.unit}</span>}
         </div>
         {v.delta && (
           <div style={{display: "inline-block", marginTop: 6, background: col, color: "#fff", fontWeight: 900, fontSize: 48, padding: "6px 26px", borderRadius: 999, transform: `scale(${pill})`, boxShadow: `0 10px 30px ${col}55`}}>
@@ -236,11 +223,6 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
     const pill: React.CSSProperties = {fontWeight: 900, fontSize: 38, padding: "6px 20px", borderRadius: 10, whiteSpace: "nowrap"};
     return (
       <>
-        {v.title && (
-          <div style={{...base, left: 0, width: W, top: 372, textAlign: "center", opacity: easeOut(prog(lt, 0.05, 0.4)) * fade}}>
-            <span style={{fontWeight: 900, fontSize: 50, color: theme.text, padding: "8px 26px", borderRadius: 16, background: theme.dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.75)", border: `2px solid ${theme.accent}55`}}>{v.title}</span>
-          </div>
-        )}
         {slots.map((s, k) =>
           s.actor.name || (k === 0 && v.reenact) ? (
             <div key={k} style={{...base, left: 540 + s.x * px, top: feet, transform: `translate(-50%, ${(1 - a) * 18}px)`, opacity: a * fade, display: "flex", gap: 8, alignItems: "center"}}>
@@ -260,12 +242,12 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
     return (
       <div style={{opacity: fade}}>
         {v.title && (
-          <div style={{...base, left: 0, width: W, top: 372, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * 20}px)`}}>
+          <div style={{...base, left: 0, width: W, top: PILL_TOP, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * 20}px)`}}>
             <span style={{fontWeight: 900, fontSize: 50, color: theme.text, padding: "8px 26px", borderRadius: 16, background: theme.dark ? "rgba(10,13,26,0.72)" : "rgba(255,255,255,0.85)", border: `2px solid ${theme.accent}88`}}>{v.title}</span>
           </div>
         )}
         {teams.length > 0 && (
-          <div style={{...base, left: 0, width: W, top: 462, display: "flex", justifyContent: "center", gap: 34, opacity: b}}>
+          <div style={{...base, left: 0, width: W, top: PILL_TOP + 90, display: "flex", justifyContent: "center", gap: 34, opacity: b}}>
             {teams.map((tm, k) => (
               <span key={k} style={{display: "inline-flex", alignItems: "center", gap: 12, fontWeight: 800, fontSize: 34, color: theme.text, textShadow: theme.dark ? "0 3px 12px rgba(0,0,0,0.8)" : "none"}}>
                 <span style={{width: 28, height: 28, borderRadius: 99, background: teamColor(v, k as 0 | 1, theme), border: "4px solid #fff", boxSizing: "border-box", boxShadow: "0 2px 8px rgba(0,0,0,0.35)"}} />
@@ -287,7 +269,7 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
     return (
       <>
         {v.title && (
-          <div style={{...base, left: 0, width: W, top: 372, textAlign: "center", opacity: a * fade, transform: `translateY(${(1 - a) * 20}px)`}}>
+          <div style={{...base, left: 0, width: W, top: PILL_TOP, textAlign: "center", opacity: a * fade, transform: `translateY(${(1 - a) * 20}px)`}}>
             <span style={{fontWeight: 900, fontSize: 50, color: theme.text, padding: "8px 26px", borderRadius: 16, background: theme.dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.75)", border: `2px solid ${theme.accent}55`}}>{v.title}</span>
           </div>
         )}
@@ -318,7 +300,8 @@ export function pageAt(scene: Scene, t: number) {
 const CAP_TOP = 1342;
 const CAP_H = 200;
 
-const Captions: React.FC<{scene: Scene; theme: Theme; t: number}> = ({scene, theme, t}) => {
+const Captions: React.FC<{scene: Scene; theme: Theme; t: number; onMedia: boolean}> = ({scene, theme: base0, t, onMedia}) => {
+  const theme = onMedia && !base0.dark ? {...base0, dark: true} : base0;
   const {words, pages} = scene;
   const pi = pageAt(scene, t);
   if (pi < 0) return null;
@@ -425,37 +408,67 @@ const Ticker: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t
   );
 };
 
+// 되감기: 첫 장면이 다시 나올 때 0.55초 동안 화면에 줄이 지나가고 ◀◀ 표시가 뜬다
+export const REWIND = 0.55;
+const Rewind: React.FC<{lt: number}> = ({lt}) => {
+  if (lt >= REWIND) return null;
+  const a = 1 - easeIn(prog(lt, REWIND - 0.18, 0.18));
+  const bars = [0, 1, 2, 3, 4].map((k) => {
+    const y = 1 - (((lt * (2.6 + k * 0.35) + k * 0.23) % 1) + 1) % 1; // 아래에서 위로 거꾸로 훑고 지나간다
+    return <div key={k} style={{position: "absolute", left: 0, right: 0, top: `${y * 100}%`, height: 16 + ((k * 37) % 60), background: `rgba(255,255,255,${0.16 + 0.07 * (k % 3)})`, transform: `translateX(${Math.sin(lt * 70 + k) * 26}px)`, filter: "blur(1.5px)"}} />;
+  });
+  return (
+    <AbsoluteFill style={{opacity: a, overflow: "hidden", background: "rgba(8,12,28,0.34)"}}>
+      <AbsoluteFill style={{background: "repeating-linear-gradient(180deg, rgba(0,0,0,0.34) 0px, rgba(0,0,0,0.34) 3px, transparent 3px, transparent 8px)"}} />
+      {bars}
+      <div style={{position: "absolute", left: 0, width: W, top: 760, display: "flex", justifyContent: "center", filter: "drop-shadow(0 6px 22px rgba(0,0,0,0.75))"}}>
+        <svg width={230} height={130} viewBox="0 0 230 130" style={{transform: `translateX(${-10 * Math.sin(lt * 26)}px)`}}>
+          <path d="M 108 8 L 108 122 L 14 65 Z M 216 8 L 216 122 L 122 65 Z" fill="#fff" stroke="#fff" strokeWidth={10} strokeLinejoin="round" />
+        </svg>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 // 장면이 바뀌는 순간 짧게 번쩍
 const Flash: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
   let a = 0;
   for (let i = 1; i < p.scenes.length; i++) {
+    if (p.scenes[i].cut || hasMedia(p.scenes[i].visual)) continue;
     const b = sceneRange(p.scenes, i, p.duration).start;
-    a = Math.max(a, Math.exp(-Math.abs(t - b) * 22));
+    a = Math.max(a, Math.exp(-Math.abs(t - b) * 26));
   }
   if (a < 0.02) return null;
-  return <AbsoluteFill style={{background: theme.dark ? `radial-gradient(circle at 50% 38%, ${theme.accent}, transparent 70%)` : "#ffffff", opacity: a * (theme.dark ? 0.28 : 0.45), pointerEvents: "none"}} />;
+  return <AbsoluteFill style={{background: theme.dark ? `radial-gradient(circle at 50% 38%, ${theme.accent}, transparent 70%)` : "#ffffff", opacity: a * (theme.dark ? 0.2 : 0.35), pointerEvents: "none"}} />;
 };
 
 export const Overlay: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
   const i = sceneAt(p.scenes, t, p.duration);
   const {start, end} = sceneRange(p.scenes, i, p.duration);
   const scene = p.scenes[i];
-  const out = i === p.scenes.length - 1 ? 0 : easeIn(prog(t, end - EXIT, EXIT));
+  const out = leaving(p, i, t, end);
+  const first = i === 0;
+  const media = hasMedia(scene.visual);
+  const pinned = media && MEDIA_SCENES.includes(scene.visual.type); // 사진·영상 장면의 표시는 사진에 붙어 함께 움직인다 (Real.tsx)
+  const times = pinned ? [] : markTimes(scene, first);
   return (
     <AbsoluteFill>
-      <Header p={p} theme={theme} t={t} />
+      {scene.visual.rewind && <Rewind lt={t - start} />}
+      <Header p={p} onMedia={media} />
       {REAL_SCENES.includes(scene.visual.type) ? (
-        <RealText key={i} scene={scene} theme={theme} lt={t - start} out={out} dur={end - start} niche={p.niche} />
+        <RealText key={i} scene={scene} theme={theme} lt={t - start + leadOf(scene)} out={out} dur={end - start} niche={p.niche} first={first} title={p.title_bar} />
       ) : (
-        <SceneText key={i} scene={scene} theme={theme} lt={t - start} out={out} />
+        <SceneText key={i} scene={scene} theme={theme} lt={t - start + leadOf(scene)} out={out} first={first} title={p.title_bar} />
       )}
+      {media && !REAL_SCENES.includes(scene.visual.type) && <Credit text={scene.visual.media!.credit} theme={theme} a={1} tag={scene.visual.media!.cine ? "3D 그래픽" : "자료사진"} />}
+      {!pinned && marksOf(scene.visual).map((m, k) => <MarkView key={`${i}-${k}`} m={m} x={(m.at?.[0] ?? 0.5) * W} y={(m.at?.[1] ?? 0.42) * 1920} w={W} lt={t - start} at={times[k]} low={MARK_LOW} />)}
       {/* 경기장·전술판처럼 밝은 바닥이 자막 뒤까지 오는 장면은 자막 자리를 어둡게 깔아 준다 */}
       {theme.dark && ["place", "tactic", "scale"].includes(scene.visual.type) && (
         <div style={{position: "absolute", left: 0, top: 1220, width: W, height: 480, background: "linear-gradient(transparent, rgba(5,8,18,0.22) 16%, rgba(5,8,18,0.6) 36%, rgba(5,8,18,0.6) 66%, rgba(5,8,18,0.22) 84%, transparent)", opacity: easeOut(prog(t, start, 0.4))}} />
       )}
-      <Captions scene={scene} theme={theme} t={t} />
+      <Captions scene={scene} theme={theme} t={t} onMedia={media} />
       {p.footnote && (
-        <div style={{...base, left: 60, width: W - 120, top: 1548, textAlign: "center", fontWeight: 500, fontSize: 28, color: theme.sub, opacity: 0.9}}>{p.footnote}</div>
+        <div style={{...base, left: 60, width: W - 120, top: 1592, textAlign: "center", fontWeight: 500, fontSize: 24, color: media ? "rgba(255,255,255,0.72)" : theme.sub, opacity: 0.9}}>{p.footnote}</div>
       )}
       {theme.id === "news" && <Ticker p={p} theme={theme} t={t} />}
       <Flash p={p} theme={theme} t={t} />

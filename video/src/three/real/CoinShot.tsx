@@ -58,19 +58,23 @@ function coinBody() { // 모서리를 둥글린 동전 옆면
   return new THREE.LatheGeometry(pts, 160);
 }
 
+// 동전 한 닢의 모양과 재질 (다른 장면에서도 쓴다)
+export const COIN_R = R, COIN_T = T;
+export function useCoin() {
+  return useMemo(() => {
+    const m = faceMaps(), base = {color: "#F2B84B", metalness: 1, envMapIntensity: 1};
+    return {
+      body: coinBody(), disc: new THREE.CircleGeometry(R - 0.0118, 128),
+      gold: {
+        face: new THREE.MeshPhysicalMaterial({...base, normalMap: m.nor, normalScale: new THREE.Vector2(1, 1), roughnessMap: m.rough, roughness: 1}),
+        edge: new THREE.MeshPhysicalMaterial({...base, normalMap: sideNormal(), roughness: 0.22}),
+      },
+    };
+  }, []);
+}
 export const CoinShot: React.FC<{lt: number; frame: number; samples: number}> = ({lt, frame, samples}) => {
   const {camera} = useThree();
-  const m = useMemo(faceMaps, []);
-  const side = useMemo(sideNormal, []);
-  const body = useMemo(coinBody, []);
-  const disc = useMemo(() => new THREE.CircleGeometry(R - 0.0118, 128), []);
-  const gold = useMemo(() => {
-    const base = {color: "#F2B84B", metalness: 1, envMapIntensity: 1};
-    return {
-      face: new THREE.MeshPhysicalMaterial({...base, normalMap: m.nor, normalScale: new THREE.Vector2(1, 1), roughnessMap: m.rough, roughness: 1}),
-      edge: new THREE.MeshPhysicalMaterial({...base, normalMap: side, roughness: 0.22}),
-    };
-  }, [m, side]);
+  const {body, disc, gold} = useCoin();
   const stone = useMemo(() => { // 젖은 듯 반들거리는 검은 돌
     const N = 1024, h = new Float32Array(N * N), r = new Float32Array(N * N);
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const n = fbm(x / 90, y / 90, 9, 6), f = noise3(x / 3, y / 3, 4); h[y * N + x] = n * 0.6 + f * 0.05; r[y * N + x] = 0.16 + smooth(0.4, 0.62, fbm(x / 160 + 40, y / 160, 2, 5)) * 0.3 + f * 0.05; }

@@ -2,84 +2,98 @@
 // 사진·영상은 scripts/video/assets.py가 이용 조건을 확인하고 내려받은 것만 쓴다 (media). 출처는 화면 구석에 늘 적는다.
 import React from "react";
 import {AbsoluteFill, Img, Loop, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
-import {back, clamp, easeIn, easeInOut, easeOut, EXIT, prog, sceneRange} from "./anim";
+import {back, clamp, easeInOut, easeOut, prog, sceneRange, settled} from "./anim";
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
+import {MARK_LOW, MarkView, markTimes, marksOf} from "./Marks";
 import {ScreenCard, screenKind} from "./Screens";
 import type {Media, Scene, ShortProps, Visual} from "./types";
 
 const W = 1080;
 const base: React.CSSProperties = {fontFamily: FONT, position: "absolute", letterSpacing: "-0.02em", wordBreak: "keep-all"};
 export const MEDIA_SCENES = ["photo", "clip"];
+// 글자·숫자·카드 뒤에 실제 사진을 깔 수 있는 장면 (발언은 말한 사람 얼굴이 화면을 채운다)
+export const BG_SCENES = ["source", "quote", "stat", "headline", "message", "hook"];
+export const hasMedia = (v: Visual) => !!v.media && (MEDIA_SCENES.includes(v.type) || BG_SCENES.includes(v.type));
 export const REAL_SCENES = ["photo", "clip", "source", "quote", "chart", "screen"];
 
 // ---------- 사진·영상 층 ----------
+// 큰 제목 띠(맨 위) 바로 아래부터 화면 폭을 가득 채운다. 세로 자료는 화면 끝까지, 가로·정사각 자료는 창(HEAD_END~WIN_END)을 채우고 그 아래는 검은 바탕.
 
-const Frame: React.FC<{m: Media; style: React.CSSProperties; rate?: number}> = ({m, style, rate = 1}) =>
+export const HEAD_END = 404; // 제목 띠가 끝나고 그림이 시작하는 곳
+const WIN_END = 1500;
+
+const Frame: React.FC<{m: Media; style: React.CSSProperties; rate?: number; from?: number}> = ({m, style, rate = 1, from = 0}) =>
   m.kind === "video" ? (
-    <OffthreadVideo src={staticFile(m.file)} muted playbackRate={rate} style={{...style, objectFit: "cover"}} />
+    <OffthreadVideo src={staticFile(m.file)} muted playbackRate={rate} startFrom={from} style={{...style, objectFit: "cover"}} />
   ) : (
     <Img src={staticFile(m.file)} style={{...style, objectFit: "cover"}} />
   );
 
-const MediaScene: React.FC<{v: Visual; theme: Theme; dur: number; last: boolean}> = ({v, theme, dur, last}) => {
+// 그림의 움직임: 장면마다 다르게 (다가가기, 물러나기, 옆으로 훑기). 짧은 장면에서도 눈에 띄게
+const MOVES: Array<(k: number) => [number, number]> = [
+  (k) => [1.03 + 0.11 * k, 0],
+  (k) => [1.1, 34 - 68 * k],
+  (k) => [1.15 - 0.11 * k, 0],
+  (k) => [1.1, -34 + 68 * k],
+];
+
+// 우리 3D 영상은 장면 길이에 맞춰 빠르기를 조금 바꾼다. 짧은 장면이면 사건이 일어나는 때(hit)가 들어오게 앞을 건너뛴다
+export function cinePlay(m: Media, dur: number) {
+  if (!m.cine) return {rate: 1, skip: 0};
+  const full = Math.max(0.5, (m.duration ?? 6) - 0.07);
+  const rate = clamp(full / Math.max(0.5, dur), 0.5, m.hit !== undefined ? 1 : 1.35);
+  return {rate, skip: clamp((m.hit ?? 0) - 0.42 * dur * rate, 0, Math.max(0, full - dur * rate))};
+}
+
+const MediaScene: React.FC<{s: Scene; v: Visual; theme: Theme; dur: number; index: number}> = ({s, v, theme, dur, index}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const lt = frame / fps;
   const m = v.media!;
-  const fadeIn = easeOut(prog(lt, 0, 0.25));
-  const fadeOut = last ? 0 : easeIn(prog(lt, dur - EXIT, EXIT));
-  const alpha = fadeIn * (1 - fadeOut);
-  // 영상은 가로여도 화면 가득 (가운데를 잘라 씀), 사진은 세로만 화면 가득이고 가로는 액자
-  const portrait = m.kind === "video" || (m.h > 0 && m.w > 0 && m.h / m.w >= 1.15);
-  const [fx, fy] = v.focus ?? [0.5, 0.42];
-  const k = easeInOut(prog(lt, 0, Math.max(1, dur)));
-  const zoom = m.cine ? 1 : 1.06 + 0.1 * k; // 천천히 다가가기 (켄 번스). 우리 3D 영상은 카메라가 이미 움직인다
-  const pan = (0.5 - fx) * 60 * k;
-  const scrimTop = theme.dark ? "rgba(5,6,12,0.82)" : "rgba(255,250,244,0.9)";
-  const scrimBot = theme.dark ? "rgba(5,6,12,0.88)" : "rgba(255,250,244,0.92)";
-  // 우리 3D 영상은 장면 길이에 맞춰 빠르기를 조금 바꿔, 처음부터 끝까지 한 번만 튼다
-  const rate = m.cine && m.duration ? clamp((m.duration - 0.07) / Math.max(0.5, dur), 0.4, 1.4) : 1;
+  const first = index === 0;
+  const known = m.w > 0 && m.h > 0;
+  const tall = !known || m.h / m.w >= 1.25;
+  // 우리 3D 영상은 화면 전체(1080×1920)로 구도를 잡아 만들었으니 맨 위부터 그대로 깔고 제목 띠로 덮는다
+  const top = m.cine ? 0 : HEAD_END;
+  const H = (tall ? 1920 : WIN_END) - top;
+  const [fx, fy] = v.focus ?? [0.5, tall ? 0.4 : 0.42];
+  const k = prog(lt, 0, Math.max(1, dur));
+  const [zoom, pan] = m.cine ? [1, 0] : MOVES[index % MOVES.length](k);
+  const snap = 0.05 * (1 - easeOut(prog(lt, 0, 0.2))); // 바뀌는 순간 탁 다가왔다 멈춘다
+  const {rate, skip} = cinePlay(m, dur);
   const loopFrames = m.kind === "video" && m.duration && !m.cine ? Math.max(30, Math.floor(m.duration * fps) - 2) : 0;
-  const body = (style: React.CSSProperties) =>
-    loopFrames && loopFrames < dur * fps ? (
-      <Loop durationInFrames={loopFrames}>
-        <Frame m={m} style={style} />
-      </Loop>
-    ) : (
-      <Frame m={m} style={style} rate={rate} />
-    );
+  // 자료를 창에 꽉 채운다 (넘치는 쪽은 focus를 중심으로 자름). 표시(mark)는 자료 안의 자리로 찍어 함께 움직인다
+  // 옆으로 아주 긴 사진을 꽉 채우면 한 귀퉁이만 커다랗게 보여 무엇인지 모른다 → 덜 키우고 남는 위아래에는 같은 사진을 흐리게 깐다
+  const wide = known && m.kind !== "video" && m.w / m.h > 1.8;
+  const sc = wide ? W / (0.66 * m.w) : known ? Math.max(W / m.w, H / m.h) : 1;
+  const [dw, dh] = known ? [m.w * sc, m.h * sc] : [W, H];
+  const [left, up] = [-(dw - W) * fx, dh < H ? (H - dh) * 0.4 : -(dh - H) * fy];
+  const style: React.CSSProperties = {position: "absolute", left, top: up, width: dw, height: dh, maxWidth: "none"};
+  const times = markTimes(s, first);
   return (
-    <AbsoluteFill style={{opacity: alpha}}>
-      {portrait ? (
-        <AbsoluteFill style={{overflow: "hidden"}}>
-          {body({width: "100%", height: "100%", objectPosition: `${fx * 100}% ${fy * 100}%`, transform: `scale(${zoom}) translateX(${pan}px)`})}
-        </AbsoluteFill>
-      ) : (
-        <>
-          {/* 가로 사진: 뒤에 흐린 같은 사진, 앞에 사진 액자 */}
-          <AbsoluteFill style={{overflow: "hidden", background: theme.dark ? "#05060C" : "#F4EEE6"}}>
-            {m.kind === "photo" && <Img src={staticFile(m.file)} style={{width: "100%", height: "100%", objectFit: "cover", filter: `blur(38px) brightness(${theme.dark ? 0.5 : 1.05}) saturate(1.2)`, transform: "scale(1.25)"}} />}
-          </AbsoluteFill>
-          <div
-            style={{
-              position: "absolute",
-              left: 40,
-              width: W - 80,
-              top: 470,
-              height: Math.min(840, ((W - 80) * m.h) / Math.max(1, m.w)),
-              borderRadius: 30,
-              overflow: "hidden",
-              boxShadow: "0 30px 80px rgba(0,0,0,0.45)",
-              transform: `translateY(${(1 - easeOut(prog(lt, 0, 0.5))) * 50}px) rotate(${(1 - back(prog(lt, 0, 0.6), 1.2)) * -2}deg)`,
-            }}
-          >
-            {body({width: "100%", height: "100%", objectPosition: `${fx * 100}% ${fy * 100}%`, transform: `scale(${1 + 0.08 * k}) translateX(${pan * 0.6}px)`})}
-          </div>
-        </>
+    <AbsoluteFill style={{background: "#000"}}>
+      <div style={{position: "absolute", left: 0, top, width: W, height: H, overflow: "hidden"}}>
+        {wide && dh < H && <Img src={staticFile(m.file)} style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "blur(38px) brightness(0.5)", transform: "scale(1.2)"}} />}
+        <div style={{position: "absolute", inset: 0, transform: `translateX(${pan}px) scale(${zoom + snap})`, transformOrigin: `${fx * 100}% ${fy * 100}%`}}>
+          {loopFrames && loopFrames < dur * fps ? (
+            <Loop durationInFrames={loopFrames}>
+              <Frame m={m} style={style} />
+            </Loop>
+          ) : (
+            <Frame m={m} style={style} rate={rate} from={Math.round(skip * fps)} />
+          )}
+          {MEDIA_SCENES.includes(v.type) && marksOf(v).map((mk, i) => (
+            <MarkView key={i} m={mk} x={left + (mk.at?.[0] ?? fx) * dw} y={up + (mk.at?.[1] ?? fy) * dh} w={W} lt={lt} at={times[i]} low={MARK_LOW - top} />
+          ))}
+        </div>
+      </div>
+      {/* 글자 장면 뒤에 깔린 사진은 어둡게 눌러 글자가 먼저 보이게. 발언은 얼굴이 보이게 아래만 */}
+      {!MEDIA_SCENES.includes(v.type) && (
+        <div style={{position: "absolute", left: 0, top: HEAD_END, width: W, bottom: 0, background: v.type === "quote" ? "linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.1) 26%, rgba(0,0,0,0.78) 47%, #000 74%)" : "linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.6) 55%, #000 74%)"}} />
       )}
-      {/* 머리말·자막이 읽히게 위아래를 덮는 띠 */}
-      <AbsoluteFill style={{background: `linear-gradient(180deg, ${scrimTop} 0%, transparent 25%, transparent 60%, ${scrimBot} 84%)`}} />
+      {/* 자막이 읽히게 아래를 덮는 띠 */}
+      <div style={{position: "absolute", left: 0, top: 1180, width: W, height: 740, background: tall ? "linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 24%, rgba(0,0,0,0.78) 48%, #000 100%)" : "linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.6) 24%, #000 43%, #000 100%)"}} />
     </AbsoluteFill>
   );
 };
@@ -89,13 +103,13 @@ export const MediaLayer: React.FC<{p: ShortProps; theme: Theme}> = ({p, theme}) 
   return (
     <>
       {p.scenes.map((s, i) => {
-        if (!MEDIA_SCENES.includes(s.visual.type) || !s.visual.media) return null;
+        if (!hasMedia(s.visual)) return null;
         const {start, end} = sceneRange(p.scenes, i, p.duration);
         const from = Math.round(start * fps);
-        const len = Math.max(1, Math.round((end - start) * fps));
+        const len = Math.max(1, Math.round(end * fps) - from);
         return (
           <Sequence key={i} from={from} durationInFrames={len} layout="none">
-            <MediaScene v={s.visual} theme={theme} dur={end - start} last={i === p.scenes.length - 1} />
+            <MediaScene s={s} v={s.visual} theme={theme} dur={end - start} index={i} />
           </Sequence>
         );
       })}
@@ -105,44 +119,49 @@ export const MediaLayer: React.FC<{p: ShortProps; theme: Theme}> = ({p, theme}) 
 
 // ---------- 출처·꼬리표 ----------
 
-const Credit: React.FC<{text: string; theme: Theme; a: number; tag?: string}> = ({text, theme, a, tag}) => (
-  <div style={{...base, left: 40, width: W - 80, top: 1296, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: a}}>
-    <span>
-      {tag && (
-        <span style={{fontWeight: 800, fontSize: 26, padding: "4px 14px", borderRadius: 8, background: "rgba(0,0,0,0.55)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.35)"}}>{tag}</span>
-      )}
-    </span>
-    {text && <span style={{fontWeight: 600, fontSize: 23, color: "rgba(255,255,255,0.92)", background: "rgba(0,0,0,0.5)", padding: "3px 12px", borderRadius: 8, maxWidth: 760, textAlign: "right"}}>{text}</span>}
+// 자막 아래 작은 한 줄: [자료사진] 사진: 작가 / CC BY 4.0 / 위키미디어 공용
+export const Credit: React.FC<{text: string; theme: Theme; a: number; tag?: string}> = ({text, theme, a, tag}) => (
+  <div style={{...base, left: 50, width: W - 100, top: 1556, display: "flex", justifyContent: "center", alignItems: "center", gap: 10, opacity: a * 0.92}}>
+    {tag && <span style={{fontWeight: 800, fontSize: 22, padding: "2px 10px", borderRadius: 6, background: "rgba(0,0,0,0.5)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.35)", flex: "none"}}>{tag}</span>}
+    {text && <span style={{fontWeight: 600, fontSize: 22, color: theme.dark || tag !== "화면 재현" ? "rgba(255,255,255,0.86)" : theme.sub, maxWidth: 800, textShadow: theme.dark || tag !== "화면 재현" ? "0 2px 8px rgba(0,0,0,0.8)" : "none"}}>{text}</span>}
   </div>
 );
 
-const TitlePill: React.FC<{text: string; a: number; onMedia?: boolean; theme: Theme}> = ({text, a, onMedia, theme}) => (
-  <div style={{...base, left: 0, width: W, top: 372, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * 20}px)`}}>
-    <span
-      style={{
-        fontWeight: 900,
-        fontSize: 50,
-        padding: "8px 26px",
-        borderRadius: 16,
-        color: onMedia ? "#fff" : theme.text,
-        background: onMedia ? "rgba(0,0,0,0.6)" : theme.dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.75)",
-        border: `2px solid ${theme.accent}${onMedia ? "AA" : "55"}`,
-      }}
-    >
-      {text}
-    </span>
+export const PILL_TOP = 428;
+const TitlePill: React.FC<{text: string; a: number; theme: Theme}> = ({text, a, theme}) => (
+  <div style={{...base, left: 0, width: W, top: PILL_TOP, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * 20}px)`}}>
+    <span style={{fontWeight: 900, fontSize: 46, padding: "8px 26px", borderRadius: 16, color: theme.text, background: theme.dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.75)", border: `2px solid ${theme.accent}55`}}>{text}</span>
   </div>
 );
 
-// 사진·영상 위의 큰 글자 (훅으로 쓸 때)
+// 사진·영상 속 사람·물건의 이름표 (자막 바로 위 왼쪽)
+const NameTag: React.FC<{text: string; a: number; theme: Theme}> = ({text, a, theme}) => (
+  <div style={{...base, left: 44, top: 1236, maxWidth: W - 88, opacity: a, transform: `translateX(${(1 - a) * -30}px)`, display: "flex", alignItems: "stretch"}}>
+    <span style={{width: 12, background: theme.accent, borderRadius: "6px 0 0 6px"}} />
+    <span style={{fontWeight: 900, fontSize: 40, color: "#fff", background: "rgba(0,0,0,0.78)", padding: "6px 22px 8px 18px", borderRadius: "0 10px 10px 0", whiteSpace: "nowrap"}}>{text}</span>
+  </div>
+);
+
+// 맨 위 제목과 거의 같은 말이면 가운데에 또 쓰지 않는다
+export function sameAsTitle(lines: string[] | undefined, title: string) {
+  const f = (x: string) => x.replace(/[^가-힣A-Za-z0-9%]/g, "");
+  const a = f((lines ?? []).join(""));
+  const b = f(title);
+  if (a.length < 2) return a.length === 0;
+  let hit = 0;
+  for (let i = 0; i < a.length - 1; i++) if (b.includes(a.slice(i, i + 2))) hit++;
+  return hit / (a.length - 1) >= 0.45;
+}
+
+// 사진·영상 위의 큰 글자 (제목에 없는 숫자·한마디만)
 const MediaLines: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme, lt}) => {
-  const lines = (v.lines ?? []).slice(0, 3);
+  const lines = (v.lines ?? []).slice(0, 2);
   if (!lines.length) return null;
-  const big = lines.length >= 3 ? 100 : 116;
+  const big = Math.min(124, ...lines.map((l) => 960 / Math.max(1, l.length * 0.86)));
   return (
-    <div style={{...base, left: 0, width: W, top: lines.length >= 3 ? 930 : 990, textAlign: "center"}}>
+    <div style={{...base, left: 0, width: W, top: 1210 - lines.length * big * 1.12, textAlign: "center"}}>
       {lines.map((l, i) => {
-        const p = prog(lt, 0.15 + i * 0.3, 0.42);
+        const p = prog(lt, 0.1 + i * 0.2, 0.3);
         const hl = v.highlight && l.includes(v.highlight);
         const [a, b] = hl ? l.split(v.highlight!) : [l, ""];
         return (
@@ -165,54 +184,50 @@ const MediaLines: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme, 
 
 // ---------- 기사 인용 카드 ----------
 
-export const SOURCE_HL_AT = 0.95;
+export const SOURCE_HL_AT = 0.6;
 
 const SourceCard: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme, lt}) => {
-  const a = easeOut(prog(lt, 0.05, 0.5));
-  const hl = easeOut(prog(lt, SOURCE_HL_AT, 0.45));
+  const a = easeOut(prog(lt, 0, 0.28));
+  const hl = easeOut(prog(lt, SOURCE_HL_AT, 0.4));
   const head = v.headline ?? "";
-  const big = head.length > 34 ? 54 : head.length > 22 ? 60 : 68;
+  const big = head.length > 40 ? 62 : head.length > 28 ? 70 : 80;
   const parts = v.highlight && head.includes(v.highlight) ? head.split(v.highlight) : [head];
-  const reveal = easeOut(prog(lt, 0.3, 0.7));
   return (
-    <div
-      style={{
-        ...base,
-        left: 64,
-        width: W - 128,
-        top: 540,
-        background: "#FFFFFF",
-        borderRadius: 30,
-        padding: "40px 46px 44px",
-        boxShadow: theme.dark ? `0 40px 90px rgba(0,0,0,0.55), 0 0 0 2px ${theme.accent}55` : "0 30px 70px rgba(60,40,120,0.22)",
-        opacity: a,
-        transform: `translateY(${(1 - a) * 70}px) rotate(${(1 - back(prog(lt, 0.05, 0.6), 1.3)) * -3}deg) scale(${1 + 0.025 * easeInOut(prog(lt, 1, 4))})`,
-      }}
-    >
-      <div style={{display: "flex", alignItems: "center", gap: 14}}>
-        <span style={{fontWeight: 900, fontSize: 40, color: "#111"}}>{v.outlet}</span>
-        {v.date && <span style={{fontWeight: 600, fontSize: 30, color: "#6B6B78"}}>{v.date}</span>}
-        <span style={{marginLeft: "auto", fontWeight: 800, fontSize: 26, color: "#fff", background: theme.accent, padding: "5px 14px", borderRadius: 8}}>기사 인용</span>
-      </div>
-      <div style={{height: 2, background: "#E7E5EE", margin: "22px 0 26px"}} />
-      <div style={{fontWeight: 900, fontSize: big, lineHeight: 1.22, color: "#111", clipPath: `inset(0 0 ${(1 - reveal) * 100}% 0)`}}>
-        <span style={{color: theme.accent}}>“</span>
-        {parts.length === 2 ? (
-          <>
-            {parts[0]}
-            <span style={{backgroundImage: `linear-gradient(transparent 55%, ${theme.accent}66 55%)`, backgroundSize: `${hl * 100}% 100%`, backgroundRepeat: "no-repeat"}}>{v.highlight}</span>
-            {parts[1]}
-          </>
-        ) : (
-          head
-        )}
-        <span style={{color: theme.accent}}>”</span>
-      </div>
-      {v.quote && (
-        <div style={{marginTop: 28, paddingLeft: 22, borderLeft: `7px solid ${theme.accent}`, fontWeight: 600, fontSize: 36, lineHeight: 1.4, color: "#3A3A46", opacity: easeOut(prog(lt, 1.3, 0.5))}}>
-          {v.quote}
+    <div style={{position: "absolute", left: 0, top: HEAD_END + 40, width: W, height: 800, display: "flex", alignItems: "center", justifyContent: "center"}}>
+      <div
+        style={{
+          ...base,
+          position: "relative",
+          width: W - 96,
+          background: "#FFFFFF",
+          borderRadius: 18,
+          padding: "38px 44px 46px",
+          boxShadow: "0 40px 100px rgba(0,0,0,0.6)",
+          opacity: a,
+          transform: `translateY(${(1 - a) * 120}px) rotate(${-1.6 + 0.5 * prog(lt, 0, 5)}deg) scale(${1.0 + 0.045 * prog(lt, 0, 5)})`,
+        }}
+      >
+        <div style={{display: "flex", alignItems: "center", gap: 16}}>
+          <span style={{fontWeight: 900, fontSize: 44, color: "#111"}}>{v.outlet}</span>
+          {v.date && <span style={{fontWeight: 600, fontSize: 32, color: "#6B6B78"}}>{v.date}</span>}
+          <span style={{marginLeft: "auto", fontWeight: 800, fontSize: 26, color: "#fff", background: "#111", padding: "5px 14px", borderRadius: 6}}>기사 인용</span>
         </div>
-      )}
+        <div style={{height: 4, background: "#111", margin: "20px 0 28px"}} />
+        <div style={{fontWeight: 900, fontSize: big, lineHeight: 1.24, color: "#111"}}>
+          “
+          {parts.length === 2 ? (
+            <>
+              {parts[0]}
+              <span style={{backgroundImage: "linear-gradient(transparent 8%, #FFE234 8%, #FFE234 94%, transparent 94%)", backgroundSize: `${hl * 100}% 100%`, backgroundRepeat: "no-repeat", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone"}}>{v.highlight}</span>
+              {parts[1]}
+            </>
+          ) : (
+            head
+          )}
+          ”
+        </div>
+        {v.quote && <div style={{marginTop: 28, paddingLeft: 22, borderLeft: "7px solid #C9C9D2", fontWeight: 600, fontSize: 38, lineHeight: 1.4, color: "#3A3A46", opacity: easeOut(prog(lt, 1.1, 0.4))}}>{v.quote}</div>}
+      </div>
     </div>
   );
 };
@@ -223,7 +238,30 @@ const QuoteCard: React.FC<{v: Visual; theme: Theme; lt: number; dur: number}> = 
   const a = easeOut(prog(lt, 0.05, 0.45));
   const text = v.text ?? "";
   const typed = Math.round(text.length * clamp(prog(lt, 0.5, Math.min(2.2, Math.max(0.8, dur * 0.45)))));
-  const m = v.media;
+  if (v.media) {
+    const size = text.length > 44 ? 62 : text.length > 26 ? 74 : 88;
+    return (
+      <div style={{...base, left: 56, width: W - 112, bottom: 1920 - 1322}}>
+        <div style={{display: "flex", alignItems: "stretch", marginBottom: 20, opacity: easeOut(prog(lt, 0, 0.2))}}>
+          <span style={{width: 12, background: theme.accent, borderRadius: "6px 0 0 6px"}} />
+          <span style={{fontWeight: 900, fontSize: 42, color: "#fff", background: "rgba(0,0,0,0.8)", padding: "6px 20px 8px 18px", borderRadius: "0 10px 10px 0"}}>
+            {v.speaker}
+            <span style={{fontWeight: 700, fontSize: 30, color: "rgba(255,255,255,0.78)", marginLeft: 14}}>{[v.role, v.platform, v.date].filter(Boolean).join(" · ")}</span>
+          </span>
+        </div>
+        <div style={{fontWeight: 900, fontSize: size, lineHeight: 1.22, color: "#fff", textShadow: "0 4px 20px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.9)"}}>
+          <span style={{color: "#FFE234"}}>“</span>
+          {text.split(" ").map((w, i, all) => {
+            const from = all.slice(0, i).join(" ").length / Math.max(1, text.length);
+            return <span key={i} style={{opacity: 0.25 + 0.75 * easeOut(prog(lt, 0.1 + from * Math.min(2.4, dur * 0.55), 0.18))}}>{w}{i < all.length - 1 ? " " : ""}</span>;
+          })}
+          <span style={{color: "#FFE234"}}>”</span>
+        </div>
+        {v.translated && <div style={{marginTop: 8, fontWeight: 700, fontSize: 26, color: "rgba(255,255,255,0.7)"}}>원문을 우리말로 옮김</div>}
+      </div>
+    );
+  }
+  const m = v.media as Media | undefined;
   const initial = (v.speaker ?? "?").slice(0, 1);
   const big = text.length > 60 ? 44 : text.length > 36 ? 50 : 58;
   return (
@@ -350,37 +388,37 @@ const Chart: React.FC<{v: Visual; theme: Theme; lt: number; niche: string}> = ({
 
 // ---------- 글자 층에서 부르는 곳 ----------
 
-export const RealText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number; dur: number; niche: string}> = ({scene, theme, lt, out, dur, niche}) => {
+export const RealText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number; dur: number; niche: string; first: boolean; title: string}> = ({scene, theme, lt: clock, out, dur, niche, first, title}) => {
   const v = scene.visual;
   const fade = 1 - out;
-  const a = easeOut(prog(lt, 0.05, 0.4)) * fade;
+  // 첫 장면의 카드·글자는 0초에 다 나와 있다 (그래프만은 선이 그려지는 것이 볼거리라 그대로 움직인다)
+  const lt = v.type === "chart" ? clock + (first ? 0.8 : 0) : v.type === "screen" && screenKind(v) === "settings" ? clock : settled(first, clock);
+  const a = easeOut(prog(lt, 0.05, 0.3)) * fade;
   if (v.type === "photo" || v.type === "clip") {
     if (!v.media) return null;
     const tag = v.media.cine ? "3D 그래픽" : v.live ? "현장" : v.type === "clip" ? "자료화면" : "자료사진";
     return (
       <>
-        {v.title && <TitlePill text={v.title} a={a} onMedia theme={theme} />}
-        <div style={{opacity: fade}}>
-          <MediaLines v={v} theme={theme} lt={lt} />
-        </div>
-        <Credit text={v.media.credit} theme={theme} a={easeOut(prog(lt, 0.3, 0.4)) * fade} tag={tag} />
+        {!(first && sameAsTitle(v.lines, title)) && <MediaLines v={v} theme={theme} lt={lt} />}
+        {v.title && !v.lines?.length && <NameTag text={v.title} a={a} theme={theme} />}
+        <Credit text={v.media.credit} theme={theme} a={1} tag={tag} />
       </>
     );
   }
   if (v.type === "source") {
     return (
       <div style={{opacity: fade}}>
-        {v.title && <TitlePill text={v.title} a={a} theme={theme} />}
         <SourceCard v={v} theme={theme} lt={lt} />
+        {v.media && <Credit text={v.media.credit} theme={theme} a={1} tag={v.media.cine ? "3D 그래픽" : "자료사진"} />}
       </div>
     );
   }
   if (v.type === "quote") {
     return (
       <div style={{opacity: fade}}>
-        {v.title && <TitlePill text={v.title} a={a} theme={theme} />}
+        {v.title && !v.media && <TitlePill text={v.title} a={a} theme={theme} />}
         <QuoteCard v={v} theme={theme} lt={lt} dur={dur} />
-        {v.media && <Credit text={v.media.credit} theme={theme} a={a} />}
+        {v.media && <Credit text={v.media.credit} theme={theme} a={1} tag="자료사진" />}
       </div>
     );
   }
@@ -388,7 +426,7 @@ export const RealText: React.FC<{scene: Scene; theme: Theme; lt: number; out: nu
     return (
       <div style={{opacity: fade}}>
         {v.title && <TitlePill text={v.title} a={a} theme={theme} />}
-        <ScreenCard v={v} theme={theme} lt={lt} span={scene.speech_end - scene.start} />
+        <ScreenCard v={v} theme={theme} lt={lt} span={scene.speech_end - scene.start} dur={dur} first={first} />
         <Credit text={v.source ? `자료: ${v.source}` : screenKind(v) === "settings" ? v.note ?? "설정 순서를 다시 그린 화면 · 기기마다 다를 수 있음" : "실제 화면이 아니라 다시 그린 것"} theme={theme} a={easeOut(prog(lt, 0.4, 0.4)) * fade} tag="화면 재현" />
       </div>
     );

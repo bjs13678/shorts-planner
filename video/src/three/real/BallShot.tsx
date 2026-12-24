@@ -7,7 +7,7 @@ import {glowTexture} from "../textures";
 import {Cine, useStudio} from "./cine";
 import {colorMap, fbm, grayMap, noise3, normalMap, smooth} from "./maps";
 
-function ballMaps() {
+export function ballMaps() {
   const W = 2048, H = 1024;
   const g = (1 + Math.sqrt(5)) / 2;
   const ico: THREE.Vector3[] = [];

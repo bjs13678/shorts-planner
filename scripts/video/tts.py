@@ -6,7 +6,7 @@
     python tts.py --spec briefs/X.video.json --engine elevenlabs --voice <목소리 id> [--model eleven_v4] --out work/E
 
 ElevenLabs는 API 키(ELEVENLABS_API_KEY, 없으면 .env)를 쓴다. 키는 출력하지 않는다.
-eleven_v4는 말 속도(--speed) 설정을 무시한다 (2026-12-13 확인). 속도를 맞추려면 eleven_multilingual_v2를 쓴다.
+eleven_v4는 말 속도(--speed) 설정을 무시한다 (2026-12-13 확인). 그래서 빠르기는 녹음한 뒤 --tempo로 맞춘다 (높낮이는 그대로).
 
 결과:
     out/voice.wav    장면 음성을 이어 붙인 전체 내레이션
@@ -15,6 +15,8 @@ eleven_v4는 말 속도(--speed) 설정을 무시한다 (2026-12-13 확인). 속
 import argparse
 import json
 import os
+import shutil
+import subprocess
 import time
 from pathlib import Path
 
@@ -24,7 +26,8 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[2]
 VOICES = ROOT / "assets" / "voices"
 
-LEAD, GAP, TAIL = 0.15, 0.22, 0.5  # 앞 여백, 장면 사이 쉼, 끝 여백 (초)
+LEAD, GAP, TAIL = 0.04, 0.13, 0.3  # 앞 여백, 장면 사이 쉼, 끝 여백 (초). 첫말은 바로 시작하고 끝은 처음으로 이어지게 짧게
+TWIST_GAP = 0.46   # 반전(beat: twist) 장면 앞에서는 한 박자 쉰다. 그 사이 음악이 끊기고 화면이 어두워진다
 
 # 목소리 기준 문장: 처음 한 번 이 문장으로 목소리를 만들어 저장하고, 이후엔 그 목소리를 복제해
 # 장면마다, 날마다 같은 목소리가 나오게 한다.
@@ -96,7 +99,26 @@ def _eleven_call(voice, body, key, ctx, sr):
             time.sleep(5 * (attempt + 1))
 
 
-def _tighten(clip, sr, max_pause=0.3, edge=0.03):
+def stretch(clip, sr, tempo):
+    """높낮이는 그대로 두고 말만 빠르게 (ffmpeg atempo). eleven_v4가 속도 설정을 무시해서 녹음한 뒤에 당긴다."""
+    if abs(tempo - 1) < 0.01:
+        return clip
+    exe = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
+    try:
+        if not exe:
+            import imageio_ffmpeg
+            exe = imageio_ffmpeg.get_ffmpeg_exe()
+        raw = ["-f", "f32le", "-ar", str(sr), "-ac", "1"]
+        r = subprocess.run([exe, "-v", "error", *raw, "-i", "pipe:0", "-af", f"atempo={tempo}", *raw, "pipe:1"],
+                           input=np.asarray(clip, dtype="<f4").reshape(-1).tobytes(), stdout=subprocess.PIPE, check=True)
+        out = np.frombuffer(r.stdout, dtype="<f4")
+        return out if len(out) > sr * 0.1 else clip
+    except Exception as e:  # noqa: BLE001 — 속도를 못 바꿔도 녹음은 쓴다
+        print(f"::warning::말 속도를 못 바꿈 ({type(e).__name__})")
+        return clip
+
+
+def _tighten(clip, sr, max_pause=0.24, edge=0.03):
     """문장 안의 긴 쉼을 max_pause초로 줄이고 앞뒤 무음을 자른다 (ElevenLabs는 쉼표마다 길게 쉰다)."""
     fr = int(sr * 0.02)
     n = len(clip) // fr
@@ -164,6 +186,7 @@ def main():
     ap.add_argument("--engine", choices=ENGINES, required=True)
     ap.add_argument("--voice", default="female")
     ap.add_argument("--speed", type=float, default=1.0)
+    ap.add_argument("--tempo", type=float, default=1.0, help="녹음한 뒤 높낮이는 그대로 두고 당기는 배율 (1.2 = 20%% 빠르게)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="", help="ElevenLabs 모델 id (예: eleven_v4, eleven_flash_v2_5)")
     a = ap.parse_args()
@@ -173,6 +196,7 @@ def main():
     spec = json.loads(Path(a.spec).read_text(encoding="utf-8"))
     lines = [s["say"].strip() for s in spec["scenes"]]
     clips, sr = ENGINES[a.engine](lines, a.voice, a.speed)
+    clips = [stretch(c, sr, a.tempo) for c in clips]
 
     parts, scenes, t = [np.zeros(int(sr * LEAD), dtype=np.float32)], [], LEAD
     for i, clip in enumerate(clips):
@@ -181,7 +205,7 @@ def main():
         clip = clip * min(1.0, 0.89 / peak)
         start = t
         t += len(clip) / sr
-        pad = GAP if i < len(clips) - 1 else TAIL
+        pad = TAIL if i == len(clips) - 1 else TWIST_GAP if spec["scenes"][i + 1].get("beat") == "twist" else GAP
         parts += [clip, np.zeros(int(sr * pad), dtype=np.float32)]
         t += pad
         scenes.append({"start": round(start, 3), "speech_end": round(start + len(clip) / sr, 3)})
@@ -191,7 +215,7 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     sf.write(out / "voice.wav", np.concatenate(parts), sr)
-    timing = {"engine": a.engine, "voice": a.voice, "duration": round(t, 3), "scenes": scenes}
+    timing = {"engine": a.engine, "voice": a.voice, "tempo": a.tempo, "duration": round(t, 3), "scenes": scenes}
     if a.engine == "elevenlabs":
         timing["model"] = os.environ.get("ELEVENLABS_MODEL") or "eleven_v4"
     (out / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=1), encoding="utf-8")

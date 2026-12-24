@@ -3,7 +3,8 @@ import {useThree} from "@react-three/fiber";
 import React, {useLayoutEffect, useMemo} from "react";
 import * as THREE from "three";
 import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.js";
-import {back, clamp, easeIn, easeOut, EXIT, lerp, prog, rand, sceneAt, sceneRange, spring} from "../anim";
+import {back, clamp, easeIn, easeOut, leadOf, leaving, lerp, prog, rand, sceneAt, sceneRange, spring} from "../anim";
+import {hasMedia} from "../Real";
 import {Theme, trendColor3 as trendColor} from "../theme";
 import type {Scene, ShortProps} from "../types";
 import {ActStage, actFrame} from "./ActStage";
@@ -35,6 +36,9 @@ const LAYOUT: Record<string, {y: number; s: number}> = {
   flow: {y: -0.55, s: 0.85},
   swarm: {y: -0.5, s: 0.85},
 };
+
+// 카드가 번호를 붙이므로 글자 앞의 번호(①, 1.)는 뺀다
+const unnumber = (t: string) => t.replace(/^\s*(?:[①-⑳]|\d{1,2}[.)](?=\s))\s*/, "");
 
 const Env: React.FC<{theme: Theme}> = ({theme}) => {
   const {gl, scene} = useThree();
@@ -79,6 +83,7 @@ const Floor: React.FC<{theme: Theme}> = ({theme}) => {
     m.opacity = theme.floor === "grid" ? 0.28 : 0.12;
     return g;
   }, [theme]);
+  if (theme.floor === "grid") return null; // 격자무늬 바닥은 발표 자료처럼 보여 뺐다
   if (theme.floor === "shadow") {
     return (
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow>
@@ -275,7 +280,7 @@ export function pointsReveal(scene: Scene, n: number) {
 }
 
 const PointsStage: React.FC<SP> = ({scene, theme, lt}) => {
-  const items = (scene.visual.items ?? []).map((x) => (typeof x === "string" ? x : x.label));
+  const items = (scene.visual.items ?? []).map((x) => unnumber(typeof x === "string" ? x : x.label));
   const n = items.length;
   const step = n >= 4 ? 0.74 : 0.86;
   const h = n >= 4 ? 0.6 : 0.68;
@@ -370,10 +375,10 @@ export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, th
   const {start, end} = sceneRange(p.scenes, i, p.duration);
   const props = useMemo(() => resolveProps(p.scenes, p.niche), [p.scenes, p.niche]);
   const scene = props[i] ? {...p.scenes[i], visual: {...p.scenes[i].visual, prop: props[i]}} : p.scenes[i];
-  const lt = t - start;
+  const lt = t - start + leadOf(scene);
   const dur = end - start;
-  const out = i === p.scenes.length - 1 ? 0 : easeIn(prog(t, end - EXIT, EXIT));
-  const inn = prog(lt, 0, 0.6);
+  const out = leaving(p, i, t, end);
+  const inn = i === 0 ? 1 : prog(lt, -0.1, 0.34); // 첫 프레임부터 85% 크기로 보인다 (빈 무대가 스치지 않게)
   const s = back(inn, 1.4) * (1 - out);
   const Immersive = IMMERSIVE[scene.visual.type];
   if (Immersive) {
@@ -388,10 +393,14 @@ export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, th
       </>
     );
   }
+  // 실제 사진이 화면을 덮는 장면은 뒤의 3D를 그리지 않는다
+  if (hasMedia(scene.visual)) return null;
   const Stage = STAGES[scene.visual.type] ?? HookStage;
   const lay = scene.visual.type === "act" ? actFrame(scene.visual) : LAYOUT[scene.visual.type] ?? LAYOUT.hook;
+  // 큰 제목 띠에 머리가 잘리지 않게 조금 내리고 줄인다. 아래에 큰 글자가 오는 장면은 더 작게
+  const low = scene.visual.type === "act" ? 0 : ["hook", "stat", "message"].includes(scene.visual.type) ? 0.3 : 0.17;
   const spin = ["act", "object", "headline"].includes(scene.visual.type) ? 0 : 1; // 캐릭터·모형은 돌면서 나오지 않게 (모형은 스스로 돈다)
-  const punch = scene.visual.type === "hook" ? spring(lt - 0.9, 1.6, 4) * 0.4 * (1 - out) : 0;
+  const punch = scene.visual.type === "hook" ? spring(lt - (i === 0 ? -0.05 : 0.6), 1.6, 4) * 0.4 * (1 - out) : 0;
   return (
     <>
       <Env theme={theme} />
@@ -401,11 +410,11 @@ export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, th
       <CameraRig t={t} lt={lt} punch={punch} />
       <group
         key={i}
-        position={[0, STAGE_Y + lay.y + (1 - easeOut(inn)) * -0.6 + out * 0.6, (1 - easeOut(inn)) * -1.5]}
+        position={[0, STAGE_Y + lay.y - low + (1 - easeOut(inn)) * -0.6 + out * 0.6, (1 - easeOut(inn)) * -1.5]}
         rotation={[0, ((1 - easeOut(inn)) * -1.1 + out * 1.2) * spin, 0]}
-        scale={Math.max(0.0001, s * lay.s)}
+        scale={Math.max(0.0001, s * lay.s * (low === 0 ? 1 : low > 0.2 ? 0.8 : 0.9))}
       >
-        <Stage scene={scene} theme={theme} niche={p.niche} lt={lt} dur={dur} t={t} />
+        <Stage scene={scene} theme={theme} niche={p.niche} lt={i === 0 && ["hook", "stat", "message", "headline"].includes(scene.visual.type) ? lt + 1.4 : lt} dur={dur} t={t} />
       </group>
     </>
   );

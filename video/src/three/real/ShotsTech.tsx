@@ -14,13 +14,18 @@ const lathe = (p: [number, number][], n = 96) => new THREE.LatheGeometry(p.map((
 const WAVE = `varying vec2 vUv; uniform float t; void main(){ vec2 p = vUv * vec2(1.0, 2.1); float a = 0.0; vec3 c = vec3(0.01, 0.015, 0.05);
  for (int i = 0; i < 5; i++) { float f = float(i); float y = 1.05 + 0.30 * sin(p.x * (2.2 + f * 0.5) + t * (0.5 + f * 0.13) + f * 1.3) + (f - 2.0) * 0.16; float d = p.y - y; c += (0.55 + 0.45 * cos(vec3(0.0, 2.1, 4.2) + f * 0.75 + p.x * 2.0)) * (exp(-abs(d) * 9.0) * 0.55 + step(0.0, -d) * exp(d * 2.4) * 0.16); }
  gl_FragColor = vec4(c * 1.5, 1.0); }`;
-export const Phone: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
-  const k = glide(lt, len);
+// 상표 없는 휴대폰의 모양과 재질 (다른 장면에서도 쓴다)
+export function usePhone() {
   const g = useMemo(() => { const W = 0.76, H = 1.6, R = 0.13; const s = (w: number, h: number, r: number) => { const q = new THREE.Shape(); q.moveTo(-w / 2 + r, -h / 2); q.lineTo(w / 2 - r, -h / 2); q.absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0, false); q.lineTo(w / 2, h / 2 - r); q.absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2, false); q.lineTo(-w / 2 + r, h / 2); q.absarc(-w / 2 + r, h / 2 - r, r, Math.PI / 2, Math.PI, false); q.lineTo(-w / 2, -h / 2 + r); q.absarc(-w / 2 + r, -h / 2 + r, r, Math.PI, Math.PI * 1.5, false); return q; };
     const body = new THREE.ExtrudeGeometry(s(W, H, R), {depth: 0.06, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 6, curveSegments: 32}); body.translate(0, 0, -0.03);
     const scr = new THREE.ShapeGeometry(s(W - 0.035, H - 0.035, R - 0.012), 32), p = scr.attributes.position, u = scr.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / W + 0.5, p.getY(i) / H + 0.5);
     return {body, scr, glass: new THREE.ShapeGeometry(s(W, H, R), 32), cam: new RoundedBoxGeometry(0.34, 0.34, 0.03, 6, 0.014), lens: lathe([[0, 0.02], [0.05, 0.02], [0.052, 0.036], [0.066, 0.036], [0.07, 0.03], [0.07, 0]], 64)}; }, []);
   const m = useMemo(() => ({ti: phys({color: "#8D8F96", metalness: 1, roughness: 0.3}), back: phys({color: "#24304A", roughness: 0.42, metalness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.35, sheen: 0.4}), glass: phys({color: "#000000", roughness: 0.04, transparent: true, opacity: 0.16, envMapIntensity: 1.5}), lens: phys({color: "#07090F", roughness: 0.03, clearcoat: 1, metalness: 0.5}), scr: new THREE.ShaderMaterial({uniforms: {t: {value: 0}}, vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: WAVE})}), []);
+  return {g, m};
+}
+export const Phone: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
+  const k = glide(lt, len);
+  const {g, m} = usePhone();
   m.scr.uniforms.t.value = lt * 1.6;
   const yaw = lerp(-Math.PI * 1.12, 0.32, easeInOut(prog(lt, 0, len * 0.72))) + Math.sin(lt * 0.8) * 0.05;
   useStudio([{at: [-6, 4, 2], size: [1.6, 10], power: 18}, {at: [6, 4, 1], size: [1.2, 10], power: 16, color: "#CBDcFF"}, {at: [0, 9, -2], size: [8, 2], power: 9}, {at: [0, 2, -8], size: [8, 2], power: 6, color: "#7FA6FF"}], "#080A11", 0.95);
@@ -70,22 +75,29 @@ export const Battery: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
   </>);
 };
 
-export const ServerRoom: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
-  const k = glide(lt, len), z0 = lerp(4.6, 0.2, k);
+// off: 안쪽부터 차례로 불이 꺼지고 빨간 비상등만 남는다 (정전·중단·장애)
+export const OFF_AT = 0.55, OFF_STEP = 0.13;
+export const ServerRoom: React.FC<ShotProps & {off?: boolean}> = ({lt, frame, samples, len, off}) => {
+  const k = glide(lt, len), z0 = off ? lerp(3.6, 2.2, k) : lerp(4.6, 0.2, k);
+  // 켜져 있으면 1, 꺼지기 직전에 두 번 깜빡이고 0
+  const lit = (z: number) => { if (!off) return 1; const t0 = OFF_AT + ((z + 10) / 1.3) * OFF_STEP, d = lt - t0; return d < 0 ? 1 : d < 0.05 ? 0.25 : d < 0.09 ? 0.9 : 0; };
+  const all = off ? 1 - prog(lt, OFF_AT, 11 * OFF_STEP) : 1, red = off ? prog(lt, OFF_AT + 12 * OFF_STEP, 0.15) * (0.35 + 0.65 * Math.max(0, Math.sin((lt - 2.1) * 4.2)) ** 0.6) : 0;
   const g = useMemo(() => ({rack: new THREE.BoxGeometry(1, 3.4, 1.16), unit: new RoundedBoxGeometry(0.06, 0.125, 1.04, 2, 0.012), led: new THREE.BoxGeometry(0.012, 0.022, 0.022), strip: new THREE.BoxGeometry(0.5, 0.03, 1.1), handle: new RoundedBoxGeometry(0.05, 0.1, 0.03, 2, 0.01)}), []);
   const m = useMemo(() => { const W = 512, H = 64, h = new Float32Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) h[y * W + x] = Math.hypot((x % 10) - 5, (y % 10) - 5) < 3.2 && x > 60 && x < 430 ? 0 : 1; const n = normalMap(h, W, H, 3); return {rack: phys({color: "#0F1116", metalness: 0.7, roughness: 0.4}), unit: phys({color: "#262A33", metalness: 0.8, roughness: 0.35, normalMap: n}), steel: phys({color: "#9AA1AD", metalness: 1, roughness: 0.3})}; }, []);
   const o = useMemo(() => { const rack: THREE.Matrix4[] = [], unit: THREE.Matrix4[] = [], hd: THREE.Matrix4[] = [], led: V3[] = []; for (let i = 0; i < 12; i++) for (const s of [-1, 1]) { const z = 3.4 - i * 1.2; rack.push(place(s * 1.55, 1.7, z)); for (let u = 0; u < 21; u++) { const y = 0.22 + u * 0.148; unit.push(place(s * 1.04, y, z)); for (const d of [-1, 1]) hd.push(place(s * 1.0, y, z + d * 0.49)); const n = 2 + Math.floor(rand(i * 50 + u * 3 + (s > 0 ? 900 : 0)) * 5); for (let q = 0; q < n; q++) led.push([s * 1.005, y + 0.02 - 0.035 * (q % 2), z + 0.42 - Math.floor(q / 2) * 0.04]); } } return {rack, unit, hd, led}; }, []);
   const leds = useMemo(() => { const im = new THREE.InstancedMesh(g.led, new THREE.MeshBasicMaterial({toneMapped: false}), o.led.length); o.led.forEach((p, i) => { im.setMatrixAt(i, place(...p)); im.setColorAt(i, new THREE.Color()); }); im.frustumCulled = false; return im; }, [g, o]);
   const pal = ["#2BE3A0", "#35B7FF", "#35B7FF", "#FFB23E"].map((c) => new THREE.Color(c)), tmp = new THREE.Color();
-  o.led.forEach((_, i) => { const sp = 2 + rand(i) * 7, on = rand(Math.floor(lt * sp) * 13 + i * 7) > 0.35 ? 1 : 0.08; leds.setColorAt(i, tmp.copy(pal[Math.floor(rand(i + 40) * 4)]).multiplyScalar(6 * on)); }); leds.instanceColor!.needsUpdate = true;
-  useStudio([{at: [0, 8, 0], size: [2, 14], power: 8, color: "#D6E6FF"}, {at: [0, 2, 9], size: [5, 3], power: 1.5, color: "#7FB0FF"}, {at: [0, 2, -9], size: [4, 4], power: 5, color: "#5FA0FF"}], "#0A1122", 0.8);
+  o.led.forEach((_, i) => { const sp = 2 + rand(i) * 7, on = rand(Math.floor(lt * sp) * 13 + i * 7) > 0.35 ? 1 : 0.08; const w = lit(o.led[i][2]); if (w > 0) leds.setColorAt(i, tmp.copy(pal[Math.floor(rand(i + 40) * 4)]).multiplyScalar(6 * on * w)); else leds.setColorAt(i, tmp.set("#FF2A1E").multiplyScalar(rand(i + 71) > 0.93 && Math.sin(lt * 5 + rand(i) * 6) > 0 ? 5 : 0.02)); }); leds.instanceColor!.needsUpdate = true;
+  useStudio([{at: [0, 8, 0], size: [2, 14], power: 8, color: "#D6E6FF"}, {at: [0, 2, 9], size: [5, 3], power: 1.5, color: "#7FB0FF"}, {at: [0, 2, -9], size: [4, 4], power: 5, color: "#5FA0FF"}], "#0A1122", 0.8 * (0.1 + 0.9 * all));
   useCam([0.28 * Math.sin(lt * 0.5), lerp(1.0, 1.45, k), z0 + 1.2], [0, 1.45, z0 - 6], 58);
   return (<>
-    <color attach="background" args={["#0B1A38"]} /><fog attach="fog" args={["#0F2348", 2.5, 13]} />
-    <Haze at={[0, 1.6, -11.5]} size={[8, 7]} color="#6FA8FF" a={0.9} />
-    {[2, -1, -4, -7].map((z) => <pointLight key={z} position={[0, 3.2, z]} intensity={5} distance={6} color="#BFD6FF" />)}
+    <color attach="background" args={[off && all < 1 ? "#" + new THREE.Color("#04060B").lerp(new THREE.Color("#0B1A38"), all).getHexString() : "#0B1A38"]} /><fog attach="fog" args={[off && all < 1 ? "#" + new THREE.Color("#060509").lerp(new THREE.Color("#0F2348"), all).getHexString() : "#0F2348", 2.5, 13]} />
+    <Haze at={[0, 1.6, -11.5]} size={[8, 7]} color="#6FA8FF" a={0.9 * lit(-10)} />
+    {[2, -1, -4, -7].map((z) => <pointLight key={z} position={[0, 3.2, z]} intensity={5 * lit(z)} distance={6} color="#BFD6FF" />)}
+    {off && [2.4, -1.6, -5.6].map((z) => <pointLight key={"r" + z} position={[0, 3.1, z]} intensity={16 * red} distance={7} color="#FF1E14" />)}
+    {off && [2.4, -1.6, -5.6].map((z) => <mesh key={"b" + z} position={[0, 3.36, z]}><sphereGeometry args={[0.07, 24, 16]} /><meshBasicMaterial color={new THREE.Color("#FF2A1E").multiplyScalar(0.05 + 14 * red)} toneMapped={false} /></mesh>)}
     <Mirror><Inst geo={g.rack} mat={m.rack} at={o.rack} shadow={false} /><Inst geo={g.unit} mat={m.unit} at={o.unit} shadow={false} /><Inst geo={g.handle} mat={m.steel} at={o.hd} shadow={false} />
-      {Array.from({length: 11}, (_, i) => <mesh key={i} geometry={g.strip} position={[0, 3.5, 3.2 - i * 1.3]}><meshBasicMaterial color={new THREE.Color("#DCE9FF").multiplyScalar(3.2)} toneMapped={false} /></mesh>)}</Mirror>
+      {Array.from({length: 11}, (_, i) => <mesh key={i} geometry={g.strip} position={[0, 3.5, 3.2 - i * 1.3]}><meshBasicMaterial color={new THREE.Color("#DCE9FF").multiplyScalar(3.2 * lit(3.2 - i * 1.3) + 0.01)} toneMapped={false} /></mesh>)}</Mirror>
     <primitive object={leds} />
     <Floor kind="stone" size={30} repeat={6} mirror={0.3} bump={0.08} tint="#8FA0C0" />
     <Cine samples={samples} focus={at(0, 1.4, z0 - 1.7)} aperture={0.03} exposure={1.0} bloom={0.7} threshold={1.3} frame={frame} />
@@ -181,14 +193,18 @@ export const Vaccine: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
   </>);
 };
 
-const sphereMaps = (fn: (x: number, y: number, z: number) => {c: V3; h: number; r: number}, k: number, W = 2048) => { const H = W / 2, h = new Float32Array(W * H), r = new Float32Array(W * H), rgb = new Uint8Array(W * H * 4); for (let y = 0; y < H; y++) { const th = (1 - (y + 0.5) / H) * Math.PI, st = Math.sin(th), dy = Math.cos(th); for (let x = 0; x < W; x++) { const ph = ((x + 0.5) / W) * Math.PI * 2, q = fn(-Math.cos(ph) * st, dy, Math.sin(ph) * st), i = y * W + x; h[i] = q.h; r[i] = q.r; rgb.set([q.c[0], q.c[1], q.c[2], 255], i * 4); } } return {map: colorMap(rgb, W, H), nor: normalMap(h, W, H, k), ro: grayMap(r, W, H)}; };
-const Ball: React.FC<{t: {map: THREE.Texture; nor: THREE.Texture; ro: THREE.Texture}; coat?: number}> = ({t, coat = 0.2}) => <mesh castShadow receiveShadow><sphereGeometry args={[0.5, 192, 96]} /><meshPhysicalMaterial map={t.map} normalMap={t.nor} roughnessMap={t.ro} roughness={1} clearcoat={coat} clearcoatRoughness={0.4} /></mesh>;
-export const Baseball: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
-  const k = glide(lt, len);
+export const sphereMaps = (fn: (x: number, y: number, z: number) => {c: V3; h: number; r: number}, k: number, W = 2048) => { const H = W / 2, h = new Float32Array(W * H), r = new Float32Array(W * H), rgb = new Uint8Array(W * H * 4); for (let y = 0; y < H; y++) { const th = (1 - (y + 0.5) / H) * Math.PI, st = Math.sin(th), dy = Math.cos(th); for (let x = 0; x < W; x++) { const ph = ((x + 0.5) / W) * Math.PI * 2, q = fn(-Math.cos(ph) * st, dy, Math.sin(ph) * st), i = y * W + x; h[i] = q.h; r[i] = q.r; rgb.set([q.c[0], q.c[1], q.c[2], 255], i * 4); } } return {map: colorMap(rgb, W, H), nor: normalMap(h, W, H, k), ro: grayMap(r, W, H)}; };
+export const Ball: React.FC<{t: {map: THREE.Texture; nor: THREE.Texture; ro: THREE.Texture}; coat?: number}> = ({t, coat = 0.2}) => <mesh castShadow receiveShadow><sphereGeometry args={[0.5, 192, 96]} /><meshPhysicalMaterial map={t.map} normalMap={t.nor} roughnessMap={t.ro} roughness={1} clearcoat={coat} clearcoatRoughness={0.4} /></mesh>;
+// 실밥까지 박은 야구공 (반지름 0.5)
+export const BaseballBall: React.FC = () => {
   const seam = useMemo(() => Array.from({length: 900}, (_, i) => { const t = (i / 900) * Math.PI * 4, a = Math.PI / 2 - (Math.PI / 2 - 0.42) * Math.cos(t), b = t / 2 + 0.42 * Math.sin(2 * t); return at(Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)); }), []);
   const tex = useMemo(() => sphereMaps((x, y, z) => { let d = 9; for (let i = 0; i < 900; i += 6) { const s = seam[i], q = (s.x - x) ** 2 + (s.y - y) ** 2 + (s.z - z) ** 2; if (q < d) d = q; } d = Math.sqrt(d); const n = fbm(x * 4 + 3, y * 4, z * 4, 5), g = noise3(x * 120, y * 120, z * 120), dirt = smooth(0.52, 0.72, n) * 0.5 + (1 - smooth(0, 0.03, d)) * 0.35; return {c: [lerp(236, 150, dirt), lerp(231, 112, dirt), lerp(219, 74, dirt)], h: smooth(0.004, 0.035, d) * 0.6 + smooth(0.05, 0.13, d) * -0.12 + g * 0.05, r: 0.42 + dirt * 0.35 + g * 0.06}; }, 3.2, 1024), [seam]);
   const st = useMemo(() => { const o: THREE.Matrix4[] = []; const N = 216; for (let i = 0; i < N; i++) { const j = Math.floor((i / N) * 900), p = seam[j], f = seam[(j + 2) % 900].clone().sub(p).normalize(), s = f.clone().cross(p).normalize(); for (const q of [-1, 1]) { const dir = s.clone().multiplyScalar(q).addScaledVector(f, 0.62).normalize(), c = p.clone().multiplyScalar(0.5035).addScaledVector(s, q * 0.021).addScaledVector(f, 0.012); o.push(new THREE.Matrix4().compose(c, new THREE.Quaternion().setFromUnitVectors(at(0, 1, 0), dir), new THREE.Vector3(1, 1, 1))); } } return o; }, [seam]);
   const sg = useMemo(() => new THREE.CapsuleGeometry(0.0062, 0.036, 6, 10), []), red = useMemo(() => phys({color: "#C0161C", roughness: 0.55}), []);
+  return <><Ball t={tex} /><Inst geo={sg} mat={red} at={st} /></>;
+};
+export const Baseball: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
+  const k = glide(lt, len);
   const peb = useMemo(() => ({g: new THREE.IcosahedronGeometry(1, 1), m: phys({color: "#8A5636", roughness: 1}), a: Array.from({length: 5200}, (_, i) => place((rand(i) - 0.5) * 7, 0, 2.6 - rand(i + 9000) * 7, rand(i + 3) * 6, 0.004 + rand(i + 5) ** 4 * 0.026)), l: Array.from({length: 5200}, (_, i) => place(-0.95 + (rand(i + 40) - 0.5) * 0.34, 0.004, 2.6 - rand(i + 700) * 8, 0, 0.005 + rand(i + 8) * 0.012))}), []), chalk = useMemo(() => phys({color: "#EDEBE4", roughness: 1}), []);
   const p = easeOut(prog(lt, 0, len * 0.7)), z = lerp(-3.4, 0, p), roll = z / 0.5;
   useStudio([{at: [-9, 9, -11], size: [9, 5], power: 30, color: "#E4ECFF"}, {at: [10, 9, -9], size: [9, 5], power: 26, color: "#EEF2FF"}, {at: [4, 8, 9], size: [8, 5], power: 6}], "#0A1020", 0.75);
@@ -197,16 +213,17 @@ export const Baseball: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
     <color attach="background" args={["#081024"]} /><fog attach="fog" args={["#0C1732", 5, 16]} /><Haze at={[0, 4, -13]} size={[30, 12]} color="#5B82D0" a={0.42} />
     <Bokeh n={80} z={-12} w={20} y={[0.9, 4]} size={0.34} colors={["#FFD9A0", "#9DC4FF", "#FFF3D8", "#FF9A6B"]} a={0.42} /><Bokeh n={10} z={-12} w={11} y={[5.4, 6.4]} size={1.1} colors={["#EAF2FF"]} a={0.95} seed={77} />
     <Sun at={[-3, 4.4, -3.6]} power={4.6} color="#E6EEFF" soft={0.5} /><directionalLight position={[4, 4, -3]} intensity={2.6} color="#EEF2FF" /><directionalLight position={[2, 3, 6]} intensity={1.0} color="#FFF3E6" />
-    <group position={[0.02, 0.485, z]}><group rotation={[roll, 0, 0]}><group rotation={[0.5, 0.6, 0.35]}><Ball t={tex} /><Inst geo={sg} mat={red} at={st} /></group></group></group>
+    <group position={[0.02, 0.485, z]}><group rotation={[roll, 0, 0]}><group rotation={[0.5, 0.6, 0.35]}><BaseballBall /></group></group></group>
     <Inst geo={peb.g} mat={peb.m} at={peb.a} /><Inst geo={peb.g} mat={chalk} at={peb.l} />
     <Floor kind="dirt" size={26} repeat={8} bump={0.9} env={0.2} />
     <Cine samples={samples} focus={at(0, 0.5, z + 0.4)} aperture={0.03} exposure={0.98} bloom={0.5} threshold={1.7} frame={frame} />
   </>);
 };
 
+export const useBasketball = () => useMemo(() => sphereMaps((x, y, z) => { const c = Math.abs(Math.hypot(x * 1.0, (Math.abs(z) - 1.02) * 1.0) - 0.74 + y * y * 0.08), d = Math.min(Math.abs(y), Math.abs(x), c), u = noise3(x * 62, y * 62, z * 62), peb = smooth(0.42, 0.7, u), groove = smooth(0.012, 0.024, d), n = fbm(x * 3, y * 3 + 4, z * 3, 5), w = 0.82 + n * 0.3 + peb * 0.05; return {c: groove < 0.5 ? [20, 16, 14] : [205 * w, 96 * w, 36 * w], h: groove * 0.8 + peb * 0.16 * groove, r: groove < 0.5 ? 0.6 : 0.5 - peb * 0.1 + smooth(0.5, 0.7, n) * 0.15}; }, 3.4), []);
 export const Basketball: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
   const k = glide(lt, len);
-  const tex = useMemo(() => sphereMaps((x, y, z) => { const c = Math.abs(Math.hypot(x * 1.0, (Math.abs(z) - 1.02) * 1.0) - 0.74 + y * y * 0.08), d = Math.min(Math.abs(y), Math.abs(x), c), u = noise3(x * 62, y * 62, z * 62), peb = smooth(0.42, 0.7, u), groove = smooth(0.012, 0.024, d), n = fbm(x * 3, y * 3 + 4, z * 3, 5), w = 0.82 + n * 0.3 + peb * 0.05; return {c: groove < 0.5 ? [20, 16, 14] : [205 * w, 96 * w, 36 * w], h: groove * 0.8 + peb * 0.16 * groove, r: groove < 0.5 ? 0.6 : 0.5 - peb * 0.1 + smooth(0.5, 0.7, n) * 0.15}; }, 3.4), []);
+  const tex = useBasketball();
   const q = lt * 1.05, b = Math.abs(Math.sin(q * 2.6)) * 1.25 * Math.max(0, 1 - lt / (len * 0.72)) ** 1.3;
   useStudio([{at: [-6, 7, -4], size: [6, 3], power: 20, color: "#FFF4E2"}, {at: [6, 7, -5], size: [6, 3], power: 18}, {at: [0, 8, 6], size: [8, 3], power: 5, color: "#FFE1BA"}], "#0D0B0C", 0.85);
   useCam([lerp(-1.3, 0.8, k), lerp(0.5, 0.95, k), lerp(3.3, 2.9, k)], [0, lerp(0.95, 0.62, k), 0], 40);

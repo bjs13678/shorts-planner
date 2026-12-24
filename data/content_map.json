@@ -566,5 +566,21 @@
     "hook_type": "결과먼저형",
     "status": "planned",
     "brief": "briefs/2026-12-24-econ-pol.md"
+  },
+  {
+    "date": "2026-12-25",
+    "account": "econ",
+    "niche": "market",
+    "topic": "메타 AI 안경 네덜란드 판매 금지: 산 사람이 아니라 '찍히는 사람'의 사생활 때문, 찍힌 영상 AI 학습도 금지",
+    "hook": "메타 AI 안경이 판매 금지됐어요. 산 사람 탓이 아니었어요.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-25-econ.md",
+    "ending": "cliffhanger",
+    "twist": "그런데 네덜란드 사람이 찍힌 영상으로 AI를 학습하는 것까지 막혔어요.",
+    "lens": [
+      "수요(세계 스마트 안경 약 80% 판매사)",
+      "기술(카메라 영상·AI 학습)"
+    ]
   }
 ]

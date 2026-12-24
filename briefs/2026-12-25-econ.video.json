@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-25",
+  "slug": "2026-12-25-econ",
+  "account": "econ",
+  "topic": "메타 AI 안경 네덜란드 판매 금지: 산 사람이 아니라 '찍히는 사람'의 사생활 때문, 찍힌 영상 AI 학습도 금지",
+  "niche": "market",
+  "label": "밤사이 미국 기업",
+  "post_time": "07:00",
+  "auto_publish": true,
+  "title_bar": "메타 AI 안경\n판매 금지 이유",
+  "story": {
+    "clash": "제품 판매 금지는 보통 산 사람이 다치거나 고장 나서인데, 이번엔 산 사람 탓이 아니다",
+    "gap": "그럼 누구 때문인가",
+    "answer": "안경 카메라에 찍히는 다른 사람의 사생활을 지킬 장치가 부족하다는 판단",
+    "twist": "네덜란드 사람이 찍힌 영상으로 AI를 학습하는 것까지 막혔다",
+    "ending": "cliffhanger"
+  },
+  "footnote": "2026.12.24 보도 기준 · 투자 권유가 아닌 정보 제공 목적",
+  "scenes": [
+    {
+      "say": "메타 에이아이 안경이 판매 금지됐어요. 산 사람 탓이 아니었어요.",
+      "caption": "메타 AI 안경이 판매 금지됐어요. 산 사람 탓이 아니었어요.",
+      "pop": [],
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "stamp"
+        },
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "메타 AI 안경",
+            "판매 금지"
+          ],
+          "highlight": "판매 금지"
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Ray-Ban Meta Gen 1 smart glasses with charging case.jpg"
+          },
+          "cue": "산 사람",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "phone"
+            },
+            "fallback": {
+              "type": "hook",
+              "lines": [
+                "산 사람",
+                "탓이 아니다"
+              ],
+              "highlight": "아니다"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "네덜란드 암스테르담 법원이, 당장 팔지 말라고 했어요.",
+      "caption": "네덜란드 암스테르담 법원이, '당장 팔지 말라'고 했어요.",
+      "pop": "당장",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "gavel"
+        },
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "당장",
+            "팔지 마라"
+          ],
+          "highlight": "당장"
+        }
+      },
+      "shots": []
+    },
+    {
+      "say": "작년 전 세계 스마트 안경 열에 여덟은 메타 안경이었는데요.",
+      "caption": "작년 전 세계 스마트 안경 열에 여덟(약 80%)은 메타 안경이었는데요.",
+      "pop": "열에 여덟",
+      "visual": {
+        "type": "swarm",
+        "mode": "fill",
+        "title": "10개 중 8개",
+        "total": 10,
+        "part": 8,
+        "icon": "dot"
+      }
+    },
+    {
+      "say": "그런데 이미 산 안경을 쓰는 건 불법이 아닌 걸로 보여요.",
+      "caption": "그런데 이미 산 안경을 쓰는 건 불법이 아닌 걸로 보여요.",
+      "pop": "쓰는 건",
+      "visual": {
+        "type": "act",
+        "who": "worker",
+        "do": "shrug",
+        "mood": "calm",
+        "title": "이미 산 사람은?"
+      }
+    },
+    {
+      "say": "문제는 안경 카메라에 찍히는 다른 사람의 사생활을 지킬 장치가 부족하다는 거였어요.",
+      "caption": "문제는 안경 카메라에 찍히는 '다른 사람'의 사생활을 지킬 장치가 부족하다는 거였어요.",
+      "beat": "answer",
+      "pop": "다른 사람",
+      "visual": {
+        "type": "source",
+        "outlet": "BBC",
+        "date": "12.24",
+        "headline": "Sale of Meta smart glasses banned in Netherlands",
+        "highlight": "banned",
+        "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o",
+        "bg": {
+          "cine": "phone"
+        }
+      },
+      "shots": [
+        {
+          "type": "act",
+          "who": "worker",
+          "do": "surprised",
+          "mood": "surprised",
+          "name": "찍히는 사람",
+          "cue": "다른 사람"
+        }
+      ]
+    },
+    {
+      "say": "그런데 네덜란드 사람이 찍힌 영상으로 에이아이를 학습하는 것까지 막혔어요.",
+      "caption": "그런데 네덜란드 사람이 찍힌 영상으로 AI를 학습하는 것까지 막혔어요.",
+      "beat": "twist",
+      "pop": "AI 학습",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "servers"
+        },
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "AI 학습도",
+            "금지"
+          ],
+          "highlight": "금지"
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "gate"
+          },
+          "cue": "AI를",
+          "fallback": {
+            "type": "message",
+            "lines": [
+              "AI 학습도",
+              "막혔다"
+            ],
+            "highlight": "막혔다"
+          }
+        }
+      ]
+    },
+    {
+      "say": "메타는 잘못된 판단이라며 항소하겠다고 했어요.",
+      "caption": "메타는 '잘못된 판단'이라며 항소하겠다고 했어요.",
+      "pop": "항소",
+      "visual": {
+        "type": "quote",
+        "speaker": "메타",
+        "role": "회사 성명",
+        "platform": "성명",
+        "date": "12.24",
+        "text": "우리 제품과 사생활 보호 장치가 어떻게 작동하는지에 대한 잘못된 판단에 근거한 결정",
+        "translated": true,
+        "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o"
+      }
+    },
+    {
+      "say": "일월 십팔일부터는, 어기면 하루 십만 유로씩 벌금이 붙어요.",
+      "caption": "1월 18일부터는, 어기면 하루 10만 유로씩 벌금이 붙어요.",
+      "pop": "1월 18일",
+      "visual": {
+        "type": "headline",
+        "kicker": "다음에 볼 날짜",
+        "lines": [
+          "1월 18일부터",
+          "벌금 매일",
+          "10만 유로"
+        ],
+        "highlight": "10만 유로",
+        "sub": "상한 1천만 유로 · 항소 예정",
+        "bg": {
+          "cine": "coins_fall"
+        }
+      }
+    }
+  ]
+}

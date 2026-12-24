@@ -54,7 +54,8 @@ jobs:
         id: real
         run: echo "need=$(python3 scripts/video/real_objects.py need ${{ steps.spec.outputs.paths }})" >> "$GITHUB_OUTPUT"
 
-  # 물건 장면(object)은 실사풍으로, 그래픽 장치가 있는 맥 서버에서 굽는다. 실패하거나 늦으면 render가 보통 3D 모형으로 만든다.
+  # 물건 장면(object)은 실사풍으로, 그래픽 장치가 있는 맥 서버에서 굽는다 (보통 2분).
+  # 맥 서버 자리가 안 나면 리눅스 여섯 대가 나눠 굽고, 그것도 늦으면 render가 보통 3D 모형으로 만든다.
   real3d:
     needs: specs
     if: needs.specs.outputs.real == 'yes'
@@ -76,6 +77,54 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: real3d
+          path: video/public/real/
+          retention-days: 3
+          if-no-files-found: ignore
+
+  # 맥 서버를 지켜본다: 2분 30초가 지나도 자리가 안 났거나 굽다가 실패했으면 late=yes
+  real3d_watch:
+    needs: specs
+    if: needs.specs.outputs.real == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    outputs:
+      late: ${{ steps.mac.outputs.late }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "late=$(python3 scripts/video/real_objects.py late "$GITHUB_RUN_ID")" >> "$GITHUB_OUTPUT"
+
+  # 그래픽 장치가 없어 한 장에 8초쯤 걸리므로 여섯 대가 토막을 나눠 굽는다 (화면은 맥에서 구운 것과 같다)
+  real3d_linux:
+    needs: [specs, real3d_watch]
+    if: needs.real3d_watch.outputs.late == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - name: 설치
+        working-directory: video
+        run: npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: 실사풍 장면 토막 굽기
+        env:
+          REAL_BUDGET: "1080"
+        run: python3 scripts/video/real_objects.py make --part ${{ matrix.part }}/6 ${{ needs.specs.outputs.paths }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real3d-part-${{ matrix.part }}
           path: video/public/real/
           retention-days: 3
           if-no-files-found: ignore
@@ -136,21 +185,49 @@ jobs:
           npm ci --no-audit --no-fund
           npx remotion browser ensure
 
+      # 굽기를 기다리는 동안 목소리부터 녹음한다 (대신 쓰는 목소리는 서버에서 10분쯤 걸린다). 아래 '예시안 만들기'가 그대로 쓴다.
+      - name: 목소리 먼저 녹음
+        if: needs.specs.outputs.real == 'yes'
+        continue-on-error: true
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_PYTHON: python
+          OMNIVOICE_PYTHON: python
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          for s in ${{ needs.specs.outputs.paths }}; do
+            python scripts/video/make_variants.py "$s" --voice-only || echo "::warning::$s 목소리를 먼저 녹음하지 못함 (아래에서 다시 함)"
+          done
+
       - name: 실사풍 장면이 다 구워질 때까지 기다리기
         id: real
         if: needs.specs.outputs.real == 'yes'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: echo "ready=$(python scripts/video/real_objects.py wait "$GITHUB_RUN_ID" ${{ needs.specs.outputs.paths }})" >> "$GITHUB_OUTPUT"
+        run: echo "from=$(python scripts/video/real_objects.py wait "$GITHUB_RUN_ID" ${{ needs.specs.outputs.paths }})" >> "$GITHUB_OUTPUT"
 
-      - name: 구운 장면 받기
-        if: steps.real.outputs.ready == 'yes'
+      - name: 구운 장면 받기 (맥 서버)
+        if: steps.real.outputs.from == 'mac'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: real3d
           path: video/public/real/
+
+      - name: 구운 장면 받기 (리눅스 서버들이 나눠 구운 토막)
+        if: steps.real.outputs.from == 'linux'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: real3d-part-*
+          merge-multiple: true
+          path: video/public/real/
+
+      - name: 토막 잇기
+        if: steps.real.outputs.from == 'linux'
+        continue-on-error: true
+        run: python scripts/video/real_objects.py join ${{ needs.specs.outputs.paths }}
 
       - name: 예시안 만들기 (스펙마다, 계정에 정해진 안만)
         env:

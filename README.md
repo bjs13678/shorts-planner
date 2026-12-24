@@ -37,7 +37,7 @@
 | `video/src/sound.ts` | **효과음과 배경 소리**: 장면에 맞춰 자동으로 넣고(관중·공장·동전·타자·함성 등), 기획의 `sfx`로 더하거나 끈다. 말하는 동안에는 배경 소리를 낮춘다. 소리 파일은 `video/public/sfx/` (모두 earshot으로 만든 무료 소리) |
 | `scripts/video/make_map.py` | 지도 데이터 만들기: Natural Earth 1:50m 나라 경계(퍼블릭 도메인)를 줄여 `video/src/three/mapdata.json`으로 저장. 다시 만들 때만: `python3 scripts/video/make_map.py ne_50m_admin_0_countries.geojson video/src/three/mapdata.json` |
 | `video/public/cine/` · `scripts/video/make_cine.py` | **실사풍 3D 창고**: 자주 나오는 물건 22가지(축구공·금화·반도체·변전소 등)와 사건 14가지(도장 쾅·정전·터지는 자물쇠·무너지는 동전 탑·골망 등)를 미리 구운 영상. 설명과 쓰임은 `cine.json`, 장면 코드는 `video/src/three/real/`. 새로 구울 때만 그래픽 장치가 있는 맥에서 `python3 scripts/video/make_cine.py 이름` |
-| `scripts/video/real_objects.py` | **새 물건을 실사풍으로 굽기**: 기획 비서가 부품으로 조립한 물건(`object`)을 GitHub 맥 서버(그래픽 장치 있음)에서 진짜 같은 재질·빛으로 굽는다. 못 구웠거나 게시 시각이 가까우면 보통 3D 모형으로 만든다 |
+| `scripts/video/real_objects.py` | **새 물건을 실사풍으로 굽기**: 기획 비서가 부품으로 조립한 물건(`object`)을 GitHub 맥 서버(그래픽 장치 있음)에서 진짜 같은 재질·빛으로 굽는다. 2분 30초가 지나도 맥 서버 자리가 안 나면 리눅스 서버 여섯 대가 나눠 굽는다. 둘 다 못 구웠거나 게시 시각이 가까우면 보통 3D 모형으로 만든다 |
 | `scripts/video/model_view.py` | 조립한 물건을 푸시하기 전에 네 방향에서 그려 보고 형식 잘못·떠 있는 부품을 찾는다: `python3 scripts/video/model_view.py briefs/<slug>.video.json` → `output/preview/` |
 | `scripts/video/render3d.py` | 영상 스펙 + 내레이션 → 3D 렌더러 실행 → 소리 크기 맞춤(-14 LUFS) → mp4 |
 | `scripts/video/words.py` | 단어 단위 자막 타이밍. 음성의 쉼 구간에 구절 경계를 맞추고, 구절 안은 음절 수 비율로 나눈다. 자막을 2~4단어씩 끊고, 핵심 단어(`pop`, 없으면 가장 센 숫자)를 큰 글자로 찍을 자리를 정한다 |

@@ -1,6 +1,7 @@
 """영상 스펙 하나로 config.json의 예시안(A, B, C…)을 만든다.
 
     python scripts/video/make_variants.py examples/kospi.video.json [A,B]
+    python scripts/video/make_variants.py examples/kospi.video.json --voice-only    # 목소리만 녹음해 둔다 (다음에 만들 때 그대로 쓴다)
 
 스펙에 account가 있으면 config의 그 계정 variants(예: ["B"])만 만든다. 안을 직접 적으면 그것만 만든다.
 
@@ -50,8 +51,9 @@ def voice_key(v):
 
 
 def main():
-    spec_path = Path(sys.argv[1])
-    only = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None
+    args = [a for a in sys.argv[1:] if a != "--voice-only"]
+    spec_path = Path(args[0])
+    only = set(args[1].split(",")) if len(args) > 1 else None
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     account = next((a for a in cfg.get("accounts", []) if a["id"] == spec.get("account")), None)
@@ -98,6 +100,8 @@ def main():
         if audio is None:
             raise SystemExit(f"음성 만들기 실패: {v['engine']}/{v['voice']}")
         voices[key] = audio
+    if "--voice-only" in sys.argv:
+        return
 
     # 실제 자료(사진·영상·기사·발언·그래프): 이용 조건을 다시 확인하고 내려받는다. 못 쓰는 장면은 3D 장면으로 바뀐다
     credits, spec2d = [], assets.fallback_spec(spec)

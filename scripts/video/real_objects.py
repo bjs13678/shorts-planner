@@ -2,8 +2,12 @@
 
     python3 scripts/video/real_objects.py need briefs/A.video.json …    # 구울 장면이 있으면 yes
     python3 scripts/video/real_objects.py make briefs/A.video.json …    # video/public/real/<기획>/s<장면>.mp4
-    python3 scripts/video/real_objects.py wait <실행 번호> [briefs/A.video.json …]   # 영상 만드는 쪽: 굽기가 끝나기를 기다린다 (끝나면 yes)
+    python3 scripts/video/real_objects.py late <실행 번호>              # 맥 서버 자리가 안 나거나 굽기에 실패했으면 yes
+    python3 scripts/video/real_objects.py make --part 2/6 briefs/A.video.json …   # 그럴 때 리눅스 여섯 대가 나눠 굽는다 (s<장면>.p2.mp4)
+    python3 scripts/video/real_objects.py wait <실행 번호> [briefs/A.video.json …]   # 영상 만드는 쪽: 굽기가 끝나기를 기다린다 (mac·linux·no)
+    python3 scripts/video/real_objects.py join briefs/A.video.json …    # 나눠 구운 토막을 한 영상으로 잇는다
 
+그래픽 장치가 없는 리눅스는 한 장에 8초쯤 걸려 혼자서는 늦지만, 나눠 구우면 3~8분이면 되고 화면도 맥에서 구운 것과 같다 (2026-12-24 비교).
 한 장면이 실패해도 나머지는 계속하고, 못 구운 장면은 보통 3D 모형(ObjectStage)으로 만들어진다 (assets.prepare).
 """
 import json
@@ -109,15 +113,26 @@ def look_of(spec):
     return var.get("theme", "neon"), spec.get("niche", "market")
 
 
-def make(paths):
+def frames_of(secs, part):
+    """한 대가 구울 토막: (첫 장, 끝 장). part는 (몇 번째, 모두 몇 대)."""
+    total, (k, m) = round(secs * 30), part
+    return total * (k - 1) // m, total * k // m - 1
+
+
+def make(paths, part=None):
     linux, limit = platform.system() == "Linux", time.time() + float(os.environ.get("REAL_BUDGET", "660"))
     samples = int(os.environ.get("REAL_SAMPLES", "4" if linux else "24"))
+    try:   # 영상 만드는 쪽이 기다리기를 그만두기 1분 전에는 멈춘다 (다 구운 장면이라도 넘겨주려고)
+        r = room(paths)
+        limit = limit if r is None else min(limit, time.time() + r - 60)
+    except Exception as e:
+        print("게시 시각을 못 읽음:", e)
     for path in paths:
         spec = json.loads(Path(path).read_text(encoding="utf-8"))
         slug = spec.get("slug") or Path(path).name.split(".")[0]
         theme, niche = look_of(spec)
         for n, sc in scenes_of(spec):
-            v, out = sc["visual"], VIDEO / "public" / "real" / slug / f"s{n}.mp4"
+            v, out = sc["visual"], VIDEO / "public" / "real" / slug / (f"s{n}.p{part[0]}.mp4" if part else f"s{n}.mp4")
             bad = problems(v)
             if bad:
                 print(f"::warning::{slug} {n}번 장면은 형식이 틀려 보통 모형으로 만듦: {' / '.join(bad[:4])}")
@@ -128,13 +143,14 @@ def make(paths):
                 continue
             out.parent.mkdir(parents=True, exist_ok=True)
             secs, t = secs_of(sc.get("say"), sc["_part"]), time.time()
+            cut = [f"--frames={'-'.join(map(str, frames_of(secs, part)))}"] if part else []
             props = out.with_suffix(".props.json")
             props.write_text(json.dumps({"visual": v, "secs": secs, "samples": samples, "theme": theme, "niche": niche}, ensure_ascii=False), encoding="utf-8")
             try:
                 subprocess.run(["npx", "remotion", "render", "src/real-index.tsx", "Object", str(out), f"--props={props}", f"--gl={'swangle' if linux else 'angle'}",
-                                "--concurrency=2", "--crf=16", "--timeout=120000", "--log=error"], cwd=VIDEO, check=True, timeout=left)
-                out.with_suffix(".json").write_text(json.dumps({"key": visual_key(v), "secs": secs}), encoding="utf-8")
-                print(f"{slug} {n}번 장면: {secs}초 영상, {time.time() - t:.0f}초 걸림", flush=True)
+                                *cut, "--concurrency=2", "--crf=16", f"--timeout={300000 if linux else 120000}", "--log=error"], cwd=VIDEO, check=True, timeout=left)
+                out.with_suffix(".json").write_text(json.dumps({"key": visual_key(v), "secs": secs, **({"of": part[1]} if part else {})}), encoding="utf-8")
+                print(f"{slug} {n}번 장면{f' 토막 {part[0]}/{part[1]}' if part else ''}: {secs}초 영상, {time.time() - t:.0f}초 걸림", flush=True)
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
                 out.unlink(missing_ok=True)
                 print(f"::warning::{slug} {n}번 장면 실사풍 굽기 실패 → 보통 모형으로 만듦 ({type(e).__name__})")
@@ -142,8 +158,55 @@ def make(paths):
                 props.unlink(missing_ok=True)
 
 
-def room(paths, need=16 * 60):
-    """게시 시각까지 영상 만들 시간(16분)을 남기고 더 기다려도 되는 초. 게시 시각이 지났거나 모르면 None."""
+def join(paths):
+    """여러 대가 나눠 구운 토막(s6.p1.mp4 …)을 한 영상으로 잇는다. 한 토막이라도 없는 장면은 보통 모형으로 만들어진다."""
+    from render3d import ffmpeg
+    for path in paths:
+        spec = json.loads(Path(path).read_text(encoding="utf-8"))
+        slug = spec.get("slug") or Path(path).name.split(".")[0]
+        for n, _ in scenes_of(spec):
+            d = VIDEO / "public" / "real" / slug
+            infos = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(d.glob(f"s{n}.p*.json"))]
+            names = [f"s{n}.p{k}.mp4" for k in range(1, (infos[0]["of"] if infos else 0) + 1)]
+            if not names or len(infos) != len(names) or not all((d / x).exists() for x in names) or any(i != infos[0] for i in infos):
+                print(f"::warning::{slug} {n}번 장면: 나눠 구운 토막이 모자라 보통 모형으로 만듦 ({len(infos)}/{len(names) or '?'})")
+                continue
+            lst, out = d / f"s{n}.txt", d / f"s{n}.mp4"
+            lst.write_text("".join(f"file '{x}'\n" for x in names), encoding="utf-8")
+            try:   # 토막마다 시각이 0부터라, 장 번호로 시각을 다시 매겨 이음새에서 빠지거나 겹치는 장이 없게 한다
+                subprocess.run([ffmpeg(), "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf", "setpts=N/(30*TB)", "-r", "30",
+                                "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(out)], check=True)
+                out.with_suffix(".json").write_text(json.dumps({"key": infos[0]["key"], "secs": infos[0]["secs"]}), encoding="utf-8")
+                print(f"{slug} {n}번 장면: 토막 {len(names)}개를 이음")
+            except subprocess.CalledProcessError:
+                out.unlink(missing_ok=True)
+                print(f"::warning::{slug} {n}번 장면: 토막 잇기 실패 → 보통 모형으로 만듦")
+            finally:
+                lst.unlink(missing_ok=True)
+
+
+def jobs(run):
+    """같은 실행의 작업들: 이름 → (상태, 결과). 못 읽으면 빈 것."""
+    r = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}/jobs?per_page=100", "-q",
+                        '.jobs[]|[.name,.status,(.conclusion // "")]|@tsv'], capture_output=True, text=True)
+    return {x[0]: (x[1], x[2]) for x in (line.split("\t") for line in r.stdout.splitlines()) if len(x) == 3}
+
+
+def late(run, first=150, limit=15 * 60, step=20):
+    """맥 서버를 지켜본다. 2분 30초가 지나도 자리가 안 났거나 굽다가 실패했으면 True (깃허브 맥 서버는 가끔 15분 넘게 자리가 없다)."""
+    t = time.time()
+    while time.time() - t < limit:
+        st, end = jobs(run).get("real3d", ("", ""))
+        if st == "completed":
+            return end != "success"
+        if st != "in_progress" and time.time() - t >= first:
+            return True
+        time.sleep(step)
+    return True
+
+
+def room(paths, need=16 * 60, more=7 * 60):
+    """게시 시각까지 영상 만들 시간(한 편 16분, 한 편 더할 때마다 7분)을 남기고 더 기다려도 되는 초. 게시 시각이 지났거나 모르면 None."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import publish
     c = publish.cfg()
@@ -154,26 +217,32 @@ def room(paths, need=16 * 60):
         if acc and re.match(r"\d{4}-\d\d-\d\d-", slug):
             s = publish.planned_at(slug, acc, c.get("publish", {})).timestamp() - time.time()
             if s > 0:
-                left.append(s - need)
+                left.append(s - need - more * (len(paths) - 1))
     return max(0, min(left)) if left else None
 
 
-def wait(run, paths=(), limit=780):
-    """같은 실행의 맥 작업이 끝날 때까지. 맥 서버가 밀려 있거나 게시 시각이 가까우면 그만두고 보통 모형으로 만든다."""
+def wait(run, paths=(), limit=780, most=40 * 60, step=20):
+    """굽기가 끝날 때까지 기다리고 누가 구웠는지 돌려준다: mac, linux(여러 대가 나눠 구움), no(보통 모형으로 만든다).
+    게시 시각까지 여유가 있으면 40분까지, 게시 시각을 모르면 13분까지 기다린다."""
     try:
         r = room(paths)
-        limit = limit if r is None else min(limit, r)
+        limit = limit if r is None else min(most, r)
     except Exception as e:
         print("게시 시각을 못 읽음:", e, file=sys.stderr)
     end = time.time() + limit
-    while time.time() < end:
-        r = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}/jobs", "-q",
-                            '.jobs[]|select(.name=="real3d")|[.status,(.conclusion // "")]|@tsv'], capture_output=True, text=True)
-        st = r.stdout.strip().split("\t")
-        if st[0] == "completed":
-            return len(st) > 1 and st[1] == "success"
-        time.sleep(10)
-    return False
+    while True:
+        js = jobs(run)
+        mac, lin = js.get("real3d", ("", "")), [x for k, x in js.items() if k.startswith("real3d_linux")]
+        if mac == ("completed", "success"):
+            return "mac"
+        if lin and all(x[0] == "completed" for x in lin):
+            if all(x[1] == "success" for x in lin):
+                return "linux"
+            if mac[0] == "completed":
+                return "no"
+        if time.time() + step > end:
+            return "no"
+        time.sleep(step)
 
 
 def main():
@@ -181,9 +250,16 @@ def main():
     if cmd == "need":
         print("yes" if any(scenes_of(json.loads(Path(p).read_text(encoding="utf-8"))) for p in args) else "no")
     elif cmd == "make":
-        make(args)
+        part = None
+        if args[:1] == ["--part"]:
+            part, args = tuple(int(x) for x in args[1].split("/")), args[2:]
+        make(args, part)
+    elif cmd == "join":
+        join(args)
+    elif cmd == "late" and args:
+        print("yes" if late(args[0]) else "no")
     elif cmd == "wait" and args:
-        print("yes" if wait(args[0], args[1:]) else "no")
+        print(wait(args[0], args[1:]))
     else:
         print(__doc__)
 

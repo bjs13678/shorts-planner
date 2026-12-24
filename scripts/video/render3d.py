@@ -131,9 +131,10 @@ def render(spec, audio_dir, theme, out, sheet=None, slug=None):
            f"--gl={'swangle' if linux else 'angle'}",
            f"--concurrency={min(int(os.environ.get('RENDER_CONCURRENCY', '6')), os.cpu_count() or 2)}"]
     subprocess.run(cmd, cwd=VIDEO, check=True)
-    # 소리 크기를 쇼츠 표준(-14 LUFS)으로
+    # 소리 크기를 쇼츠 표준(-14 LUFS)으로 맞추고, 튀는 순간은 한도(-3 dB)로 누른다.
+    # 한도가 없으면 압축하고 난 뒤 최고점이 0을 넘어 찌그러질 수 있다 (2026-12-24: +0.3 dB → 인스타용으로 다시 압축해도 0 아래)
     subprocess.run([ffmpeg(), "-loglevel", "error", "-y", "-i", str(raw), "-c:v", "copy",
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+                    "-af", "loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.7:attack=1:release=40:level=disabled", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", str(out)], check=True)
     raw.unlink()
     if sheet:

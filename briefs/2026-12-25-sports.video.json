@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-25",
+  "slug": "2026-12-25-sports",
+  "account": "sports",
+  "topic": "승수는 15승에서 11승으로 줄었는데 연봉은 10억: 곽빈, 두산 비FA 역대 최고 연봉 (평균자책점·탈삼진 1위, 1년 전엔 연봉 삭감)",
+  "niche": "sports",
+  "label": "스토브리그",
+  "auto_publish": true,
+  "title_bar": "11승 투수가\n구단 최고 연봉?",
+  "story": {
+    "clash": "연봉은 승수로 오른다고 생각하는데, 승수가 줄었는데 구단 최고 연봉",
+    "gap": "왜 (승수가 줄었는데 왜 최고 연봉인가)",
+    "answer": "볼넷을 줄이고 평균자책점을 2점 낮춰 평균자책점·탈삼진 두 부문 1위",
+    "twist": "1년 전엔 부상과 부진으로 연봉이 깎였던 선수",
+    "ending": "catharsis"
+  },
+  "footnote": "2026.12.24 기준",
+  "scenes": [
+    {
+      "say": "곽빈이 승수는 줄었는데, 연봉은 십억으로 뛰었어요.",
+      "caption": "곽빈이 승수는 줄었는데, 연봉은 10억으로 뛰었어요.",
+      "pop": [],
+      "visual": {
+        "type": "act",
+        "who": "athlete_cap",
+        "name": "곽빈",
+        "do": "throw",
+        "mood": "serious",
+        "look": {
+          "hairStyle": "short",
+          "hair": "#141010"
+        },
+        "colors": {
+          "jacket": "#F2F2F2",
+          "cap": "#4A4F57"
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "gold"
+          },
+          "cue": "연봉은",
+          "fallback": {
+            "type": "hook",
+            "lines": [
+              "승수 줄었는데",
+              "연봉 10억"
+            ],
+            "highlight": "연봉 10억"
+          }
+        }
+      ]
+    },
+    {
+      "say": "올해 삼억 오백만 원에서 세 배 넘게, 두산 비에프에이 역대 최고예요.",
+      "caption": "올해 3억 500만 원에서 세 배 넘게, 두산 비FA 역대 최고예요.",
+      "pop": "역대 최고",
+      "visual": {
+        "type": "compare",
+        "title": "곽빈 연봉",
+        "trend": "up",
+        "items": [
+          {
+            "label": "2026",
+            "value": 3.05,
+            "text": "3.05억"
+          },
+          {
+            "label": "2027",
+            "value": 10,
+            "text": "10억"
+          }
+        ],
+        "note": "두산 구단 발표 · 12.24"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "trophy"
+          },
+          "cue": "두산",
+          "fallback": {
+            "type": "hook",
+            "lines": [
+              "두산 비FA",
+              "역대 최고"
+            ],
+            "highlight": "역대 최고"
+          }
+        }
+      ]
+    },
+    {
+      "say": "올해 승수는 이 년 전보다, 사승이나 적었는데 말이죠.",
+      "caption": "올해 승수는 2년 전보다, 4승이나 적었는데 말이죠.",
+      "pop": "4승",
+      "visual": {
+        "type": "headline",
+        "kicker": "승수는 줄었다",
+        "lines": [
+          "2024년 15승",
+          "2026년 11승"
+        ],
+        "highlight": "11승",
+        "sub": "정규시즌 기준",
+        "bg": {
+          "cine": "baseball"
+        }
+      }
+    },
+    {
+      "say": "대신 볼넷을 줄이고, 평균자책점을 이 년 전보다 이 점 낮췄어요.",
+      "caption": "대신 볼넷을 줄이고, 평균자책점을 2년 전보다 2점 낮췄어요.",
+      "pop": "2점",
+      "visual": {
+        "type": "act",
+        "who": "athlete_cap",
+        "name": "곽빈",
+        "do": "throw",
+        "mood": "calm",
+        "look": {
+          "hairStyle": "short",
+          "hair": "#141010"
+        },
+        "colors": {
+          "jacket": "#F2F2F2",
+          "cap": "#4A4F57"
+        },
+        "title": "볼넷은 줄이고"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "bat_hit"
+          },
+          "cue": "평균자책점을",
+          "fallback": {
+            "type": "hook",
+            "lines": [
+              "평균자책점",
+              "2점 낮춤"
+            ],
+            "highlight": "2점"
+          }
+        }
+      ]
+    },
+    {
+      "say": "그래서 평균자책점과 탈삼진, 두 부문 일 위에 올랐거든요.",
+      "caption": "그래서 평균자책점과 탈삼진, 두 부문 1위에 올랐거든요.",
+      "beat": "answer",
+      "pop": "두 부문 1위",
+      "visual": {
+        "type": "place",
+        "place": "stadium",
+        "sport": "baseball",
+        "title": "2026 정규시즌",
+        "board": [
+          "평균자책점 2.24 1위",
+          "탈삼진 197개 1위"
+        ]
+      }
+    },
+    {
+      "say": "그런데 일 년 전엔, 부상과 부진으로 연봉이 깎였던 선수예요.",
+      "caption": "그런데 1년 전엔, 부상과 부진으로 연봉이 깎였던 선수예요.",
+      "beat": "twist",
+      "pop": "깎였던",
+      "visual": {
+        "type": "act",
+        "who": "athlete_cap",
+        "name": "곽빈",
+        "do": "worry",
+        "mood": "worried",
+        "look": {
+          "hairStyle": "short",
+          "hair": "#141010"
+        },
+        "colors": {
+          "jacket": "#F2F2F2",
+          "cap": "#4A4F57"
+        },
+        "title": "작년 5승 7패"
+      }
+    },
+    {
+      "say": "깎인 돈의 아홉 배 넘게, 일 년 만에 올려 받은 셈이죠.",
+      "caption": "깎인 돈의 9배 넘게, 1년 만에 올려 받은 셈이죠.",
+      "pop": "9배",
+      "visual": {
+        "type": "swarm",
+        "mode": "stack",
+        "title": "1년 만의 반등",
+        "items": [
+          {
+            "label": "깎인 돈",
+            "value": 0.75,
+            "text": "7500만"
+          },
+          {
+            "label": "오른 돈",
+            "value": 6.95,
+            "text": "6억9500만"
+          }
+        ]
+      }
+    },
+    {
+      "say": "두산 국내 투수 사십사 년 만의, 골든글러브까지요.",
+      "caption": "두산 국내 투수 44년 만의, 골든글러브까지요.",
+      "pop": "44년 만에",
+      "sfx": [
+        "환호"
+      ],
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "mics"
+        },
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "44년 만의",
+            "골든글러브"
+          ],
+          "highlight": "골든글러브"
+        }
+      },
+      "shots": [
+        {
+          "type": "act",
+          "who": "athlete_cap",
+          "name": "곽빈",
+          "do": "cheer",
+          "mood": "happy",
+          "look": {
+            "hairStyle": "short",
+            "hair": "#141010"
+          },
+          "colors": {
+            "jacket": "#F2F2F2",
+            "cap": "#4A4F57"
+          },
+          "title": "44년 만의 골든글러브",
+          "cue": "골든글러브까지요"
+        }
+      ]
+    }
+  ]
+}

@@ -594,5 +594,17 @@
     "brief": "briefs/2026-12-25-aitech.md",
     "ending": "mirror",
     "twist": "그런데 원래 붙어 있는 얇은 막은, 떼면 안 돼요."
+  },
+  {
+    "date": "2026-12-25",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "승수는 15승에서 11승으로 줄었는데 연봉은 10억: 곽빈, 두산 비FA 역대 최고 연봉 (평균자책점·탈삼진 1위, 1년 전엔 연봉 삭감)",
+    "hook": "곽빈이 승수는 줄었는데, 연봉은 10억으로 뛰었어요.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-25-sports.md",
+    "ending": "catharsis",
+    "twist": "그런데 1년 전엔, 부상과 부진으로 연봉이 깎였던 선수예요."
   }
 ]

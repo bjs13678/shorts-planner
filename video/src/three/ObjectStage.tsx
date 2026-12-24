@@ -6,6 +6,7 @@ import {clamp, easeInOut, easeOut, lerp, prog} from "../anim";
 import {Theme} from "../theme";
 import type {Callout, Part, Scene} from "../types";
 import {Glow, useRoundedBox} from "./props";
+import {boxOf, expandParts, groupCenters, jointMatrix, partGeometry} from "./parts";
 import {glowTexture, textTexture} from "./textures";
 
 const DEG = Math.PI / 180;
@@ -31,6 +32,13 @@ function halfOf(p: Part): [number, number, number] {
     case "torus":
       h = [s[0] + (s[1] ?? 0.2), s[0] + (s[1] ?? 0.2), s[1] ?? 0.2];
       break;
+    case "lathe":
+    case "extrude":
+    case "tube": {
+      const b = boxOf([{...p, pos: undefined, rot: undefined}]); // 가운데가 아닌 쪽으로 치우친 모양이라 넉넉하게
+      h = [Math.max(-b.min.x, b.max.x), Math.max(-b.min.y, b.max.y), Math.max(-b.min.z, b.max.z)];
+      break;
+    }
     case "wheel":
       h = [s[0], s[0], (s[1] ?? 0.3) / 2];
       break;
@@ -56,6 +64,12 @@ export function fitOf(parts: Part[]) {
   const lo = [Infinity, Infinity, Infinity];
   const hi = [-Infinity, -Infinity, -Infinity];
   for (const p of parts) {
+    if (p.shape === "lathe" || p.shape === "extrude" || p.shape === "tube") {   // 한쪽으로 치우친 모양은 실제 범위로
+      const b = boxOf([p]);
+      b.min.toArray().forEach((q, k) => (lo[k] = Math.min(lo[k], q)));
+      b.max.toArray().forEach((q, k) => (hi[k] = Math.max(hi[k], q)));
+      continue;
+    }
     const c = p.pos ?? [0, 0, 0];
     const h = halfOf(p);
     for (let k = 0; k < 3; k++) {
@@ -70,6 +84,20 @@ export function fitOf(parts: Part[]) {
   // 가로·깊이는 가운데, 세로는 바닥이 받침에 닿게
   return {s, c: [(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2] as [number, number, number], h: hgt * s};
 }
+
+// 실사풍에서만 쓰는 재질은 가장 가까운 것으로
+const TOY: Record<string, {finish: Part["finish"]; color?: string}> = {plastic: {finish: "matte"}, steel: {finish: "metal", color: "#C9CED6"}, chrome: {finish: "metal", color: "#E4E8EE"}, brushed: {finish: "metal", color: "#BFC5CE"}, gold: {finish: "metal", color: "#E8B04A"}, copper: {finish: "metal", color: "#C87B4E"}, wood: {finish: "matte", color: "#A8713F"}, concrete: {finish: "matte", color: "#A3A39E"}, fabric: {finish: "matte"}, leather: {finish: "matte"}, carbon: {finish: "gloss", color: "#1D2026"}};
+const plain = (p: Part): Part => { const t = p.finish ? TOY[p.finish] : undefined; return t ? {...p, finish: t.finish, color: p.color ?? t.color} : p; };
+
+// 돌려 만든 모양·밀어낸 모양·관
+const ShapePart: React.FC<{p: Part}> = ({p}) => {
+  const geo = useMemo(() => partGeometry(p), [JSON.stringify(p)]); // eslint-disable-line
+  return (
+    <mesh geometry={geo} castShadow receiveShadow>
+      <Mat finish={p.finish} color={p.color ?? "#FFFFFF"} />
+    </mesh>
+  );
+};
 
 const Mat: React.FC<{finish?: Part["finish"]; color: string; map?: THREE.Texture | null}> = ({finish, color, map}) => {
   switch (finish) {
@@ -167,6 +195,11 @@ const PartMesh: React.FC<{p: Part; t: number; roll: number}> = ({p, t, roll}) =>
       break;
     case "screen":
       body = <ScreenPart p={p} t={t} />;
+      break;
+    case "lathe":
+    case "extrude":
+    case "tube":
+      body = <ShapePart p={p} />;
       break;
     case "sphere":
       body = (
@@ -308,8 +341,11 @@ function poseOf(motion: string | undefined, lt: number) {
 
 export const ObjectStage: React.FC<{scene: Scene; theme: Theme; lt: number}> = ({scene, theme, lt}) => {
   const v = scene.visual;
-  const parts = (v.parts ?? []).slice(0, 40);
-  const fit = useMemo(() => fitOf(parts), [JSON.stringify(parts)]);
+  const partsId = JSON.stringify(v.parts ?? []);
+  const parts = useMemo(() => expandParts(v.parts ?? []).slice(0, 160).map(plain), [partsId]); // eslint-disable-line
+  const fit = useMemo(() => fitOf(parts), [parts]);
+  const centers = useMemo(() => groupCenters(parts), [parts]);
+  const joint = (group?: string) => jointMatrix(group, v.joints, (group && centers.get(group)) || new THREE.Vector3(), lt);
   const shadow = useMemo(() => glowTexture("#000000"), []);
   const halo = useMemo(() => glowTexture(theme.accent), [theme.accent]);
   const pose = poseOf(v.motion, lt);
@@ -328,7 +364,8 @@ export const ObjectStage: React.FC<{scene: Scene; theme: Theme; lt: number}> = (
   // 설명 꼬리표 자리: 가리키는 곳이 오른쪽이면 오른쪽, 같은 쪽끼리는 위아래로 벌린다
   const used: Record<string, number[]> = {L: [], R: []};
   const labels = callouts.map((c, i) => {
-    const anchor = toStage(c.at);
+    const at = new THREE.Vector3(...c.at).applyMatrix4(joint(c.group)).toArray() as [number, number, number];
+    const anchor = toStage(at);
     const rest = toStage(c.at, settled); // 꼬리표 쪽은 자리 잡은 자세 기준 (돌 때 왔다 갔다 하지 않게)
     const side = rest.x >= 0 ? "R" : "L";
     let y = clamp(rest.y + 0.45, -0.6, 1.1);
@@ -382,9 +419,15 @@ export const ObjectStage: React.FC<{scene: Scene; theme: Theme; lt: number}> = (
       {/* 모형 */}
       <group position={[pose.x, BASE_Y + pose.y, 0]} rotation={[0, pose.yaw, pose.bank]}>
         <group scale={fit.s} position={[-fit.c[0] * fit.s, -fit.c[1] * fit.s, -fit.c[2] * fit.s]}>
-          {parts.map((p, i) => (
-            <PartMesh key={i} p={p} t={lt} roll={pose.roll / fit.s} />
-          ))}
+          {parts.map((p, i) =>
+            p.group && v.joints?.length ? (
+              <group key={i} matrixAutoUpdate={false} ref={(g) => { if (g) { g.matrix.copy(joint(p.group)); g.matrixWorldNeedsUpdate = true; } }}>
+                <PartMesh p={p} t={lt} roll={pose.roll / fit.s} />
+              </group>
+            ) : (
+              <PartMesh key={i} p={p} t={lt} roll={pose.roll / fit.s} />
+            ),
+          )}
         </group>
       </group>
       {/* 설명 꼬리표 */}

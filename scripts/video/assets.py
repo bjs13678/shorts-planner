@@ -11,11 +11,14 @@
                                           id는 find로 꼬리말을 보고 고른 Pixabay 번호 (없으면 검색해서 가장 맞는 것)
                                           ("pexels"도 같은 뜻으로 받는다)
   {"kogl": "정부 페이지 주소", "img": "그 페이지의 사진 주소"}   공공누리 제1유형 표시가 있는 정부 사진
+  {"cine": "coin"}                        우리가 코드로 만들어 둔 실사풍 3D 영상 (video/public/cine/cine.json에 목록, clip 장면에서만)
+object 장면은 real_objects.py가 미리 구운 실사풍 영상으로 바꾼다 ("look": "toy"이거나 구운 것이 없으면 보통 3D 모형 그대로).
 고른 자료의 번호·제목(꼬리말)·검색어는 media["asset"]에 남기고, 렌더 기록(timeline)과 성과 분석(data/analytics)까지 따라간다.
 쓸 수 있는 이용 조건: 퍼블릭 도메인·CC0·CC BY·CC BY-SA (위키미디어), Pixabay·Pexels 라이선스, 공공누리 제1유형.
 비영리(NC)·변경 금지(ND)·공정 이용(fair use)·그 밖의 조건은 받지 않는다. 못 받으면 그 장면은 visual["fallback"](3D 장면)로 바꾼다.
 출처는 화면 구석(media.credit)과 게시 글(manifest의 credits)에 들어간다.
 """
+import hashlib
 import html
 import json
 import os
@@ -346,7 +349,7 @@ def resolve(src, kind, need_s=0):
 
 def _query(src):
     """기획이 적은 찾는 말 (검색어나 파일 이름)."""
-    return str(next((src[k] for k in ("stock", "pexels", "pixabay", "commons_search", "commons", "kogl") if src.get(k)), ""))[:160]
+    return str(next((src[k] for k in ("cine", "stock", "pexels", "pixabay", "commons_search", "commons", "kogl") if src.get(k)), ""))[:160]
 
 
 def _download(url, dest):
@@ -374,6 +377,36 @@ def fallback_visual(v):
     return {"type": "message", "lines": [(v.get("title") or "")[:10] or "현장"], "prop": "globe"}
 
 
+CINE = VIDEO / "public" / "cine"
+
+
+def cine_media(name):
+    """만들어 둔 실사풍 3D 영상 (저작권 표기 없음, 화면에는 '3D 그래픽'으로 표시)."""
+    items = json.loads((CINE / "cine.json").read_text(encoding="utf-8")) if (CINE / "cine.json").exists() else {}
+    if name not in items or not (CINE / f"{name}.mp4").exists():
+        raise AssetError(f"3D 창고에 '{name}'이 없음 (있는 것: {', '.join(sorted(items))})")
+    return {"file": f"cine/{name}.mp4", "kind": "video", "w": 1080, "h": 1920, "credit": "", "cine": True, "duration": items[name].get("secs", 6),
+            "asset": {"from": "cine", "id": name, "title": items[name].get("what", ""), "query": name, "picked": "기획"}}
+
+
+def visual_key(v):
+    """물건 장면이 구울 때와 같은 것인지 확인하는 지문."""
+    return hashlib.sha1(json.dumps(v, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def real_media(slug, n, v):
+    """real_objects.py가 구워 둔 이 장면의 실사풍 영상. 없거나 다른 내용이면 None."""
+    f = VIDEO / "public" / "real" / slug / f"s{n}.mp4"
+    try:
+        info = json.loads(f.with_suffix(".json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not f.exists() or info.get("key") != visual_key(v):
+        return None
+    return {"file": f"real/{slug}/{f.name}", "kind": "video", "w": 1080, "h": 1920, "credit": "", "cine": True, "duration": info["secs"],
+            "asset": {"from": "real3d", "id": f"s{n}", "title": v.get("title", ""), "picked": "기획"}}
+
+
 def prepare(spec, slug, scene_secs=None):
     """spec을 받아 자료를 내려받고 media를 붙인 새 spec과 출처 목록을 돌려준다. 실패한 장면은 fallback으로."""
     run = VIDEO / "public" / "runs" / slug / "assets"
@@ -383,6 +416,13 @@ def prepare(spec, slug, scene_secs=None):
     credits, notes = [], []
     for n, sc in enumerate(out["scenes"], 1):
         v = sc.get("visual") or {}
+        if v.get("type") == "object" and v.get("look") != "toy":
+            media = real_media(slug, n, v)
+            if media:
+                sc["visual"] = {"type": "clip", "media": media, **({"title": v["title"]} if v.get("title") else {})}
+            else:
+                notes.append(f"{n}번 장면: 실사풍으로 구운 영상이 없어 보통 3D 모형으로 만듦")
+            continue
         src = v.get("src") if v.get("type") in MEDIA_TYPES else (v.get("photo") if v.get("type") == "quote" else None)
         if not src:
             if v.get("type") in MEDIA_TYPES:
@@ -391,6 +431,11 @@ def prepare(spec, slug, scene_secs=None):
             continue
         kind = "clip" if v.get("type") == "clip" else "photo"
         try:
+            if isinstance(src, dict) and src.get("cine"):
+                if v.get("type") == "quote":
+                    raise AssetError("3D 창고 영상은 발언 카드에 쓸 수 없음")
+                v["type"], v["media"] = "clip", cine_media(str(src["cine"]))
+                continue
             info = resolve(src, kind, (scene_secs or {}).get(n, 0))
             ext = ".mp4" if kind == "clip" else ".jpg"
             dest = run / f"s{n}{ext}"

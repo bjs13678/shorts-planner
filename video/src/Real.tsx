@@ -15,9 +15,9 @@ export const REAL_SCENES = ["photo", "clip", "source", "quote", "chart", "screen
 
 // ---------- 사진·영상 층 ----------
 
-const Frame: React.FC<{m: Media; style: React.CSSProperties}> = ({m, style}) =>
+const Frame: React.FC<{m: Media; style: React.CSSProperties; rate?: number}> = ({m, style, rate = 1}) =>
   m.kind === "video" ? (
-    <OffthreadVideo src={staticFile(m.file)} muted style={{...style, objectFit: "cover"}} />
+    <OffthreadVideo src={staticFile(m.file)} muted playbackRate={rate} style={{...style, objectFit: "cover"}} />
   ) : (
     <Img src={staticFile(m.file)} style={{...style, objectFit: "cover"}} />
   );
@@ -34,18 +34,20 @@ const MediaScene: React.FC<{v: Visual; theme: Theme; dur: number; last: boolean}
   const portrait = m.kind === "video" || (m.h > 0 && m.w > 0 && m.h / m.w >= 1.15);
   const [fx, fy] = v.focus ?? [0.5, 0.42];
   const k = easeInOut(prog(lt, 0, Math.max(1, dur)));
-  const zoom = 1.06 + 0.1 * k; // 천천히 다가가기 (켄 번스)
+  const zoom = m.cine ? 1 : 1.06 + 0.1 * k; // 천천히 다가가기 (켄 번스). 우리 3D 영상은 카메라가 이미 움직인다
   const pan = (0.5 - fx) * 60 * k;
   const scrimTop = theme.dark ? "rgba(5,6,12,0.82)" : "rgba(255,250,244,0.9)";
   const scrimBot = theme.dark ? "rgba(5,6,12,0.88)" : "rgba(255,250,244,0.92)";
-  const loopFrames = m.kind === "video" && m.duration ? Math.max(30, Math.floor(m.duration * fps) - 2) : 0;
+  // 우리 3D 영상은 장면 길이에 맞춰 빠르기를 조금 바꿔, 처음부터 끝까지 한 번만 튼다
+  const rate = m.cine && m.duration ? clamp((m.duration - 0.07) / Math.max(0.5, dur), 0.4, 1.4) : 1;
+  const loopFrames = m.kind === "video" && m.duration && !m.cine ? Math.max(30, Math.floor(m.duration * fps) - 2) : 0;
   const body = (style: React.CSSProperties) =>
     loopFrames && loopFrames < dur * fps ? (
       <Loop durationInFrames={loopFrames}>
         <Frame m={m} style={style} />
       </Loop>
     ) : (
-      <Frame m={m} style={style} />
+      <Frame m={m} style={style} rate={rate} />
     );
   return (
     <AbsoluteFill style={{opacity: alpha}}>
@@ -110,7 +112,7 @@ const Credit: React.FC<{text: string; theme: Theme; a: number; tag?: string}> = 
         <span style={{fontWeight: 800, fontSize: 26, padding: "4px 14px", borderRadius: 8, background: "rgba(0,0,0,0.55)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.35)"}}>{tag}</span>
       )}
     </span>
-    <span style={{fontWeight: 600, fontSize: 23, color: "rgba(255,255,255,0.92)", background: "rgba(0,0,0,0.5)", padding: "3px 12px", borderRadius: 8, maxWidth: 760, textAlign: "right"}}>{text}</span>
+    {text && <span style={{fontWeight: 600, fontSize: 23, color: "rgba(255,255,255,0.92)", background: "rgba(0,0,0,0.5)", padding: "3px 12px", borderRadius: 8, maxWidth: 760, textAlign: "right"}}>{text}</span>}
   </div>
 );
 
@@ -354,7 +356,7 @@ export const RealText: React.FC<{scene: Scene; theme: Theme; lt: number; out: nu
   const a = easeOut(prog(lt, 0.05, 0.4)) * fade;
   if (v.type === "photo" || v.type === "clip") {
     if (!v.media) return null;
-    const tag = v.live ? "현장" : v.type === "clip" ? "자료화면" : "자료사진";
+    const tag = v.media.cine ? "3D 그래픽" : v.live ? "현장" : v.type === "clip" ? "자료화면" : "자료사진";
     return (
       <>
         {v.title && <TitlePill text={v.title} a={a} onMedia theme={theme} />}

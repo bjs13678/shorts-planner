@@ -23,17 +23,13 @@ permissions:
   actions: write  # 승인 확인을 한 번 깨우고, 영상을 보낸 뒤 실시간 듣기를 켜는 데만 쓴다
 
 jobs:
-  render:
+  specs:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 10
+    outputs:
+      paths: ${{ steps.spec.outputs.paths }}
+      real: ${{ steps.real.outputs.need }}
     steps:
-      # GitHub 예약 실행은 바쁠 때 자주 건너뛴다. 하루 한 번은 확실히 어제 승인·의견을 기록하도록 여기서 깨운다.
-      - name: 승인 확인 한 번 깨우기
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run telegram-poll.yml --repo "$GITHUB_REPOSITORY" --ref main
-
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -54,6 +50,50 @@ jobs:
           echo "paths=$s" >> "$GITHUB_OUTPUT"
           echo "영상 스펙: $s"
 
+      - name: 실사풍으로 구울 물건 장면이 있는지
+        id: real
+        run: echo "need=$(python3 scripts/video/real_objects.py need ${{ steps.spec.outputs.paths }})" >> "$GITHUB_OUTPUT"
+
+  # 물건 장면(object)은 실사풍으로, 그래픽 장치가 있는 맥 서버에서 굽는다. 실패하거나 늦으면 render가 보통 3D 모형으로 만든다.
+  real3d:
+    needs: specs
+    if: needs.specs.outputs.real == 'yes'
+    runs-on: macos-15
+    timeout-minutes: 14
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - name: 설치
+        working-directory: video
+        run: npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: 실사풍 장면 굽기
+        run: python3 scripts/video/real_objects.py make ${{ needs.specs.outputs.paths }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real3d
+          path: video/public/real/
+          retention-days: 3
+          if-no-files-found: ignore
+
+  render:
+    needs: specs
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      # GitHub 예약 실행은 바쁠 때 자주 건너뛴다. 하루 한 번은 확실히 어제 승인·의견을 기록하도록 여기서 깨운다.
+      - name: 승인 확인 한 번 깨우기
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run telegram-poll.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -61,7 +101,7 @@ jobs:
       - name: 음성 캐시 키 (대본 내레이션이 같으면 음성을 다시 만들지 않음)
         id: voicekey
         run: |
-          k=$(python -c "import json,hashlib,sys;print(hashlib.sha1('\n'.join(x['say'] for p in sys.argv[1:] for x in json.load(open(p))['scenes']).encode()).hexdigest()[:16])" ${{ steps.spec.outputs.paths }})
+          k=$(python -c "import json,hashlib,sys;print(hashlib.sha1('\n'.join(x['say'] for p in sys.argv[1:] for x in json.load(open(p))['scenes']).encode()).hexdigest()[:16])" ${{ needs.specs.outputs.paths }})
           echo "key=$k" >> "$GITHUB_OUTPUT"
 
       - name: 음성 캐시
@@ -96,6 +136,22 @@ jobs:
           npm ci --no-audit --no-fund
           npx remotion browser ensure
 
+      - name: 실사풍 장면이 다 구워질 때까지 기다리기
+        id: real
+        if: needs.specs.outputs.real == 'yes'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "ready=$(python scripts/video/real_objects.py wait "$GITHUB_RUN_ID" ${{ needs.specs.outputs.paths }})" >> "$GITHUB_OUTPUT"
+
+      - name: 구운 장면 받기
+        if: steps.real.outputs.ready == 'yes'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: real3d
+          path: video/public/real/
+
       - name: 예시안 만들기 (스펙마다, 계정에 정해진 안만)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -108,7 +164,7 @@ jobs:
         run: |
           : > output/DONE 2>/dev/null || { mkdir -p output; : > output/DONE; }
           fail=0
-          for s in ${{ steps.spec.outputs.paths }}; do
+          for s in ${{ needs.specs.outputs.paths }}; do
             if python scripts/video/make_variants.py "$s"; then cat output/LAST >> output/DONE; echo >> output/DONE
             else echo "::error::$s 영상 만들기 실패"; fail=1; fi
           done

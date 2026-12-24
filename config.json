@@ -313,7 +313,21 @@
         "B"
       ],
       "yt_category": 28,
-      "yt_channel": "테크한스푼"
+      "yt_channel": "테크한스푼",
+      "voice": {
+        "name": "Matilda",
+        "engine": "elevenlabs",
+        "voice": "XrExE9yKIg1WjnnlVkGX",
+        "speed": 1.0,
+        "model": "eleven_v4",
+        "tempo": 1.22,
+        "fallback": {
+          "engine": "omnivoice",
+          "voice": "female",
+          "speed": 1.05,
+          "tempo": 1.05
+        }
+      }
     },
     {
       "id": "econ",
@@ -348,7 +362,21 @@
           "post_time": "18:00",
           "slug_suffix": "-pol"
         }
-      ]
+      ],
+      "voice": {
+        "name": "Brian",
+        "engine": "elevenlabs",
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "speed": 1.0,
+        "model": "eleven_v4",
+        "tempo": 1.2,
+        "fallback": {
+          "engine": "omnivoice",
+          "voice": "male",
+          "speed": 1.0,
+          "tempo": 1.0
+        }
+      }
     },
     {
       "id": "sports",
@@ -360,7 +388,21 @@
         "A"
       ],
       "yt_category": 17,
-      "yt_channel": "스포츠한스푼"
+      "yt_channel": "스포츠한스푼",
+      "voice": {
+        "name": "Brian",
+        "engine": "elevenlabs",
+        "voice": "nPczCjzI2devNBz1zQrb",
+        "speed": 1.0,
+        "model": "eleven_v4",
+        "tempo": 1.25,
+        "fallback": {
+          "engine": "omnivoice",
+          "voice": "male",
+          "speed": 1.0,
+          "tempo": 1.0
+        }
+      }
     }
   ],
   "publish": {
@@ -469,12 +511,12 @@
     }
   ],
   "script": {
-    "target_seconds": 45,
-    "max_chars": 320,
+    "target_seconds": 33,
+    "max_chars": 270,
     "by_account": {
       "econ": {
-        "target_seconds": 58,
-        "max_chars": 380
+        "target_seconds": 37,
+        "max_chars": 300
       }
     }
   },

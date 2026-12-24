@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from render import render  # noqa: E402
 import render3d  # noqa: E402
 import assets  # noqa: E402
+import shots  # noqa: E402
 import traceback  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +34,19 @@ DEFAULT_PY = {
     "melotts": Path.home() / ".cache/shorts-tts/melo/bin/python",
     "elevenlabs": Path.home() / ".cache/shorts-tts/omni/bin/python",  # API만 부르니 numpy·soundfile 있는 환경이면 됨
 }
+
+
+def with_voice(v, account):
+    """계정에 정해 둔 목소리(config accounts[].voice)가 있으면 예시안의 목소리 대신 쓴다."""
+    o = (account or {}).get("voice")
+    if not isinstance(o, dict) or not o.get("voice"):
+        return v
+    keep = {k: o[k] for k in ("engine", "voice", "speed", "model", "tempo", "fallback") if k in o}
+    return {**v, **keep, "name": f"{v['name'].rsplit(' · ', 1)[0]} · {o.get('name', o['voice'])}"}
+
+
+def voice_key(v):
+    return v["engine"], v["voice"], v.get("speed", 1.0), v.get("model", ""), v.get("tempo", 1.0)
 
 
 def main():
@@ -47,15 +61,16 @@ def main():
     variants = [v for v in variants if v.get("enabled", True) or (only and v["id"] in only)]
     if only:
         variants = [v for v in variants if v["id"] in only]
+    variants = [with_voice(v, account) for v in variants]
     slug = spec.get("slug") or spec_path.name.split(".")[0]
     out_dir, work = ROOT / "output" / slug, ROOT / "work" / slug
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    says = hashlib.sha1("\n".join(s["say"] for s in spec["scenes"]).encode()).hexdigest()[:12]
+    says = hashlib.sha1("\n".join(("⏸" if s.get("beat") == "twist" else "") + s["say"] for s in spec["scenes"]).encode()).hexdigest()[:12]   # 말과 쉬는 자리
 
     def record(e):
         """음성 하나를 녹음(또는 저장해 둔 것 재사용)하고 폴더를 돌려준다. 실패하면 None."""
-        audio = work / f"{e['engine']}-{e['voice']}-{e.get('speed', 1.0)}{'-' + e['model'] if e.get('model') else ''}"
+        audio = work / f"{e['engine']}-{e['voice']}-{e.get('speed', 1.0)}{'-' + e['model'] if e.get('model') else ''}{'-x' + str(e['tempo']) if e.get('tempo', 1.0) != 1.0 else ''}"
         stamp = audio / "say.sha1"
         if stamp.exists() and stamp.read_text() == says:  # 대본이 그대로면 음성 재사용
             return audio
@@ -63,7 +78,7 @@ def main():
         t = time.time()
         r = subprocess.run([py, str(ROOT / "scripts/video/tts.py"), "--spec", str(spec_path), "--engine",
                             e["engine"], "--voice", e["voice"], "--speed", str(e.get("speed", 1.0)),
-                            "--out", str(audio), *(["--model", e["model"]] if e.get("model") else [])])
+                            "--tempo", str(e.get("tempo", 1.0)), "--out", str(audio), *(["--model", e["model"]] if e.get("model") else [])])
         if r.returncode != 0:
             return None
         stamp.write_text(says)
@@ -72,7 +87,7 @@ def main():
 
     voices, fell_back = {}, set()
     for v in variants:
-        key = (v["engine"], v["voice"], v.get("speed", 1.0), v.get("model", ""))
+        key = voice_key(v)
         if key in voices:
             continue
         audio = record(v)
@@ -88,12 +103,14 @@ def main():
     credits, spec2d = [], assets.fallback_spec(spec)
     try:
         first = json.loads((next(iter(voices.values())) / "timing.json").read_text(encoding="utf-8"))
-        secs = {i + 1: s["end"] - s["start"] for i, s in enumerate(first["scenes"])}
+        spec = shots.flatten(spec)   # 한 말 안에서 그림이 바뀌면 그림마다 한 장면
+        n_of = [len(g) for g in shots.groups(spec)]
+        secs = {n: (lambda s: s["end"] - s["start"])(first["scenes"][sc["_of"]]) / n_of[sc["_of"]] for n, sc in enumerate(spec["scenes"], 1)}
         spec, credits, notes = assets.prepare(spec, slug, secs)
         for n in notes:
             print(f"::warning::{n}")
         if credits:
-            print("자료 출처:\n" + assets.credit_text(credits))
+            print(assets.credit_text(credits))
     except Exception:  # noqa: BLE001 — 자료 단계가 통째로 실패하면 전부 3D 장면으로
         traceback.print_exc()
         print("::warning::실제 자료 받기 실패 → 그 장면들은 3D 장면으로 만듭니다")
@@ -102,7 +119,7 @@ def main():
     results = []
     for v in variants:
         t = time.time()
-        key = (v["engine"], v["voice"], v.get("speed", 1.0), v.get("model", ""))
+        key = voice_key(v)
         audio = voices[key]
         mp4, sheet = out_dir / f"{v['id']}.mp4", out_dir / f"{v['id']}_sheet.jpg"
         name = v["name"]

@@ -14,6 +14,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import shots as pictures  # noqa: E402
 from real_objects import problems  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -259,24 +260,27 @@ def view(v, out):
     shots = [draw(first, d0, -45, 16), draw(first, d0, 0, 0), draw(first, d0, -90, 0), draw(first, d0, 0, 90), draw(last, d1, -35, 14)]
     out.parent.mkdir(parents=True, exist_ok=True)
     png(out, [sum((s[y] + [(255, 255, 255)] * 4 for s in shots), []) for y in range(len(shots[0]))])
-    return floating(items)
+    lo, hi = bounds([t for t, _ in first + last])
+    return floating(items), (hi[0] - lo[0]) / max(1e-6, hi[1] - lo[1])
 
 
 def main():
     spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     slug, only, bad = spec.get("slug") or Path(sys.argv[1]).name.split(".")[0], set(map(int, sys.argv[2:])), 0
-    for n, sc in enumerate(spec["scenes"], 1):
-        v = sc.get("visual") or {}
-        if v.get("type") != "object" or (only and n not in only):
+    for sc in pictures.flatten(spec)["scenes"]:   # 한 말 안에서 바뀌는 그림(shots)도 본다
+        v, n, k = sc.get("visual") or {}, sc["_of"] + 1, sc["_shot"] + 1
+        if v.get("type") != "object" or v.get("rewind") or (only and n not in only):
             continue
+        name = f"{n}번 장면" + (f" {k}번째 그림" if k > 1 else "")
         why = problems(v)
         if why:
             bad = 1
-            print(f"{n}번 장면 고칠 것:\n- " + "\n- ".join(why))
+            print(f"{name} 고칠 것:\n- " + "\n- ".join(why))
             continue
-        out = ROOT / "output" / "preview" / f"{slug}-s{n}.png"
-        loose = view(v, out)
-        print(f"{n}번 장면 그림: {out.relative_to(ROOT)}" + (f"\n- 다른 조각과 떨어져 있는 조각 번호: {loose} (일부러 띄운 것이 아니면 pos를 고친다)" if loose else ""))
+        out = ROOT / "output" / "preview" / f"{slug}-s{n}{f'-{k}' if k > 1 else ''}.png"
+        loose, wide = view(v, out)
+        print(f"{name}: {out.relative_to(ROOT)}" + (f"\n- 다른 조각과 떨어져 있는 조각 번호: {loose} (일부러 띄운 것이 아니면 pos를 고친다)" if loose else "")
+              + (f"\n- 가로가 세로의 {wide:.1f}배라 세로 화면에서는 작은 띠로 보인다 (단면·부품이면 세워서 짓거나 보여 줄 부분만 남긴다)" if wide > 1.8 and v.get("motion") not in ("drive", "fly") else ""))
     sys.exit(bad)
 
 

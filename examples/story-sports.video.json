@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-24",
+  "slug": "story-sports",
+  "account": "sports",
+  "topic": "역대 최고액 310억 계약, 내년 시즌이 끝나면 사라질 수도 있다 (본보기: 인지충돌·비주얼 훅·호기심갭 → 답 → 반전 → 클리프행어)",
+  "niche": "sports",
+  "label": "야구 이야기",
+  "auto_publish": false,
+  "title_bar": "310억 계약에\n숨은 한 줄",
+  "footnote": "2026.12.24 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출",
+  "story": {
+    "clash": "역대 최고액 계약인데 1년 만에 사라질 수 있다",
+    "gap": "왜 사라지나",
+    "answer": "메이저리그로 떠나면 310억 계약은 통째로 무효가 된다",
+    "twist": "그 첫 기회가 10년 뒤가 아니라 바로 내년 시즌 뒤다",
+    "ending": "cliffhanger"
+  },
+  "scenes": [
+    {
+      "say": "김주원의 삼백십억 계약, 내년이면 사라질 수 있어요.",
+      "caption": "김주원의 310억 계약, 내년이면 사라질 수 있어요.",
+      "pop": [],
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "stamp"
+        },
+        "mark": {
+          "shape": "stamp",
+          "at": [
+            0.5,
+            0.45
+          ],
+          "text": "무효?",
+          "size": 0.62,
+          "when": "내년이면"
+        },
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "310억",
+            "무효?"
+          ],
+          "highlight": "무효?"
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "coins_fall"
+          },
+          "cue": "사라질 수",
+          "fallback": {
+            "type": "hook",
+            "lines": [
+              "310억",
+              "무효?"
+            ],
+            "highlight": "무효?"
+          }
+        }
+      ]
+    },
+    {
+      "say": "엔씨 유격수, 스물네 살. 어제 프로야구 역대 최고액에 도장을 찍었죠.",
+      "caption": "NC 유격수, 24살. 어제 프로야구 역대 최고액에 도장을 찍었죠.",
+      "pop": "역대 최고액",
+      "visual": {
+        "type": "act",
+        "who": "athlete_cap",
+        "name": "김주원",
+        "do": "swing",
+        "mood": "serious",
+        "look": {
+          "hairStyle": "short",
+          "hair": "#141010"
+        },
+        "colors": {
+          "jacket": "#1F3A68",
+          "cap": "#1F3A68"
+        },
+        "number": "7"
+      },
+      "shots": [
+        {
+          "type": "stat",
+          "label": "10년 계약 총액",
+          "value": "310",
+          "unit": "억 원",
+          "note": "2026.12.23 구단 발표",
+          "bg": {
+            "cine": "coin"
+          },
+          "cue": "어제"
+        }
+      ]
+    },
+    {
+      "say": "그런데 이 계약서에는, 특이한 약속이 하나 들어 있어요.",
+      "caption": "그런데 이 계약서에는, 특이한 약속이 하나 들어 있어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Legal Contract & Signature - Warm Tones.jpg"
+        },
+        "focus": [
+          0.5,
+          0.6
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.52,
+            0.62
+          ],
+          "size": 0.5,
+          "when": "특이한 약속이"
+        },
+        "fallback": {
+          "type": "headline",
+          "kicker": "계약서",
+          "lines": [
+            "특이한",
+            "약속 하나"
+          ],
+          "highlight": "약속 하나"
+        }
+      }
+    },
+    {
+      "say": "메이저리그로 떠나면, 삼백십억은 통째로 무효. 선수와 구단이 함께 정한 거예요.",
+      "caption": "메이저리그로 떠나면, 310억은 통째로 무효. 선수와 구단이 함께 정한 거예요.",
+      "beat": "answer",
+      "pop": "통째로 무효",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Dodger Stadium and DTLA.jpg"
+        },
+        "focus": [
+          0.42,
+          0.6
+        ],
+        "fallback": {
+          "type": "place",
+          "place": "stadium",
+          "sport": "baseball"
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Legal Contract & Signature - Warm Tones.jpg"
+          },
+          "focus": [
+            0.5,
+            0.6
+          ],
+          "mark": {
+            "shape": "x",
+            "at": [
+              0.5,
+              0.55
+            ],
+            "size": 0.55,
+            "when": "통째로 무효"
+          },
+          "cue": "310억은",
+          "fallback": {
+            "type": "headline",
+            "lines": [
+              "310억은",
+              "통째로 무효"
+            ],
+            "highlight": "통째로 무효"
+          }
+        },
+        {
+          "type": "act",
+          "who": "athlete_cap",
+          "name": "김주원",
+          "do": "handshake",
+          "mood": "calm",
+          "look": {
+            "hairStyle": "short",
+            "hair": "#141010"
+          },
+          "colors": {
+            "jacket": "#1F3A68",
+            "cap": "#1F3A68"
+          },
+          "with": {
+            "who": "official",
+            "name": "구단",
+            "do": "handshake"
+          },
+          "cue": "선수와"
+        }
+      ]
+    },
+    {
+      "say": "근데 그 첫 기회가, 십 년 뒤가 아니라 바로 내년 시즌 뒤예요.",
+      "caption": "근데 그 첫 기회가, 10년 뒤가 아니라 바로 내년 시즌 뒤예요.",
+      "beat": "twist",
+      "pop": "내년 시즌 뒤",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "lock"
+        },
+        "fallback": {
+          "type": "headline",
+          "lines": [
+            "10년 뒤가",
+            "아니라"
+          ],
+          "highlight": "아니라"
+        }
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "첫 기회",
+          "lines": [
+            "2027 시즌",
+            "끝난 직후"
+          ],
+          "highlight": "2027 시즌",
+          "bg": {
+            "cine": "baseball"
+          },
+          "cue": "바로 내년"
+        }
+      ]
+    },
+    {
+      "say": "내년 가을, 김주원은 삼백십억 앞에서 첫 선택을 하게 됩니다.",
+      "caption": "내년 가을, 김주원은 310억 앞에서 첫 선택을 하게 됩니다.",
+      "pop": "첫 선택",
+      "visual": {
+        "type": "act",
+        "who": "athlete_cap",
+        "name": "김주원",
+        "do": "think",
+        "mood": "serious",
+        "look": {
+          "hairStyle": "short",
+          "hair": "#141010"
+        },
+        "colors": {
+          "jacket": "#1F3A68",
+          "cap": "#1F3A68"
+        },
+        "number": "7"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "bat_hit"
+          },
+          "cue": "첫 선택을",
+          "fallback": {
+            "type": "message",
+            "lines": [
+              "남을까",
+              "떠날까"
+            ],
+            "highlight": "떠날까"
+          }
+        }
+      ]
+    }
+  ]
+}

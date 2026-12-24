@@ -1,0 +1,310 @@
+"""영상 스펙이 이야기 규칙(PLANNER.md 맨 앞 절과 5단계)을 지켰는지 미리 보는 검사.
+
+    python3 scripts/video/story_check.py 2026-12-25-sports [다른 slug …]
+    python3 scripts/video/story_check.py examples/story-tech.video.json
+
+'고칠 것'은 규칙을 어긴 곳, '살펴볼 것'은 일부러 그런 것이 아니면 고칠 곳이다.
+게시를 막지 않는다 (게시를 막는 검사는 scripts/publish.py의 auto_check). 고칠 것이 있으면 종료 코드 1.
+시간은 글자 수로 어림한 것이다 (목소리를 당겨 쓰므로 1초에 약 8.2자).
+"""
+import json
+import re
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import shots  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+CPS = 8.2          # 1초에 읽는 글자 수 (띄어쓰기 포함)
+SLOW = {"chart", "tactic", "scale", "flow", "map", "place", "swarm", "compare"}   # 그려지는 데 시간이 걸리는 그림
+TEXTY = {"source", "quote", "stat", "headline", "message", "hook"}   # 뒤에 사진을 깔 수 있는 글자 장면
+NUMBERS = {"stat", "compare", "chart", "swarm"}
+ENDINGS = {"catharsis": "카타르시스", "cliffhanger": "클리프행어", "mirror": "미러링"}
+MARKS = {"circle", "arrow", "x", "stamp", "box"}
+TURN = re.compile(r"그런데|근데|하지만|그래서|그럼|그러면|그러니까|알고 보니|문제는|정작|오히려|사실은|거꾸로|반대로")
+CLASH = re.compile(r"는데|인데|은데|지만|오히려|거꾸로|반대|아니|안 |못 |없|먼저|보다|도 |만에|무효|사라|졌|깨졌|\?")
+ASK = re.compile(r"저장|팔로우|구독|좋아요|알림 설정|댓글로")
+
+
+def flat(x):
+    return re.sub(r"[\s'\"‘’“”.,?!·…~\-]", "", str(x or ""))
+
+
+def alike(a, b):
+    """a의 글자쌍 중 b에도 있는 비율 (0~1)."""
+    a, b = flat(a), flat(b)
+    pairs = {a[i:i + 2] for i in range(len(a) - 1)}
+    return sum(p in b for p in pairs) / len(pairs) if pairs else 0
+
+
+def src_of(v):
+    """그림이나 뒤에 깐 자료의 출처 칸들."""
+    return [s for s in (v.get("src"), v.get("bg"), v.get("photo") if v.get("type") == "quote" else None) if isinstance(s, dict)]
+
+
+def used(spec):
+    """이 영상이 쓰는 자료의 이름표: 창고 영상, 스톡 번호, 위키미디어 파일 (다시 트는 장면은 뺀다)."""
+    out = {}
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        for v in [sc.get("visual") or {}, *(sc.get("shots") or [])]:
+            for s in src_of(v) if isinstance(v, dict) else []:
+                k = f"창고 영상 {s['cine']}" if s.get("cine") else f"스톡 {s['id']}" if s.get("id") else f"사진 {s['commons']}" if s.get("commons") else ""
+                if k:
+                    out.setdefault(k, i)
+    return out
+
+
+def timing(spec):
+    """그림마다 (장면 번호, 그림 번호, 시작, 끝, 그림). 글자 수로 어림."""
+    t, out = 0.0, []
+    for g in shots.groups(shots.flatten(spec)):
+        sc = g[0]
+        cap, say = sc.get("caption") or sc.get("say", ""), sc.get("say", "")
+        t += 0.45 if sc.get("beat") == "twist" else 0
+        d, cuts = max(0.8, len(say) / CPS), [0.0]
+        for k, x in enumerate(g[1:], 1):
+            cue, at = x.get("_cue"), None
+            if isinstance(cue, (int, float)):
+                at = float(cue)
+            elif cue and flat(cue) in flat(cap):
+                at = d * flat(cap).index(flat(cue)) / max(1, len(flat(cap)))
+            cuts.append(at if at is not None else d * k / len(g))
+        for k, x in enumerate(g):
+            out.append((x["_of"] + 1, k + 1, t + cuts[k], t + (cuts[k + 1] if k + 1 < len(g) else d), x["visual"]))
+        t += d
+    return out, t
+
+
+def others(spec, slug):
+    """최근 7일 같은 계정, 그리고 같은 날 다른 계정의 스펙: [(slug, spec)]."""
+    m = re.match(r"(\d{4}-\d\d-\d\d)-", slug)
+    if not m:
+        return []
+    day, out = date.fromisoformat(m.group(1)), []
+    for f in sorted((ROOT / "briefs").glob("*.video.json")):
+        s = f.name[:-len(".video.json")]
+        k = re.match(r"(\d{4}-\d\d-\d\d)-([a-z]+)", s)
+        if not k or s == slug:
+            continue
+        gap = day - date.fromisoformat(k.group(1))
+        if not timedelta(0) <= gap <= timedelta(7):
+            continue
+        try:
+            o = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if o.get("account") == spec.get("account") or gap == timedelta(0):
+            out.append((s, o))
+    return out
+
+
+def check(spec, slug, brief=""):
+    bad, look = [], []
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8")).get("script", {})
+    lim = {**cfg, **(cfg.get("by_account", {}).get(spec.get("account")) or {})}
+    scenes = spec.get("scenes") or []
+    if not scenes:
+        return ["장면이 없다"], [], "장면 없음"
+    say = [s.get("say", "") for s in scenes]
+    cap = [s.get("caption") or s.get("say", "") for s in scenes]
+    pics, secs = timing(spec)
+    n = sum(map(len, say))
+    first, v0 = cap[0].strip(), scenes[0].get("visual") or {}
+
+    # 길이
+    if n > lim.get("max_chars", 270) + 8:
+        bad.append(f"내레이션 {n}자: {lim['max_chars']}자까지다. 답에 필요 없는 사실부터 빼고 캡션으로 보낸다")
+    elif n < 140:
+        look.append(f"내레이션 {n}자: 이야기가 너무 짧다 (답과 반전이 다 들어갔나)")
+
+    # 시작: 인지충돌·비주얼 훅·호기심갭
+    if re.match(r"(오늘은|오늘부터|여러분|혹시|최근|지난|요즘|어제|\d{1,2}월|\d{4}년|\d{1,2}일)", first):
+        bad.append(f"첫 문장이 날짜나 인사로 시작한다: \"{first}\". 어긋나는 사실이나 주인공부터 말한다")
+    if len(first) > 36:
+        bad.append(f"첫 문장이 {len(first)}자다. 30자 안쪽(3초)으로 줄인다")
+    elif len(first) > 30:
+        look.append(f"첫 문장이 {len(first)}자다. 30자 안쪽이면 3초 안에 끝난다")
+    if not CLASH.search(first):
+        look.append(f"첫 문장이 뉴스 알림처럼 들린다: \"{first}\". 상식과 어긋나는 점(인지충돌)과 비워 둔 말(호기심갭)이 있나")
+    if spec.get("account") == "sports":
+        seen = [x.get("visual") or {} for x in shots.flatten(spec)["scenes"]]
+        names = {str(x.get(k) or "").strip() for x in seen for k in ("name", "speaker")} - {""}
+        if not names:
+            look.append("선수 이름이 붙은 그림이 없다. 주인공 한 명을 정했나")
+        elif not any(flat(w) in flat(first) for x in names for w in x.split() if len(w) >= 2):   # '토마스 뮐러'는 '뮐러'만 말해도 된다
+            bad.append(f"첫 문장에 주인공 이름({', '.join(sorted(names))})이 없다. 이름과 뒤집힌 결과를 같이 말하며 연 편은 평균 83~87%까지 봤고, 팀·기록으로 연 편은 35~45%였다")
+    t0 = v0.get("type")
+    if t0 in ("message", "points", "compare", "chart", "chat", "swarm", "flow"):
+        bad.append(f"첫 그림이 {t0}다. 진짜 사진+표시, 사건 3D, 움직이는 물건, 사람 행동 중에서 고른다")
+    elif t0 in TEXTY and not v0.get("bg") and not v0.get("photo"):
+        bad.append(f"첫 그림이 뒤에 사진이 없는 글자 화면({t0})이다")
+    elif t0 in ("clip", "photo") and "stock" in (v0.get("src") or {}):
+        bad.append("첫 그림이 스톡 자료다. 주인공의 진짜 사진이나 사건 3D로 바꾼다")
+    if t0 in ("clip", "photo") and v0.get("lines"):
+        bad.append("첫 그림 위에 큰 글자(lines)가 있다. 큰 제목이 이미 위에 떠 있으니 뺀다")
+    if len(pics) > 1 and pics[0][3] > 3.5:
+        bad.append(f"첫 그림이 약 {pics[0][3]:.1f}초 동안 안 바뀐다. 3초 안에 둘째 그림이 나오게 shots를 넣거나 첫 문장을 줄인다")
+
+    # 제목
+    title = [x for x in (spec.get("title_bar") or "").split("\n") if x.strip()]
+    if len(title) != 2:
+        bad.append(f"큰 제목(title_bar)은 두 줄이어야 한다 (지금 {len(title)}줄)")
+    if any(len(x) > 13 for x in title):
+        bad.append("큰 제목 한 줄이 13자를 넘어 글자가 작아진다. 10자 안쪽으로 줄인다")
+    story = spec.get("story") if isinstance(spec.get("story"), dict) else {}
+    if story.get("answer") and alike(" ".join(title), story["answer"]) > 0.7:
+        look.append("큰 제목이 답을 미리 말하는 것 같다. 궁금증 쪽을 쓴다")
+    if alike(" ".join(title), first) > 0.9:
+        look.append("큰 제목이 첫 문장과 거의 같다. 다른 말로 바꾸면 정보가 하나 늘어난다")
+
+    # 이야기: 답 → 반전 → 결말
+    if not story:
+        bad.append("story 칸이 없다 (clash·gap·answer·twist·ending)")
+    else:
+        lost = [k for k in ("clash", "gap", "answer") if not story.get(k)]
+        if lost:
+            bad.append(f"story에 빈 칸이 있다: {', '.join(lost)}")
+    ans = [i for i, s in enumerate(scenes) if s.get("beat") == "answer"]
+    tw = [i for i, s in enumerate(scenes) if s.get("beat") == "twist"]
+    if not ans:
+        bad.append('답 장면에 "beat":"answer"가 없다')
+    if len(tw) > 1:
+        bad.append(f"반전 장면이 {len(tw)}개다. 하나만 둔다")
+    if story.get("twist") and not tw:
+        bad.append('story에 반전이 있는데 "beat":"twist" 장면이 없다 (멎었다가 쿵 하는 전환이 안 붙는다)')
+    if story and not story.get("twist"):
+        look.append("반전이 없다. 답이 나온 자리에 붙일 확인된 사실이 정말 없나")
+    if ans and tw:
+        if tw[0] != ans[-1] + 1:
+            bad.append(f"반전(장면 {tw[0] + 1})이 답(장면 {ans[-1] + 1}) 바로 다음이 아니다")
+        a, b = [p for p in pics if p[0] == ans[-1] + 1][-1][4], [p for p in pics if p[0] == tw[0] + 1][0][4]
+        if a.get("type") == b.get("type") and a.get("type") not in ("clip", "photo"):
+            look.append(f"답과 반전의 그림 종류가 같다({a.get('type')}). 확 다른 그림이어야 뒤집히는 느낌이 난다")
+    if ans:
+        at = [p for p in pics if p[0] == ans[-1] + 1][0][2] / max(1, secs)
+        if not 0.4 <= at <= 0.82:
+            look.append(f"답이 전체의 {at * 100:.0f}% 지점에서 나온다. 55~75%쯤이 좋다")
+    if tw:
+        s = cap[tw[0]]
+        if not re.match(r"\s*(그런데|근데|하지만|정작|사실)", s):
+            look.append(f"반전 문장이 \"그런데\"로 시작하지 않는다: \"{s}\"")
+        if len(s) > 46:
+            look.append(f"반전 문장이 {len(s)}자다. 40자 안쪽 한 문장이 세다")
+        table = brief.split("## 팩트체크", 1)[-1].split("\n## ", 1)[0] if "## 팩트체크" in brief else ""
+        if table and max((alike(story.get("twist") or s, r.split("|")[1]) for r in table.split("\n") if r.count("|") >= 3), default=0) < 0.3:
+            look.append("팩트체크 표에 반전 문장이 안 보인다. 확인한 출처를 한 줄로 넣는다")
+
+    # 결말
+    end, last, vl = story.get("ending"), cap[-1].strip(), scenes[-1].get("visual") or {}
+    raw = [x for s in scenes for x in [s.get("visual") or {}, *(s.get("shots") or [])]]
+    if story and end not in ENDINGS:
+        bad.append("story.ending은 catharsis(카타르시스)·cliffhanger(클리프행어)·mirror(미러링) 중 하나다")
+    if any(ASK.search(x) for x in cap[-2:]):
+        bad.append(f"끝에서 저장·팔로우·댓글을 부탁한다: \"{last}\"")
+    if vl.get("type") == "message" and not vl.get("bg"):
+        bad.append("마지막 그림이 빈 바탕의 정리 글자(message)다. 결말에 맞는 사건·사진·첫 장면 다시 보기로 바꾼다")
+    if last.startswith("여러분") or re.search(r"여러분(이라면|의 생각|은 어떻게)", last):
+        look.append("마지막이 시청자에게 의견을 묻는 말이다. 이야기를 맺는 말로 바꾼다")
+    if re.search(r"다음 (편|영상)|이어서 알려|곧 알려", last):
+        bad.append("다음 편을 약속하며 끝난다. 지킬 수 없는 약속은 하지 않는다")
+    if end == "mirror" and not any(x.get("type") == "again" for x in raw[-3:]) and alike(last, first) < 0.3:
+        bad.append('미러링인데 첫 장면 다시 보기({"type":"again"})도, 첫 문장의 말도 돌아오지 않는다')
+    if end == "cliffhanger" and not re.search(r"\d+월|\d+일|내년|다음|까지|끝나|정해|결정|발표|열려|시행|\?", last):
+        look.append("클리프행어인데 다음에 정해질 날짜나 갈림길이 마지막 문장에 없다")
+    if end == "catharsis" and len(last) > 28:
+        look.append(f"카타르시스의 마지막 문장이 {len(last)}자다. 짧게 끊을수록 시원하다")
+    before = [o for s, o in others(spec, slug) if o.get("account") == spec.get("account") and (o.get("story") or {}).get("ending")]
+    if before and before[-1]["story"]["ending"] == end:
+        look.append(f"같은 계정의 바로 앞 영상도 {ENDINGS.get(end, end)}로 끝났다. 이야기에 맞으면 다른 결말을 쓴다")
+
+    # 가운데: 걸음
+    if sum(len(TURN.findall(x)) for x in cap) < 2:
+        look.append("\"그런데\"·\"그래서\"가 거의 없다. 사실을 차례로 읽고 있지 않나")
+    many = [i + 1 for i, x in enumerate(cap) if len(re.findall(r"\d[\d,.]*", x)) >= 3]
+    if many:
+        look.append(f"한 문장에 숫자가 셋 이상이다 (장면 {', '.join(map(str, many))})")
+
+    # 그림
+    kinds = [p[4].get("type") for p in pics]
+    long = [p for p in pics if p[3] - p[2] > (6.3 if p[4].get("type") in SLOW or p[4].get("kind") == "settings" or p[4].get("joints") or p[4].get("reveal") else 4.2)]
+    if long:
+        bad.append("한 그림이 너무 오래 머문다: " + ", ".join(f"장면 {p[0]}{f'의 {p[1]}번째' if p[1] > 1 else ''}({p[4].get('type')} 약 {p[3] - p[2]:.1f}초)" for p in long) + ". shots로 나눈다")
+    short = [p for p in pics if p[3] - p[2] < 1.0]
+    if short:
+        look.append("너무 빨리 지나가 못 알아볼 그림: " + ", ".join(f"장면 {p[0]}의 {p[1]}번째(약 {p[3] - p[2]:.1f}초)" for p in short))
+    avg = secs / max(1, len(pics))
+    if avg > 3.2:
+        bad.append(f"그림이 평균 {avg:.1f}초마다 바뀐다. 1.5~3초가 되게 shots를 더 넣는다")
+    if sum(k in NUMBERS for k in kinds) > 2:
+        bad.append(f"숫자 화면(stat·compare·chart·swarm)이 {sum(k in NUMBERS for k in kinds)}개다. 2개까지")
+    if kinds.count("points") > 1:
+        bad.append(f"목록 화면(points)이 {kinds.count('points')}개다. 1개까지")
+    bare = sorted({p[0] for p in pics if p[4].get("type") in TEXTY and not p[4].get("bg") and not p[4].get("photo")})
+    if bare:
+        look.append(f"뒤에 사진이 없는 글자 화면: 장면 {', '.join(map(str, bare))}. bg로 진짜 사진이나 3D 영상을 깐다")
+    real = sum(bool(s.get("commons") or s.get("kogl")) for x in raw for s in src_of(x))
+    if not real:
+        look.append("진짜 사진이 한 장도 없다. 이름이 나온 사람·회사·물건을 assets.py find로 찾아봤나")
+    if sum("stock" in s for x in raw for s in src_of(x)) > 2:
+        look.append("스톡 자료가 3개 넘게 있다. 2개까지")
+    names = json.loads((ROOT / "video/public/cine/cine.json").read_text(encoding="utf-8"))
+    for x in raw:
+        for s in src_of(x):
+            if s.get("cine") and s["cine"] not in names:
+                bad.append(f"창고에 없는 3D 영상 이름: {s['cine']}")
+    for i, sc in enumerate(scenes, 1):
+        words = flat(cap[i - 1])
+        for x in [sc.get("visual") or {}, *(sc.get("shots") or [])]:
+            if isinstance(x.get("cue"), str) and flat(x["cue"]) not in words:
+                bad.append(f"장면 {i}: cue \"{x['cue']}\"가 자막에 없다")
+            for m in x["mark"] if isinstance(x.get("mark"), list) else [x["mark"]] if isinstance(x.get("mark"), dict) else []:
+                at = m.get("at")
+                if m.get("shape", "circle") not in MARKS:
+                    bad.append(f"장면 {i}: 없는 표시 모양 {m.get('shape')} (circle·arrow·x·stamp·box)")
+                if at is not None and not (isinstance(at, list) and len(at) == 2 and all(isinstance(q, (int, float)) and 0 <= q <= 1 for q in at)):
+                    bad.append(f"장면 {i}: 표시 자리 at은 [0~1, 0~1]이다: {at}")
+                if isinstance(m.get("when"), str) and flat(m["when"]) not in words:
+                    bad.append(f"장면 {i}: 표시의 when \"{m['when']}\"가 자막에 없다")
+                if m.get("shape") == "stamp" and not 1 <= len(m.get("text") or "") <= 6:
+                    bad.append(f"장면 {i}: 도장 글자는 1~6자다: \"{m.get('text') or ''}\"")
+    mine = used(spec)
+    for s, o in others(spec, slug):
+        same = [f"{k}(장면 {mine[k]})" for k in used(o) if k in mine]
+        if same:
+            bad.append(f"{s}에서 쓴 자료를 또 쓴다: {', '.join(same)}")
+
+    if brief:
+        for h in ("## 이야기 설계", "## 첫 문장 후보"):
+            if h not in brief:
+                bad.append(f"브리프에 '{h[3:]}' 칸이 없다")
+    line = (f"내레이션 {n}자(약 {secs:.0f}초) · 장면 {len(scenes)} · 그림 {len(pics)}(평균 {avg:.1f}초) · 진짜 사진 {real} · "
+            f"숫자·목록 화면 {sum(k in NUMBERS or k == 'points' for k in kinds)} · 결말 {ENDINGS.get(end, '미정')}")
+    return bad, look, line
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    code = 0
+    for a in sys.argv[1:]:
+        f = Path(a) if a.endswith(".json") else ROOT / "briefs" / f"{a}.video.json"
+        spec = json.loads(f.read_text(encoding="utf-8"))
+        slug = f.name[:-len(".video.json")]
+        md = f.with_name(f"{slug}.md")
+        bad, look, line = check(spec, slug, md.read_text(encoding="utf-8") if md.exists() else "")
+        print(f"[{slug}] {line}")
+        for name, rows in (("고칠 것", bad), ("살펴볼 것", look)):
+            if rows:
+                print(f"{name} ({len(rows)})")
+                for r in rows:
+                    print(f"  - {r}")
+        if not bad and not look:
+            print("이야기 규칙을 모두 지켰다")
+        code = code or (1 if bad else 0)
+    sys.exit(code)
+
+
+if __name__ == "__main__":
+    main()

@@ -141,16 +141,16 @@ export const ScaleStage: React.FC<{scene: Scene; theme: Theme; lt: number}> = ({
     const right = (xs[xs.length - 1] ?? 0) + (ws[ws.length - 1] ?? 0) / 2;
     const cx = (left + right) / 2;
     const totalW = right - left;
-    // 제목(위)과 자막(아래) 사이 띠(화면 650~1300px, 높이의 34%)에 들어오게
+    // 제목(위)과 자막(아래) 사이 띠(이름표가 꼬리표에 닿지 않게 화면 720~1350px, 높이의 32.5%)에 들어오게
     // 처음: 첫 항목만, 끝: 전체
-    const d0 = Math.max(hs[0] / (0.63 * 0.34), ws[0] / (0.355 * 0.6), 0.6);
-    const dF = Math.max(H / (0.63 * 0.34), totalW / (0.355 * 0.82));
+    const d0 = Math.max(hs[0] / (0.63 * 0.325), ws[0] / (0.355 * 0.6), 0.6);
+    const dF = Math.max(H / (0.63 * 0.325), totalW / (0.355 * 0.82));
     return {H, hs, ws, xs, cx, d0, dF};
   }, [items.map((x) => `${x.value}${x.shape}`).join(",")]);
   const e = easeInOut(prog(lt, SCALE_CRANE.at, SCALE_CRANE.dur));
   const d = Math.exp(lerp(Math.log(lay.d0), Math.log(lay.dF), e));
   const f = lay.dF === lay.d0 ? 1 : (d - lay.d0) / (lay.dF - lay.d0);
-  const look = new THREE.Vector3(lerp(lay.xs[0] ?? 0, lay.cx, f), lerp((lay.hs[0] ?? 1) * 0.5, lay.H * 0.5, f) + 0.006 * d, 0);
+  const look = new THREE.Vector3(lerp(lay.xs[0] ?? 0, lay.cx, f), lerp((lay.hs[0] ?? 1) * 0.5, lay.H * 0.5, f) + 0.028 * d, 0);
   const az = -0.32 + lt * 0.02;
   useLayoutEffect(() => {
     camera.position.set(look.x + Math.sin(az) * d, look.y + d * 0.1, Math.cos(az) * d);

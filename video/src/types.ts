@@ -62,9 +62,12 @@ export type Media = {
   credit: string; // 화면 구석에 쓰는 출처 (사진: 작가 / CC BY 4.0 / 위키미디어 공용)
   duration?: number; // 영상 길이(초)
   cine?: boolean; // 우리가 코드로 만든 실사풍 3D 영상 (천천히 다가가기·반복 없이 그대로 틀고 "3D 그래픽" 표시)
+  hit?: number; // cine: 사건이 일어나는 때(초). 짧은 장면에서도 그 순간이 나오게 앞을 건너뛴다
   asset?: {from?: string; id?: string | number; title?: string; tags?: string; query?: string; picked?: string; page?: string}; // 어디서 고른 무엇인지 (렌더 기록용)
 };
 export type SeriesPoint = {label: string; value: number};
+// 눈이 갈 곳을 짚는 표시: 빨간 동그라미·화살표·X·도장·네모. at은 사진·영상 안의 자리 [가로 0~1, 세로 0~1] (그 밖의 장면은 화면 기준)
+export type Mark = {shape?: "circle" | "arrow" | "x" | "stamp" | "box"; at?: [number, number]; size?: number; text?: string; color?: string; when?: string | number};
 
 // ---- 코드로 그리는 장면 (지도·장소·화면·입자·크기) ----
 export type GeoAt = string | [number, number]; // 나라 코드(KOR)·나라 이름(한국) 또는 [경도, 위도]
@@ -113,9 +116,11 @@ export type Visual = ActorSpec & {
   sub?: string; // headline: 아래 한 줄
   steps?: Step[]; // flow: 원인 → 결과 단계 (2~4개)
   // ---- 실제 자료 장면 ----
-  media?: Media; // photo·clip: 화면 전체 사진·영상, quote: 말한 사람 사진
+  media?: Media; // photo·clip: 화면 전체 사진·영상, 그 밖의 장면: 글자 뒤에 까는 실제 사진·영상 (기획의 "bg")
   live?: boolean; // photo·clip: 그 일이 있었던 현장 자료면 true ("자료사진"·"자료화면" 꼬리표 대신 "현장")
   focus?: [number, number]; // photo: 사진에서 중심이 될 곳 (0~1, 0~1)
+  rewind?: boolean; // 첫 장면을 다시 트는 그림 (되감기 연출이 붙는다)
+  mark?: Mark | Mark[]; // 눈이 갈 곳 표시 (장면마다 최대 2개)
   outlet?: string; // source: 언론사 이름 (글자만, 로고 없음)
   date?: string; // source·quote: 날짜 (12.17)
   headline?: string; // source: 기사 제목 그대로 (따옴표로 인용)
@@ -153,6 +158,8 @@ export type Visual = ActorSpec & {
 };
 
 export type Scene = {
+  beat?: "answer" | "twist"; // 이야기에서 맡은 자리: 궁금증이 풀리는 장면, 풀린 바로 다음의 반전
+  cut?: boolean; // 같은 말이 이어지는 동안 그림만 바뀐 장면 (전환 소리·번쩍임 없이 바로 바뀐다)
   start: number;
   speech_end: number;
   end: number;
@@ -177,5 +184,6 @@ export type ShortProps = {
   voice: string;
   music: string | null;
   scenes: Scene[];
+  ending?: "catharsis" | "cliffhanger" | "mirror" | null; // 결말 방식 (음악의 끝이 달라진다)
   glScale?: number; // 3D 층을 이 비율로 그린 뒤 키운다 (느린 서버에서 시간 절약)
 };

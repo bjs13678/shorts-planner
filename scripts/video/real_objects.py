@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import shots  # noqa: E402
 from assets import VIDEO, visual_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,14 +83,22 @@ def clean(v):
 
 
 def scenes_of(spec):
-    out = [(n, sc) for n, sc in enumerate(spec.get("scenes") or [], 1)
-           if (sc.get("visual") or {}).get("type") == "object" and sc["visual"].get("look") != "toy"]
+    """구울 장면들: (편 장면 번호, 장면). 번호는 assets.prepare와 같아야 한다 (그림마다 한 장면으로 편 순서)."""
+    if not spec.get("scenes"):
+        return []
+    flat = shots.flatten(spec)["scenes"]
+    many = {}
+    for sc in flat:
+        many[sc["_of"]] = many.get(sc["_of"], 0) + 1
+    flat = [{**sc, "_part": many[sc["_of"]]} for sc in flat]
+    out = [(n, sc) for n, sc in enumerate(flat, 1)
+           if (sc.get("visual") or {}).get("type") == "object" and sc["visual"].get("look") != "toy" and not sc["visual"].get("rewind")]   # 다시 트는 장면은 첫 장면 것을 쓴다
     return out[:MAX_PER_VIDEO]
 
 
-def secs_of(say):
-    """내레이션 글자 수로 어림한 장면 길이. 실제 길이와 조금 달라도 재생 빠르기로 맞춘다."""
-    return round(min(9.0, max(3.6, len(re.sub(r"\s", "", say or "")) / 6.4 + 0.5)), 1)
+def secs_of(say, part=1):
+    """내레이션 글자 수로 어림한 장면 길이 (한 말에 그림이 여럿이면 나눈 만큼). 실제 길이와 조금 달라도 재생 빠르기로 맞춘다."""
+    return round(min(9.0, max(2.4, (len(re.sub(r"\s", "", say or "")) / 7.6 + 0.4) / part)), 1)
 
 
 def look_of(spec):
@@ -118,7 +127,7 @@ def make(paths):
                 print(f"::warning::{slug} {n}번 장면: 시간이 모자라 보통 모형으로 만듦")
                 continue
             out.parent.mkdir(parents=True, exist_ok=True)
-            secs, t = secs_of(sc.get("say")), time.time()
+            secs, t = secs_of(sc.get("say"), sc["_part"]), time.time()
             props = out.with_suffix(".props.json")
             props.write_text(json.dumps({"visual": v, "secs": secs, "samples": samples, "theme": theme, "niche": niche}, ensure_ascii=False), encoding="utf-8")
             try:

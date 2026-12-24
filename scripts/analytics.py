@@ -88,6 +88,8 @@ def save_timeline(slug, variant):
     rec.setdefault("slug", slug)
     rec["timeline"] = {"source": "render", "variant": variant.get("id"), "duration": variant.get("duration"),
                        "scenes": tl}
+    if spec_of(slug).get("story"):
+        rec["story"] = spec_of(slug)["story"]   # 시작·답·반전·결말 설계 (어떤 방식이 통했는지 견주려고)
     DIR.mkdir(parents=True, exist_ok=True)
     save(path_of(slug), rec)
 
@@ -212,11 +214,14 @@ def retention_by_scene(curve, timeline):
     scenes = []
     for s in timeline["scenes"]:
         a, b = at(s["start"]), at(s["end"])
-        scenes.append({"n": s.get("n"), "type": s.get("type"), "start": s["start"], "end": s["end"],
+        scenes.append({"n": s.get("n"), "type": s.get("type"), **{k: s[k] for k in ("shot", "beat") if s.get(k)},
+                       "start": s["start"], "end": s["end"],
                        "watch_start": round(a, 3), "watch_end": round(b, 3), "drop": round(a - b, 3)})
-    worst = max(scenes, key=lambda s: s["drop"]) if scenes else None
+    lost = {}   # 한 장면 안에서 그림이 여러 번 바뀌면 장면 단위로 더한다
+    for s in scenes:
+        lost[s["n"]] = lost.get(s["n"], 0) + s["drop"]
     return {"at_3s": round(at(3.0), 3), "at_end": round(pts[-1][1], 3), "scenes": scenes,
-            "worst_scene": worst and worst["n"]}
+            "worst_scene": max(lost, key=lost.get) if lost else None}
 
 
 def collect_yt(cl, prec, rec, missing):
@@ -243,6 +248,10 @@ def collect_yt(cl, prec, rec, missing):
             out["retention"] = retention_by_scene(curve, tl)
         else:
             out["retention_note"] = "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+        src = cl.report({"startDate": day0, "endDate": now_kst().strftime("%Y-%m-%d"), "filters": f"video=={vid}",
+                         "dimensions": "insightTrafficSourceType", "metrics": "views"})   # 조회가 어디서 왔나 (SHORTS = 쇼츠 피드)
+        if src:
+            out["traffic"] = {r["insightTrafficSourceType"]: r["views"] for r in sorted(src, key=lambda r: -r["views"])}
     except PublishError as e:
         if api_off(e):
             missing.append(f"유튜브 평균 시청·공유·이탈 곡선: {YT_OFF}")
@@ -546,8 +555,8 @@ def summary(rec, name):
             s += f" · 평균 {a['averageViewPercentage']:.0f}% 시청"
         r = yt.get("retention") or {}
         if r.get("worst_scene"):
-            sc = next((x for x in r["scenes"] if x["n"] == r["worst_scene"]), {})
-            s += f" · 가장 많이 나간 곳: 장면 {r['worst_scene']} ({sc.get('type')}, {sc.get('start', 0):.0f}~{sc.get('end', 0):.0f}초)"
+            sc = [x for x in r["scenes"] if x["n"] == r["worst_scene"]] or [{}]
+            s += f" · 가장 많이 나간 곳: 장면 {r['worst_scene']} ({sc[0].get('type')}, {sc[0].get('start', 0):.0f}~{sc[-1].get('end', 0):.0f}초)"
         lines.append(s)
     ig = cp.get("ig") or {}
     if ig:

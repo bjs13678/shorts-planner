@@ -1,0 +1,93 @@
+// 눈이 갈 곳을 짚는 표시: 손으로 그린 듯한 빨간 동그라미, 화살표, X, 도장, 네모.
+// 사진·영상 위에서는 사진과 함께 움직이고(Real.tsx), 그 밖의 장면에서는 화면에 바로 찍힌다(Overlay.tsx).
+import React from "react";
+import {clamp, easeOut, prog} from "./anim";
+import {FONT} from "./fonts";
+import type {Mark, Scene, Visual} from "./types";
+
+const RED = "#FF2B2B";
+export const marksOf = (v: Visual): Mark[] => (Array.isArray(v.mark) ? v.mark : v.mark ? [v.mark] : []).slice(0, 2);
+
+const flat = (x: string) => x.replace(/[\s'"‘’“”.,?!]/g, "");
+// 자막 속 말이 나오는 때 (장면 시작부터의 초). 못 찾으면 null
+export function wordAt(s: Scene, say: string): number | null {
+  const key = flat(say);
+  if (!key) return null;
+  const k = s.words.findIndex((x, i) => flat(s.words.slice(i, i + 5).map((y) => y.t).join("")).startsWith(key) || flat(x.t).includes(key));
+  return k < 0 ? null : s.words[k].s - s.start;
+}
+// 표시가 찍히는 때: 첫 장면은 0초부터(적어 둔 때가 있으면 그때), 나머지는 0.3초 뒤부터 차례로
+export function markTimes(s: Scene, first: boolean): number[] {
+  return marksOf(s.visual).map((m, k) => {
+    if (typeof m.when === "number") return Math.max(0, m.when);
+    const w = m.when ? wordAt(s, m.when) : null;
+    if (w !== null) return Math.max(0, w - 0.04);
+    return first ? -1 : 0.3 + k * 0.45;
+  });
+}
+
+// low: 이 아래(자막 자리)로는 내려가지 않는다. 도장·X는 위로 올리고, 가리키는 자리가 정해진 동그라미·네모는 줄인다
+export const MARK_LOW = 1318;
+export const MarkView: React.FC<{m: Mark; x: number; y: number; w: number; lt: number; at: number; low: number}> = ({m, x, y: y0, w, lt, at, low}) => {
+  const shape = m.shape ?? "circle";
+  const p = at < 0 ? 1 : prog(lt, at, shape === "stamp" || shape === "x" ? 0.16 : 0.3);
+  if (p <= 0) return null;
+  const col = m.color ?? RED;
+  const live = 1 + 0.025 * Math.sin(lt * 7); // 살짝 숨 쉬듯 (멈춰 보이지 않게)
+  if (shape === "stamp") {
+    const text = (m.text ?? "").slice(0, 7);
+    const size = Math.min(230, (w * (m.size ?? 0.62)) / Math.max(1.6, text.length * 0.92 + 0.5));
+    const y = Math.min(y0, low - size * 0.82 - size * text.length * 0.09);
+    const jolt = at >= 0 && lt > at + 0.14 && lt < at + 0.34 ? Math.sin((lt - at) * 90) * 7 * (1 - (lt - at - 0.14) / 0.2) : 0;
+    return (
+      <div style={{position: "absolute", left: x, top: y, transform: `translate(-50%, -50%) translateX(${jolt}px) rotate(-11deg) scale(${2.3 - 1.3 * easeOut(p)})`, opacity: clamp(p * 5)}}>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1, letterSpacing: "0.02em", color: col, border: `${Math.round(size * 0.085)}px solid ${col}`, borderRadius: size * 0.16, padding: `${size * 0.12}px ${size * 0.24}px ${size * 0.17}px`, whiteSpace: "nowrap", background: "rgba(255,255,255,0.93)", boxShadow: "0 18px 50px rgba(0,0,0,0.45)"}}>{text}</div>
+      </div>
+    );
+  }
+  const want = (w * (m.size ?? (shape === "arrow" ? 0.24 : 0.3))) / 2;
+  const r = shape === "circle" ? Math.min(want, Math.max(w * 0.07, (low - y0) / 1.06)) : shape === "box" ? Math.min(want, Math.max(w * 0.07, (low - y0) / 0.76)) : want;
+  const y = shape === "x" ? Math.min(y0, low - r) : y0;
+  const d = easeOut(p);
+  const line: React.SVGProps<SVGPathElement> = {fill: "none", stroke: col, strokeLinecap: "round", strokeLinejoin: "round", pathLength: 1, strokeDasharray: 1.02, strokeDashoffset: 1.02 * (1 - d)};
+  const glow = {filter: "drop-shadow(0 0 3px rgba(255,255,255,0.95)) drop-shadow(0 6px 14px rgba(0,0,0,0.55))"};
+  if (shape === "arrow") {
+    // 오른쪽 위에서 휘어 내려와 가리킨다 (자리가 화면 오른쪽이면 왼쪽에서). 끝이 살짝 까딱거린다
+    const side = x > 640 ? -1 : 1;
+    const k = 1 + 0.06 * Math.sin(lt * 9);
+    return (
+      <svg width={400} height={400} viewBox="-200 -200 400 400" style={{position: "absolute", left: x - 200, top: y - 200, overflow: "visible", ...glow}}>
+        <g transform={`scale(${(side * r) / 100} ${r / 100}) translate(0 ${-22 * k})`}>
+          <path d="M 150 -205 C 40 -200 0 -140 0 -34" strokeWidth={24} {...line} />
+          <path d="M -46 -74 L 0 -14 L 46 -74" strokeWidth={24} {...line} />
+        </g>
+      </svg>
+    );
+  }
+  if (shape === "x") {
+    const s = r * 0.86;
+    return (
+      <svg width={r * 3} height={r * 3} viewBox={`${-r * 1.5} ${-r * 1.5} ${r * 3} ${r * 3}`} style={{position: "absolute", left: x - r * 1.5, top: y - r * 1.5, overflow: "visible", transform: `scale(${1.5 - 0.5 * d})`, opacity: clamp(p * 5), ...glow}}>
+        <path d={`M ${-s} ${-s} L ${s} ${s}`} strokeWidth={r * 0.26} {...line} strokeDashoffset={0} />
+        <path d={`M ${s} ${-s * 1.04} L ${-s * 1.02} ${s}`} strokeWidth={r * 0.26} {...line} strokeDashoffset={0} />
+      </svg>
+    );
+  }
+  if (shape === "box") {
+    return (
+      <svg width={r * 3} height={r * 3} viewBox={`${-r * 1.5} ${-r * 1.5} ${r * 3} ${r * 3}`} style={{position: "absolute", left: x - r * 1.5, top: y - r * 1.5, overflow: "visible", ...glow}}>
+        <path d={`M ${-r} ${-r * 0.7} L ${r} ${-r * 0.7} L ${r} ${r * 0.7} L ${-r} ${r * 0.7} Z`} strokeWidth={15} {...line} />
+      </svg>
+    );
+  }
+  // 동그라미: 한 바퀴 조금 넘게, 끝이 어긋나게 그려 손으로 두른 느낌
+  return (
+    <svg width={r * 3} height={r * 3} viewBox={`${-r * 1.5} ${-r * 1.5} ${r * 3} ${r * 3}`} style={{position: "absolute", left: x - r * 1.5, top: y - r * 1.5, overflow: "visible", transform: `scale(${live})`, ...glow}}>
+      <path
+        d={`M ${-r * 0.62} ${-r * 0.86} C ${r * 0.35} ${-r * 1.22} ${r * 1.16} ${-r * 0.55} ${r * 1.02} ${r * 0.18} C ${r * 0.9} ${r * 0.98} ${-r * 0.36} ${r * 1.2} ${-r * 0.88} ${r * 0.52} C ${-r * 1.26} ${-r * 0.02} ${-r * 0.86} ${-r * 0.92} ${r * 0.12} ${-r * 1.03}`}
+        strokeWidth={17}
+        {...line}
+      />
+    </svg>
+  );
+};

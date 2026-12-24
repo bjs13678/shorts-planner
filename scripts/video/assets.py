@@ -4,7 +4,7 @@
     python scripts/video/assets.py find "stadium crowd" --stock-video       # 무료 스톡 영상 후보 (Pixabay·Pexels 키 필요)
     python scripts/video/assets.py check briefs/2026-12-18-econ.video.json  # 스펙의 자료를 실제로 받아 보고 출처 보기
 
-장면 visual에 "src"가 있으면 여기서 찾아 받아 "media"를 붙인다. 쓸 수 있는 곳:
+장면 visual에 "src"(photo·clip) 또는 "bg"(숫자·기사·발언·글자 장면 뒤에 까는 사진)가 있으면 여기서 찾아 받아 "media"를 붙인다. 쓸 수 있는 곳:
   {"commons": "File:이름.jpg"}            위키미디어 공용 사진 한 장 (이용 조건을 API로 다시 확인)
   {"commons_search": "Bank of Korea"}     위키미디어 공용에서 검색해 조건 맞는 첫 사진
   {"stock": "stadium crowd night", "id": 103462}   무료 스톡 (clip 장면이면 영상). Pixabay 먼저, 없으면 Pexels.
@@ -31,11 +31,15 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+import shots  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 VIDEO = ROOT / "video"
 UA = "shorts-asset-fetcher/1.0 (license-checked news visuals)"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 MEDIA_TYPES = {"photo", "clip"}  # 화면 전체가 사진·영상인 장면
+BG_TYPES = {"source", "quote", "stat", "headline", "message", "hook"}  # 뒤에 실제 사진·영상을 깔 수 있는 글자 장면 ("bg")
 CODE_SCENES = {"map", "place", "screen", "swarm", "scale", "tactic"}  # 3D 렌더러에만 있는 장면 (2D에선 fallback)
 OK_LICENSE = re.compile(r"^(public domain|pd\b|cc0|cc[- ]by(-sa)?[- ]?\d|cc[- ]by(-sa)?$|attribution$|attribution[- ]sharealike)", re.I)
 BAD_LICENSE = re.compile(r"\bnc\b|non-?commercial|\bnd\b|no ?deriv|fair use|non-?free|all rights reserved", re.I)
@@ -372,8 +376,15 @@ def _size(path):
 
 def fallback_visual(v):
     fb = v.get("fallback")
-    if isinstance(fb, dict) and fb.get("type") and fb["type"] not in MEDIA_TYPES:
-        return fb
+    if isinstance(fb, dict) and fb.get("type"):
+        if fb["type"] not in MEDIA_TYPES:
+            return fb
+        name = fb["src"].get("cine") if isinstance(fb.get("src"), dict) else None
+        if name:   # 만들어 둔 3D 영상은 내려받을 것이 없어 언제나 대신 쓸 수 있다
+            try:
+                return {**fb, "type": "clip", "media": cine_media(str(name))}
+            except AssetError:
+                pass
     return {"type": "message", "lines": [(v.get("title") or "")[:10] or "현장"], "prop": "globe"}
 
 
@@ -386,11 +397,13 @@ def cine_media(name):
     if name not in items or not (CINE / f"{name}.mp4").exists():
         raise AssetError(f"3D 창고에 '{name}'이 없음 (있는 것: {', '.join(sorted(items))})")
     return {"file": f"cine/{name}.mp4", "kind": "video", "w": 1080, "h": 1920, "credit": "", "cine": True, "duration": items[name].get("secs", 6),
+            **({"hit": items[name]["hit"]} if "hit" in items[name] else {}),
             "asset": {"from": "cine", "id": name, "title": items[name].get("what", ""), "query": name, "picked": "기획"}}
 
 
 def visual_key(v):
-    """물건 장면이 구울 때와 같은 것인지 확인하는 지문."""
+    """물건 장면이 구울 때와 같은 것인지 확인하는 지문 (다시 트는 장면도 첫 장면과 같은 지문)."""
+    v = {k: x for k, x in v.items() if k not in ("rewind", "mark", "title", "cue")}
     return hashlib.sha1(json.dumps(v, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
@@ -412,29 +425,33 @@ def prepare(spec, slug, scene_secs=None):
     run = VIDEO / "public" / "runs" / slug / "assets"
     shutil.rmtree(run, ignore_errors=True)
     run.mkdir(parents=True, exist_ok=True)
-    out = json.loads(json.dumps(spec))
+    out = json.loads(json.dumps(shots.flatten(spec)))   # 그림마다 한 장면으로 편다 (번호 n은 편 순서)
     credits, notes = [], []
     for n, sc in enumerate(out["scenes"], 1):
         v = sc.get("visual") or {}
+        tag = f"{sc['_of'] + 1}번 장면" + (f" {sc['_shot'] + 1}번째 그림" if sc["_shot"] else "")
         if v.get("type") == "object" and v.get("look") != "toy":
-            media = real_media(slug, n, v)
+            media = real_media(slug, 1 if v.get("rewind") else n, v)
             if media:
-                sc["visual"] = {"type": "clip", "media": media, **({"title": v["title"]} if v.get("title") else {})}
+                sc["visual"] = {"type": "clip", "media": media, **{k: v[k] for k in ("title", "mark", "rewind") if v.get(k)}}
             else:
-                notes.append(f"{n}번 장면: 실사풍으로 구운 영상이 없어 보통 3D 모형으로 만듦")
+                notes.append(f"{tag}: 실사풍으로 구운 영상이 없어 보통 3D 모형으로 만듦")
             continue
-        src = v.get("src") if v.get("type") in MEDIA_TYPES else (v.get("photo") if v.get("type") == "quote" else None)
+        behind = v.get("type") in BG_TYPES   # 글자 장면 뒤에 까는 사진·영상 ("bg", 발언은 "photo"도 같은 뜻)
+        src = v.get("src") if v.get("type") in MEDIA_TYPES else ((v.get("bg") or v.get("photo")) if behind else None)
         if not src:
             if v.get("type") in MEDIA_TYPES:
-                notes.append(f"{n}번 장면: src가 없어 3D 장면으로 바꿈")
+                notes.append(f"{tag}: src가 없어 3D 장면으로 바꿈")
                 sc["visual"] = fallback_visual(v)
             continue
-        kind = "clip" if v.get("type") == "clip" else "photo"
+        kind = "clip" if v.get("type") == "clip" or (behind and isinstance(src, dict) and src.get("video")) else "photo"
         try:
             if isinstance(src, dict) and src.get("cine"):
                 if v.get("type") == "quote":
                     raise AssetError("3D 창고 영상은 발언 카드에 쓸 수 없음")
-                v["type"], v["media"] = "clip", cine_media(str(src["cine"]))
+                v["media"] = cine_media(str(src["cine"]))
+                if not behind:
+                    v["type"] = "clip"
                 continue
             info = resolve(src, kind, (scene_secs or {}).get(n, 0))
             ext = ".mp4" if kind == "clip" else ".jpg"
@@ -450,11 +467,13 @@ def prepare(spec, slug, scene_secs=None):
             credits.append({"scene": n, "type": v["type"], "credit": info["credit"], "page": info.get("page", ""),
                             "license": info.get("license", "")})
         except AssetError as e:
-            notes.append(f"{n}번 장면 자료 못 씀: {e}")
+            notes.append(f"{tag} 자료 못 씀: {e}")
             if v.get("type") in MEDIA_TYPES:
                 sc["visual"] = {**fallback_visual(v), "asset_failed": {"query": _query(src), "why": str(e)[:160]}}
-            else:
-                v.pop("photo", None)   # 발언 카드는 사진 없이 이름 글자로
+            else:   # 뒤에 깔 사진이 없으면 글자 장면은 원래 모습으로
+                v.pop("photo", None)
+                v.pop("bg", None)
+                v["asset_failed"] = {"query": _query(src), "why": str(e)[:160]}
     # 사진·영상이 아닌 실제 자료(기사·발언·데이터)도 출처 목록에
     for n, sc in enumerate(out["scenes"], 1):
         v = sc.get("visual") or {}
@@ -467,16 +486,24 @@ def prepare(spec, slug, scene_secs=None):
         elif v.get("type") == "chart" and v.get("source"):
             credits.append({"scene": n, "type": "chart", "credit": f"데이터: {v['source']}", "page": v.get("url", "")})
     credits.sort(key=lambda c: c["scene"])
-    return out, credits, notes
+    once = {}
+    for c in credits:   # 같은 사진·기사를 여러 번 보여 줘도 게시 글의 출처는 한 번만
+        once.setdefault((c["credit"], c.get("page", "")), c)
+    return out, list(once.values()), notes
 
 
 def fallback_spec(spec):
     """2D 렌더러용: 실제 자료 장면을 3D 대신 장면(fallback)으로 바꾼 사본."""
-    out = json.loads(json.dumps(spec))
-    for sc in out["scenes"]:
-        if (sc.get("visual") or {}).get("type") in MEDIA_TYPES | {"source", "quote", "chart"} | CODE_SCENES:
-            v = sc["visual"]
-            sc["visual"] = v.get("fallback") if isinstance(v.get("fallback"), dict) else {"type": "message", "lines": [(v.get("title") or v.get("outlet") or v.get("speaker") or "")[:10]]}
+    out = shots.again(json.loads(json.dumps(spec)))
+    for n, sc in enumerate(out["scenes"]):
+        v = sc.get("visual") or {}
+        while v.get("type") in MEDIA_TYPES | {"source", "quote", "chart"} | CODE_SCENES:   # 대신 장면도 자료 장면이면 한 번 더
+            if isinstance(v.get("fallback"), dict):
+                v = v["fallback"]
+                continue
+            word = (v.get("title") or v.get("outlet") or v.get("speaker") or "")[:10]
+            v = {"type": "message", "lines": [word] if word or n else (spec.get("title_bar") or "").split("\n")[:2]}
+        sc["visual"] = v
     return out
 
 
@@ -530,11 +557,12 @@ def _cli():
         for x in nt:
             print("⚠️", x)
         print(credit_text(cr) or "(출처 없음)")
-        for n, sc in enumerate(new["scenes"], 1):
+        for sc in new["scenes"]:
             m = (sc.get("visual") or {}).get("media")
             if m:
                 a = m.get("asset", {})
-                print(f"{n}번 장면: {m['file']} {m['w']}×{m['h']} · {a.get('from')} {a.get('id')} 「{a.get('title')}」 {a.get('tags', '')} (찾은 말: {a.get('query')}, {a.get('picked')})")
+                tag = f"{sc['_of'] + 1}번 장면" + (f" {sc['_shot'] + 1}번째 그림" if sc["_shot"] else "")
+                print(f"{tag}: {m['file']} {m['w']}×{m['h']} · {a.get('from')} {a.get('id')} 「{a.get('title')}」 {a.get('tags', '')} (찾은 말: {a.get('query')}, {a.get('picked')})")
         shutil.rmtree(VIDEO / "public" / "runs" / ((sp.get("slug") or "test") + "-assetcheck"), ignore_errors=True)
         return
     print(__doc__)

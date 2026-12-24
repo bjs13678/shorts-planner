@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import real_objects  # noqa: E402
+import shots  # noqa: E402
 import words  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -67,14 +68,18 @@ def tidy(sc):
 
 
 def build_props(spec, audio_dir, theme, slug):
+    spec = shots.flatten(spec)
     spec = {**spec, "scenes": [tidy(sc) for sc in spec["scenes"]]}
-    w = words.build(spec, audio_dir)
+    groups = shots.groups(spec)
+    w = words.build({**spec, "scenes": [g[0] for g in groups]}, audio_dir)   # 자막 시각은 말(장면)마다 한 번
     run = VIDEO / "public" / "runs" / slug
     run.mkdir(parents=True, exist_ok=True)
     shutil.copy(Path(audio_dir) / "voice.wav", run / "voice.wav")
     scenes = []
-    for sc, tm in zip(spec["scenes"], w["scenes"]):
-        scenes.append({**tm, "caption": sc.get("caption", sc["say"]), "visual": sc["visual"], **({"sfx": sc["sfx"]} if "sfx" in sc else {})})
+    for g, whole in zip(groups, w["scenes"]):
+        for sc, tm in shots.split(whole, g):
+            scenes.append({**tm, "n": sc["_of"] + 1, "shot": sc["_shot"] + 1, "caption": sc.get("caption", sc["say"]), "visual": sc["visual"],
+                           **({"beat": sc["beat"]} if sc.get("beat") in ("answer", "twist") else {}), **({"sfx": sc["sfx"]} if "sfx" in sc else {})})
     return {
         "theme": theme,
         "niche": spec.get("niche", "market"),
@@ -86,24 +91,26 @@ def build_props(spec, audio_dir, theme, slug):
         "voice": f"runs/{slug}/voice.wav",
         "music": MUSIC.get(spec.get("niche"), "music/warm.flac"),
         "scenes": scenes,
+        "ending": (spec.get("story") or {}).get("ending") if isinstance(spec.get("story"), dict) else None,
         "glScale": float(os.environ.get("GL_SCALE", "1")),
     }
 
 
 def timeline_of(scenes):
     """장면 시각표: 게시 뒤 성과 분석에서 이탈 곡선을 장면에 맞춰 보려고 남긴다 (scripts/analytics.py).
+    n은 대본의 장면 번호, 같은 말에서 그림만 바뀐 것은 shot 2, 3…으로 적는다. beat는 이야기 자리(answer 답, twist 반전).
     사진·영상 장면은 실제로 쓰인 자료(asset: 어디의 몇 번, 제목, 찾은 말)를, 못 받은 장면은 이유(asset_failed)를 함께 적는다."""
     out = []
     for i, s in enumerate(scenes):
         v = s["visual"]
-        row = {"n": i + 1, "start": round(0 if i == 0 else s["start"], 2), "end": round(s["end"], 2),
-               "type": v.get("type"), "caption": s["caption"]}
+        row = {"n": s.get("n", i + 1), "start": round(0 if i == 0 else s["start"], 2), "end": round(s["end"], 2),
+               "type": v.get("type"), "caption": s["caption"], **({"shot": s["shot"]} if s.get("shot", 1) > 1 else {}), **({"beat": s["beat"]} if s.get("beat") else {})}
         asset = (v.get("media") or {}).get("asset")
         if asset:
             row["asset"] = {k: x for k, x in asset.items() if x not in ("", None)}
         if v.get("asset_failed"):
             row["asset_failed"] = v["asset_failed"]
-        pops = [p["t"] for p in s.get("pops") or [] if p]
+        pops = [p["t"] for p in s.get("pops") or [] if p and s["start"] - 0.05 <= s["words"][p["a"]]["s"] < s["end"]]
         if pops:
             row["pop"] = pops
         out.append(row)
@@ -137,8 +144,9 @@ def render(spec, audio_dir, theme, out, sheet=None, slug=None):
             end = s["end"]
             frames.append(int((start + 0.62 * (end - start)) * fps))
         sel = "+".join(f"eq(n\\,{f})" for f in frames)
+        cols = min(len(frames), 12)
         subprocess.run([ffmpeg(), "-loglevel", "error", "-y", "-i", str(out), "-vf",
-                        f"select='{sel}',scale=270:480,tile={len(frames)}x1:padding=6:color=white",
+                        f"select='{sel}',scale=270:480,tile={cols}x{-(-len(frames) // cols)}:padding=6:color=white",
                         "-frames:v", "1", "-fps_mode", "vfr", "-q:v", "3", str(sheet)], check=True)
     return {"duration": props["duration"], "timeline": timeline_of(props["scenes"])}
 

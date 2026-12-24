@@ -6,6 +6,7 @@ import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
 import {REAL_SCENES, RealText} from "./Real";
 import {actFrame, actSlots} from "./three/ActStage";
+import {teamColor} from "./three/TacticStage";
 import type {Scene, ShortProps} from "./types";
 
 const W = 1080;
@@ -251,6 +252,35 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
       </>
     );
   }
+  if (v.type === "tactic") {
+    // 전술판: 제목, 두 팀 이름과 색, "전술판 재연" 꼬리표
+    const a = easeOut(prog(lt, 0.05, 0.4));
+    const b = easeOut(prog(lt, 0.35, 0.4));
+    const teams = (v.teams ?? []).slice(0, 2);
+    return (
+      <div style={{opacity: fade}}>
+        {v.title && (
+          <div style={{...base, left: 0, width: W, top: 372, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * 20}px)`}}>
+            <span style={{fontWeight: 900, fontSize: 50, color: theme.text, padding: "8px 26px", borderRadius: 16, background: theme.dark ? "rgba(10,13,26,0.72)" : "rgba(255,255,255,0.85)", border: `2px solid ${theme.accent}88`}}>{v.title}</span>
+          </div>
+        )}
+        {teams.length > 0 && (
+          <div style={{...base, left: 0, width: W, top: 462, display: "flex", justifyContent: "center", gap: 34, opacity: b}}>
+            {teams.map((tm, k) => (
+              <span key={k} style={{display: "inline-flex", alignItems: "center", gap: 12, fontWeight: 800, fontSize: 34, color: theme.text, textShadow: theme.dark ? "0 3px 12px rgba(0,0,0,0.8)" : "none"}}>
+                <span style={{width: 28, height: 28, borderRadius: 99, background: teamColor(v, k as 0 | 1, theme), border: "4px solid #fff", boxSizing: "border-box", boxShadow: "0 2px 8px rgba(0,0,0,0.35)"}} />
+                {tm.name}
+              </span>
+            ))}
+          </div>
+        )}
+        <div style={{...base, left: 40, width: W - 80, top: 1290, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: b}}>
+          <span style={{fontWeight: 800, fontSize: 26, padding: "4px 14px", borderRadius: 8, background: "#E8233B", color: "#fff"}}>전술판 재연</span>
+          <span style={{fontWeight: 600, fontSize: 24, color: "rgba(255,255,255,0.94)", background: "rgba(0,0,0,0.55)", padding: "4px 12px", borderRadius: 8}}>{v.note ?? "보도 설명을 옮긴 그림 · 실제 위치와 다를 수 있음"}</span>
+        </div>
+      </div>
+    );
+  }
   if (v.type === "headline") return <Headline scene={scene} theme={theme} lt={lt} out={out} />;
   if (["compare", "points", "chat", "object", "flow", "map", "place", "swarm", "scale"].includes(v.type)) {
     const a = easeOut(prog(lt, 0.05, 0.4));
@@ -273,12 +303,27 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}>
 };
 
 // ---------- 단어 자막 ----------
-const Captions: React.FC<{scene: Scene; theme: Theme; t: number}> = ({scene, theme, t}) => {
+// 한 줄에 2~4단어씩. 핵심 단어(pops: 숫자·이름)는 그 말을 하는 순간 색 상자에 큰 글자로 쾅 찍힌다.
+
+// 글자 폭 어림 (1 = 글자 크기): 한글 0.88, 숫자 0.62 …
+export const emWidth = (x: string) => [...x].reduce((n, c) => n + (/[가-힣]/.test(c) ? 0.88 : /[0-9]/.test(c) ? 0.62 : /\s/.test(c) ? 0.26 : /[.,'"‘’“”!·]/.test(c) ? 0.3 : /[A-Z%MW]/.test(c) ? 0.74 : 0.6), 0);
+
+export function pageAt(scene: Scene, t: number) {
   const {words, pages} = scene;
   let pi = -1;
   for (let k = 0; k < pages.length; k++) if (t >= words[pages[k][0]].s - 0.08) pi = k;
+  return pi;
+}
+
+const CAP_TOP = 1342;
+const CAP_H = 200;
+
+const Captions: React.FC<{scene: Scene; theme: Theme; t: number}> = ({scene, theme, t}) => {
+  const {words, pages} = scene;
+  const pi = pageAt(scene, t);
   if (pi < 0) return null;
   const page = pages[pi];
+  const pop = scene.pops?.[pi] ?? null;
   const pageStart = words[page[0]].s - 0.08;
   const lastEnd = words[page[page.length - 1]].e;
   if (pi === pages.length - 1 && t > Math.max(lastEnd + 0.5, scene.speech_end + 0.2)) return null;
@@ -286,56 +331,85 @@ const Captions: React.FC<{scene: Scene; theme: Theme; t: number}> = ({scene, the
   let cur = -1;
   for (const j of page) if (t >= words[j].s) cur = j;
   const boxed = theme.id === "news";
+  const clay = theme.id === "clay";
+  const line = (ids: number[], size: number) => (
+    <div style={{display: "flex", whiteSpace: "nowrap", justifyContent: "center", columnGap: size * (clay ? 0.34 : 0.24)}}>
+      {ids.map((j) => {
+        const on = j === cur;
+        const hit = on ? back(prog(t, words[j].s, 0.18), 2.5) : 1;
+        const color = on ? (clay ? "#fff" : theme.accent) : theme.dark ? "#FFFFFF" : "#1F1A2E";
+        return (
+          <span
+            key={j}
+            style={{
+              fontWeight: 900,
+              fontSize: size,
+              lineHeight: 1.22,
+              color,
+              opacity: t >= words[j].s ? 1 : theme.dark ? 0.62 : 0.72,
+              transform: `scale(${on ? 0.92 + 0.12 * hit : 1})`,
+              display: "inline-block",
+              padding: clay ? "0 10px" : 0,
+              margin: clay ? "0 -10px" : 0,
+              borderRadius: 14,
+              background: on && clay ? theme.accent : "transparent",
+              textShadow: theme.dark
+                ? on
+                  ? `0 0 26px ${theme.accent}AA, 0 4px 16px rgba(0,0,0,0.8)`
+                  : "0 4px 16px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)"
+                : on
+                  ? "none"
+                  : "0 2px 10px rgba(255,255,255,0.9)",
+            }}
+          >
+            {words[j].t}
+          </span>
+        );
+      })}
+    </div>
+  );
+  const wide = (ids: number[]) => emWidth(ids.map((j) => words[j].t).join(" "));
+  const wrap: React.CSSProperties = {...base, left: 40, width: W - 80, top: CAP_TOP, height: CAP_H, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center"};
+  if (!pop) {
+    return (
+      <div style={{...wrap, opacity: a, transform: `translateY(${(1 - a) * 16}px)`}}>
+        <div style={{padding: boxed ? "10px 28px" : 0, background: boxed ? "rgba(3,14,36,0.86)" : "transparent", borderLeft: boxed ? `10px solid ${theme.accent}` : undefined, borderRadius: boxed ? 10 : 0}}>
+          {line(page, Math.min(82, (boxed ? 880 : 940) / wide(page)))}
+        </div>
+      </div>
+    );
+  }
+  const head = page.filter((j) => j < pop.a);
+  const tail = page.filter((j) => j > pop.b);
+  const at = words[pop.a].s - 0.04;
+  const p = prog(t, at, 0.2);
+  // 앞말·뒷말이 함께 있으면 줄여서 아래 안내문(1548)과 겹치지 않게 한다
+  const sides = (head.length ? 1 : 0) + (tail.length ? 1 : 0);
+  const size = Math.min([140, 106, 84][sides], 860 / emWidth(pop.t));
+  const small = sides === 2 ? 42 : 52;
+  const jolt = t > at + 0.13 && t < at + 0.36 ? Math.sin((t - at) * 95) * 5 * (1 - (t - at - 0.13) / 0.23) : 0; // 찍힐 때 살짝 떨림
   return (
-    <div style={{...base, left: 70, width: W - 140, top: 1352, display: "flex", justifyContent: "center", opacity: a, transform: `translateY(${(1 - a) * 16}px)`}}>
+    <div style={wrap}>
+      {head.length > 0 && <div style={{opacity: a, transform: `translateY(${(1 - a) * 12}px)`, marginBottom: 2}}>{line(head, Math.min(small, 900 / wide(head)))}</div>}
       <div
         style={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          columnGap: 16,
-          rowGap: 4,
-          maxWidth: 900,
-          padding: boxed ? "14px 26px" : 0,
-          background: boxed ? "rgba(3,14,36,0.86)" : "transparent",
-          borderLeft: boxed ? `10px solid ${theme.accent}` : undefined,
-          borderRadius: boxed ? 10 : 0,
+          fontWeight: 900,
+          fontSize: size,
+          lineHeight: 1.06,
+          whiteSpace: "nowrap",
+          fontVariantNumeric: "tabular-nums",
+          padding: `${size * 0.02}px ${size * 0.2}px ${size * 0.06}px`,
+          borderRadius: 18,
+          color: theme.dark ? "#0A0D1A" : "#fff",
+          background: theme.accent,
+          boxShadow: theme.dark ? `0 14px 44px rgba(0,0,0,0.55), 0 0 40px ${theme.accent}66` : `0 14px 34px ${theme.accent}55`,
+          opacity: clamp(p * 4),
+          transform: `translateX(${jolt}px) rotate(-1.6deg) scale(${1.9 - 0.9 * easeOut(p)})`,
         }}
       >
-        {page.map((j) => {
-          const on = j === cur;
-          const pop = on ? back(prog(t, words[j].s, 0.18), 2.5) : 1;
-          const said = t >= words[j].s;
-          const color = on ? (theme.id === "clay" ? "#fff" : theme.accent) : theme.dark ? "#FFFFFF" : "#1F1A2E";
-          return (
-            <span
-              key={j}
-              style={{
-                fontWeight: 900,
-                fontSize: 66,
-                lineHeight: 1.25,
-                color,
-                opacity: said || on ? 1 : 0.62,
-                transform: `scale(${on ? 0.92 + 0.12 * pop : 1})`,
-                display: "inline-block",
-                padding: theme.id === "clay" ? "0 10px" : 0,
-                margin: theme.id === "clay" ? "0 -10px" : 0,
-                borderRadius: 14,
-                background: on && theme.id === "clay" ? theme.accent : "transparent",
-                textShadow: theme.dark
-                  ? on
-                    ? `0 0 26px ${theme.accent}AA, 0 4px 16px rgba(0,0,0,0.8)`
-                    : "0 4px 16px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)"
-                  : on
-                    ? "none"
-                    : "0 2px 10px rgba(255,255,255,0.9)",
-              }}
-            >
-              {words[j].t}
-            </span>
-          );
-        })}
+        {pop.t}
       </div>
+      {tail.length > 0 && <div style={{opacity: easeOut(prog(t, words[tail[0]].s - 0.08, 0.12)), marginTop: 2}}>{line(tail, Math.min(small, 900 / wide(tail)))}</div>}
     </div>
   );
 };
@@ -374,6 +448,10 @@ export const Overlay: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, 
         <RealText key={i} scene={scene} theme={theme} lt={t - start} out={out} dur={end - start} niche={p.niche} />
       ) : (
         <SceneText key={i} scene={scene} theme={theme} lt={t - start} out={out} />
+      )}
+      {/* 경기장·전술판처럼 밝은 바닥이 자막 뒤까지 오는 장면은 자막 자리를 어둡게 깔아 준다 */}
+      {theme.dark && ["place", "tactic", "scale"].includes(scene.visual.type) && (
+        <div style={{position: "absolute", left: 0, top: 1220, width: W, height: 480, background: "linear-gradient(transparent, rgba(5,8,18,0.22) 16%, rgba(5,8,18,0.6) 36%, rgba(5,8,18,0.6) 66%, rgba(5,8,18,0.22) 84%, transparent)", opacity: easeOut(prog(t, start, 0.4))}} />
       )}
       <Captions scene={scene} theme={theme} t={t} />
       {p.footnote && (

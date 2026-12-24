@@ -375,10 +375,17 @@ PROMPT = """너는 한국어 쇼츠(유튜브 쇼츠·인스타 릴스) 편집 �
 }}"""
 
 
+def asset_note(s):
+    """장면에 쓴 사진·영상이 무엇이었는지 한마디 (렌더 기록의 asset)."""
+    a = s.get("asset") or {}
+    what = a.get("tags") or a.get("title")
+    return f" (쓴 자료: {what[:80]}, 찾은 말: {a.get('query', '')[:60]})" if what else ""
+
+
 def gemini_compare(rec, ref, ours_vid, ac):
     key = env("GEMINI_API_KEY")
     tl = rec.get("timeline") or {}
-    lines = "\n".join(f"- 장면 {s.get('n', i + 1)} {s['start']:.1f}~{s['end']:.1f}초 [{s.get('type')}] {s.get('caption', '')}"
+    lines = "\n".join(f"- 장면 {s.get('n', i + 1)} {s['start']:.1f}~{s['end']:.1f}초 [{s.get('type')}] {s.get('caption', '')}{asset_note(s)}"
                       for i, s in enumerate(tl.get("scenes", []))) or "(없음)"
     body = {"contents": [{"parts": [
         {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={ref}"}},

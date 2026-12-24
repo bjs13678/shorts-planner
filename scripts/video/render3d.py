@@ -31,14 +31,46 @@ def ffmpeg():
     return exe
 
 
+def tidy(sc):
+    """기획이 형식을 조금 틀려도 렌더가 멈추지 않게 다듬는다: sfx는 목록으로, 전술판은 쓸 수 있는 선수·움직임만."""
+    sc = json.loads(json.dumps(sc))
+    if "sfx" in sc:
+        q = sc["sfx"] if isinstance(sc["sfx"], list) else [sc["sfx"]] if sc["sfx"] else []
+        sc["sfx"] = [x for x in q if isinstance(x, str) or (isinstance(x, dict) and isinstance(x.get("name"), str))]
+        if q and not sc["sfx"]:
+            sc.pop("sfx")
+    v = sc.get("visual") or {}
+    if v.get("type") == "tactic":
+        spot = lambda at: isinstance(at, str) or (isinstance(at, list) and len(at) == 2 and all(isinstance(n, (int, float)) for n in at))
+        v["players"] = [{**p, "id": str(p["id"]), "team": 1 if p.get("team") == 1 else 0,
+                         **({"number": str(p["number"])} if p.get("number") is not None else {})}
+                        for p in v.get("players") or [] if isinstance(p, dict) and p.get("id") is not None and spot(p.get("at"))]
+        ids = {p["id"] for p in v["players"]}
+        v["moves"] = [{**m, "from": str(m["from"])} for m in v.get("moves") or []
+                      if isinstance(m, dict) and str(m.get("from")) in ids and spot(m.get("to"))
+                      and m.get("do") in ("pass", "cross", "through", "dribble", "run", "shot", "header")]
+        if not v["moves"]:   # 그릴 길이 없으면 전술판 대신 글자 장면
+            fb = v.get("fallback")
+            sc["visual"] = fb if isinstance(fb, dict) else {"type": "message", "lines": [(v.get("title") or "")[:10]]}
+    elif v.get("type") == "screen" and (v.get("kind") == "settings" or v.get("path")):
+        v["path"] = [{**p, "title": str(p.get("title", "")), "items": [i for i in p.get("items") or [] if isinstance(i, str) or (isinstance(i, dict) and i.get("text"))]}
+                     for p in v.get("path") or [] if isinstance(p, dict)]
+        v["path"] = [p for p in v["path"] if p["items"]]
+        if not v["path"]:
+            fb = v.get("fallback")
+            sc["visual"] = fb if isinstance(fb, dict) else {"type": "message", "lines": [(v.get("title") or "")[:10]]}
+    return sc
+
+
 def build_props(spec, audio_dir, theme, slug):
+    spec = {**spec, "scenes": [tidy(sc) for sc in spec["scenes"]]}
     w = words.build(spec, audio_dir)
     run = VIDEO / "public" / "runs" / slug
     run.mkdir(parents=True, exist_ok=True)
     shutil.copy(Path(audio_dir) / "voice.wav", run / "voice.wav")
     scenes = []
     for sc, tm in zip(spec["scenes"], w["scenes"]):
-        scenes.append({**tm, "caption": sc.get("caption", sc["say"]), "visual": sc["visual"]})
+        scenes.append({**tm, "caption": sc.get("caption", sc["say"]), "visual": sc["visual"], **({"sfx": sc["sfx"]} if "sfx" in sc else {})})
     return {
         "theme": theme,
         "niche": spec.get("niche", "market"),
@@ -52,6 +84,26 @@ def build_props(spec, audio_dir, theme, slug):
         "scenes": scenes,
         "glScale": float(os.environ.get("GL_SCALE", "1")),
     }
+
+
+def timeline_of(scenes):
+    """장면 시각표: 게시 뒤 성과 분석에서 이탈 곡선을 장면에 맞춰 보려고 남긴다 (scripts/analytics.py).
+    사진·영상 장면은 실제로 쓰인 자료(asset: 어디의 몇 번, 제목, 찾은 말)를, 못 받은 장면은 이유(asset_failed)를 함께 적는다."""
+    out = []
+    for i, s in enumerate(scenes):
+        v = s["visual"]
+        row = {"n": i + 1, "start": round(0 if i == 0 else s["start"], 2), "end": round(s["end"], 2),
+               "type": v.get("type"), "caption": s["caption"]}
+        asset = (v.get("media") or {}).get("asset")
+        if asset:
+            row["asset"] = {k: x for k, x in asset.items() if x not in ("", None)}
+        if v.get("asset_failed"):
+            row["asset_failed"] = v["asset_failed"]
+        pops = [p["t"] for p in s.get("pops") or [] if p]
+        if pops:
+            row["pop"] = pops
+        out.append(row)
+    return out
 
 
 def render(spec, audio_dir, theme, out, sheet=None, slug=None):
@@ -84,10 +136,7 @@ def render(spec, audio_dir, theme, out, sheet=None, slug=None):
         subprocess.run([ffmpeg(), "-loglevel", "error", "-y", "-i", str(out), "-vf",
                         f"select='{sel}',scale=270:480,tile={len(frames)}x1:padding=6:color=white",
                         "-frames:v", "1", "-fps_mode", "vfr", "-q:v", "3", str(sheet)], check=True)
-    # 장면 시각표: 게시 뒤 성과 분석에서 이탈 곡선을 장면에 맞춰 보려고 남긴다 (scripts/analytics.py)
-    timeline = [{"n": i + 1, "start": round(0 if i == 0 else s["start"], 2), "end": round(s["end"], 2),
-                 "type": s["visual"].get("type"), "caption": s["caption"]} for i, s in enumerate(props["scenes"])]
-    return {"duration": props["duration"], "timeline": timeline}
+    return {"duration": props["duration"], "timeline": timeline_of(props["scenes"])}
 
 
 def main():

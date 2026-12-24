@@ -54,6 +54,7 @@ export type Media = {
   h: number;
   credit: string; // 화면 구석에 쓰는 출처 (사진: 작가 / CC BY 4.0 / 위키미디어 공용)
   duration?: number; // 영상 길이(초)
+  asset?: {from?: string; id?: string | number; title?: string; tags?: string; query?: string; picked?: string; page?: string}; // 어디서 고른 무엇인지 (렌더 기록용)
 };
 export type SeriesPoint = {label: string; value: number};
 
@@ -66,8 +67,15 @@ export type ScoreSpec = {home: string; away: string; h: number | string; a: numb
 export type AlertSpec = {app?: string; title: string; text?: string; time?: string};
 export type ChartMark = {i: number; text: string};
 
+export type SettingsItem = string | {text: string; value?: string; toggle?: boolean};
+export type SettingsPage = {title: string; items: SettingsItem[]; tap?: string}; // tap: 누를 항목의 글자
+export type TacticAt = string | [number, number]; // 자리 이름(오른쪽 측면·골문 앞 …) 또는 [왼쪽0~오른쪽100, 중앙선0~골라인100]
+export type TacticTeam = {name: string; color?: string};
+export type TacticPlayer = {id: string; team?: 0 | 1; number?: string; name?: string; at: TacticAt};
+export type TacticMove = {do: "pass" | "cross" | "through" | "dribble" | "run" | "shot" | "header"; from: string; to: TacticAt; text?: string; with?: boolean};
+
 export type Visual = ActorSpec & {
-  type: "hook" | "stat" | "compare" | "points" | "message" | "chat" | "act" | "object" | "headline" | "flow" | "photo" | "clip" | "source" | "quote" | "chart" | "map" | "place" | "screen" | "swarm" | "scale";
+  type: "hook" | "stat" | "compare" | "points" | "message" | "chat" | "act" | "object" | "headline" | "flow" | "photo" | "clip" | "source" | "quote" | "chart" | "map" | "place" | "screen" | "swarm" | "scale" | "tactic";
   prop?: string;
   lines?: string[];
   highlight?: string;
@@ -114,10 +122,16 @@ export type Visual = ActorSpec & {
   place?: "exchange" | "stadium" | "factory" | "assembly"; // place: 카메라가 날아 들어가는 장소
   board?: string[]; // place: 전광판 글자 (거래소 시세 줄, 경기장 점수판, 의사당 화면)
   sport?: "soccer" | "baseball" | "basketball"; // place stadium: 경기장 종류
-  kind?: "ticker" | "score" | "alerts"; // screen: 시세판·점수판·알림
+  kind?: "ticker" | "score" | "alerts" | "settings"; // screen: 시세판·점수판·알림·설정 화면
   rows?: ScreenRow[]; // screen ticker
   score?: ScoreSpec; // screen score
   alerts?: AlertSpec[]; // screen alerts
+  path?: SettingsPage[]; // screen settings: 차례로 눌러 들어가는 화면 (2~4개)
+  device?: "phone" | "pc"; // screen settings: 휴대폰(기본)·컴퓨터 창
+  teams?: TacticTeam[]; // tactic: 공격 팀, 수비 팀
+  players?: TacticPlayer[]; // tactic: 선수 점 (최대 8)
+  moves?: TacticMove[]; // tactic: 차례로 그려지는 패스·움직임·슈팅 (최대 5)
+  goal?: boolean; // tactic: 마지막 슈팅이 골이면 true (그물이 출렁임)
   mode?: "stack" | "flow" | "fill"; // swarm: 동전 탑·흘러가기·N명 중 몇 명
   total?: number; // swarm fill: 전체 수 (10·20·50·100)
   part?: number; // swarm fill: 강조할 수
@@ -132,6 +146,8 @@ export type Scene = {
   visual: Visual;
   words: Word[];
   pages: number[][];
+  pops?: Array<{a: number; b: number; t: string} | null>; // 자막 화면마다 큰 글자로 찍을 핵심 단어 (words.py가 정함)
+  sfx?: Array<string | {name: string; at?: string | number; vol?: number}>; // 기획이 넣은 소리 (sound.ts). 빈 목록이면 배경 소리 없음
 };
 
 export type ThemeId = "neon" | "clay" | "news";

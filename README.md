@@ -28,14 +28,15 @@
 | `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하고, 블록 캐릭터가 실제 있었던 행동을 재연하는(`act` 장면: 단상 인사·악수·서명 등, 동작은 `video/src/three/acting.ts`) 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |
 | `scripts/video/assets.py` | **실제 자료** 내려받기. 영상 만들기 전에 장면의 사진·영상을 이용 조건(위키미디어 공용 PD·CC0·CC BY·CC BY-SA, Pixabay·Pexels, 공공누리 제1유형)을 다시 확인하고 받는다. 못 쓰면 그 장면은 3D로 바뀐다. 기획 때 사진 후보 찾기: `python3 scripts/video/assets.py find "검색어"` |
 | `video/src/Real.tsx` | 실제 자료 장면: 사진(`photo`), 무료 영상(`clip`), 기사 인용 카드(`source`), 발언 카드(`quote`), 실제 숫자 그래프(`chart`). 출처는 화면 아래에 작게, 게시 글 끝에 "자료 출처"로 자동으로 붙는다 |
-| `video/src/three/MapStage.tsx` · `PlaceStage.tsx` · `SwarmStage.tsx` · `ScaleStage.tsx` · `video/src/Screens.tsx` | **코드로 그린 볼거리** (AI 영상 생성 대신): 3D 세계 지도 위 돈·물건 흐름(`map`), 거래소·경기장·반도체 공장·본회의장 무대(`place`), 시세표·점수판·알림 화면 재현(`screen`), 동전 탑·흘러가는 동전·100명 중 몇 명(`swarm`), 실제 비율 크기 비교(`scale`) |
+| `video/src/three/MapStage.tsx` · `PlaceStage.tsx` · `SwarmStage.tsx` · `ScaleStage.tsx` · `TacticStage.tsx` · `video/src/Screens.tsx` | **코드로 그린 볼거리** (AI 영상 생성 대신): 3D 세계 지도 위 돈·물건 흐름(`map`), 거래소·경기장·반도체 공장·본회의장 무대(`place`), 시세표·점수판·알림·휴대폰과 컴퓨터 설정 화면 재현(`screen`), 동전 탑·흘러가는 동전·100명 중 몇 명(`swarm`), 실제 비율 크기 비교(`scale`), 패스와 슛을 차례로 그리는 축구 전술판(`tactic`) |
+| `video/src/sound.ts` | **효과음과 배경 소리**: 장면에 맞춰 자동으로 넣고(관중·공장·동전·타자·함성 등), 기획의 `sfx`로 더하거나 끈다. 말하는 동안에는 배경 소리를 낮춘다. 소리 파일은 `video/public/sfx/` (모두 earshot으로 만든 무료 소리) |
 | `scripts/video/make_map.py` | 지도 데이터 만들기: Natural Earth 1:50m 나라 경계(퍼블릭 도메인)를 줄여 `video/src/three/mapdata.json`으로 저장. 다시 만들 때만: `python3 scripts/video/make_map.py ne_50m_admin_0_countries.geojson video/src/three/mapdata.json` |
 | `scripts/video/render3d.py` | 영상 스펙 + 내레이션 → 3D 렌더러 실행 → 소리 크기 맞춤(-14 LUFS) → mp4 |
-| `scripts/video/words.py` | 단어 단위 자막 타이밍. 음성의 쉼 구간에 구절 경계를 맞추고, 구절 안은 음절 수 비율로 나눈다 |
+| `scripts/video/words.py` | 단어 단위 자막 타이밍. 음성의 쉼 구간에 구절 경계를 맞추고, 구절 안은 음절 수 비율로 나눈다. 자막을 2~4단어씩 끊고, 핵심 단어(`pop`, 없으면 가장 센 숫자)를 큰 글자로 찍을 자리를 정한다 |
 | `scripts/video/render.py` | 기존 2D 렌더러 (Pillow). 3D 렌더가 실패하면 이걸로 대신 만든다. 템플릿 `dark`, `card`, `news` |
 | `scripts/video/make_variants.py` | config의 예시안을 한 번에 만든다 → `output/<slug>/` |
 | `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록과 올리기 꾸러미(`poll`), 계속 들으며 바로 답하기(`listen`), 아직 안 정한 오늘 영상(`waiting`), 꾸러미만 다시 보내기(`kit <slug> <안> [--video 파일]`), 채팅 ID 찾기(`chat-id`). 봇에게 **채널 글을 전달**하면 리서치 자료(`data/sources/inbox.json`)로 저장하고 그 공개 채널을 매일 읽는 목록(`telegram_channels.json`)에 넣는다. **인스타 프로필 주소나 @아이디**를 보내면 릴스 비교 계정(`instagram_accounts.json`)에 넣는다. 답장이 아닌 메시지에 링크가 있으면 자료로 저장한다 |
-| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`) |
+| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`) |
 
 ## 비밀값
 

@@ -1,7 +1,8 @@
-"""승인한 영상을 인스타그램 릴스·유튜브 쇼츠에 올린다.
+"""영상을 인스타그램 릴스·유튜브 쇼츠에 올린다. config publish.approval이 false면(지금) 승인 없이, 자동 검사만 통과하면 올린다.
 
     python scripts/publish.py due           # 승인됐고 올릴 시각이 된 영상을 올림 (승인 확인 워크플로가 매시간 부름)
     python scripts/publish.py now <slug>    # 시각과 상관없이 지금 올림 (승인된 것만)
+    python scripts/publish.py precheck <slug>   # 자동 검사 결과 보기 (기획 비서가 푸시하기 전에 돌려, 걸리면 고친다)
     python scripts/publish.py check         # 계정마다 어느 플랫폼이 연결됐는지 (값은 안 보여 줌)
     python scripts/publish.py check --live  # 위 + 토큰으로 인스타 계정 이름·유튜브 채널 이름까지 확인 (아무것도 올리지 않음)
     python scripts/publish.py refresh-ig    # 인스타 토큰 연장 (due가 7일에 한 번 알아서 부름)
@@ -43,7 +44,7 @@ STATE = ROOT / "data" / "publish_state.json"
 RELEASE = "posting"   # 인스타가 영상을 가져가도록 잠깐 올려 두는 GitHub 릴리스 (올린 뒤 바로 지움)
 MAX_TRIES = 3
 NAMES = {"ig": "인스타", "yt": "유튜브"}
-DEFAULTS = {"enabled": True, "post_time": "18:00", "ai_label": True, "max_age_days": 2,
+DEFAULTS = {"enabled": True, "approval": True, "post_time": "18:00", "ai_label": True, "max_age_days": 2,
             "platforms": ["ig", "yt"], "ig_api_version": "v27.0"}
 
 
@@ -123,9 +124,10 @@ def due_at(slug, approved_at, acc, pc):
     return max(t, approved_at)
 
 
-# ---------- 승인 없이 올리는 편 (config daily의 "approval": false) ----------
-# 사람이 보지 않고 올라가므로, 기획 비서의 표시(auto_publish)와 아래 자동 검사를 모두 통과해야 한다.
-# 하나라도 걸리면 평소처럼 텔레그램 승인을 기다린다. 사용자는 '올리지 않기' 버튼으로 언제든 멈출 수 있다.
+# ---------- 승인 없이 올리는 편 (config의 "approval": false. 편(daily) → 계정 → publish 순으로 본다) ----------
+# 2026-12-24부터 모든 영상이 승인 없이 올라간다 (사용자 요청). 사람이 보지 않고 올라가므로, 기획 비서의 표시(auto_publish)와
+# 아래 자동 검사를 모두 통과해야 한다. 걸리면 올리지 않고 하루 한 번 보내는 소식(scripts/daily_report.py)에 이유를 적는다.
+AUTO_FLAG_FROM = "2026-12-25"   # 이날 기획부터 모든 편이 auto_publish 표시를 한다 (그전 18:00 편은 표시 없이 내용 검사만)
 AUTO_LATE_HOURS = 3   # 게시 시각보다 이만큼 늦게 영상이 준비되면 자동으로 올리지 않는다 (아침 소식이 낡음)
 BANNED = ["매수 추천", "매도 추천", "추천 종목", "사세요", "파세요", "담으세요", "매수하세요", "매도하세요", "목표주가",
           "수익 보장", "무조건 오", "무조건 수익", "확실한 수익", "따라 사", "지금 사야", "놓치면 손해"]
@@ -135,7 +137,14 @@ FACT_BAD = ["❌", "미확인", "확인 못 함", "확인 안 됨", "확인되�
 def is_auto(slug, c=None):
     c = c or cfg()
     acc = acc_of(slug, c)
-    return bool(acc) and slot_of(slug, acc).get("approval") is False
+    if not acc:
+        return False
+    return slot_of(slug, acc).get("approval", acc.get("approval", pub_cfg(c)["approval"])) is False
+
+
+def newest(slug):
+    """같은 편을 다시 만든 기획(-2, -3 …)이 있으면 마지막 것의 이름."""
+    return same_slot(slug)[-1]
 
 
 def auto_check(slug, c=None):
@@ -148,7 +157,8 @@ def auto_check(slug, c=None):
         spec = json.loads((ROOT / "briefs" / f"{slug}.video.json").read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return False, ["영상 스펙을 읽지 못함"]
-    if spec.get("auto_publish") is not True:
+    flag = spec.get("auto_publish")
+    if flag is False or (flag is not True and slug[:10] >= AUTO_FLAG_FROM):
         why.append("기획 비서가 자동 게시 표시를 하지 않음 (팩트체크에서 확인 못 한 것이 있다는 뜻)")
     scenes = spec.get("scenes", [])
     said = " ".join(str(x.get("say", "")) for x in scenes)
@@ -174,10 +184,28 @@ def auto_check(slug, c=None):
     rows = [r for r in rows if not re.fullmatch(r"\|[\s:\-|]+\|?", r) and not ("주장" in r and "결과" in r)]
     if len(rows) < 3:
         why.append(f"팩트체크 표에 확인한 주장이 {len(rows)}개뿐임 (3개 이상이어야 함)")
-    bad = [r for r in rows if "✅" not in r or "http" not in r or any(w in r for w in FACT_BAD)]
+    bad = [r for r in rows if "✅" not in r or any(w in r for w in FACT_BAD)]
     if bad:
-        why.append(f"팩트체크 표에서 ✅·출처 주소가 없거나 확인 못 한 주장 {len(bad)}개: " + bad[0][:80])
+        why.append(f"팩트체크 표에 확인 못 한 주장 {len(bad)}개: " + bad[0][:80])
+    linked = [r for r in rows if "http" in r]   # '위 자료'처럼 앞줄 출처를 가리키는 줄이 있을 수 있다
+    if len(rows) >= 3 and (len(linked) < 3 or len(linked) * 2 < len(rows)):
+        why.append(f"팩트체크 표에 출처 주소가 있는 줄이 {len(linked)}/{len(rows)}개뿐임")
     return not why, why
+
+
+def slot_exact(slug, acc):
+    """번호가 붙지 않은 원래 기획 이름인가 (계정·편 이름으로 끝남)."""
+    rest = slug[len(f"{slug[:10]}-{acc['id']}"):]
+    return rest in {d.get("slug_suffix", "") for d in acc.get("daily") or [{}]}
+
+
+def same_slot(base):
+    """이 편의 기획 이름 전부 (다시 만든 것 포함)."""
+    out, n = [base], 2
+    while (ROOT / "briefs" / f"{base}-{n}.video.json").exists():
+        out.append(f"{base}-{n}")
+        n += 1
+    return out
 
 
 def planned_at(slug, acc, pc):
@@ -185,18 +213,21 @@ def planned_at(slug, acc, pc):
 
 
 def auto_approve(approvals, now, c, pc):
-    """오늘 기획 중 승인 없이 올리는 편을 검사해 통과하면 승인 기록을 대신 남긴다. 알릴 말 목록을 돌려준다."""
-    msgs, changed = [], False
+    """오늘 기획 중 승인 없이 올리는 편을 검사해 통과하면 승인 기록을 대신 남긴다. 로그에 남길 말 목록을 돌려준다."""
+    msgs, changed, posts = [], False, load(POSTS)
     for f in sorted((ROOT / "briefs").glob(f"{now:%Y-%m-%d}-*.video.json")):
         slug = f.name[:-len(".video.json")]
         acc = acc_of(slug, c)
         if slug in approvals or not acc or not is_auto(slug, c):
             continue   # 이미 승인·취소·만료 기록이 있으면 건드리지 않는다
+        base = slug if slot_exact(slug, acc) else re.sub(r"-\d+$", "", slug)
+        if slug != newest(base) or any(p in posts.get(s, {}) for s in same_slot(base) for p in ("ig", "yt")):
+            continue   # 같은 편을 다시 만들었으면 마지막 것 하나만, 이미 하나 올렸으면 더 올리지 않는다
         tag = f"[{acc['name']}] {slug}"
         if now > planned_at(slug, acc, pc) + timedelta(hours=AUTO_LATE_HOURS):
-            approvals[slug] = {"status": "expired", "at": now.strftime("%Y-%m-%d %H:%M"), "by": "auto"}
-            msgs.append(f"⏭ {tag}: 게시 시각보다 {AUTO_LATE_HOURS}시간 넘게 늦어 자동으로 올리지 않았어요. "
-                        "올리려면 영상 아래 '✅ 그대로 올리기'(또는 승인) 버튼을 눌러 주세요.")
+            approvals[slug] = {"status": "expired", "at": now.strftime("%Y-%m-%d %H:%M"), "by": "auto",
+                               "why": auto_check(slug, c)[1]}   # 늦은 것이 아니라 검사에 걸린 것이면 그 이유
+            msgs.append(f"⏭ {tag}: 게시 시각보다 {AUTO_LATE_HOURS}시간 넘게 늦어 올리지 않았어요.")
             changed = True
             continue
         ok, why = auto_check(slug, c)
@@ -205,6 +236,8 @@ def auto_approve(approvals, now, c, pc):
             vid = v0.get("id", "A") if isinstance(v0, dict) else str(v0)
             approvals[slug] = {"status": "approved", "variant": vid, "at": now.strftime("%Y-%m-%d %H:%M"), "by": "auto"}
             changed = True
+        else:
+            print(f"{tag}: 자동 검사에 걸려 올리지 않아요: " + " / ".join(why))
     if changed:
         save(APPROVALS, approvals)
     return msgs
@@ -258,6 +291,13 @@ def next_wake(now=None):
             wakes.append(now + timedelta(seconds=a))
     except Exception as e:  # noqa: BLE001
         print(f"성과 수집 시각 계산 실패: {e}", file=sys.stderr)
+    try:   # 하루 한 번 보내는 소식도 같은 타이머로 깨운다
+        import daily_report
+        r = daily_report.next_wake(now)
+        if r is not None:
+            wakes.append(now + timedelta(seconds=r))
+    except Exception as e:  # noqa: BLE001
+        print(f"소식 보낼 시각 계산 실패: {e}", file=sys.stderr)
     if not wakes:
         return None
     return max(0, int((min(wakes) - now).total_seconds()))
@@ -601,15 +641,14 @@ def with_credits(text, src, limit):
 # ---------- 알림 ----------
 
 def notify(lines):
+    """사람이 손봐야 하는 일(토큰 만료 등)을 모아 둔다. 바로 보내지 않고 하루 한 번 보내는 소식의 '클로드에 맡길 일'에 넣는다."""
     if not lines:
         return
-    text = "\n\n".join(lines)
-    print(text)
-    try:
-        bot = Bot()
-        bot.call("sendMessage", {"chat_id": env("TELEGRAM_CHAT_ID"), "text": text, "disable_web_page_preview": "true"})
-    except (SystemExit, Exception) as e:  # 알림이 실패해도 게시 기록은 남긴다
-        print(f"텔레그램 알림 실패: {e}", file=sys.stderr)
+    print("\n\n".join(lines))
+    f = ROOT / "data" / "report_state.json"
+    st = load(f)
+    st["alerts"] = st.get("alerts", []) + [x for x in lines if x not in st.get("alerts", [])]
+    save(f, st)
 
 
 # ---------- 본체 ----------
@@ -630,9 +669,18 @@ def run(force=None):
         return
     approvals, posts = load(APPROVALS), load(POSTS)
     now = datetime.now(KST)
-    msgs = [] if force else refresh_ig()
+    msgs = []   # 로그용. 텔레그램에는 하루 한 번 daily_report.py가 posts.json을 보고 모아서 알린다
     if not force:
+        notify(refresh_ig())
         msgs += auto_approve(approvals, now, c, pc)
+    elif force not in approvals and is_auto(force, c):   # 사람이 직접 '지금 올리기'를 부른 것
+        ok, why = auto_check(force, c)
+        if ok:
+            v0 = (acc_of(force, c).get("variants") or ["A"])[0]
+            approvals[force] = {"status": "approved", "variant": str(v0), "at": now.strftime("%Y-%m-%d %H:%M"), "by": "auto"}
+            save(APPROVALS, approvals)
+        else:
+            print(f"{force}: 자동 검사에 걸려 올리지 않아요: " + " / ".join(why))
     work = Path(tempfile.mkdtemp(prefix="publish-"))
     try:
         for slug, ap in sorted(approvals.items()):
@@ -690,7 +738,7 @@ def run(force=None):
                     n = rec.setdefault("fail", {}).get(p, 0) + 1
                     rec["fail"][p] = n
                     rec.setdefault("error", {})[p] = scrub(str(e))[:300]
-                    more = "다음 확인 때 다시 해 볼게요." if n < MAX_TRIES else "더는 시도하지 않을게요. 꾸러미로 손으로 올려 주세요."
+                    more = "다음 확인 때 다시 해 볼게요." if n < MAX_TRIES else "더는 시도하지 않을게요."
                     failed.append(f"{NAMES[p]} 실패 ({n}/{MAX_TRIES}번째): {scrub(str(e))[:200]}\n{more}")
                 save(POSTS, posts)
             if done:
@@ -698,10 +746,11 @@ def run(force=None):
             if failed:
                 msgs.append(f"⚠️ {tag} · {vid}안\n" + "\n".join(failed))
         if force and force not in approvals:
-            print(f"{force}: 승인 기록이 없어요 (텔레그램에서 먼저 승인해 주세요).")
+            print(f"{force}: 올리기로 정해진 기록이 없어요.")
     finally:
         shutil.rmtree(work, ignore_errors=True)
-        notify(msgs)
+        if msgs:
+            print("\n\n".join(msgs))
 
 
 def selftest(slug, vid):
@@ -760,6 +809,10 @@ if __name__ == "__main__":
         run()
     elif cmd == "now" and len(sys.argv) > 2:
         run(force=sys.argv[2])
+    elif cmd == "precheck" and len(sys.argv) > 2:
+        good, why = auto_check(sys.argv[2])
+        print("통과: 승인 없이 올라가요" if good else "걸림 (고치지 않으면 올라가지 않아요):\n- " + "\n- ".join(why))
+        sys.exit(0 if good else 1)
     elif cmd == "check":
         check(live="--live" in sys.argv)
     elif cmd == "selftest" and len(sys.argv) > 3:

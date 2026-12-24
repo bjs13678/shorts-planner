@@ -1,4 +1,5 @@
-# 기획 비서가 영상 스펙(briefs/*.video.json)을 올리면 그 계정에 정해진 예시안 영상을 만들어 텔레그램으로 보낸다.
+# 기획 비서가 영상 스펙(briefs/*.video.json)을 올리면 그 계정에 정해진 영상을 만들어 보관한다. 게시 시각이 되면 '텔레그램 승인 확인'이 가져가 올린다.
+# 승인을 받는 설정(config publish.approval: true)일 때와 시험 영상(test-…)만 텔레그램으로 보낸다.
 # 계정마다 따로 푸시되므로 하루 실행이 계정 수만큼 생긴다.
 name: 영상 예시안 만들기
 
@@ -131,8 +132,10 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
-          test -s output/DONE || { echo "보낸 영상이 없어 켜지 않음"; exit 0; }
+          w=$(python scripts/telegram_bot.py waiting 2>/dev/null | tr '\n' ' ')
+          if [ -z "${w// }" ]; then echo "승인을 기다리는 영상이 없어 켜지 않음"; exit 0; fi
           gh workflow run telegram-listen.yml --repo "$GITHUB_REPOSITORY" --ref main
 
       - name: 영상 보관 (14일)

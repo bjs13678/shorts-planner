@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-25",
+  "slug": "2026-12-25-aitech",
+  "account": "aitech",
+  "topic": "접는 아이폰(아이폰 듀오) 안쪽 화면에 보호 필름을 붙이면 안 되는 이유와, 원래 붙은 막은 떼면 안 되는 이유 (애플 공식 관리 안내)",
+  "niche": "tech",
+  "label": "생활 테크",
+  "auto_publish": true,
+  "title_bar": "접는 아이폰\n필름 붙였다면?",
+  "story": {
+    "clash": "비싼 폰일수록 보호 필름부터 붙이는데, 접는 아이폰은 필름이 오히려 화면을 망가뜨릴 수 있다",
+    "gap": "왜 필름이 화면을 망가뜨리나",
+    "answer": "필름의 두께와 뻣뻣함 때문에 접었다 펼 때 안쪽 화면이 상할 수 있다",
+    "twist": "그런데 원래 붙어 있는 얇은 막(나노 텍스처 덮개)은 화면의 일부라 떼면 안 된다",
+    "ending": "mirror"
+  },
+  "footnote": "2026.12.25 기준 · 애플 공식 관리 안내",
+  "scenes": [
+    {
+      "say": "접는 아이폰엔, 보호 필름이 오히려 독이 될 수 있어요.",
+      "caption": "접는 아이폰엔, 보호 필름이 오히려 독이 될 수 있어요.",
+      "pop": [],
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "crack"
+        },
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "보호 필름이",
+            "화면을 망가뜨린다?"
+          ],
+          "highlight": "망가뜨린다?"
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons_search": "iPhone Duo"
+          },
+          "cue": "오히려",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "plug"
+            },
+            "fallback": {
+              "type": "hook",
+              "lines": [
+                "보호 필름이",
+                "화면을?"
+              ],
+              "highlight": "화면을?"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "애플 공식 관리 안내에, 이렇게 적혀 있어요.",
+      "caption": "애플 공식 관리 안내에, 이렇게 적혀 있어요.",
+      "pop": [],
+      "visual": {
+        "type": "source",
+        "outlet": "애플 지원",
+        "date": "12월",
+        "headline": "How to take care of your iPhone Duo",
+        "highlight": "take care",
+        "url": "https://support.apple.com/en-us/149898",
+        "bg": {
+          "cine": "chip"
+        }
+      }
+    },
+    {
+      "say": "안쪽 화면 위에는, 보호 필름을 붙이지 말라고요.",
+      "caption": "안쪽 화면 위에는, 보호 필름을 붙이지 말라고요.",
+      "pop": "붙이지 말라",
+      "visual": {
+        "type": "act",
+        "who": "host",
+        "do": "point",
+        "prop": "phone",
+        "mood": "serious",
+        "title": "안쪽 화면엔"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "stock": "screen protector smartphone"
+          },
+          "cue": "보호",
+          "fallback": {
+            "type": "hook",
+            "lines": [
+              "보호 필름",
+              "붙이지 마세요"
+            ],
+            "highlight": "붙이지 마세요"
+          }
+        }
+      ]
+    },
+    {
+      "say": "필름의 두께와 뻣뻣함 때문에, 접었다 펼 때 안쪽 화면이 상할 수 있대요.",
+      "caption": "필름의 두께와 뻣뻣함 때문에, 접었다 펼 때 안쪽 화면이 상할 수 있대요.",
+      "beat": "answer",
+      "pop": [
+        "두께",
+        "뻣뻣함"
+      ],
+      "visual": {
+        "type": "flow",
+        "title": "필름이 화면을 상하게",
+        "steps": [
+          {
+            "text": "필름 두께·뻣뻣함",
+            "sub": "화면 위에 한 겹 더"
+          },
+          {
+            "text": "접었다 펼 때",
+            "sub": "힘이 화면에 걸림"
+          },
+          {
+            "text": "안쪽 화면 손상",
+            "sub": "애플 공식 안내"
+          }
+        ]
+      }
+    },
+    {
+      "say": "그런데 원래 붙어 있는 얇은 막은, 떼면 안 돼요.",
+      "caption": "그런데 원래 붙어 있는 얇은 막은, 떼면 안 돼요.",
+      "beat": "twist",
+      "pop": "떼면 안 돼요",
+      "visual": {
+        "type": "act",
+        "who": "host",
+        "do": "shake_head",
+        "mood": "serious",
+        "title": "이 막은 그대로"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "siren"
+          },
+          "cue": "얇은",
+          "fallback": {
+            "type": "hook",
+            "lines": [
+              "떼면",
+              "안 돼요"
+            ],
+            "highlight": "안 돼요"
+          }
+        }
+      ]
+    },
+    {
+      "say": "화면의 일부로, 반사를 줄이고 긁힘과 눌림을 막아 주거든요.",
+      "caption": "화면의 일부로, 반사를 줄이고 긁힘과 눌림을 막아 주거든요.",
+      "pop": "화면의 일부",
+      "visual": {
+        "type": "headline",
+        "kicker": "원래 붙은 막",
+        "lines": [
+          "화면의 일부",
+          "반사 줄이고",
+          "긁힘 막아요"
+        ],
+        "highlight": "화면의 일부",
+        "sub": "나노 텍스처 덮개",
+        "bg": {
+          "cine": "battery"
+        }
+      }
+    },
+    {
+      "say": "막이 상했다면 직접 손대지 말고, 애플이나 공인 서비스 센터에 맡기래요.",
+      "caption": "막이 상했다면 직접 손대지 말고, 애플이나 공인 서비스 센터에 맡기래요.",
+      "pop": "공인 서비스 센터",
+      "visual": {
+        "type": "act",
+        "who": "engineer",
+        "do": "hold_up",
+        "hold": "phone",
+        "mood": "calm",
+        "title": "상했다면 맡기기"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "stock": "phone repair technician hands"
+          },
+          "cue": "애플이나",
+          "fallback": {
+            "type": "hook",
+            "lines": [
+              "직접 말고",
+              "맡기세요"
+            ],
+            "highlight": "맡기세요"
+          }
+        }
+      ]
+    },
+    {
+      "say": "그러니까 지킬 건 새 필름이 아니라, 이미 붙은 그 막이에요.",
+      "caption": "그러니까 지킬 건 새 필름이 아니라, 이미 붙은 그 막이에요.",
+      "pop": "이미 붙은 그 막",
+      "visual": {
+        "type": "again",
+        "mark": {
+          "shape": "stamp",
+          "text": "필름 금지",
+          "at": [
+            0.5,
+            0.45
+          ],
+          "size": 0.55,
+          "when": "새 필름이"
+        }
+      }
+    }
+  ]
+}

@@ -1635,5 +1635,49 @@
     "views": 393252,
     "ratio": 25.9,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "ai",
+    "hook": "Where Did This AI Font Come From?",
+    "hook_type": "질문형",
+    "source_title": "Soon",
+    "url": "https://www.youtube.com/shorts/oIQOSLAGJ6U",
+    "views": 862965,
+    "ratio": 748.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "ai",
+    "hook": "Secret ChatGPT Tricks 🤫 | Hidden ChatGPT Features Everyone Should Know",
+    "hook_type": "숫자형",
+    "source_title": "Ansh Soni",
+    "url": "https://www.youtube.com/shorts/hF_dFgIqDs4",
+    "views": 942836,
+    "ratio": 250.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "ai",
+    "hook": "AI just cracked animal languages",
+    "hook_type": "결과먼저형",
+    "source_title": "Avi Grondin",
+    "url": "https://www.youtube.com/shorts/a4HsT5S-yzE",
+    "views": 284987,
+    "ratio": 237.5,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "market",
+    "hook": "사상 최대 무역흑자인데 중국 경제 왜 안 좋은가",
+    "hook_type": "통념깨기형",
+    "source_title": "인사이트 윈도우",
+    "url": "https://www.youtube.com/shorts/STUS4z4t4ik",
+    "views": 110660,
+    "ratio": 5.5,
+    "verified": false
   }
 ]

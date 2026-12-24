@@ -1578,5 +1578,62 @@
     "views": 738350,
     "ratio": 59.9,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T16:40:00+09:00",
+    "niche": "market",
+    "hook": "'OO 회담 직전 삼성이 꺼낸 승부수' 큰 사건 직전 한국 기업의 한 수를 예고하는 결과먼저형",
+    "hook_type": "결과먼저형",
+    "source_title": "경제스타 · 트럼프 회담 직전 삼성이 꺼낸 승부수",
+    "url": "https://www.youtube.com/shorts/x5XdTscCiIQ",
+    "views": 345046,
+    "ratio": 9.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T16:40:00+09:00",
+    "niche": "market",
+    "hook": "'월급은 올랐는데 소비는 왜 줄었을까?' 내 지갑과 통계가 엇갈리는 질문형",
+    "hook_type": "질문형",
+    "source_title": "위키타카 · 월급·보너스 올랐는데 소비는 왜 줄었을까?",
+    "url": "https://www.youtube.com/shorts/-V3a0iZ4r74",
+    "views": 86676,
+    "ratio": 10.5,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-24T16:40:00+09:00",
+    "niche": "market",
+    "hook": "'OO한 친구에게 보내주세요' 시청자 상황을 짚어 공유를 부르는 경고형 (캡션 첫 줄)",
+    "hook_type": "경고형",
+    "source_title": "@bullstory1 · 주식 물린 친구에게 보내주세요",
+    "url": "https://www.instagram.com/reel/DhPd9JNzNYD/",
+    "views": 69796,
+    "ratio": 6.7,
+    "verified": false,
+    "platform": "instagram"
+  },
+  {
+    "saved_at": "2026-12-24T16:40:00+09:00",
+    "niche": "politics",
+    "hook": "'OO가 혜택 제도를 일부 바꾸기로 했습니다' 생활 속 혜택이 바뀐 사실을 먼저 말하는 결과먼저형 (캡션 첫 줄)",
+    "hook_type": "결과먼저형",
+    "source_title": "@jtbcnews · 성심당 임산부 프리패스 일부 조정",
+    "url": "https://www.instagram.com/reel/DhR0_HSlEyb/",
+    "views": 959732,
+    "ratio": 13.6,
+    "verified": false,
+    "platform": "instagram"
+  },
+  {
+    "saved_at": "2026-12-24T16:40:00+09:00",
+    "niche": "politics",
+    "hook": "'국회를 울린 청년' 평범한 사람의 한마디로 여는 스토리형 (구조만 참고, 관점은 가져오지 않음)",
+    "hook_type": "스토리형",
+    "source_title": "명사관 · 국회 울린 청년",
+    "url": "https://www.youtube.com/shorts/9e_Mlyxcazc",
+    "views": 393252,
+    "ratio": 25.9,
+    "verified": false
   }
 ]

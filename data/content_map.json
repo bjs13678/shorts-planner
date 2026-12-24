@@ -542,5 +542,19 @@
     "hook_type": "숫자형",
     "status": "planned",
     "brief": "briefs/2026-12-24-sports.md"
+  },
+  {
+    "date": "2026-12-24",
+    "account": "econ",
+    "niche": "market",
+    "topic": "미중 휴전 6개월 연장에 떨어진 희토류주, 한국이 들여오는 영구자석 96.9%는 중국산",
+    "hook": "미국과 중국이 싸움을 미루자, 오히려 떨어진 한국 주식이 있어요.",
+    "hook_type": "통념깨기형",
+    "status": "planned",
+    "brief": "briefs/2026-12-24-econ-kr.md",
+    "lens": [
+      "공급망(영구자석 중국 의존·수입 단가)",
+      "한국 연결(자석 사다 쓰는 쪽 vs 대체 공급 기대 쪽)"
+    ]
   }
 ]

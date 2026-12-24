@@ -311,12 +311,12 @@ const Label: React.FC<{text: string; theme: Theme; position: THREE.Vector3; opac
 export function calloutTimes(scene: Scene, n: number) {
   // 모형이 돌거나 달려 들어와 자리를 잡은 뒤부터 하나씩
   const span = scene.speech_end - scene.start;
-  const first = 1.9;
+  const first = Math.min(1.9, span * 0.4); // 2~3초짜리 짧은 장면에서도 읽을 틈이 있게
   return Array.from({length: n}, (_, i) => first + (i * Math.max(0.6, span - first - 0.6)) / Math.max(1, n));
 }
 
 // 모형이 놓이는 자세 (장면 안 시간 lt)
-function poseOf(motion: string | undefined, lt: number) {
+function poseOf(motion: string | undefined, lt: number, len = 9) {
   switch (motion) {
     case "drive": {
       // 왼쪽에서 달려 들어와 멈춘 뒤 비스듬히 돌아선다
@@ -332,8 +332,8 @@ function poseOf(motion: string | undefined, lt: number) {
     case "float":
       return {x: 0, y: 0.15 + 0.1 * Math.sin(lt * 1.4), yaw: -0.5 + lt * 0.35, roll: 0, bank: 0.05 * Math.sin(lt)};
     default: {
-      // turntable: 한 바퀴 돌며 등장한 뒤 비스듬한 각도에서 천천히 흔들린다
-      const spin = lerp(-Math.PI * 2, 0, easeOut(prog(lt, 0, 2.0)));
+      // turntable: 한 바퀴 돌며 등장한 뒤 비스듬한 각도에서 천천히 흔들린다. 짧은 장면(5초 미만)은 돌다가 끝나지 않게 조금만 돈다
+      const spin = lerp(len < 5 ? -0.5 : -Math.PI * 2, 0, easeOut(prog(lt, 0, 2.0)));
       return {x: 0, y: 0, yaw: -0.55 + spin + 0.22 * Math.sin(lt * 0.55), roll: 0, bank: 0};
     }
   }
@@ -348,7 +348,7 @@ export const ObjectStage: React.FC<{scene: Scene; theme: Theme; lt: number}> = (
   const joint = (group?: string) => jointMatrix(group, v.joints, (group && centers.get(group)) || new THREE.Vector3(), lt);
   const shadow = useMemo(() => glowTexture("#000000"), []);
   const halo = useMemo(() => glowTexture(theme.accent), [theme.accent]);
-  const pose = poseOf(v.motion, lt);
+  const pose = poseOf(v.motion, lt, scene.end - scene.start);
   const callouts: Callout[] = (v.callouts ?? []).slice(0, 3);
   const times = calloutTimes(scene, callouts.length);
   const base = useRoundedBox(3.6, 0.22, 2.2, 0.1);

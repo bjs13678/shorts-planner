@@ -107,7 +107,7 @@ export type Visual = ActorSpec & {
   motion?: "turntable" | "drive" | "float" | "fly"; // object: 움직임
   callouts?: Callout[]; // object: 부분을 가리키는 설명 (최대 3개)
   joints?: Joint[]; // object: 묶음(group)별 움직임
-  look?: "real" | "toy"; // object: real이면 실사풍 (깃허브 맥 서버에서 따로 굽는다. 실패하면 보통 모형)
+  look?: "real" | "toy"; // object: real이면 실사풍 (깃허브 맥 서버나 리눅스 여섯 대가 따로 굽는다. 실패하면 보통 모형)
   stage?: "dark" | "light" | "road" | "sea" | "sky" | "space" | "wood" | "concrete" | "dirt"; // object real: 배경
   reveal?: "cut" | "explode"; // object real: 겉을 잘라 속 보여 주기, 부품 펼치기
   view?: "orbit" | "low" | "top" | "push"; // object real: 카메라

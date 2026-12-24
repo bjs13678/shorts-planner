@@ -12,6 +12,7 @@ import {HeadlineStage} from "./HeadlineStage";
 import {MapStage} from "./MapStage";
 import {PlaceStage} from "./PlaceStage";
 import {SwarmStage} from "./SwarmStage";
+import {TacticStage} from "./TacticStage";
 import {ScaleStage} from "./ScaleStage";
 import {ObjectStage} from "./ObjectStage";
 import {Bar, Coin, defaultProp, Glow, Phone, Prop, resolveProps, useRoundedBox} from "./props";
@@ -361,6 +362,7 @@ const IMMERSIVE: Record<string, React.FC<SP>> = {
   map: ({scene, theme, lt, t}) => <MapStage scene={scene} theme={theme} lt={lt} t={t} />,
   place: ({scene, theme, lt}) => <PlaceStage scene={scene} theme={theme} lt={lt} />,
   scale: ({scene, theme, lt}) => <ScaleStage scene={scene} theme={theme} lt={lt} />,
+  tactic: ({scene, theme, lt}) => <TacticStage scene={scene} theme={theme} lt={lt} />,
 };
 
 export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {

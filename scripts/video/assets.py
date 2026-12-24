@@ -11,6 +11,7 @@
                                           id는 find로 꼬리말을 보고 고른 Pixabay 번호 (없으면 검색해서 가장 맞는 것)
                                           ("pexels"도 같은 뜻으로 받는다)
   {"kogl": "정부 페이지 주소", "img": "그 페이지의 사진 주소"}   공공누리 제1유형 표시가 있는 정부 사진
+고른 자료의 번호·제목(꼬리말)·검색어는 media["asset"]에 남기고, 렌더 기록(timeline)과 성과 분석(data/analytics)까지 따라간다.
 쓸 수 있는 이용 조건: 퍼블릭 도메인·CC0·CC BY·CC BY-SA (위키미디어), Pixabay·Pexels 라이선스, 공공누리 제1유형.
 비영리(NC)·변경 금지(ND)·공정 이용(fair use)·그 밖의 조건은 받지 않는다. 못 받으면 그 장면은 visual["fallback"](3D 장면)로 바꾼다.
 출처는 화면 구석(media.credit)과 게시 글(manifest의 credits)에 들어간다.
@@ -32,7 +33,7 @@ VIDEO = ROOT / "video"
 UA = "shorts-asset-fetcher/1.0 (license-checked news visuals)"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 MEDIA_TYPES = {"photo", "clip"}  # 화면 전체가 사진·영상인 장면
-CODE_SCENES = {"map", "place", "screen", "swarm", "scale"}  # 3D 렌더러에만 있는 장면 (2D에선 fallback)
+CODE_SCENES = {"map", "place", "screen", "swarm", "scale", "tactic"}  # 3D 렌더러에만 있는 장면 (2D에선 fallback)
 OK_LICENSE = re.compile(r"^(public domain|pd\b|cc0|cc[- ]by(-sa)?[- ]?\d|cc[- ]by(-sa)?$|attribution$|attribution[- ]sharealike)", re.I)
 BAD_LICENSE = re.compile(r"\bnc\b|non-?commercial|\bnd\b|no ?deriv|fair use|non-?free|all rights reserved", re.I)
 
@@ -123,7 +124,8 @@ def _commons_pick(page, need_photo=True):
     return {"url": ii.get("thumburl") or ii["url"], "w": ii.get("thumbwidth") or ii["width"], "h": ii.get("thumbheight") or ii["height"],
             "credit": f"사진: {artist} / {lic} / 위키미디어 공용", "page": ii.get("descriptionurl", ""),
             "license": lic, "license_url": m.get("LicenseUrl", ""),
-            "about": _plain(m.get("ImageDescription", ""), 90), "taken": _plain(m.get("DateTimeOriginal", ""), 20)}
+            "about": _plain(m.get("ImageDescription", ""), 90), "taken": _plain(m.get("DateTimeOriginal", ""), 20),
+            "asset": {"from": "commons", "id": page.get("title", ""), "title": _plain(m.get("ImageDescription", ""), 120) or page.get("title", "")}}
 
 
 def commons(title):
@@ -177,6 +179,12 @@ def _key(name):
     return k
 
 
+def _slug_title(url):
+    """제목이 따로 없는 스톡은 주소 끝말이 곧 제목이다: …/video/people-in-a-stadium-12345/ → people in a stadium"""
+    last = urllib.parse.urlsplit(url or "").path.rstrip("/").split("/")[-1]
+    return re.sub(r"-?\d+$", "", last).replace("-", " ").strip()[:120]
+
+
 def _pexels_key():
     return _key("PEXELS_API_KEY")
 
@@ -187,7 +195,8 @@ def pexels_photo(q):
     for p in d.get("photos", []):
         if min(p["width"], p["height"]) >= 1000:
             return {"url": p["src"].get("large2x") or p["src"]["original"], "w": p["width"], "h": p["height"],
-                    "credit": f"사진: {_plain(p.get('photographer'), 30)} / Pexels", "page": p.get("url", ""), "license": "Pexels License"}
+                    "credit": f"사진: {_plain(p.get('photographer'), 30)} / Pexels", "page": p.get("url", ""), "license": "Pexels License",
+                    "asset": {"from": "pexels", "id": p.get("id"), "title": _plain(p.get("alt"), 120) or _slug_title(p.get("url"))}}
     raise AssetError(f"'{q}': Pexels 사진 없음")
 
 
@@ -202,7 +211,8 @@ def pexels_video(q, need_s=0):
             continue
         f = min(files, key=lambda f: abs(max(f["width"], f["height"]) - 1920))
         return {"url": f["link"], "w": f["width"], "h": f["height"], "duration": v.get("duration", 0),
-                "credit": f"영상: {_plain((v.get('user') or {}).get('name'), 30)} / Pexels", "page": v.get("url", ""), "license": "Pexels License"}
+                "credit": f"영상: {_plain((v.get('user') or {}).get('name'), 30)} / Pexels", "page": v.get("url", ""), "license": "Pexels License",
+                "asset": {"from": "pexels", "id": v.get("id"), "title": _slug_title(v.get("url"))}}
     raise AssetError(f"'{q}': Pexels 영상 없음")
 
 
@@ -239,6 +249,14 @@ def _pixabay_video_file(v):
     return min(good, key=lambda f: abs(max(f["width"], f["height"]) - 1920)) if good else None
 
 
+def _pixabay_asset(h):
+    tags = _plain(h.get("tags"), 160)
+    title = _slug_title(h.get("pageURL"))
+    if len(title) < 4:   # 주소에 제목이 없으면(id-103462) 꼬리말 앞부분
+        title = ", ".join(tags.split(", ")[:4])
+    return {"from": "pixabay", "id": h["id"], "title": title, "tags": tags}
+
+
 def pixabay_candidates(q, kind, need_s=0, pin=None, n=3):
     out = []
     for h in _rank(_pixabay(kind, q, pin), q, need_s):
@@ -248,13 +266,14 @@ def pixabay_candidates(q, kind, need_s=0, pin=None, n=3):
                 continue
             out.append({"id": h["id"], "url": f["url"], "w": f["width"], "h": f["height"], "duration": h.get("duration", 0),
                         "credit": f"영상: {_plain(h.get('user'), 30)} / Pixabay", "page": h.get("pageURL", ""),
-                        "license": "Pixabay Content License", "tags": h.get("tags", "")})
+                        "license": "Pixabay Content License", "tags": h.get("tags", ""), "asset": _pixabay_asset(h)})
         else:
             url = h.get("largeImageURL") or h.get("webformatURL")
             if not url:
                 continue
             out.append({"id": h["id"], "url": url, "w": 0, "h": 0, "credit": f"사진: {_plain(h.get('user'), 30)} / Pixabay",
-                        "page": h.get("pageURL", ""), "license": "Pixabay Content License", "tags": h.get("tags", "")})
+                        "page": h.get("pageURL", ""), "license": "Pixabay Content License", "tags": h.get("tags", ""),
+                        "asset": _pixabay_asset(h)})
         if len(out) >= n:
             break
     return out
@@ -305,7 +324,8 @@ def kogl(page, img):
     if not KOGL1.search(text) or KOGL_OTHER.search(text):
         raise AssetError("공공누리: 페이지에 제1유형 표시가 없음 (다른 유형이거나 표시 없음)")
     org = _plain(re.sub(r"^www\.", "", pu.hostname), 30)
-    return {"url": img, "w": 0, "h": 0, "credit": f"사진: {org} / 공공누리 제1유형", "page": page, "license": "KOGL Type 1"}
+    return {"url": img, "w": 0, "h": 0, "credit": f"사진: {org} / 공공누리 제1유형", "page": page, "license": "KOGL Type 1",
+            "asset": {"from": "kogl", "id": img.rsplit("/", 1)[-1][:80], "title": org}}
 
 
 # ---------- 받기 ----------
@@ -322,6 +342,11 @@ def resolve(src, kind, need_s=0):
     if src.get("kogl") and src.get("img"):
         return kogl(src["kogl"], src["img"])
     raise AssetError(f"알 수 없는 src: {list(src)}")
+
+
+def _query(src):
+    """기획이 적은 찾는 말 (검색어나 파일 이름)."""
+    return str(next((src[k] for k in ("stock", "pexels", "pixabay", "commons_search", "commons", "kogl") if src.get(k)), ""))[:160]
 
 
 def _download(url, dest):
@@ -373,14 +398,16 @@ def prepare(spec, slug, scene_secs=None):
             w, h = (info["w"], info["h"]) if kind == "clip" else _size(dest)
             media = {"file": f"runs/{slug}/assets/{dest.name}", "kind": "video" if kind == "clip" else "photo",
                      "w": w or info.get("w", 0), "h": h or info.get("h", 0), "credit": info["credit"],
-                     **({"duration": info["duration"]} if info.get("duration") else {})}
+                     **({"duration": info["duration"]} if info.get("duration") else {}),
+                     "asset": {**info.get("asset", {}), "query": _query(src), "picked": "기획" if src.get("id") or src.get("commons") or src.get("kogl") else "자동",
+                               "page": info.get("page", "")}}
             v["media"] = media
             credits.append({"scene": n, "type": v["type"], "credit": info["credit"], "page": info.get("page", ""),
                             "license": info.get("license", "")})
         except AssetError as e:
             notes.append(f"{n}번 장면 자료 못 씀: {e}")
             if v.get("type") in MEDIA_TYPES:
-                sc["visual"] = fallback_visual(v)
+                sc["visual"] = {**fallback_visual(v), "asset_failed": {"query": _query(src), "why": str(e)[:160]}}
             else:
                 v.pop("photo", None)   # 발언 카드는 사진 없이 이름 글자로
     # 사진·영상이 아닌 실제 자료(기사·발언·데이터)도 출처 목록에
@@ -461,7 +488,8 @@ def _cli():
         for n, sc in enumerate(new["scenes"], 1):
             m = (sc.get("visual") or {}).get("media")
             if m:
-                print(f"{n}번 장면: {m['file']} {m['w']}×{m['h']}")
+                a = m.get("asset", {})
+                print(f"{n}번 장면: {m['file']} {m['w']}×{m['h']} · {a.get('from')} {a.get('id')} 「{a.get('title')}」 {a.get('tags', '')} (찾은 말: {a.get('query')}, {a.get('picked')})")
         shutil.rmtree(VIDEO / "public" / "runs" / ((sp.get("slug") or "test") + "-assetcheck"), ignore_errors=True)
         return
     print(__doc__)

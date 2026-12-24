@@ -31,7 +31,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from publish import (KST, POSTS, ROOT, PublishError, acc_of, cfg, env, http, ig_base, load, notify,  # noqa: E402
+from publish import (KST, POSTS, ROOT, PublishError, acc_of, cfg, env, http, ig_base, load,  # noqa: E402
                      pub_cfg, save, scrub, yt_access)
 
 DIR = ROOT / "data" / "analytics"
@@ -375,10 +375,17 @@ PROMPT = """너는 한국어 쇼츠(유튜브 쇼츠·인스타 릴스) 편집 �
 }}"""
 
 
+def asset_note(s):
+    """장면에 쓴 사진·영상이 무엇이었는지 한마디 (렌더 기록의 asset)."""
+    a = s.get("asset") or {}
+    what = a.get("tags") or a.get("title")
+    return f" (쓴 자료: {what[:80]}, 찾은 말: {a.get('query', '')[:60]})" if what else ""
+
+
 def gemini_compare(rec, ref, ours_vid, ac):
     key = env("GEMINI_API_KEY")
     tl = rec.get("timeline") or {}
-    lines = "\n".join(f"- 장면 {s.get('n', i + 1)} {s['start']:.1f}~{s['end']:.1f}초 [{s.get('type')}] {s.get('caption', '')}"
+    lines = "\n".join(f"- 장면 {s.get('n', i + 1)} {s['start']:.1f}~{s['end']:.1f}초 [{s.get('type')}] {s.get('caption', '')}{asset_note(s)}"
                       for i, s in enumerate(tl.get("scenes", []))) or "(없음)"
     body = {"contents": [{"parts": [
         {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={ref}"}},
@@ -524,7 +531,7 @@ def collect(slug, name, prec, c, gemini=True):
 
 
 def summary(rec, name):
-    """텔레그램에 보낼 짧은 요약."""
+    """로그에 남길 짧은 요약."""
     cp = rec["checkpoints"][name]
     label = {"d1": "1일", "d3": "3일"}.get(name, name)
     lines = [f"📊 [{rec.get('account_name')}] {label} 성과 · {rec.get('topic') or rec['slug']}"]
@@ -630,7 +637,8 @@ def run_due(force=None, name="d3"):
             rec.setdefault("slug", slug)
             save(path_of(slug), rec)
             print(f"{slug} {cp_name}: 실패 ({f['n'] + 1}/{MAX_TRIES}) {scrub(str(e))[:200]}")
-    notify(msgs)
+    if msgs:   # 로그에만 남긴다. 사용자에게는 하루 한 번 소식(daily_report.py)의 '배운 점'으로 간다
+        print("\n\n".join(msgs))
 
 
 def dry(slug, gemini=False):
@@ -651,7 +659,7 @@ def dry(slug, gemini=False):
     if (rec.get("gemini") or {}).get("result"):
         print(f"\n--- Gemini 비교 ({rec['gemini']['model']}) ---")
         print(json.dumps(rec["gemini"]["result"], ensure_ascii=False, indent=1)[:12000])
-    print("\n--- 텔레그램 요약 미리보기 ---")
+    print("\n--- 요약 미리보기 ---")
     rec["checkpoints"]["d3"] = cp
     print(summary(rec, "d3"))
 

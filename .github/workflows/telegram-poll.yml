@@ -1,5 +1,6 @@
-# 텔레그램에서 누른 승인 버튼과 남긴 의견을 한 시간마다 읽어 claude/daily-briefs 브랜치에 기록하고,
-# 승인한 영상 중 올릴 시각이 된 것을 인스타그램·유튜브에 올린다 (scripts/publish.py).
+# 올릴 시각이 된 영상을 승인 없이 인스타그램·유튜브에 올린다 (scripts/publish.py, 자동 검사를 통과한 것만. 설정: config publish.approval).
+# 텔레그램에 남긴 의견·자료를 한 시간마다 읽어 claude/daily-briefs 브랜치에 기록한다 (답장은 하지 않고 표시만 남김).
+# 오늘 영상이 다 올라가면 하루 한 번 소식을 보낸다: 올린 영상 · 배운 점 · 클로드에 맡길 일 (scripts/daily_report.py).
 # 올린 지 1일·3일 된 영상의 성과(조회·이탈·댓글·참고 영상 비교)를 모은다 (scripts/analytics.py) → 다음 날 아침 기획 비서가 분석.
 # 버튼에 바로 답하는 건 '텔레그램 실시간 듣기'(telegram-listen.yml)가 하고, 그게 도는 동안 여기선 텔레그램을 읽지 않는다.
 # 예약 실행이 자주 건너뛰므로, 끝날 때마다 '게시 시각 기다리기'(publish-timer.yml)를 불러 다음 할 일 시각에 다시 깨어나게 한다.
@@ -85,6 +86,12 @@ jobs:
             *) python3 scripts/analytics.py due ;;
           esac
 
+      - name: 하루 한 번 소식 보내기 (올린 영상 · 배운 점 · 클로드에 맡길 일)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "텔레그램 비밀값 없음"; exit 0; fi
+          python3 scripts/daily_report.py due
+
       - name: 기록 올리기
         if: ${{ !cancelled() }}
         run: |
@@ -107,7 +114,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           w=$(python3 scripts/telegram_bot.py waiting 2>/dev/null | tr '\n' ' ')
-          if [ -z "${w// }" ]; then echo "오늘 영상은 모두 정해졌어요"; exit 0; fi
+          if [ -z "${w// }" ]; then echo "승인을 기다리는 영상이 없어요"; exit 0; fi
           # 이미 듣는 중이면 하나만 대기했다가 앞의 것이 끝나면 이어서 듣는다
           gh workflow run telegram-listen.yml --repo "$GITHUB_REPOSITORY" --ref main
           echo "실시간 듣기를 켰어요 (기다리는 영상: $w)"

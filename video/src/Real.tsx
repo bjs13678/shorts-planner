@@ -5,7 +5,7 @@ import {AbsoluteFill, Img, Loop, OffthreadVideo, Sequence, staticFile, useCurren
 import {back, clamp, easeIn, easeInOut, easeOut, EXIT, prog, sceneRange} from "./anim";
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
-import {ScreenCard} from "./Screens";
+import {ScreenCard, screenKind} from "./Screens";
 import type {Media, Scene, ShortProps, Visual} from "./types";
 
 const W = 1080;
@@ -386,8 +386,8 @@ export const RealText: React.FC<{scene: Scene; theme: Theme; lt: number; out: nu
     return (
       <div style={{opacity: fade}}>
         {v.title && <TitlePill text={v.title} a={a} theme={theme} />}
-        <ScreenCard v={v} theme={theme} lt={lt} />
-        <Credit text={v.source ? `자료: ${v.source}` : "실제 화면이 아니라 다시 그린 것"} theme={theme} a={easeOut(prog(lt, 0.4, 0.4)) * fade} tag="화면 재현" />
+        <ScreenCard v={v} theme={theme} lt={lt} span={scene.speech_end - scene.start} />
+        <Credit text={v.source ? `자료: ${v.source}` : screenKind(v) === "settings" ? v.note ?? "설정 순서를 다시 그린 화면 · 기기마다 다를 수 있음" : "실제 화면이 아니라 다시 그린 것"} theme={theme} a={easeOut(prog(lt, 0.4, 0.4)) * fade} tag="화면 재현" />
       </div>
     );
   }

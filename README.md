@@ -1,14 +1,15 @@
 # 쇼츠 기획 비서
 
-인스타그램 릴스·유튜브 쇼츠 계정 3개에 올릴 영상의 기획안을 계정마다 하루 1편씩(경제·시사는 미국 주식 07:00 + 한국 주식 18:00 + 정치 18:00, 하루 3편) 매일 자동으로 만든다. 07:00 미국 주식 편은 자동 검사를 통과하면 승인 없이 올라가고, 18:00 네 편은 텔레그램 승인을 받아 올라간다. 계정은 **AI·테크**(AI, 테크), **경제·시사**(미국·한국 주식, 정치), **스포츠**이고 `config.json`의 accounts에 있다. 여가 생활 분야는 쉬는 중이다(`enabled: false`). 기획안에는 주제, 훅, 45초 대본, 팩트체크, 캡션이 들어간다.
+인스타그램 릴스·유튜브 쇼츠 계정 3개에 올릴 영상의 기획안을 계정마다 하루 1편씩(경제·시사는 미국 주식 07:00 + 한국 주식 18:00 + 정치 18:00, 하루 3편) 매일 자동으로 만든다. 다섯 편 모두 자동 검사를 통과하면 **승인 없이** 게시 시각에 올라간다 (2026-12-24부터). 계정은 **AI·테크**(AI, 테크), **경제·시사**(미국·한국 주식, 정치), **스포츠**이고 `config.json`의 accounts에 있다. 여가 생활 분야는 쉬는 중이다(`enabled: false`). 기획안에는 주제, 훅, 45초 대본, 팩트체크, 캡션이 들어간다.
 
 - **실행:** 클라우드 예약 작업이 매일 두 번 `PLANNER.md`를 따라 돈다 (config `planner_runs`). 06:00 아침 실행: 미국 주식 → AI·테크 → 스포츠. 16:00 오후 실행(한국 증시 15:30 마감 뒤): 한국 주식 → 정치.
 - **결과:** `claude/daily-briefs` 브랜치의 `briefs/YYYY-MM-DD-{계정id}.md`에 쌓인다 (계정마다 따로 커밋·푸시). 주제 기록은 `data/content_map.json`, 훅 기록은 `data/hook_bank.json`, 교훈은 `data/lessons.md`에 남는다.
 - **실행 보드:** claude.ai 페이지 "쇼츠 기획 비서"에서 진행 과정을 볼 수 있다 (`board/index.html`). 로컬 실행 때만 갱신된다.
-- **영상 예시안:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 그 계정에 정해진 예시안(config accounts의 variants, 지금은 계정마다 1개)을 만들어 텔레그램으로 보낸다. 메시지 앞에 [계정 이름]이 붙는다. 영상 메시지에 답장으로 의견을 쓰면 그 계정 의견으로 기록된다. 승인 버튼과 의견은 `data/approvals.json`, `data/feedback.md`에 기록되고, 다음 기획이 이를 읽는다. 영상을 보낸 뒤에는 **텔레그램 실시간 듣기**(`telegram-listen.yml`, `telegram_bot.py listen`)가 봇을 계속 들어서 버튼·글에 몇 초 안에 답하고 바로 기록하며, 승인하면 게시 시각도 바로 다시 맞춘다. 오늘 영상이 모두 정해지면(승인·전부 별로·올리지 않기, 자동 게시 편은 올라갈 때까지) 끝나고, 길어도 5시간 40분이면 끝난다. 그 뒤에도 정해지지 않은 영상이 있으면 한 시간마다 도는 `telegram-poll.yml`이 다시 켠다. 듣기가 도는 동안 `telegram-poll.yml`은 텔레그램을 읽지 않는다(둘이 같이 읽으면 텔레그램이 한쪽을 끊음). 듣기가 꺼져 있을 때는 예전처럼 한 시간마다(07~23시) 읽는다. 두 작업이 기록 파일을 동시에 고치면 `scripts/git_sync.py`가 버리지 않고 합쳐서 올린다.
-- **올리기 꾸러미:** 승인이 기록되면 봇이 승인한 영상과 함께 기획안 `## 캡션` 칸의 인스타 캡션, 유튜브 제목·설명을 눌러서 복사할 수 있게 보낸다. 자동 게시가 연결된 계정이면 언제 올라가는지도 알려 준다.
-- **자동 게시:** `telegram-poll.yml`이 매시간 `scripts/publish.py due`를 부른다. 승인한 영상을 기획 날짜의 게시 시각(영상 스펙의 `post_time` → 계정의 `post_time` → `publish.post_time` 기본 18:00. 경제·시사 daily 편마다 정함: 미국 주식 07:00, 한국 주식·정치 18:00) 이후 첫 확인 때 인스타 릴스(Instagram API, 통합 로그인 시스템 사용자 토큰 → graph.facebook.com. 예전 Instagram 로그인 토큰도 받음)와 유튜브 쇼츠(YouTube Data API)에 올리고, 링크를 텔레그램으로 보낸다. 그 시각 뒤에 승인하면 다음 확인 때 바로 올린다. 기록은 `data/posts.json`. 실패하면 다음 확인 때 다시 하고, 3번 실패하면 멈추고 알린다. 기획한 지 `max_age_days`(2일)가 넘은 승인은 올리지 않는다. 비밀값이 없는 플랫폼은 건너뛰어 예전처럼 손으로 올린다. GitHub 예약 실행은 자주 건너뛰거나 몇 시간씩 늦으므로(2026-12 기준 하루 두어 번), 승인 확인이 끝날 때마다 `publish-timer.yml`을 부른다. 이것이 `publish.py next`가 알려 주는 다음 할 일 시각까지 기다렸다가(최대 5시간 40분, 넘으면 중간에 한 번 깨움) 승인 확인을 다시 부른다. 다음 할 일 시각은 승인한 영상의 게시 시각, 오늘 영상이 아직 승인 전이면 한 시간 뒤(06~23시, 게시 시각 앞뒤 두 시간 안이면 15분 뒤), 게시에 실패했으면 한 시간 뒤다.
-  - **승인 없이 올리는 편** (config daily `"approval": false`, 지금은 경제·시사 미국 주식 07:00): 기획 비서가 영상 스펙에 `"auto_publish": true`를 넣고, `publish.py auto_check`가 팩트체크 표(줄마다 ✅·출처 주소, 3줄 이상), 투자 권유처럼 들리는 표현, "투자 권유가 아닌 정보 제공 목적" 고지, 내레이션 길이, 캡션을 확인해 통과하면 승인 기록을 대신 남긴다 (`approvals.json`의 `"by": "auto"`). 텔레그램에는 "자동 게시 예정" 메시지와 `🚫 올리지 않기` 버튼이 온다. 검사에서 걸리거나 게시 시각보다 3시간 넘게 늦으면 평소처럼 승인을 기다린다.
+- **영상:** 기획 비서가 `briefs/*.video.json`을 올리면 GitHub Actions(`make-videos.yml`)가 그 계정에 정해진 안(config accounts의 variants, 지금은 계정마다 1개)으로 영상을 만들어 14일 동안 보관한다. 텔레그램으로는 보내지 않는다 (시험 영상 `test-…`만 보냄).
+- **텔레그램 (쇼츠 비서):** 하루 한 번, 오늘 영상이 다 올라간 뒤(보통 18:10쯤, 늦어도 21:10) 소식 하나만 보낸다: ① 올린 영상 ② 배운 점 ③ 클로드에 맡길 일 (`scripts/daily_report.py`). 못 올린 영상이 있으면 이유를 같이 적는다. 봇에게 글을 쓰면 답장 없이 👍 표시만 남기고 `data/feedback.md`에 기록해 다음 기획이 읽는다. 채널 글을 전달하거나 링크를 보내면 리서치 자료로 저장한다. `telegram-poll.yml`이 한 시간마다(07~23시) 읽는다.
+- **승인 받는 방식으로 되돌리기:** config `publish.approval`을 `true`로 바꾼다. 그러면 예전처럼 영상과 승인 버튼, 올리기 꾸러미를 보내고 `telegram-listen.yml`이 버튼에 바로 답한다. 계정이나 daily 편마다 `approval`을 따로 적을 수도 있다.
+- **자동 게시:** `telegram-poll.yml`이 매시간 `scripts/publish.py due`를 부른다. 영상을 기획 날짜의 게시 시각(영상 스펙의 `post_time` → 계정의 `post_time` → `publish.post_time` 기본 18:00. 경제·시사 daily 편마다 정함: 미국 주식 07:00, 한국 주식·정치 18:00) 이후 첫 확인 때 인스타 릴스(Instagram API, 통합 로그인 시스템 사용자 토큰 → graph.facebook.com. 예전 Instagram 로그인 토큰도 받음)와 유튜브 쇼츠(YouTube Data API)에 올린다. 기록은 `data/posts.json`. 실패하면 다음 확인 때 다시 하고, 3번 실패하면 멈추고 하루 한 번 소식에 적는다. 기획한 지 `max_age_days`(2일)가 넘은 것은 올리지 않는다. 비밀값이 없는 플랫폼은 건너뛴다. GitHub 예약 실행은 자주 건너뛰거나 몇 시간씩 늦으므로(2026-12 기준 하루 두어 번), 승인 확인이 끝날 때마다 `publish-timer.yml`을 부른다. 이것이 `publish.py next`가 알려 주는 다음 할 일 시각까지 기다렸다가(최대 5시간 40분, 넘으면 중간에 한 번 깨움) 승인 확인을 다시 부른다. 다음 할 일 시각은 영상의 게시 시각, 소식을 보낼 시각, 게시에 실패했으면 한 시간 뒤다.
+  - **자동 검사:** 기획 비서가 푸시 전에 `publish.py precheck <기획>`으로 확인하고, 올리기 전에 GitHub이 한 번 더 본다 (`auto_check`): 기획 비서의 `"auto_publish": true` 표시, 팩트체크 표(줄마다 ✅, 출처 주소, 3줄 이상), 투자 권유처럼 들리는 표현, 주식 편의 "투자 권유가 아닌 정보 제공 목적" 고지, 내레이션 길이, 캡션. 걸리거나 게시 시각보다 3시간 넘게 늦으면 올리지 않는다. 기록은 `approvals.json`의 `"by": "auto"`.
   - 영상 파일은 GitHub 영상 보관 파일(14일)에서 받는다. 인스타는 공개 주소에서 영상을 가져가므로 `posting` 릴리스에 잠깐 올렸다가 게시 직후 지운다.
   - AI 표시(`publish.ai_label`): 인스타 "AI 정보", 유튜브 "변경되거나 합성된 콘텐츠"를 켠다 (AI 음성·AI 대본).
   - 지금 바로 올리기: Actions → 텔레그램 승인 확인 → Run workflow → `publish_now`에 기획 이름(예: `2026-12-13-aitech`).
@@ -28,14 +29,16 @@
 | `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하고, 블록 캐릭터가 실제 있었던 행동을 재연하는(`act` 장면: 단상 인사·악수·서명 등, 동작은 `video/src/three/acting.ts`) 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |
 | `scripts/video/assets.py` | **실제 자료** 내려받기. 영상 만들기 전에 장면의 사진·영상을 이용 조건(위키미디어 공용 PD·CC0·CC BY·CC BY-SA, Pixabay·Pexels, 공공누리 제1유형)을 다시 확인하고 받는다. 못 쓰면 그 장면은 3D로 바뀐다. 기획 때 사진 후보 찾기: `python3 scripts/video/assets.py find "검색어"` |
 | `video/src/Real.tsx` | 실제 자료 장면: 사진(`photo`), 무료 영상(`clip`), 기사 인용 카드(`source`), 발언 카드(`quote`), 실제 숫자 그래프(`chart`). 출처는 화면 아래에 작게, 게시 글 끝에 "자료 출처"로 자동으로 붙는다 |
-| `video/src/three/MapStage.tsx` · `PlaceStage.tsx` · `SwarmStage.tsx` · `ScaleStage.tsx` · `video/src/Screens.tsx` | **코드로 그린 볼거리** (AI 영상 생성 대신): 3D 세계 지도 위 돈·물건 흐름(`map`), 거래소·경기장·반도체 공장·본회의장 무대(`place`), 시세표·점수판·알림 화면 재현(`screen`), 동전 탑·흘러가는 동전·100명 중 몇 명(`swarm`), 실제 비율 크기 비교(`scale`) |
+| `video/src/three/MapStage.tsx` · `PlaceStage.tsx` · `SwarmStage.tsx` · `ScaleStage.tsx` · `TacticStage.tsx` · `video/src/Screens.tsx` | **코드로 그린 볼거리** (AI 영상 생성 대신): 3D 세계 지도 위 돈·물건 흐름(`map`), 거래소·경기장·반도체 공장·본회의장 무대(`place`), 시세표·점수판·알림·휴대폰과 컴퓨터 설정 화면 재현(`screen`), 동전 탑·흘러가는 동전·100명 중 몇 명(`swarm`), 실제 비율 크기 비교(`scale`), 패스와 슛을 차례로 그리는 축구 전술판(`tactic`) |
+| `video/src/sound.ts` | **효과음과 배경 소리**: 장면에 맞춰 자동으로 넣고(관중·공장·동전·타자·함성 등), 기획의 `sfx`로 더하거나 끈다. 말하는 동안에는 배경 소리를 낮춘다. 소리 파일은 `video/public/sfx/` (모두 earshot으로 만든 무료 소리) |
 | `scripts/video/make_map.py` | 지도 데이터 만들기: Natural Earth 1:50m 나라 경계(퍼블릭 도메인)를 줄여 `video/src/three/mapdata.json`으로 저장. 다시 만들 때만: `python3 scripts/video/make_map.py ne_50m_admin_0_countries.geojson video/src/three/mapdata.json` |
 | `scripts/video/render3d.py` | 영상 스펙 + 내레이션 → 3D 렌더러 실행 → 소리 크기 맞춤(-14 LUFS) → mp4 |
-| `scripts/video/words.py` | 단어 단위 자막 타이밍. 음성의 쉼 구간에 구절 경계를 맞추고, 구절 안은 음절 수 비율로 나눈다 |
+| `scripts/video/words.py` | 단어 단위 자막 타이밍. 음성의 쉼 구간에 구절 경계를 맞추고, 구절 안은 음절 수 비율로 나눈다. 자막을 2~4단어씩 끊고, 핵심 단어(`pop`, 없으면 가장 센 숫자)를 큰 글자로 찍을 자리를 정한다 |
 | `scripts/video/render.py` | 기존 2D 렌더러 (Pillow). 3D 렌더가 실패하면 이걸로 대신 만든다. 템플릿 `dark`, `card`, `news` |
 | `scripts/video/make_variants.py` | config의 예시안을 한 번에 만든다 → `output/<slug>/` |
+| `scripts/daily_report.py` | 하루 한 번 보내는 소식: 올린 영상 · 배운 점 · 클로드에 맡길 일. `show [날짜]`로 보내지 않고 볼 수 있다 |
 | `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록과 올리기 꾸러미(`poll`), 계속 들으며 바로 답하기(`listen`), 아직 안 정한 오늘 영상(`waiting`), 꾸러미만 다시 보내기(`kit <slug> <안> [--video 파일]`), 채팅 ID 찾기(`chat-id`). 봇에게 **채널 글을 전달**하면 리서치 자료(`data/sources/inbox.json`)로 저장하고 그 공개 채널을 매일 읽는 목록(`telegram_channels.json`)에 넣는다. **인스타 프로필 주소나 @아이디**를 보내면 릴스 비교 계정(`instagram_accounts.json`)에 넣는다. 답장이 아닌 메시지에 링크가 있으면 자료로 저장한다 |
-| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`) |
+| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`) |
 
 ## 비밀값
 
@@ -82,7 +85,7 @@ cd video && npm run studio
 - 모으는 것: 조회, 이탈 곡선(장면별), 댓글, 기획 때 참고한 인기 영상의 숫자와 댓글, Gemini의 화면 비교
 - 다음 날 아침 기획 비서가 분석 노트(`data/analysis/`)를 쓴다: 어디서 왜 나갔나, 댓글로 본 문제, 참고 영상과의 영상적·내용적 차이, 고칠 점
 - 교훈은 `data/lessons.md`에 가설에서 규칙으로 쌓이고, 매일 기획안의 `## 적용한 교훈`에 반영된다
-- 분석 노트와 새 교훈은 텔레그램으로 온다
+- 배운 점은 쉬운 말로 `data/learned.md`에 하루 최대 3줄 적히고, 하루 한 번 소식에 들어간다
 
 설정(인스타 인사이트 권한, 유튜브 분석 권한, Gemini 키)과 자세한 흐름은 [docs/성과-분석.md](docs/성과-분석.md).
 

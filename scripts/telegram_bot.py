@@ -1,4 +1,7 @@
-"""텔레그램으로 예시안을 보내고, 승인·피드백을 받아 기록한다.
+"""텔레그램으로 온 글을 받아 기록한다. 승인을 받는 설정일 때는 예시안을 보내고 승인도 받는다.
+
+지금은 모든 영상이 승인 없이 올라가서(config publish.approval: false) 예시안·꾸러미·답장을 보내지 않는다.
+봇이 먼저 보내는 것은 하루 한 번 scripts/daily_report.py의 소식뿐이고, 사용자가 보낸 글에는 👍 표시만 남긴다.
 
     python scripts/telegram_bot.py chat-id                 # 봇에게 /start 보낸 내 채팅 ID 찾기
     python scripts/telegram_bot.py send output/<slug>      # 예시안 영상 + 승인 버튼 보내기
@@ -181,6 +184,25 @@ class Bot:
         return data["result"]
 
 
+def no_approval(slug):
+    """승인 없이 올리는 영상인가 (config approval: false)."""
+    try:
+        import publish
+        return publish.is_auto(slug)
+    except Exception as e:  # noqa: BLE001  설정을 못 읽으면 예전처럼 승인을 받는다
+        print(f"승인 설정 확인 실패: {e}", file=sys.stderr)
+        return False
+
+
+def react(bot, msg, emoji="👍"):
+    """받은 글에 답장 대신 표시만 남긴다 (알림을 늘리지 않으려고)."""
+    try:
+        bot.call("setMessageReaction", {"chat_id": msg["chat"]["id"], "message_id": msg["message_id"],
+                                        "reaction": json.dumps([{"type": "emoji", "emoji": emoji}])})
+    except Exception as e:  # noqa: BLE001  표시가 안 돼도 기록은 남긴다
+        print(f"표시 남기기 실패: {e}", file=sys.stderr)
+
+
 def chat_id(bot):
     ups = bot.call("getUpdates", {"timeout": 0})
     chats = {u["message"]["chat"]["id"]: u["message"]["chat"].get("first_name", "")
@@ -199,29 +221,11 @@ def send(bot, out_dir):
     acc = f"[{m['account_name']}] " if m.get("account_name") else ""
     n = len(m["variants"])
     test = slug.startswith("test-")   # 시험 영상: 승인 버튼 없이 보기만 (게시 안 됨)
+    if not test and no_approval(slug):
+        print(f"승인 없이 올리는 편이라 보내지 않음: {slug} (하루 한 번 소식에서 알림)")
+        return
     ask = "🧪 시험 영상이에요. 게시되지 않으니 보기만 해 주세요." if test else \
         "아래 영상이 괜찮으면 승인해 주세요." if n == 1 else f"아래 {n}개 중 마음에 드는 안을 골라 주세요."
-    auto_ok, when = False, ""
-    if not test:   # 승인 없이 올리는 편(경제·시사 미국 주식 07:00)이면 자동 검사 결과를 알린다
-        try:
-            import publish
-            c = publish.cfg()
-            if publish.is_auto(slug, c):
-                a, pc = publish.acc_of(slug, c), publish.pub_cfg(c)
-                when = publish.post_time(slug, a, pc)
-                late = datetime.now(KST) > publish.planned_at(slug, a, pc) + timedelta(hours=publish.AUTO_LATE_HOURS)
-                ok, why = publish.auto_check(slug, c)
-                auto_ok = ok and not late
-                if late:
-                    ask = f"⏰ {when} 자동 게시 편인데 {publish.AUTO_LATE_HOURS}시간 넘게 늦게 만들어져 자동으로 올리지 않아요.\n괜찮으면 승인해 주세요."
-                elif ok:
-                    ask = (f"🤖 승인 없이 오늘 {when}에 자동으로 올라가요 (자동 검사 통과: 팩트체크 표·투자 권유 표현·고지 문구).\n"
-                           "올리지 않으려면 영상 아래 '🚫 올리지 않기'를 눌러 주세요.")
-                else:
-                    ask = ("⚠️ 자동 게시 편인데 자동 검사에서 걸려 이번엔 승인이 필요해요.\n- " + "\n- ".join(why) +
-                           "\n괜찮으면 승인해 주세요.")
-        except Exception as e:  # noqa: BLE001  검사가 실패하면 평소처럼 승인을 받는다
-            print(f"자동 게시 검사 실패: {e}", file=sys.stderr)
     used = ""
     if m.get("credits"):
         used = "\n\n🖼 넣은 실제 자료 (게시 글에 출처가 붙어요)\n" + "\n".join(f"· {c['scene']}번 장면: {c['credit']}" for c in m["credits"])[:1500]
@@ -236,14 +240,6 @@ def send(bot, out_dir):
         mids[v["id"]] = r["message_id"]
     if test:
         print(f"보냄 (시험, 버튼 없음): {slug}")
-        return
-    if auto_ok:
-        v0 = m["variants"][0]["id"]
-        keys = [[{"text": "🚫 올리지 않기", "callback_data": f"stop|{slug}|-"}],
-                [{"text": "✅ 그대로 올리기", "callback_data": f"ok|{slug}|{v0}|{mids[v0]}"}]]
-        bot.call("sendMessage", {"chat_id": cid, "text": f"{acc}{when} 자동 게시 예정이에요. 고칠 점은 이 채팅에 글로 남겨 주시면 다음 기획에 반영해요.",
-                                 "reply_markup": json.dumps({"inline_keyboard": keys})})
-        print(f"보냄 (자동 게시 {when}): {slug}")
         return
     # 버튼에 영상 메시지 번호를 담아 두면, 승인했을 때 그 영상을 다시 올리지 않고 바로 꾸러미로 복사할 수 있다
     rows = [[{"text": f"✅ {v['id']}안 승인", "callback_data": f"ok|{slug}|{v['id']}|{mids[v['id']]}"}] for v in m["variants"]]
@@ -383,23 +379,23 @@ def poll(bot, wait=0, before=None):
                     approvals[slug] = {"status": "cancelled", "at": now, "by": "user"}
                     reply = f"🚫 {slug}: 자동 게시를 멈췄어요. 이 영상은 올리지 않아요."
                 try:
-                    bot.call("answerCallbackQuery", {"callback_query_id": q["id"], "text": "기록했어요"})
+                    bot.call("answerCallbackQuery", {"callback_query_id": q["id"], "text": reply[:190], "show_alert": "true"})
                 except RuntimeError:
                     pass
-                bot.call("sendMessage", {"chat_id": cid, "text": reply})
                 continue
             same = kind == "ok" and before.get("status") == "approved" and before.get("variant") == vid
             if not same:   # 이미 같은 안으로 승인(자동 승인 포함)돼 있으면 기록을 그대로 둔다
                 approvals[slug] = {"status": "approved" if kind == "ok" else "rejected",
                                    "variant": vid if kind == "ok" else None, "at": now}
-            if kind == "ok" and not (before.get("status") == "approved" and before.get("variant") == vid):
+            if kind == "ok" and not no_approval(slug) and not (before.get("status") == "approved" and before.get("variant") == vid):
                 kits.append((slug, vid, rest[0] if rest else None))
             reply = f"✅ {slug}: {vid}안 승인 기록했어요." if kind == "ok" else f"🔁 {slug}: 전부 별로로 기록했어요. 이유를 글로 남겨 주시면 반영할게요."
             try:
-                bot.call("answerCallbackQuery", {"callback_query_id": q["id"], "text": "기록했어요"})
+                bot.call("answerCallbackQuery", {"callback_query_id": q["id"], "text": reply[:190]})
             except RuntimeError:
                 pass  # 오래된 버튼은 응답 기한이 지나 실패할 수 있다
-            bot.call("sendMessage", {"chat_id": cid, "text": reply})
+            if not no_approval(slug):
+                bot.call("sendMessage", {"chat_id": cid, "text": reply})
         elif "message" in u and str(u["message"]["chat"]["id"]) == cid:
             kind, val = classify(u["message"])
             if kind == "material":
@@ -411,6 +407,8 @@ def poll(bot, wait=0, before=None):
                 ref = u["message"].get("reply_to_message") or {}
                 m = re.search(r"\[([^\]]+)\]", ref.get("text") or ref.get("caption") or "")
                 notes.append(f"- {now} {'(' + m.group(1) + ') ' if m else ''}{val}")
+            if kind in ("material", "ig", "feedback"):
+                react(bot, u["message"])
     for slug, vid, mid in kits:
         try:
             kit(bot, slug, vid, video_msg=mid)
@@ -424,23 +422,9 @@ def poll(bot, wait=0, before=None):
         head = "" if FEEDBACK.exists() else "# 텔레그램 피드백\n\n기획 비서가 다음 기획 때 읽고 반영한다.\n\n"
         with FEEDBACK.open("a", encoding="utf-8") as f:
             f.write(head + "\n".join(notes) + "\n")
-        bot.call("sendMessage", {"chat_id": cid, "text": f"📝 피드백 {len(notes)}개를 기록했어요. 다음 기획부터 반영할게요."})
     if materials or ig_users:
         new_ch, new_ig = save_material(materials, ig_users, datetime.now(KST).strftime("%Y-%m-%d %H:%M"))
-        lines = []
-        if materials:
-            lines.append(f"📥 리서치 자료 {len(materials)}개를 저장했어요. 다음 아침 기획 때 읽어요.")
-        if new_ch:
-            lines.append("📡 이제 매일 아침 이 채널의 새 글도 읽어요: " + ", ".join(new_ch))
-        if any(x.get("kind") == "forward" and not x.get("channel") for x in materials):
-            lines.append("(비공개 채널·개인 글은 보내 주신 글만 저장했고, 채널을 매일 읽지는 못해요)")
-        if any("instagram.com/reel" in x.get("link", "") for x in materials):
-            lines.append("(릴스 주소만으로는 어느 계정인지 알 수 없어요. 그 계정을 비교 목록에 넣으려면 프로필 주소나 @아이디를 보내 주세요)")
-        if new_ig:
-            lines.append("📸 인스타 릴스 비교 계정에 넣었어요: " + ", ".join("@" + x for x in new_ig))
-        elif ig_users:
-            lines.append("📸 이미 비교 중인 인스타 계정이에요.")
-        bot.call("sendMessage", {"chat_id": cid, "text": "\n".join(lines)})
+        print(f"새로 읽을 채널 {len(new_ch)}개, 새 인스타 비교 계정 {len(new_ig)}개")
     print(f"{datetime.now(KST):%H:%M:%S} 업데이트 {len(ups)}개 처리, 피드백 {len(notes)}개, 자료 {len(materials)}개, 인스타 계정 {len(ig_users)}개",
           flush=True)
     return len(ups)
@@ -450,16 +434,12 @@ DECIDED = {"approved", "rejected", "cancelled", "expired"}
 
 
 def waiting(now=None):
-    """오늘 영상 중 아직 정해지지 않은 것 (승인·별로·멈춤·만료 전).
-    자동 게시 편은 자동 승인된 뒤에도 올라가기 전까지는 '올리지 않기'를 누를 수 있으니 기다린다."""
+    """오늘 영상 중 아직 정해지지 않은 것 (승인·별로·멈춤·만료 전). 승인 없이 올리는 영상은 기다릴 것이 없으니 뺀다."""
     now = now or datetime.now(KST)
-    approvals, posts = _jload(APPROVALS, {}), _jload(ROOT / "data" / "posts.json", {})
-    out = []
+    approvals, out = _jload(APPROVALS, {}), []
     for p in sorted((ROOT / "briefs").glob(f"{now:%Y-%m-%d}-*.video.json")):
         slug = p.name[: -len(".video.json")]
-        r = approvals.get(slug, {})
-        posted = any(k in posts.get(slug, {}) for k in ("ig", "yt"))
-        if r.get("status") not in DECIDED or (r.get("by") == "auto" and r.get("status") == "approved" and not posted):
+        if approvals.get(slug, {}).get("status") not in DECIDED and not no_approval(slug):
             out.append(slug)
     return out
 

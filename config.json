@@ -527,7 +527,7 @@
     "variants": [
       {
         "id": "A",
-        "name": "3D 네온 · Matilda",
+        "name": "3D 네온",
         "renderer": "3d",
         "theme": "neon",
         "template": "dark",
@@ -543,7 +543,7 @@
       },
       {
         "id": "B",
-        "name": "3D 파스텔 클레이 · Matilda",
+        "name": "3D 파스텔 클레이",
         "renderer": "3d",
         "theme": "clay",
         "template": "card",
@@ -559,7 +559,7 @@
       },
       {
         "id": "C",
-        "name": "3D 뉴스룸 · Matilda",
+        "name": "3D 뉴스룸",
         "renderer": "3d",
         "theme": "news",
         "template": "news",

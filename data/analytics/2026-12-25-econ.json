@@ -1,0 +1,166 @@
+{
+ "slug": "2026-12-25-econ",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 31.042,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.38,
+    "type": "clip",
+    "caption": "메타 AI 안경이 판매 금지됐어요. 산 사람 탓이 아니었어요.",
+    "asset": {
+     "from": "cine",
+     "id": "stamp",
+     "title": "서류 위로 도장이 쾅 찍히고 빨간 자국이 남음 (자국 가운데에 mark 도장 글자를 얹기 좋다)",
+     "query": "stamp",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.38,
+    "end": 3.77,
+    "type": "photo",
+    "caption": "메타 AI 안경이 판매 금지됐어요. 산 사람 탓이 아니었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Ray-Ban Meta Gen 1 smart glasses with charging case.jpg",
+     "title": "A pair of shiny black Ray-Ban Meta Gen 1 smart glasses positioned in front of their brown leather charging case.",
+     "query": "File:Ray-Ban Meta Gen 1 smart glasses with charging case.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.77,
+    "end": 7.08,
+    "type": "clip",
+    "caption": "네덜란드 암스테르담 법원이, '당장 팔지 말라'고 했어요.",
+    "asset": {
+     "from": "cine",
+     "id": "gavel",
+     "title": "의사봉이 내려와 받침을 치고 멈춤",
+     "query": "gavel",
+     "picked": "기획"
+    },
+    "pop": [
+     "당장"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 7.08,
+    "end": 10.67,
+    "type": "swarm",
+    "caption": "작년 전 세계 스마트 안경 열에 여덟(약 80%)은 메타 안경이었는데요.",
+    "pop": [
+     "열에 여덟"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.67,
+    "end": 14.04,
+    "type": "act",
+    "caption": "그런데 이미 산 안경을 쓰는 건 불법이 아닌 걸로 보여요.",
+    "pop": [
+     "쓰는 건"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 14.04,
+    "end": 15.65,
+    "type": "source",
+    "caption": "문제는 안경 카메라에 찍히는 '다른 사람'의 사생활을 지킬 장치가 부족하다는 거였어요.",
+    "beat": "answer",
+    "asset": {
+     "from": "cine",
+     "id": "phone",
+     "title": "상표 없는 휴대폰이 돌아 화면이 켜짐",
+     "query": "phone",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 5,
+    "start": 15.65,
+    "end": 19.35,
+    "type": "act",
+    "caption": "문제는 안경 카메라에 찍히는 '다른 사람'의 사생활을 지킬 장치가 부족하다는 거였어요.",
+    "shot": 2,
+    "beat": "answer",
+    "pop": [
+     "다른 사람"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 19.35,
+    "end": 21.62,
+    "type": "clip",
+    "caption": "그런데 네덜란드 사람이 찍힌 영상으로 AI를 학습하는 것까지 막혔어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "servers",
+     "title": "불빛 깜빡이는 서버실 복도를 걸어 들어감",
+     "query": "servers",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 6,
+    "start": 21.62,
+    "end": 23.94,
+    "type": "clip",
+    "caption": "그런데 네덜란드 사람이 찍힌 영상으로 AI를 학습하는 것까지 막혔어요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "gate",
+     "title": "진입 금지 표지가 달린 차단기가 내려와 막음",
+     "query": "gate",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 7,
+    "start": 23.94,
+    "end": 27.05,
+    "type": "quote",
+    "caption": "메타는 '잘못된 판단'이라며 항소하겠다고 했어요.",
+    "pop": [
+     "항소"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 27.05,
+    "end": 31.04,
+    "type": "headline",
+    "caption": "1월 18일부터는, 어기면 하루 10만 유로씩 벌금이 붙어요.",
+    "asset": {
+     "from": "cine",
+     "id": "coins_fall",
+     "title": "높이 쌓인 금화 탑이 와르르 무너져 앞으로 쏟아짐",
+     "query": "coins_fall",
+     "picked": "기획"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "제품 판매 금지는 보통 산 사람이 다치거나 고장 나서인데, 이번엔 산 사람 탓이 아니다",
+  "gap": "그럼 누구 때문인가",
+  "answer": "안경 카메라에 찍히는 다른 사람의 사생활을 지킬 장치가 부족하다는 판단",
+  "twist": "네덜란드 사람이 찍힌 영상으로 AI를 학습하는 것까지 막혔다",
+  "ending": "cliffhanger"
+ }
+}

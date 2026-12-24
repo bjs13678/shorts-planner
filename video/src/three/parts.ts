@@ -27,15 +27,18 @@ export function expandParts(parts: Part[]): Part[] {
   return out;
 }
 
-// 조각 모양 (바퀴·화면 제외). fine이면 모서리를 살짝 깎아 빛이 맺히게 한다
-export function partGeometry(p: Part, fine = false): THREE.BufferGeometry {
-  const s = p.size ?? [1, 1, 1], n = fine ? 96 : 48;
+// 조각 모양 (바퀴·화면 제외). fine이면 모서리를 살짝 깎아 빛이 맺히게 한다.
+// span(모형 전체 크기)을 주면 화면에서 작게 보이는 조각은 면 수를 줄인다: 모형을 1300픽셀로 보고 테두리가 0.3픽셀 안에서만 어긋나게 (그래픽 장치 없는 서버의 굽는 시간)
+export function partGeometry(p: Part, fine = false, span = 0): THREE.BufferGeometry {
+  const s = p.size ?? [1, 1, 1], px = (r: number) => (span > 0 ? (r / span) * 1300 : 1e6);
+  const wide = p.shape === "lathe" ? Math.max(0.01, ...(p.points ?? [[0.5, 0]]).map((q) => q[0])) : p.shape === "torus" ? s[0] + (s[1] ?? 0.1) : s[0];
+  const n = fine ? Math.round(Math.min(96, Math.max(20, 5 * Math.sqrt(px(wide))))) : 48;
   const lathe = (pts: Array<[number, number]>) => { const g = new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(Math.max(0, x), y)), n); return g; };
   switch (p.shape) {
     case "sphere": return new THREE.SphereGeometry(s[0], n, n * 0.6);
-    case "capsule": return new THREE.CapsuleGeometry(s[0], s[1] ?? 1, fine ? 24 : 12, n);
+    case "capsule": return new THREE.CapsuleGeometry(s[0], s[1] ?? 1, fine ? Math.max(8, n >> 2) : 12, n);
     case "cone": return new THREE.ConeGeometry(s[0], s[1] ?? 1, n);
-    case "torus": return new THREE.TorusGeometry(s[0], s[1] ?? 0.1, fine ? 32 : 20, n * 1.4);
+    case "torus": return new THREE.TorusGeometry(s[0], s[1] ?? 0.1, fine ? Math.round(Math.min(32, Math.max(10, 5 * Math.sqrt(px(s[1] ?? 0.1))))) : 20, Math.round(n * 1.4));
     case "cylinder": {
       if (!fine) return new THREE.CylinderGeometry(s[0], s[0], s[1] ?? 1, n);
       const r = s[0], h = (s[1] ?? 1) / 2, b = Math.min(r, h) * 0.08;
@@ -54,12 +57,12 @@ export function partGeometry(p: Part, fine = false): THREE.BufferGeometry {
     }
     case "tube": {
       const pts = (p.path ?? [[0, 0, 0], [0, 1, 0]]).map((q) => new THREE.Vector3(...q));
-      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "centripetal"), Math.max(24, pts.length * 16), s[0] ?? 0.05, fine ? 20 : 12);
+      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "centripetal"), Math.max(24, pts.length * (px(s[0] ?? 0.05) < 10 ? 8 : 16)), s[0] ?? 0.05, fine ? Math.round(Math.min(20, Math.max(8, 5 * Math.sqrt(px(s[0] ?? 0.05))))) : 12);
     }
     default: {
       const [w, h, d] = [s[0] ?? 1, s[1] ?? 1, s[2] ?? 1], m = Math.min(w, h, d);
       const r = p.shape === "round" ? m * 0.28 : m * (fine ? 0.06 : 0);
-      return r > 0 ? new RoundedBoxGeometry(w, h, d, fine ? 6 : 4, r) : new THREE.BoxGeometry(w, h, d);
+      return r > 0 ? new RoundedBoxGeometry(w, h, d, fine ? (px(r) < 6 ? 3 : 6) : 4, r) : new THREE.BoxGeometry(w, h, d);
     }
   }
 }

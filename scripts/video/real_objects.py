@@ -122,6 +122,11 @@ def frames_of(secs, part):
 def make(paths, part=None):
     linux, limit = platform.system() == "Linux", time.time() + float(os.environ.get("REAL_BUDGET", "660"))
     samples = int(os.environ.get("REAL_SAMPLES", "4" if linux else "24"))
+    try:   # 영상 만드는 쪽이 기다리기를 그만두기 1분 전에는 멈춘다 (다 구운 장면이라도 넘겨주려고)
+        r = room(paths)
+        limit = limit if r is None else min(limit, time.time() + r - 60)
+    except Exception as e:
+        print("게시 시각을 못 읽음:", e)
     for path in paths:
         spec = json.loads(Path(path).read_text(encoding="utf-8"))
         slug = spec.get("slug") or Path(path).name.split(".")[0]

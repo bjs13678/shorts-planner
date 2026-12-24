@@ -107,7 +107,7 @@ const Model: React.FC<{v: Visual; pl: Plan; lt: number; accent: string}> = ({v, 
     const boxes = pl.parts.map(partBox), vol = boxes.map((b) => { const z = b.getSize(new THREE.Vector3()); return z.x * z.y * z.z; }), top = Math.max(...vol, 0);
     const shells = v.reveal === "cut" ? (pl.parts.some((p) => p.shell) ? pl.parts.map((p) => !!p.shell) : vol.map((x) => x > top * 0.6)) : pl.parts.map(() => false); // 껍데기 표시가 없으면 가장 큰 조각을 자른다
     const cache = new Map<string, THREE.Material>();
-    return pl.parts.map((p, i) => { const special = p.shape === "wheel" || p.shape === "screen", key = `${p.finish}|${p.color}|${shells[i]}`; if (!special && !cache.has(key)) cache.set(key, skinOf(p, pl.s, shells[i] ? cut : null)); return {p, shell: shells[i], center: boxes[i].getCenter(new THREE.Vector3()), geo: special ? null : partGeometry(p, true), mat: special ? null : cache.get(key)!, m: partMatrix(p)}; });
+    return pl.parts.map((p, i) => { const special = p.shape === "wheel" || p.shape === "screen", key = `${p.finish}|${p.color}|${shells[i]}`; if (!special && !cache.has(key)) cache.set(key, skinOf(p, pl.s, shells[i] ? cut : null)); return {p, shell: shells[i], center: boxes[i].getCenter(new THREE.Vector3()), geo: special ? null : partGeometry(p, true, Math.max(pl.size.x, pl.size.y, pl.size.z)), mat: special ? null : cache.get(key)!, m: partMatrix(p)}; });
   }, [id, v.reveal, pl.s, cut]); // eslint-disable-line
   const centers = useMemo(() => groupCenters(pl.parts), [id]); // eslint-disable-line
   if (v.reveal === "cut") { // 카메라 쪽 절반을 앞에서부터 깎아 낸다 (모형과 같이 도는 평면)

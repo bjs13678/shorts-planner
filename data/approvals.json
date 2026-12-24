@@ -176,9 +176,9 @@
   "at": "2026-12-24 11:12"
  },
  "2026-12-24-sports": {
-  "status": "rejected",
-  "variant": null,
-  "at": "2026-12-24 11:12"
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-24 16:42"
  },
  "2026-12-24-econ-kr": {
   "status": "approved",

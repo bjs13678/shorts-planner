@@ -32,13 +32,16 @@
 | `video/src/three/MapStage.tsx` · `PlaceStage.tsx` · `SwarmStage.tsx` · `ScaleStage.tsx` · `TacticStage.tsx` · `video/src/Screens.tsx` | **코드로 그린 볼거리** (AI 영상 생성 대신): 3D 세계 지도 위 돈·물건 흐름(`map`), 거래소·경기장·반도체 공장·본회의장 무대(`place`), 시세표·점수판·알림·휴대폰과 컴퓨터 설정 화면 재현(`screen`), 동전 탑·흘러가는 동전·100명 중 몇 명(`swarm`), 실제 비율 크기 비교(`scale`), 패스와 슛을 차례로 그리는 축구 전술판(`tactic`) |
 | `video/src/sound.ts` | **효과음과 배경 소리**: 장면에 맞춰 자동으로 넣고(관중·공장·동전·타자·함성 등), 기획의 `sfx`로 더하거나 끈다. 말하는 동안에는 배경 소리를 낮춘다. 소리 파일은 `video/public/sfx/` (모두 earshot으로 만든 무료 소리) |
 | `scripts/video/make_map.py` | 지도 데이터 만들기: Natural Earth 1:50m 나라 경계(퍼블릭 도메인)를 줄여 `video/src/three/mapdata.json`으로 저장. 다시 만들 때만: `python3 scripts/video/make_map.py ne_50m_admin_0_countries.geojson video/src/three/mapdata.json` |
+| `video/public/cine/` · `scripts/video/make_cine.py` | **실사풍 3D 창고**: 자주 나오는 물건 22가지(축구공·금화·반도체·변전소 등)를 미리 구운 6초 영상. 설명과 쓰임은 `cine.json`, 장면 코드는 `video/src/three/real/`. 새로 구울 때만 그래픽 장치가 있는 맥에서 `python3 scripts/video/make_cine.py 이름` |
+| `scripts/video/real_objects.py` | **새 물건을 실사풍으로 굽기**: 기획 비서가 부품으로 조립한 물건(`object`)을 GitHub 맥 서버(그래픽 장치 있음)에서 진짜 같은 재질·빛으로 굽는다. 못 구웠거나 게시 시각이 가까우면 보통 3D 모형으로 만든다 |
+| `scripts/video/model_view.py` | 조립한 물건을 푸시하기 전에 네 방향에서 그려 보고 형식 잘못·떠 있는 부품을 찾는다: `python3 scripts/video/model_view.py briefs/<slug>.video.json` → `output/preview/` |
 | `scripts/video/render3d.py` | 영상 스펙 + 내레이션 → 3D 렌더러 실행 → 소리 크기 맞춤(-14 LUFS) → mp4 |
 | `scripts/video/words.py` | 단어 단위 자막 타이밍. 음성의 쉼 구간에 구절 경계를 맞추고, 구절 안은 음절 수 비율로 나눈다. 자막을 2~4단어씩 끊고, 핵심 단어(`pop`, 없으면 가장 센 숫자)를 큰 글자로 찍을 자리를 정한다 |
 | `scripts/video/render.py` | 기존 2D 렌더러 (Pillow). 3D 렌더가 실패하면 이걸로 대신 만든다. 템플릿 `dark`, `card`, `news` |
 | `scripts/video/make_variants.py` | config의 예시안을 한 번에 만든다 → `output/<slug>/` |
 | `scripts/daily_report.py` | 하루 한 번 보내는 소식: 올린 영상 · 배운 점 · 클로드에 맡길 일. `show [날짜]`로 보내지 않고 볼 수 있다 |
 | `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록과 올리기 꾸러미(`poll`), 계속 들으며 바로 답하기(`listen`), 아직 안 정한 오늘 영상(`waiting`), 꾸러미만 다시 보내기(`kit <slug> <안> [--video 파일]`), 채팅 ID 찾기(`chat-id`). 봇에게 **채널 글을 전달**하면 리서치 자료(`data/sources/inbox.json`)로 저장하고 그 공개 채널을 매일 읽는 목록(`telegram_channels.json`)에 넣는다. **인스타 프로필 주소나 @아이디**를 보내면 릴스 비교 계정(`instagram_accounts.json`)에 넣는다. 답장이 아닌 메시지에 링크가 있으면 자료로 저장한다 |
-| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`) |
+| `examples/*.video.json` | 영상 스펙 예시 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`, 실사풍 3D `real3d.video.json`) |
 
 ## 비밀값
 

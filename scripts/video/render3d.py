@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import real_objects  # noqa: E402
 import words  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,6 +60,9 @@ def tidy(sc):
         if not v["path"]:
             fb = v.get("fallback")
             sc["visual"] = fb if isinstance(fb, dict) else {"type": "message", "lines": [(v.get("title") or "")[:10]]}
+    elif v.get("type") == "object":   # 틀린 조각은 빼고 그린다
+        fb = v.get("fallback")
+        sc["visual"] = real_objects.clean(v) or (fb if isinstance(fb, dict) else {"type": "message", "lines": [(v.get("title") or "")[:10]]})
     return sc
 
 

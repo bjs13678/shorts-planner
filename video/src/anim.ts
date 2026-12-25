@@ -26,6 +26,9 @@ export const rand = (i: number) => {
   return x - Math.floor(x);
 };
 
+// 글자 폭 어림 (1 = 글자 크기): 한글 0.88, 숫자 0.62 …
+export const emWidth = (x: string) => [...x].reduce((n, c) => n + (/[가-힣]/.test(c) ? 0.88 : /[0-9]/.test(c) ? 0.62 : /\s/.test(c) ? 0.26 : /[.,'"‘’“”!·]/.test(c) ? 0.3 : /[A-Z%MW]/.test(c) ? 0.74 : 0.6), 0);
+
 export type SceneClock = {lt: number; dur: number; out: number; t: number};
 
 export function sceneRange(scenes: {start: number; end: number}[], i: number, duration: number) {

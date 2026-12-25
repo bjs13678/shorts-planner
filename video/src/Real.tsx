@@ -2,10 +2,10 @@
 // 사진·영상은 scripts/video/assets.py가 이용 조건을 확인하고 내려받은 것만 쓴다 (media). 출처는 화면 구석에 늘 적는다.
 import React from "react";
 import {AbsoluteFill, Img, interpolate, Loop, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
-import {back, clamp, easeInOut, easeOut, prog, sceneRange, settled} from "./anim";
+import {back, clamp, easeInOut, easeOut, emWidth, prog, sceneRange, settled} from "./anim";
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
-import {MARK_LOW, MarkView, markTimes, marksOf} from "./Marks";
+import {MARK_LOW, MarkView, markTimes, marksOf, points} from "./Marks";
 import {ScreenCard, screenKind} from "./Screens";
 import type {Media, Scene, ShortProps, Visual} from "./types";
 
@@ -69,9 +69,20 @@ const MediaScene: React.FC<{s: Scene; v: Visual; theme: Theme; dur: number; inde
   const wide = known && m.kind !== "video" && m.w / m.h > 1.8;
   const sc = wide ? W / (0.66 * m.w) : known ? Math.max(W / m.w, H / m.h) : 1;
   const [dw, dh] = known ? [m.w * sc, m.h * sc] : [W, H];
-  const [left, up] = [-(dw - W) * fx, dh < H ? (H - dh) * 0.4 : -(dh - H) * fy];
+  const up = dh < H ? (H - dh) * 0.4 : -(dh - H) * fy;
+  // 동그라미·화살표가 짚는 자리가 잘려 나가면 그 자리가 보일 만큼만 옆으로 옮겨 자른다
+  const spot = MEDIA_SCENES.includes(v.type) ? marksOf(v).find((mk) => points(mk) && mk.at) : undefined;
+  const plain = -(dw - W) * fx;
+  const left = spot ? clamp(clamp(plain, W * 0.2 - spot.at![0] * dw, W * 0.8 - spot.at![0] * dw), Math.min(0, W - dw), 0) : plain;
+  // 다가가거나 옆으로 훑는 동안에도 창 안에 남는 범위 (표시가 가장자리에서 잘리지 않게)
+  const ends = m.cine ? [[1, 0]] : [0, 1].map((q) => MOVES[index % MOVES.length](q));
+  const keep = (d: number, pad: number) => d - (d - pad) / Math.max(...ends.map((e) => e[0]));
+  const side = 16 + Math.max(...ends.map((e) => Math.abs(e[1])));
+  const span: [number, number] = [keep(fx * W, side), W - keep((1 - fx) * W, side)];
+  const high = fy * H - (fy * H - (HEAD_END - top) - 12) / Math.max(...ends.map((e) => e[0]));
   const style: React.CSSProperties = {position: "absolute", left, top: up, width: dw, height: dh, maxWidth: "none"};
   const times = markTimes(s, first);
+  const tag = tagEnd(v);
   return (
     <AbsoluteFill style={{background: "#000"}}>
       <div style={{position: "absolute", left: 0, top, width: W, height: H, overflow: "hidden"}}>
@@ -85,7 +96,7 @@ const MediaScene: React.FC<{s: Scene; v: Visual; theme: Theme; dur: number; inde
             <Frame m={m} style={style} rate={rate} from={Math.round(skip * fps)} />
           )}
           {MEDIA_SCENES.includes(v.type) && marksOf(v).map((mk, i) => (
-            <MarkView key={i} m={mk} x={left + (mk.at?.[0] ?? fx) * dw} y={up + (mk.at?.[1] ?? fy) * dh} w={W} lt={lt} at={times[i]} low={MARK_LOW - top} />
+            <MarkView key={i} m={mk} x={left + (mk.at?.[0] ?? fx) * dw} y={up + (mk.at?.[1] ?? fy) * dh} w={W} lt={lt} at={times[i]} low={MARK_LOW - top} high={high} span={span} tag={tag && [tag[0], tag[1] - top]} />
           ))}
         </div>
       </div>
@@ -136,8 +147,11 @@ const TitlePill: React.FC<{text: string; a: number; theme: Theme}> = ({text, a, 
 );
 
 // 사진·영상 속 사람·물건의 이름표 (자막 바로 위 왼쪽)
+// 왼쪽 아래 설명표가 차지하는 자리 [오른쪽 끝, 위 끝] (설명표가 없는 장면이면 없음)
+const TAG_TOP = 1236;
+const tagEnd = (v: Visual): [number, number] | undefined => (v.title && !v.lines?.length ? [44 + 52 + emWidth(v.title) * 40, TAG_TOP] : undefined);
 const NameTag: React.FC<{text: string; a: number; theme: Theme}> = ({text, a, theme}) => (
-  <div style={{...base, left: 44, top: 1236, maxWidth: W - 88, opacity: a, transform: `translateX(${(1 - a) * -30}px)`, display: "flex", alignItems: "stretch"}}>
+  <div style={{...base, left: 44, top: TAG_TOP, maxWidth: W - 88, opacity: a, transform: `translateX(${(1 - a) * -30}px)`, display: "flex", alignItems: "stretch"}}>
     <span style={{width: 12, background: theme.accent, borderRadius: "6px 0 0 6px"}} />
     <span style={{fontWeight: 900, fontSize: 40, color: "#fff", background: "rgba(0,0,0,0.78)", padding: "6px 22px 8px 18px", borderRadius: "0 10px 10px 0", whiteSpace: "nowrap"}}>{text}</span>
   </div>

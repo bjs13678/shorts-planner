@@ -1,7 +1,7 @@
 // 3D 위에 얹는 글자들: 머리말, 장면 글자(숫자·문장), 단어 자막, 진행 막대
 import React from "react";
 import {AbsoluteFill} from "remotion";
-import {back, clamp, easeIn, easeOut, leadOf, leaving, prog, sceneAt, sceneRange, settled} from "./anim";
+import {back, clamp, easeIn, easeOut, emWidth, leadOf, leaving, prog, sceneAt, sceneRange, settled} from "./anim";
 import {FONT} from "./fonts";
 import {onAccent, Theme, trendColor} from "./theme";
 import {MARK_LOW, MarkView, markTimes, marksOf} from "./Marks";
@@ -293,8 +293,6 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number; 
 // ---------- 단어 자막 ----------
 // 한 줄에 2~4단어씩. 핵심 단어(pops: 숫자·이름)는 그 말을 하는 순간 색 상자에 큰 글자로 쾅 찍힌다.
 
-// 글자 폭 어림 (1 = 글자 크기): 한글 0.88, 숫자 0.62 …
-export const emWidth = (x: string) => [...x].reduce((n, c) => n + (/[가-힣]/.test(c) ? 0.88 : /[0-9]/.test(c) ? 0.62 : /\s/.test(c) ? 0.26 : /[.,'"‘’“”!·]/.test(c) ? 0.3 : /[A-Z%MW]/.test(c) ? 0.74 : 0.6), 0);
 
 export function pageAt(scene: Scene, t: number) {
   const {words, pages} = scene;
@@ -482,7 +480,7 @@ export const Overlay: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, 
         <SceneText key={i} scene={scene} theme={theme} lt={t - start + leadOf(scene)} out={out} first={first} title={p.title_bar} />
       )}
       {media && !REAL_SCENES.includes(scene.visual.type) && <Credit text={scene.visual.media!.credit} theme={theme} a={1} tag={scene.visual.media!.cine ? "3D 그래픽" : "자료사진"} />}
-      {!pinned && marksOf(scene.visual).map((m, k) => <MarkView key={`${i}-${k}`} m={m} x={(m.at?.[0] ?? 0.5) * W} y={(m.at?.[1] ?? 0.42) * 1920} w={W} lt={t - start} at={times[k]} low={MARK_LOW} />)}
+      {!pinned && marksOf(scene.visual).map((m, k) => <MarkView key={`${i}-${k}`} m={m} x={(m.at?.[0] ?? 0.5) * W} y={(m.at?.[1] ?? 0.42) * 1920} w={W} lt={t - start} at={times[k]} low={MARK_LOW} high={HEAD_END + 12} span={[16, W - 16]} />)}
       {/* 경기장·전술판처럼 밝은 바닥이 자막 뒤까지 오는 장면은 자막 자리를 어둡게 깔아 준다 */}
       {theme.dark && (place || ["place", "tactic", "scale"].includes(scene.visual.type)) && (
         <div style={{position: "absolute", left: 0, top: place ? 1270 : 1220, width: W, height: place ? 430 : 480, background: "linear-gradient(transparent, rgba(5,8,18,0.22) 16%, rgba(5,8,18,0.6) 36%, rgba(5,8,18,0.6) 66%, rgba(5,8,18,0.22) 84%, transparent)", opacity: easeOut(prog(t, start, 0.4))}} />

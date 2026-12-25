@@ -361,6 +361,8 @@ def check(spec, slug, brief=""):
                     bad.append(f"장면 {i}: 없는 표시 모양 {m.get('shape')} (circle·arrow·x·stamp·box)")
                 if at is not None and not (isinstance(at, list) and len(at) == 2 and all(isinstance(q, (int, float)) and 0 <= q <= 1 for q in at)):
                     bad.append(f"장면 {i}: 표시 자리 at은 [0~1, 0~1]이다: {at}")
+                elif at and (x.get("type") not in ("photo", "clip", "again") or (x.get("type") == "clip" and any(c.get("cine") for c in src_of(x)))) and not 0.21 <= at[1] <= 0.68:
+                    look.append(f"장면 {i}: 표시 자리 {at}은 제목이나 자막에 가린다. 3D 영상·글자 화면에서 보이는 곳은 세로 0.21~0.68이다")
                 if isinstance(m.get("when"), str) and flat(m["when"]) not in words:
                     bad.append(f"장면 {i}: 표시의 when \"{m['when']}\"가 자막에 없다")
                 if m.get("shape") == "stamp" and not 1 <= len(m.get("text") or "") <= 6:

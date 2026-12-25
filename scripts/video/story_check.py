@@ -323,7 +323,7 @@ def check(spec, slug, brief=""):
         bad.append("AI·테크 편에 직접 지은 물건(object)도 설정 화면(screen)도 없다. 이야기의 핵심(어디가 어떻게 되어서 그런가)을 object로 지어 보여 준다")
     real = sum(bool(s.get("commons") or s.get("kogl") or s.get("commons_search")) for x in raw for s in src_of(x))
     if not real:
-        bad.append("진짜 사진이 한 장도 없다. 사람 사진이 없으면 그 구장·도시·회사 건물·제품을 assets.py find로 찾는다 (find가 막히면 commons_search로 적어 둔다)")
+        bad.append("진짜 사진이 한 장도 없다. assets.py photos(확인해 둔 목록)에서 그 기관·회사·장소를 고르고, 없으면 find로 찾는다 (find가 막히면 commons_search로 적어 둔다)")
     if sum("stock" in s for x in raw for s in src_of(x)) > 2:
         look.append("스톡 자료가 3개 이상이다. 2개까지")
     seen = json.loads((ROOT / "scripts/video/clips.json").read_text(encoding="utf-8"))["clips"]   # 눈으로 확인해 둔 스톡 영상

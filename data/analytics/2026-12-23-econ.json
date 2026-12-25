@@ -99,9 +99,10 @@
    "channel": "기업탐정",
    "published": "2026-12-17",
    "duration_s": 46,
-   "views": 54609,
-   "likes": 244,
+   "views": 54649,
+   "likes": 243,
    "comments": 81,
+   "state": "정상",
    "url": "https://www.youtube.com/watch?v=4cWLrM1REcs",
    "top_comments": [
     {
@@ -177,9 +178,9 @@
      "replies": 1
     },
     {
-     "text": "아 라이벌 이에요?",
+     "text": "뭐든 독점은 마이너스... 현 정치권 봐라..",
      "likes": 0,
-     "at": "2026-12-19 03:52",
+     "at": "2026-12-19 03:35",
      "replies": 0
     },
     {
@@ -189,9 +190,9 @@
      "replies": 0
     },
     {
-     "text": "독점하려고",
-     "likes": 0,
-     "at": "2026-12-19 02:57",
+     "text": "한국기업 합병하는데 왜 유럽과 일본의 간섭을 받나요??",
+     "likes": 1,
+     "at": "2026-12-19 07:24",
      "replies": 0
     },
     {
@@ -201,21 +202,21 @@
      "replies": 0
     },
     {
-     "text": "뭐든 독점은 마이너스... 현 정치권 봐라..",
+     "text": "아 라이벌 이에요?",
      "likes": 0,
-     "at": "2026-12-19 03:35",
+     "at": "2026-12-19 03:52",
      "replies": 0
     },
     {
-     "text": "한국기업 합병하는데 왜 유럽과 일본의 간섭을 받나요??",
-     "likes": 1,
-     "at": "2026-12-19 07:24",
+     "text": "아시아나 직원 다 그만두면 정상화 되겠지",
+     "likes": 0,
+     "at": "2026-12-18 21:12",
      "replies": 0
     },
     {
-     "text": "땅콩은 주나?",
+     "text": "항공료 인상하고 땅콩 사먹겠다",
      "likes": 0,
-     "at": "2026-12-18 21:06",
+     "at": "2026-12-19 14:21",
      "replies": 0
     },
     {
@@ -267,6 +268,64 @@
      },
      "ig_views": {
       "median": 2,
+      "n": 13
+     }
+    }
+   }
+  },
+  "d3": {
+   "at": "2026-12-26 06:03",
+   "hours_after": 71.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/oS7_Jizdf70",
+    "views": 2,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 55,
+    "state": "정상",
+    "analytics": {
+     "views": 1,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)",
+    "traffic": {
+     "YT_SEARCH": 1
+    }
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhRFCz5iJXk/",
+    "likes": 1,
+    "comments": 0,
+    "insights": {
+     "views": 2,
+     "reach": 1,
+     "saved": 0,
+     "shares": 0,
+     "likes": 1,
+     "comments": 0,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 3532,
+     "ig_reels_video_view_total_time": 7064,
+     "reels_skip_rate": 50,
+     "avg_watch_s": 3.5
+    }
+   },
+   "vs_usual": {
+    "yt": 2.0,
+    "ig": 0.67,
+    "base": {
+     "yt_views": {
+      "median": 1,
+      "n": 13
+     },
+     "ig_views": {
+      "median": 3,
       "n": 13
      }
     }

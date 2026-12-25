@@ -162,5 +162,68 @@
   "answer": "안경 카메라에 찍히는 다른 사람의 사생활을 지킬 장치가 부족하다는 판단",
   "twist": "네덜란드 사람이 찍힌 영상으로 AI를 학습하는 것까지 막혔다",
   "ending": "cliffhanger"
- }
+ },
+ "account": "econ",
+ "account_name": "경제·시사",
+ "topic": "메타 AI 안경 네덜란드 판매 금지: 산 사람이 아니라 '찍히는 사람'의 사생활 때문, 찍힌 영상 AI 학습도 금지",
+ "variant": "A",
+ "posted": {
+  "ig": "2026-12-25 07:02",
+  "yt": "2026-12-25 07:02"
+ },
+ "reference": [],
+ "checkpoints": {
+  "d1": {
+   "at": "2026-12-26 06:03",
+   "hours_after": 23.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/hDxaiavNhA4",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 32,
+    "state": "정상",
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhWOnVqzch7/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 153,
+     "reach": 116,
+     "saved": 1,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 17709,
+     "ig_reels_video_view_total_time": 2089689,
+     "reels_skip_rate": 36.2,
+     "avg_watch_s": 17.7
+    }
+   },
+   "vs_usual": {
+    "yt": 0.0,
+    "ig": 76.5,
+    "base": {
+     "yt_views": {
+      "median": 1,
+      "n": 19
+     },
+     "ig_views": {
+      "median": 2,
+      "n": 19
+     }
+    }
+   }
+  }
+ },
+ "comments": {
+  "yt": [],
+  "ig": []
+ },
+ "missing": [
+  "참고 영상: 기획안에 유튜브 링크가 없거나 읽지 못함"
+ ]
 }

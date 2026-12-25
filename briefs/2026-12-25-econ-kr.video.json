@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-25",
+  "slug": "2026-12-25-econ-kr",
+  "account": "econ",
+  "topic": "SK하이닉스 13.4조 원 AI·반도체 펀드: 투자처는 외부 운용사가 고른다, 이유는 1년 새 7.8배 불어난 현금 (1월 미국 AI 투자 회사 100억 달러와 별개)",
+  "niche": "market",
+  "label": "한국 기업 해부",
+  "post_time": "18:00",
+  "auto_publish": true,
+  "title_bar": "SK하이닉스 13조\n왜 남이 고르나",
+  "footnote": "2026.12.24 공시·보도 기준 · 투자 권유가 아닌 정보 제공 목적",
+  "story": {
+    "clash": "13조 원을 투자하는 회사라면 어디에 넣을지 직접 고를 텐데, SK하이닉스는 고르지 않는다",
+    "gap": "왜 남에게 맡기면서까지 13조를 넣나",
+    "answer": "현금이 1년 새 7.8배(9월 말 순현금 98.7조)로 쌓여, 공장 투자·주주환원은 그대로 두고 AI 산업 성장에 올라타 투자 수익을 내려는 것",
+    "twist": "그런데 1월에도 미국 AI 투자 회사에 100억 달러를 약속했다 (이번 펀드와 별개)",
+    "ending": "mirror"
+  },
+  "scenes": [
+    {
+      "say": "에스케이하이닉스가 십삼조 투자하는데, 고르는 건 남이에요.",
+      "caption": "SK하이닉스가 13조 투자하는데, 고르는 건 남이에요.",
+      "pop": [],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:SK Hynix DDR5 Tall MRDIMM.jpg"
+        },
+        "focus": [
+          0.5,
+          0.32
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "coin"
+          },
+          "fallback": {
+            "type": "hook",
+            "lines": [
+              "SK하이닉스",
+              "13조"
+            ],
+            "highlight": "13조"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "coin"
+          },
+          "cue": "고르는 건",
+          "fallback": {
+            "type": "message",
+            "lines": [
+              "고르는 건",
+              "남이다"
+            ],
+            "highlight": "남이다"
+          }
+        }
+      ]
+    },
+    {
+      "say": "기준만 주고, 투자할 회사는 바깥 운용사가 고르는 펀드거든요.",
+      "caption": "기준만 주고, 투자할 회사는 바깥 운용사가 고르는 펀드거든요.",
+      "pop": "바깥 운용사",
+      "visual": {
+        "type": "source",
+        "outlet": "전자신문",
+        "date": "12.24",
+        "headline": "SK하이닉스, AI·반도체 펀드에 13.4조 출자…자금 운용 다각화",
+        "highlight": "13.4조 출자",
+        "quote": "외부 운용사가 투자 가이드라인에 따라 유망 기업에 분산 투자한다.",
+        "url": "https://m.etnews.com/20261224000002",
+        "bg": {
+          "stock": "stock market screen",
+          "video": true
+        }
+      },
+      "shots": [
+        {
+          "type": "act",
+          "who": "investor",
+          "name": "외부 운용사",
+          "do": "point",
+          "prop": "globe",
+          "mood": "calm",
+          "title": "고르는 쪽",
+          "cue": "바깥 운용사가"
+        }
+      ]
+    },
+    {
+      "say": "반도체, 데이터센터에 로봇, 자율주행까지. 나라 제한도 없어요.",
+      "caption": "반도체, 데이터센터에 로봇, 자율주행까지. 나라 제한도 없어요.",
+      "pop": "나라 제한",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "robot"
+        },
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "로봇",
+            "자율주행까지"
+          ],
+          "highlight": "자율주행까지"
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "earth"
+          },
+          "cue": "나라",
+          "fallback": {
+            "type": "message",
+            "lines": [
+              "나라 제한",
+              "없음"
+            ],
+            "highlight": "없음"
+          }
+        }
+      ]
+    },
+    {
+      "say": "이유는 쌓인 현금이에요. 구월 말 순현금이 작년 말의 칠 점 팔 배거든요.",
+      "caption": "이유는 쌓인 현금이에요. 9월 말 순현금이 작년 말의 7.8배거든요.",
+      "pop": "7.8배",
+      "visual": {
+        "type": "compare",
+        "title": "SK하이닉스 순현금",
+        "trend": "up",
+        "items": [
+          {
+            "label": "작년 말",
+            "value": 12.7,
+            "text": "12.7조"
+          },
+          {
+            "label": "올해 9월 말",
+            "value": 98.7,
+            "text": "98.7조"
+          }
+        ],
+        "note": "2026년 9월 말 기준 · 약 7.8배"
+      }
+    },
+    {
+      "say": "그래서 공장 투자와 주주환원은 그대로, 에이아이 성장에 올라타 수익을 내겠다는 거죠.",
+      "caption": "그래서 공장 투자와 주주환원은 그대로, AI 성장에 올라타 수익을 내겠다는 거죠.",
+      "beat": "answer",
+      "pop": "AI 성장",
+      "visual": {
+        "type": "place",
+        "place": "factory",
+        "title": "공장 투자는 계획대로"
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "펀드를 만든 목적",
+          "lines": [
+            "AI 성장에",
+            "올라타",
+            "투자 수익"
+          ],
+          "highlight": "투자 수익",
+          "sub": "주주환원 정책도 그대로",
+          "bg": {
+            "cine": "power"
+          },
+          "cue": "AI 성장에"
+        }
+      ]
+    },
+    {
+      "say": "그런데 일월에도 미국 에이아이 투자 회사에 백억 달러를 약속했어요.",
+      "caption": "그런데 1월에도 미국 AI 투자 회사에 100억 달러를 약속했어요.",
+      "beat": "twist",
+      "pop": "1월에도",
+      "visual": {
+        "type": "map",
+        "title": "1월에도 100억 달러",
+        "flows": [
+          {
+            "from": "KOR",
+            "to": "USA",
+            "text": "100억 달러",
+            "kind": "money"
+          }
+        ],
+        "note": "1.28 발표 · 미국 AI 투자 회사"
+      }
+    },
+    {
+      "say": "이번 펀드는 그것과 별개라, 합치면 최대 이백억 달러예요.",
+      "caption": "이번 펀드는 그것과 별개라, 합치면 최대 200억 달러예요.",
+      "pop": "200억 달러",
+      "visual": {
+        "type": "swarm",
+        "mode": "stack",
+        "title": "합치면 최대 200억$",
+        "items": [
+          {
+            "label": "1월 미국",
+            "value": 100,
+            "text": "100억$"
+          },
+          {
+            "label": "이번 펀드",
+            "value": 100,
+            "text": "100억$"
+          }
+        ]
+      }
+    },
+    {
+      "say": "이 메모리로 번 돈이, 일월부터 다른 에이아이 회사로 가요.",
+      "caption": "이 메모리로 번 돈이, 1월부터 다른 AI 회사로 가요.",
+      "pop": "1월부터",
+      "visual": {
+        "type": "again",
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.5,
+            0.33
+          ],
+          "size": 0.45
+        }
+      }
+    }
+  ]
+}

@@ -1679,5 +1679,74 @@
     "views": 110660,
     "ratio": 5.5,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "market",
+    "hook": "반도체 수출 237%↑ 또다시 신기록 경신",
+    "hook_type": "숫자형",
+    "source_title": "이데일리TV",
+    "url": "https://www.youtube.com/shorts/wRku7XU2DH8",
+    "views": 22610,
+    "ratio": 19.0,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "politics",
+    "hook": "60만원 날리기 싫으면 지금 보세요! 2027년 새해부터 바뀌는 정부정책",
+    "hook_type": "경고형",
+    "source_title": "슬이뷰",
+    "url": "https://www.youtube.com/shorts/fdkaIYY57ak",
+    "views": 1427777,
+    "ratio": 113.5,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "politics",
+    "hook": "내 멋대로 살자는 게 삼권분립이 아니야!",
+    "hook_type": "통념깨기형",
+    "source_title": "정치인들",
+    "url": "https://www.youtube.com/shorts/HqCPfTNi9KY",
+    "views": 315123,
+    "ratio": 96.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "market",
+    "hook": "한국은행 세종 이전 반대 투쟁의 중심에 선 노조위원장, 그는 누구일까?",
+    "hook_type": "질문형",
+    "source_title": "@oneview_economy",
+    "url": "https://www.instagram.com/reel/DhVLVdJtyPi/",
+    "views": 109497,
+    "ratio": 13.5,
+    "platform": "instagram",
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "market",
+    "hook": "인간 몰래 결혼하고 애까지 낳은 AI들",
+    "hook_type": "결과먼저형",
+    "source_title": "@tommy.park",
+    "url": "https://www.instagram.com/reel/DhSTJI6RC1W/",
+    "views": 850030,
+    "ratio": 6.7,
+    "platform": "instagram",
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-25",
+    "niche": "politics",
+    "hook": "인터넷으로 산 로또도 고액 당첨되면 은행에 직접 가야 했는데, 내년부터 수령 방식이 달라집니다",
+    "hook_type": "통념깨기형",
+    "source_title": "@kbsnews",
+    "url": "https://www.instagram.com/reel/DhUnQ9giinU/",
+    "views": 752162,
+    "ratio": 4.5,
+    "platform": "instagram",
+    "verified": false
   }
 ]

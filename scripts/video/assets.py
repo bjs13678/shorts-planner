@@ -678,7 +678,7 @@ def cine_media(name):
     if name not in items or not (CINE / f"{name}.mp4").exists():
         raise AssetError(f"3D 창고에 '{name}'이 없음 (있는 것: {', '.join(sorted(items))})")
     return {"file": f"cine/{name}.mp4", "kind": "video", "w": 1080, "h": 1920, "credit": "", "cine": True, "duration": items[name].get("secs", 6),
-            **({"hit": items[name]["hit"]} if "hit" in items[name] else {}),
+            **{k: items[name][k] for k in ("hit", "shift") if k in items[name]},   # hit 사건이 일어나는 때, shift 제목 띠에 가리는 동안 그림을 내릴 값
             "asset": {"from": "cine", "id": name, "title": items[name].get("what", ""), "query": name, "picked": "기획"}}
 
 

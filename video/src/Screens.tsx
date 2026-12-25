@@ -152,7 +152,10 @@ const ScoreScreen: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme,
 const AlertsScreen: React.FC<{v: Visual; theme: Theme; lt: number; dur: number}> = ({v, theme, lt, dur}) => {
   const list = (v.alerts ?? []).slice(0, 4);
   const dark = theme.dark;
-  const hOf = (al: {text?: string}) => (al.text ? 196 : 132);
+  // 알림이 한두 개면 글자를 키운다 (휴대폰으로 봐도 읽히게). 한 줄을 넘칠 만큼은 키우지 않는다
+  const em = (t = "") => [...t].reduce((n, ch) => n + (/[가-힣]/.test(ch) ? 0.94 : ch === " " ? 0.27 : 0.62), 0);
+  const z = Math.max(1, Math.min([1, 1.55, 1.3][list.length] ?? 1, ...list.map((al) => 652 / (Math.max(em(al.title) * 34, em(al.text) * 28) + 52))));
+  const hOf = (al: {text?: string}) => (al.text ? 196 : 132) * z;
   const ons = list.map((_, i) => easeOut(prog(lt, alertAt(i, list.length, dur), 0.45)));
   const wall = dark ? `linear-gradient(165deg, #222B5A 0%, #0B0E1C 55%, ${theme.accent}66 120%)` : `linear-gradient(165deg, #FFE6D2 0%, #ECE6FF 60%, ${theme.accent}55 130%)`;
   return (
@@ -175,20 +178,20 @@ const AlertsScreen: React.FC<{v: Visual; theme: Theme; lt: number; dur: number}>
                 height: hOf(al),
                 boxSizing: "border-box",
                 borderRadius: 36,
-                padding: "22px 26px",
+                padding: `${22 * z}px ${26 * z}px`,
                 background: dark ? "rgba(36,40,58,0.92)" : "rgba(255,255,255,0.92)",
                 boxShadow: "0 14px 34px rgba(0,0,0,0.18)",
                 opacity: on,
                 transform: `translateY(${(1 - on) * -60}px) scale(${0.92 + 0.08 * on})`,
               }}
             >
-              <div style={{display: "flex", alignItems: "center", gap: 14}}>
-                <div style={{width: 46, height: 46, borderRadius: 12, background: theme.accent, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 26, color: dark ? "#0B0D18" : "#fff"}}>{(al.app ?? "알림").slice(0, 1)}</div>
-                <span style={{fontWeight: 700, fontSize: 26, color: dark ? "#A9B0C4" : "#6F6B82"}}>{al.app ?? "알림"}</span>
-                {al.time && <span style={{marginLeft: "auto", fontWeight: 600, fontSize: 24, color: dark ? "#A9B0C4" : "#8A8698"}}>{al.time}</span>}
+              <div style={{display: "flex", alignItems: "center", gap: 14 * z}}>
+                <div style={{width: 46 * z, height: 46 * z, borderRadius: 12 * z, background: theme.accent, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 26 * z, color: dark ? "#0B0D18" : "#fff"}}>{(al.app ?? "알림").slice(0, 1)}</div>
+                <span style={{fontWeight: 700, fontSize: 26 * z, color: dark ? "#A9B0C4" : "#6F6B82"}}>{al.app ?? "알림"}</span>
+                {al.time && <span style={{marginLeft: "auto", fontWeight: 600, fontSize: 24 * z, color: dark ? "#A9B0C4" : "#8A8698"}}>{al.time}</span>}
               </div>
-              <div style={{marginTop: 12, fontWeight: 900, fontSize: 34, color: dark ? "#fff" : "#16141F", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"}}>{al.title}</div>
-              {al.text && <div style={{marginTop: 6, fontWeight: 600, fontSize: 28, lineHeight: 1.3, color: dark ? "#C9CEDC" : "#4A4658", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"}}>{al.text}</div>}
+              <div style={{marginTop: 12 * z, fontWeight: 900, fontSize: 34 * z, color: dark ? "#fff" : "#16141F", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"}}>{al.title}</div>
+              {al.text && <div style={{marginTop: 6 * z, fontWeight: 600, fontSize: 28 * z, lineHeight: 1.3, color: dark ? "#C9CEDC" : "#4A4658", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"}}>{al.text}</div>}
             </div>
           );
         })}

@@ -224,6 +224,11 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number; 
     const pill: React.CSSProperties = {fontWeight: 900, fontSize: 38, padding: "6px 20px", borderRadius: 10, whiteSpace: "nowrap"};
     return (
       <>
+        {v.title && (
+          <div style={{...base, left: 0, width: W, top: PILL_TOP, textAlign: "center", opacity: a * fade, transform: `translateY(${(1 - a) * 20}px)`}}>
+            <span style={{fontWeight: 900, fontSize: 42, color: theme.text, padding: "6px 22px", borderRadius: 14, background: theme.dark ? "rgba(10,13,26,0.78)" : "rgba(255,255,255,0.82)", border: `2px solid ${theme.accent}55`}}>{v.title}</span>
+          </div>
+        )}
         {slots.map((s, k) =>
           s.actor.name || (k === 0 && v.reenact) ? (
             <div key={k} style={{...base, left: 540 + s.x * px, top: feet, transform: `translate(-50%, ${(1 - a) * 18}px)`, opacity: a * fade, display: "flex", gap: 8, alignItems: "center"}}>

@@ -2,6 +2,7 @@
 
     python scripts/video/assets.py find "Bank of Korea" "제롬 파월"         # 기획 때: 쓸 수 있는 위키미디어 사진 고르기 (이름 6개까지 한 번에)
     python scripts/video/assets.py find "stadium crowd" --stock-video       # 무료 스톡 영상 후보 (Pixabay·Pexels 키 필요)
+    python scripts/video/assets.py look "File:이름.jpg" 130137              # 고른 사진·스톡 번호를 output/preview/look-1.jpg …에 받아 눈으로 보기
     python scripts/video/assets.py check briefs/2026-12-18-econ.video.json  # 스펙의 자료를 실제로 받아 보고 출처 보기
 
 장면 visual에 "src"(photo·clip) 또는 "bg"(숫자·기사·발언·글자 장면 뒤에 까는 사진)가 있으면 여기서 찾아 받아 "media"를 붙인다. 쓸 수 있는 곳:
@@ -405,8 +406,8 @@ def pixabay_candidates(q, kind, need_s=0, pin=None, n=3, skip=(), least=0):
 
 
 def pixabay_one(q, kind, need_s=0, pin=None, skip=()):
-    """한 개 고르기. 번호(pin)가 없으면 검색어 낱말의 절반 이상이 꼬리말에 있는 것만 쓴다."""
-    least = -(-len(_words(q)) // 2)
+    """한 개 고르기. 번호(pin)가 없으면 검색어 낱말의 반 넘게 꼬리말에 있는 것만 쓴다."""
+    least = len(_words(q)) // 2 + 1   # 과반: "phone repair hands"에 휴대폰 든 손만 맞는 영상은 쓰지 않는다
     c = pixabay_candidates(q, kind, need_s, pin, n=1, skip=skip, least=least)
     if not c:
         what = "영상" if kind == "clip" else "사진"
@@ -683,6 +684,24 @@ def _cli():
                 print(json.dumps({"src": {"commons": f["title"]}, "license": f["license"], "credit": f["credit"],
                                   "size": f"{f['w']}x{f['h']} {orient}", "taken": f.get("taken", ""), "about": f.get("about", ""),
                                   **({"note": "백과사전 대표 사진"} if f["lead"] else {} if f["named"] else {"note": "이름이 제목·설명에 없음"})}, ensure_ascii=False))
+        return
+    if len(sys.argv) >= 3 and sys.argv[1] == "look":   # 고르기 전에 눈으로 본다
+        out = ROOT / "output" / "preview"
+        out.mkdir(parents=True, exist_ok=True)
+        for i, x in enumerate(sys.argv[2:8], 1):
+            try:
+                if x.isdigit():   # 스톡 영상 번호는 대표 그림
+                    h = _pixabay("clip", "", int(x))
+                    url = next((f["thumbnail"] for f in ((h[0].get("videos") or {}) if h else {}).values() if f.get("thumbnail")), "")
+                    if not url:
+                        raise AssetError("그 번호의 영상이 없음")
+                else:
+                    url = commons(x if x.startswith("File:") else "File:" + x)["url"]
+                dest = out / f"look-{i}.jpg"
+                _download(url, dest)
+                print(f"{x} → {dest.relative_to(ROOT)}")
+            except AssetError as e:
+                print(f"{x} → 못 받음 ({e})")
         return
     if len(sys.argv) >= 3 and sys.argv[1] == "check":
         sp = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))

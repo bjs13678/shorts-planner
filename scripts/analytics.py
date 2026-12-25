@@ -11,6 +11,7 @@
     checkpoints  d1·d3: 유튜브 조회·좋아요·댓글 수, 평균 시청·공유·구독, 이탈 곡선(장면별로 몇 % 나갔는지)
                         인스타 조회·도달·저장·공유·평균 시청 시간·3초 안에 넘긴 비율
                         계정 평소(이전 영상 중앙값) 대비 몇 배인지
+                        yt.state 게시 상태 ("정상" 또는 비공개·처리 중·연령 제한 같은 문제). 문제면 하루 소식의 '클로드에 맡길 일'에도 넣는다
     comments     유튜브·인스타 댓글 (최신 수집 때 것)
     reference    기획안 '왜 이 주제인가'에 링크된 참고(인기) 영상의 숫자·길이·인기 댓글
     gemini       Gemini가 참고 영상과 우리 영상을 직접 보고 쓴 비교 (영상적 부분·내용적 부분)
@@ -32,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from publish import (KST, POSTS, ROOT, PublishError, acc_of, cfg, env, http, ig_base, load,  # noqa: E402
-                     pub_cfg, save, scrub, yt_access)
+                     notify, pub_cfg, save, scrub, yt_access)
 
 DIR = ROOT / "data" / "analytics"
 CHECKPOINTS = {"d1": 24, "d3": 72}   # 게시 뒤 몇 시간에 모을지
@@ -166,8 +167,25 @@ def comment_note(e, what="유튜브 댓글"):
     return NO_KEY if scope_missing(e) and not env("YOUTUBE_API_KEY") else f"{what} 읽기 실패: {scrub(str(e))[:150]}"
 
 
+def yt_state(it):
+    """영상이 사람들에게 보일 수 있는 상태인가. 조회가 0일 때 게시 문제인지, 추천이 안 된 것인지 가른다."""
+    st, cd = it.get("status") or {}, it.get("contentDetails") or {}
+    bad = []
+    if st.get("privacyStatus", "public") != "public":
+        bad.append({"private": "비공개", "unlisted": "일부 공개"}.get(st["privacyStatus"], st["privacyStatus"]))
+    if st.get("uploadStatus", "processed") != "processed":
+        why = st.get("rejectionReason") or st.get("failureReason") or ""
+        bad.append({"uploaded": "아직 처리 중", "rejected": "유튜브가 거절함", "failed": "처리 실패", "deleted": "지워짐"}.get(st["uploadStatus"], st["uploadStatus"])
+                   + (f" ({why})" if why else ""))
+    if (cd.get("contentRating") or {}).get("ytRating"):
+        bad.append("연령 제한")
+    if cd.get("regionRestriction"):
+        bad.append("나라 제한")
+    return " · ".join(bad) or "정상"
+
+
 def yt_video(cl, vid):
-    items = cl.data("videos", {"part": "snippet,statistics,contentDetails", "id": vid}).get("items", [])
+    items = cl.data("videos", {"part": "snippet,statistics,contentDetails,status", "id": vid}).get("items", [])
     if not items:
         return None
     it = items[0]
@@ -176,7 +194,7 @@ def yt_video(cl, vid):
             "published": it["snippet"].get("publishedAt", "")[:10],
             "duration_s": iso_seconds(it.get("contentDetails", {}).get("duration")),
             "views": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0)),
-            "comments": int(st.get("commentCount", 0))}
+            "comments": int(st.get("commentCount", 0)), "state": yt_state(it)}
 
 
 def yt_comments(cl, vid, n):
@@ -229,7 +247,9 @@ def collect_yt(cl, prec, rec, missing):
     out = {"url": prec["yt"].get("url")}
     v = yt_video(cl, vid)
     if v:
-        out.update({k: v[k] for k in ("views", "likes", "comments", "duration_s")})
+        out.update({k: v[k] for k in ("views", "likes", "comments", "duration_s", "state")})
+    else:
+        out["state"] = "유튜브에서 찾을 수 없음 (지워졌거나 비공개)"
     day0 = prec["yt"]["at"][:10]
     if not (env("YT_CLIENT_ID") and env(f"YT_REFRESH_TOKEN_{cl.aid.upper()}")):
         missing.append("유튜브 평균 시청·이탈 곡선: 이 계정의 채널 토큰이 없음")
@@ -636,7 +656,10 @@ def run_due(force=None, name="d3"):
         try:
             rec = collect(slug, cp_name, posts[slug], c)
             save(path_of(slug), rec)
-            print(f"{slug} {cp_name}: 모음 (못 읽은 것 {len(rec['missing'])}개)")
+            state = (rec["checkpoints"][cp_name].get("yt") or {}).get("state", "정상")
+            print(f"{slug} {cp_name}: 모음 (못 읽은 것 {len(rec['missing'])}개, 유튜브 상태 {state})")
+            if state != "정상":   # 조회가 적은 까닭이 내용이 아니라 게시 문제인 경우: 사람이 알아야 한다
+                notify([f"유튜브에 올린 {slug} 영상이 제대로 보이지 않아요: {state}"])
             if cp_name == "d3":
                 msgs.append(summary(rec, cp_name))
         except Exception as e:  # noqa: BLE001 — 한 영상이 실패해도 다른 영상은 계속

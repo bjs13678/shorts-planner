@@ -1,7 +1,8 @@
 """실제 자료(사진·영상)를 이용 조건을 확인하고 내려받는다. 영상 만들기 전에 한 번 (make_variants.py).
 
     python scripts/video/assets.py find "Bank of Korea" "제롬 파월"         # 기획 때: 쓸 수 있는 위키미디어 사진 고르기 (이름 6개까지 한 번에)
-    python scripts/video/assets.py find "stadium crowd" --stock-video       # 무료 스톡 영상 후보 (Pixabay·Pexels 키 필요)
+    python scripts/video/assets.py clips [휴대폰 충전]                        # 눈으로 확인해 둔 무료 영상 목록 (번호·보이는 것. 키 없이도 됨)
+    python scripts/video/assets.py find "stadium crowd" --stock-video       # 위 목록에서 찾고, 키가 있으면 Pixabay에서도 새로 찾기
     python scripts/video/assets.py look "File:이름.jpg" 130137              # 고른 사진·스톡 번호를 output/preview/look-1.jpg …에 받아 눈으로 보기
     python scripts/video/assets.py look "Category:IPhone Duo"               # 그 분류에서 쓸 만한 사진·영상 12개를 한꺼번에 보기
     python scripts/video/assets.py check briefs/2026-12-18-econ.video.json  # 스펙의 자료를 실제로 받아 보고 출처 보기
@@ -10,8 +11,8 @@
   {"commons": "File:이름.jpg"}            위키미디어 공용 사진 한 장 (이용 조건을 API로 다시 확인)
   {"commons": "File:이름.webm", "from": 4}  위키미디어 공용 영상 (clip 장면). from은 몇 초부터 쓸지 (8초까지 잘라 쓴다)
   {"commons_search": "Bank of Korea"}     렌더 때 찾아서 고른다: 백과사전 대표 사진 → 이름이 설명에 있는 사진 (사람·회사·건물의 정확한 이름만)
-  {"stock": "stadium crowd night", "id": 103462}   무료 스톡 (clip 장면이면 영상). Pixabay 먼저, 없으면 Pexels.
-                                          id는 find로 꼬리말을 보고 고른 Pixabay 번호 (없으면 검색해서 가장 맞는 것)
+  {"stock": "stadium crowd night", "id": 103462}   무료 스톡 (clip 장면이면 영상). Pixabay 먼저, 없으면 Pexels. AI로 만든 것은 뺀다.
+                                          id는 clips 목록에서 고른 Pixabay 번호 (없으면 목록에서 맞는 것 → 검색해서 가장 맞는 것)
                                           ("pexels"도 같은 뜻으로 받는다)
   {"kogl": "정부 페이지 주소", "img": "그 페이지의 사진 주소"}   공공누리 제1유형 표시가 있는 정부 사진
   {"cine": "coin"}                        우리가 코드로 만들어 둔 실사풍 3D 영상 (video/public/cine/cine.json에 목록, clip 장면에서만)
@@ -32,6 +33,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -371,6 +373,85 @@ def pexels_video(q, need_s=0):
     raise AssetError(f"'{q}': Pexels 영상 없음")
 
 
+# ---------- 눈으로 확인해 둔 무료 영상 목록 (clips.json) ----------
+# 클라우드 기획에는 Pixabay 열쇠가 없다 (열쇠는 GitHub에만). 그래서 2026-12-18~25에 스톡 영상 50개를 모두 말로만 골랐고,
+# 말로만 고르면 '야구 타격'에 팬케이크가, '교도소'에 칵테일이 나온다. 실제 화면을 보고 고른 영상의 번호와 보이는 것을 적어 두고,
+# 기획은 열쇠 없이 번호를 고르고, 만들 때 GitHub에서 그 번호로 받는다.
+
+CLIPS = Path(__file__).with_name("clips.json")
+CLIP_CDN = "https://cdn.pixabay.com/video/"
+_CLIPS = {}
+
+
+def clips():
+    """{번호(글자): {group, see(보이는 것), en·ko(찾는 말), secs, by(만든 이), th(대표 그림), focus?, from?}}"""
+    if not _CLIPS and CLIPS.exists():
+        _CLIPS.update(json.loads(CLIPS.read_text(encoding="utf-8"))["clips"])
+    return _CLIPS
+
+
+# 그림을 고를 때 빠져도 되는 말. 이 밖의 낱말이 하나라도 없으면 다른 것을 찍은 영상이다 (야구장 → 축구장)
+SOFT = set("night day dark light close up macro slow motion hand hands finger screen view aerial desk table video footage city street crowd people person "
+           "background scene big large small 밤 낮 손 화면 사람 사람들 모습 장면 영상 가까이 도시 거리".split())
+
+
+def _ask_words(q):
+    return _words(re.sub(r"[^\x00-\x7f]+", " ", q)) + re.findall(r"[가-힣]+", q)
+
+
+def _clip_has(c, w):
+    """영어는 낱말이 같으면, 한글은 앞부분이 같으면 (휴대폰을 → 휴대폰) 맞은 것. 한 글자(쌀·빵)는 똑같아야 한다."""
+    if w.isascii():
+        return any(w == h or (min(len(w), len(h)) > 4 and (h.startswith(w) or w.startswith(h))) for h in _words(c["en"]))
+    have = re.findall(r"[가-힣]+", f"{c['ko']} {c['see']}")
+    return w in have if len(w) < 2 else any(len(h) > 1 and (h.startswith(w) or w.startswith(h)) for h in have)
+
+
+def clip_find(q):
+    """목록에서 낱말이 많이 맞는 것부터 [(맞은 낱말 수, 번호, 항목)]. 어디에나 맞는 말(밤·손·화면)만 맞은 것은 뒤로 보낸다."""
+    ws = _ask_words(q)
+    out = [(sum(_clip_has(c, w) for w in ws), any(w not in SOFT and _clip_has(c, w) for w in ws), i, c) for i, c in clips().items()]
+    return [(hit, i, c) for hit, _, i, c in sorted(out, key=lambda x: (-x[1], -x[0])) if hit]
+
+
+def clip_pick(q, skip=()):
+    """기획이 번호 없이 검색어만 적었을 때 쓸 목록의 영상. 무엇을 찍었는지 말하는 낱말이 모두 맞아야 한다 (없으면 None)."""
+    key = [w for w in _ask_words(q) if w not in SOFT]
+    return next((int(i) for _, i, c in clip_find(q) if key and int(i) not in skip and all(_clip_has(c, w) for w in key)), None)
+
+
+def _lately(days=7):
+    """최근 며칠 스펙에서 쓴 스톡 번호 → 그 영상 이름."""
+    out, day = {}, None
+    for f in sorted((ROOT / "briefs").glob("20*.video.json"), reverse=True):
+        d = date.fromisoformat(f.name[:10])
+        day = day or max(d, date.today())
+        if (day - d).days > days:
+            break
+        for m in re.finditer(r'"stock"[^{}]*?"id":\s*(\d+)', f.read_text(encoding="utf-8")):
+            out.setdefault(m.group(1), f.name[5:-len(".video.json")])
+    return out
+
+
+def _clips(ask):
+    """목록 보기: 낱말을 주면 맞는 것만. 적어 넣을 src를 같이 보여 준다."""
+    q = " ".join(ask)
+    lately = _lately()
+    rows = [(i, c) for _, i, c in clip_find(q)[:12]] if q else list(clips().items())
+    if not rows:
+        print(f"목록에 '{q}'에 맞는 영상이 없어요. 스톡 대신 위키미디어 사진·영상(find), 창고 영상(cine), object로 보여 주세요.")
+        return
+    group = ""
+    for i, c in rows:
+        if not q and c["group"] != group:
+            group = c["group"]
+            print(f"## {group}")
+        old = f" · 최근 씀({lately[i]})" if i in lately else ""
+        print(f"{i} {c['see']} · {c['secs']}초{old}" + (f" → \"src\": {json.dumps({'stock': c['en'], 'id': int(i)}, ensure_ascii=False)}" if q else ""))
+    if not q:
+        print("적는 법: \"src\": {\"stock\": \"영어 낱말\", \"id\": 번호} · 눈으로 보려면: assets.py look 번호 번호 …")
+
+
 # ---------- Pixabay (무료 사진·영상, Pixabay Content License: 상업 이용 가능, 출처 표기 요청) ----------
 # API 규칙: 결과를 쓰려면 내려받아 써야 하고(바로 링크 금지), 어디서 왔는지 보여 줘야 한다 → 내려받고 출처를 적는다.
 
@@ -388,13 +469,13 @@ def _words(q):
 
 
 def _rank(hits, q, need_s=0, least=0):
-    """검색 순서를 기본으로, 꼬리말(tags)에 검색어 낱말이 많은 것 먼저. 상표·로고 꼬리말은 뺀다.
+    """검색 순서를 기본으로, 꼬리말(tags)에 검색어 낱말이 많은 것 먼저. 상표·로고 꼬리말과 AI로 만든 것은 뺀다.
     least: 꼬리말에 맞는 낱말이 이만큼도 없으면 뺀다 (말과 상관없는 그림이 붙지 않게)."""
     words = _words(q)
     out = []
     for n, h in enumerate(hits):
         tags = (h.get("tags") or "").lower()
-        if BRANDS.search(tags):
+        if BRANDS.search(tags) or h.get("isAiGenerated"):   # AI로 만든 것은 "자료화면"이라고 할 수 없다
             continue
         score = sum(w in tags for w in words)
         if score < least:
@@ -426,7 +507,8 @@ def _pixabay_asset(h):
 
 def pixabay_candidates(q, kind, need_s=0, pin=None, n=3, skip=(), least=0):
     out = []
-    for h in _rank(_pixabay(kind, q, pin), q, need_s, 0 if pin else least):
+    hits = _pixabay(kind, q, pin)   # 눈으로 확인한 목록의 번호는 꼬리말로 다시 거르지 않는다
+    for h in hits if str(pin) in clips() else _rank(hits, q, need_s, 0 if pin else least):
         if h["id"] in skip:
             continue
         if kind == "clip":
@@ -462,10 +544,13 @@ def stock(q, kind, need_s=0, pin=None, skip=()):
     """무료 스톡: 키가 있는 곳에서 찾는다 (Pixabay 먼저, 그다음 Pexels). pin은 기획 때 고른 Pixabay 번호.
     skip: 이 영상에서 이미 쓴 번호. 같은 그림이 두 번 나오면 성의 없어 보인다 (2026-12-25 테크 영상)."""
     why = []
-    try:
-        return pixabay_one(q, kind, need_s, None if pin in skip else pin, skip)
-    except AssetError as e:
-        why.append(str(e))
+    pin = None if pin in skip else pin
+    mine = clip_pick(q, {*skip, pin}) if kind == "clip" else None   # 번호가 없거나 그 영상이 내려갔으면, 눈으로 확인한 목록에서 같은 것
+    for n in [n for n in (pin, mine) if n] + ([] if pin else [None]):   # 번호도 목록도 없을 때만 말로 찾는다
+        try:
+            return pixabay_one(q, kind, need_s, n, skip)
+        except AssetError as e:
+            why.append(str(e))
     try:
         got = pexels_video(q, need_s) if kind == "clip" else pexels_photo(q)
         if got["asset"].get("id") in skip:
@@ -666,9 +751,13 @@ def prepare(spec, slug, scene_secs=None):
                 v["type"] = v["type"] if behind else "photo"
             ext = ".mp4" if kind == "clip" else ".jpg"
             dest = run / f"s{n}{ext}"
-            if info.get("film"):
-                start = src.get("from")
-                w, h, info["duration"] = _film(info, dest, float(start) if isinstance(start, (int, float)) else 0.0)
+            known = clips().get(str(info["asset"].get("id")), {}) if kind == "clip" and info["asset"].get("from") == "pixabay" else {}
+            start = src.get("from", known.get("from"))
+            start = float(start) if isinstance(start, (int, float)) else 0.0
+            if known.get("focus") and not v.get("focus"):   # 볼 것이 한쪽에 있는 영상은 목록에 적어 둔 곳을 가운데로
+                v["focus"] = known["focus"]
+            if info.get("film") or (kind == "clip" and start > 0):
+                w, h, info["duration"] = _film({"bytes": 0, **info}, dest, start)
             else:
                 _download(info["url"], dest)
                 w, h = (info["w"], info["h"]) if kind == "clip" else _size(dest)
@@ -756,7 +845,9 @@ def _look(asks):
                 if not got:
                     print(f"{x}: 쓸 수 있는 사진이 없음")
                 items += [(t, small(f["still"]), f) for t, f in got]
-            elif x.isdigit():   # 스톡 영상 번호는 대표 그림
+            elif x in clips():   # 눈으로 확인해 둔 목록의 번호 (열쇠가 없어도 됨)
+                items.append((f"{x} {clips()[x]['see']}", CLIP_CDN + clips()[x]["th"], {}))
+            elif x.isdigit():   # 그 밖의 스톡 영상 번호는 대표 그림
                 h = _pixabay("clip", "", int(x))
                 url = next((f["thumbnail"] for f in ((h[0].get("videos") or {}) if h else {}).values() if f.get("thumbnail")), "")
                 if not url:
@@ -811,11 +902,16 @@ def _cli():
         flags = {"--stock", "--stock-video", "--pexels", "--pexels-video"}
         if flags & set(sys.argv):
             kind = "clip" if {"--stock-video", "--pexels-video"} & set(sys.argv) else "photo"
+            if kind == "clip":
+                print("# 눈으로 확인해 둔 목록에서")
+                _clips([q])
             try:
                 found = pixabay_candidates(q, kind)
             except AssetError as e:
-                print(f"없음: {e}")
+                print(f"# 새로 찾기는 여기서 안 돼요 ({e}). 위 목록에 맞는 것이 없으면 스톡을 쓰지 말고 다른 그림으로 보여 주세요." if kind == "clip" else f"없음: {e}")
                 return
+            if kind == "clip":
+                print("# Pixabay에서 새로 찾은 것 (look으로 꼭 눈으로 보고 쓰기)")
             if not found:
                 print("맞는 스톡이 없어요 (상표·로고가 붙은 것은 뺐어요). 다른 영어 검색어로 찾아 보세요.")
             for r in found:   # 꼬리말을 보고 주제에 맞는 것의 id를 src에 넣는다
@@ -845,6 +941,9 @@ def _cli():
                                   "license": f["license"], "credit": f["credit"],
                                   "size": f"{f['w']}x{f['h']} {orient}", "taken": f.get("taken", ""), "about": f.get("about", ""),
                                   **({"note": "백과사전 대표 사진"} if f["lead"] else {} if f["named"] else {"note": "이름이 제목·설명에 없음"})}, ensure_ascii=False))
+        return
+    if len(sys.argv) >= 2 and sys.argv[1] == "clips":
+        _clips(sys.argv[2:])
         return
     if len(sys.argv) >= 3 and sys.argv[1] == "look":
         _look(sys.argv[2:14])

@@ -32,6 +32,7 @@
 | `scripts/video/story_check.py` | **이야기 검사**: 길이, 첫 문장·첫 그림, 답·반전·결말 자리, 그림 바뀌는 빠르기, 진짜 사진 수, 7일 안 겹친 자료를 보고 '고칠 것'과 '살펴볼 것'을 알려 준다: `python3 scripts/video/story_check.py <slug>`. 게시를 막지는 않는다 |
 | `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하고, 블록 캐릭터가 실제 있었던 행동을 재연하는(`act` 장면: 단상 인사·악수·서명 등, 동작은 `video/src/three/acting.ts`) 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |
 | `scripts/video/assets.py` | **실제 자료** 내려받기. 영상 만들기 전에 장면의 사진·영상을 이용 조건(위키미디어 공용 PD·CC0·CC BY·CC BY-SA, Pixabay·Pexels, 공공누리 제1유형)을 다시 확인하고 받는다. 못 쓰면 그 장면은 3D로 바뀐다. 기획 때 사진 후보 찾기: `python3 scripts/video/assets.py find "검색어"` |
+| `scripts/video/clips.json` | 실제 화면을 눈으로 보고 고른 무료 스톡 영상 260여 개 (번호·보이는 것·찾는 말·시작 시각·가운데 둘 곳). 기획은 `python3 scripts/video/assets.py clips [낱말]`로 고른다 |
 | `video/src/Real.tsx` | 실제 자료 장면: 사진(`photo`), 무료 영상(`clip`), 기사 인용 카드(`source`), 발언 카드(`quote`), 실제 숫자 그래프(`chart`). 출처는 화면 아래에 작게, 게시 글 끝에 "자료 출처"로 자동으로 붙는다 |
 | `video/src/three/MapStage.tsx` · `PlaceStage.tsx` · `SwarmStage.tsx` · `ScaleStage.tsx` · `TacticStage.tsx` · `video/src/Screens.tsx` | **코드로 그린 볼거리** (AI 영상 생성 대신): 3D 세계 지도 위 돈·물건 흐름(`map`), 거래소·경기장·반도체 공장·본회의장 무대(`place`), 시세표·점수판·알림·휴대폰과 컴퓨터 설정 화면 재현(`screen`), 동전 탑·흘러가는 동전·100명 중 몇 명(`swarm`), 실제 비율 크기 비교(`scale`), 패스와 슛을 차례로 그리는 축구 전술판(`tactic`) |
 | `video/src/sound.ts` | **효과음과 배경 소리**: 장면에 맞춰 자동으로 넣고(관중·공장·동전·타자·함성 등), 기획의 `sfx`로 더하거나 끈다. 말하는 동안에는 배경 소리를 낮춘다. 소리 파일은 `video/public/sfx/` (모두 earshot으로 만든 무료 소리) |
@@ -53,7 +54,7 @@ YouTube API 키는 저장소에 넣지 않는다.
 - 클라우드에서는 환경 "Default"의 네트워크 비밀값으로 준다 (호스트 `www.googleapis.com`, 헤더 `X-goog-api-key`, 접두어 없음). 키는 세션 안으로 들어가지 않는다.
 - 로컬에서는 `.env`에 `YOUTUBE_API_KEY=...` 한 줄로 둔다. `.env`는 `.gitignore`에 있어 올라가지 않는다.
 
-무료 스톡 영상·사진 키는 GitHub 비밀값 `PIXABAY_API_KEY`로 둔다 (`.env`에 넣고 `python3 scripts/connect.py pixabay`). Pexels(`PEXELS_API_KEY`, `connect.py pexels`)도 받지만 2026-12 기준 새 키 발급이 멈춰 있다. 키가 하나도 없으면 `clip` 장면과 스톡 사진은 3D 장면으로 바뀐다.
+무료 스톡 영상·사진 키는 GitHub 비밀값 `PIXABAY_API_KEY`로 둔다 (`.env`에 넣고 `python3 scripts/connect.py pixabay`). Pexels(`PEXELS_API_KEY`, `connect.py pexels`)도 받지만 2026-12 기준 새 키 발급이 멈춰 있다. 키가 하나도 없으면 `clip` 장면과 스톡 사진은 3D 장면으로 바뀐다. 클라우드 기획에는 이 키가 없으므로 스톡 영상은 눈으로 확인해 둔 목록(`scripts/video/clips.json`, `assets.py clips`)에서 번호로 고르고, 만들 때 GitHub이 그 번호로 받는다. 목록에 더할 때는 키가 있는 컴퓨터에서 실제 앞 3초 화면을 본 것만 넣는다.
 
 텔레그램 봇 토큰과 채팅 ID는 GitHub 저장소 비밀값 `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`로 둔다. 로컬에서는 `.env`에 같은 이름으로 둔다.
 

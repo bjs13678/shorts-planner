@@ -320,11 +320,16 @@ def check(spec, slug, brief=""):
     if not real:
         bad.append("진짜 사진이 한 장도 없다. 사람 사진이 없으면 그 구장·도시·회사 건물·제품을 assets.py find로 찾는다 (find가 막히면 commons_search로 적어 둔다)")
     if sum("stock" in s for x in raw for s in src_of(x)) > 2:
-        look.append("스톡 자료가 3개 넘게 있다. 2개까지")
-    blind = sorted({i for i, sc in enumerate(scenes, 1) for x in [sc.get("visual") or {}, *(sc.get("shots") or [])] if isinstance(x.get("src"), dict)
-                    and x["src"].get("stock") and not x["src"].get("id") and (x.get("fallback") or {}).get("type", "message") in CARDS})
+        look.append("스톡 자료가 3개 이상이다. 2개까지")
+    seen = set(json.loads((ROOT / "scripts/video/clips.json").read_text(encoding="utf-8"))["clips"])   # 눈으로 확인해 둔 스톡 영상
+    films = [(i, s) for i, sc in enumerate(scenes, 1) for x in [sc.get("visual") or {}, *(sc.get("shots") or [])] for s in src_of(x)
+             if s.get("stock") and (x.get("type") == "clip" or s.get("video"))]
+    blind = sorted({i for i, s in films if not s.get("id")})
     if blind:
-        bad.append(f"스톡 영상에 번호(id)가 없고 대신 나올 그림(fallback)이 글자 화면이다 (장면 {', '.join(map(str, blind))}). assets.py find로 꼬리말을 보고 번호를 적거나 fallback을 3D 영상·사진으로 바꾼다")
+        bad.append(f"스톡 영상에 번호(id)가 없다 (장면 {', '.join(map(str, blind))}). assets.py clips 목록에서 말에 맞는 것의 번호를 적고, 없으면 사진·3D 영상으로 바꾼다")
+    strange = sorted({f"{s['id']}(장면 {i})" for i, s in films if s.get("id") and str(s["id"]) not in seen})
+    if strange:
+        bad.append(f"눈으로 확인한 목록에 없는 스톡 번호: {', '.join(strange)}. assets.py clips 목록의 번호로 바꾼다")
     for k, at in twice(spec):
         bad.append(f"한 영상에서 같은 자료를 두 번 쓴다: {k} (장면 {', '.join(map(str, at))})")
     for i, name in off_topic(spec):

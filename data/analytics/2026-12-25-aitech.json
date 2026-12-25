@@ -1,0 +1,185 @@
+{
+ "slug": "2026-12-25-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 30.721,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.71,
+    "type": "clip",
+    "caption": "접는 아이폰엔, 보호 필름이 오히려 독이 될 수 있어요.",
+    "asset": {
+     "from": "cine",
+     "id": "crack",
+     "title": "휴대폰이 바닥에 떨어져 화면에 금이 쫙 감",
+     "query": "crack",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.71,
+    "end": 3.46,
+    "type": "photo",
+    "caption": "접는 아이폰엔, 보호 필름이 오히려 독이 될 수 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo taken using an iPhone Duo 01.jpg",
+     "title": "Gambar iPhone Duo diambil menggunakan iPhone Duo",
+     "query": "iPhone Duo",
+     "picked": "자동",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_taken_using_an_iPhone_Duo_01.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.46,
+    "end": 6.12,
+    "type": "source",
+    "caption": "애플 공식 관리 안내에, 이렇게 적혀 있어요.",
+    "asset": {
+     "from": "cine",
+     "id": "chip",
+     "title": "AI 반도체와 회로 위로 신호가 흐름 (가상의 칩)",
+     "query": "chip",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 3,
+    "start": 6.12,
+    "end": 7.32,
+    "type": "act",
+    "caption": "안쪽 화면 위에는, 보호 필름을 붙이지 말라고요."
+   },
+   {
+    "n": 3,
+    "start": 7.32,
+    "end": 9.17,
+    "type": "clip",
+    "caption": "안쪽 화면 위에는, 보호 필름을 붙이지 말라고요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 38084,
+     "title": "woman, phone, smartphone, technology",
+     "tags": "woman, phone, smartphone, technology, mobile, telephone, cellphone, person, female, wireless, device, media, communication, people, holding, business, hands, na…",
+     "query": "screen protector smartphone",
+     "picked": "자동",
+     "page": "https://pixabay.com/videos/id-38084/"
+    },
+    "pop": [
+     "붙이지 말라"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 9.17,
+    "end": 14.3,
+    "type": "flow",
+    "caption": "필름의 두께와 뻣뻣함 때문에, 접었다 펼 때 안쪽 화면이 상할 수 있대요.",
+    "beat": "answer",
+    "pop": [
+     "두께",
+     "뻣뻣함"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 14.3,
+    "end": 15.8,
+    "type": "act",
+    "caption": "그런데 원래 붙어 있는 얇은 막은, 떼면 안 돼요.",
+    "beat": "twist"
+   },
+   {
+    "n": 5,
+    "start": 15.8,
+    "end": 17.53,
+    "type": "clip",
+    "caption": "그런데 원래 붙어 있는 얇은 막은, 떼면 안 돼요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "siren",
+     "title": "빨간 경광등이 돌며 빛이 훑고 지나감",
+     "query": "siren",
+     "picked": "기획"
+    },
+    "pop": [
+     "떼면 안 돼요"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 17.53,
+    "end": 21.71,
+    "type": "headline",
+    "caption": "화면의 일부로, 반사를 줄이고 긁힘과 눌림을 막아 주거든요.",
+    "asset": {
+     "from": "cine",
+     "id": "battery",
+     "title": "배터리 겉이 열리고 속 층 사이로 이온이 움직임",
+     "query": "battery",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 7,
+    "start": 21.71,
+    "end": 24.06,
+    "type": "act",
+    "caption": "막이 상했다면 직접 손대지 말고, 애플이나 공인 서비스 센터에 맡기래요."
+   },
+   {
+    "n": 7,
+    "start": 24.06,
+    "end": 26.39,
+    "type": "clip",
+    "caption": "막이 상했다면 직접 손대지 말고, 애플이나 공인 서비스 센터에 맡기래요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 38084,
+     "title": "woman, phone, smartphone, technology",
+     "tags": "woman, phone, smartphone, technology, mobile, telephone, cellphone, person, female, wireless, device, media, communication, people, holding, business, hands, na…",
+     "query": "phone repair technician hands",
+     "picked": "자동",
+     "page": "https://pixabay.com/videos/id-38084/"
+    },
+    "pop": [
+     "공인 서비스 센터"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 26.39,
+    "end": 30.72,
+    "type": "clip",
+    "caption": "그러니까 지킬 건 새 필름이 아니라, 이미 붙은 그 막이에요.",
+    "asset": {
+     "from": "cine",
+     "id": "crack",
+     "title": "휴대폰이 바닥에 떨어져 화면에 금이 쫙 감",
+     "query": "crack",
+     "picked": "기획"
+    },
+    "pop": [
+     "이미 붙은 그 막"
+    ]
+   }
+  ]
+ },
+ "story": {
+  "clash": "비싼 폰일수록 보호 필름부터 붙이는데, 접는 아이폰은 필름이 오히려 화면을 망가뜨릴 수 있다",
+  "gap": "왜 필름이 화면을 망가뜨리나",
+  "answer": "필름의 두께와 뻣뻣함 때문에 접었다 펼 때 안쪽 화면이 상할 수 있다",
+  "twist": "그런데 원래 붙어 있는 얇은 막(나노 텍스처 덮개)은 화면의 일부라 떼면 안 된다",
+  "ending": "mirror"
+ }
+}

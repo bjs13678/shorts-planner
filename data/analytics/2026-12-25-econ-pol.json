@@ -1,0 +1,186 @@
+{
+ "slug": "2026-12-25-econ-pol",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 35.76,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.18,
+    "type": "clip",
+    "caption": "여야 합의에도, 청년 채용 의무가 사라질 수 있어요.",
+    "asset": {
+     "from": "cine",
+     "id": "vote",
+     "title": "표결판에 초록·빨강 불이 하나씩 켜짐 (특정 국회 아님)",
+     "query": "vote",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.18,
+    "end": 3.2,
+    "type": "act",
+    "caption": "여야 합의에도, 청년 채용 의무가 사라질 수 있어요.",
+    "shot": 2
+   },
+   {
+    "n": 2,
+    "start": 3.2,
+    "end": 7.01,
+    "type": "swarm",
+    "caption": "공공기관은 해마다 정원 3% 이상 청년을 뽑아야 하거든요.",
+    "pop": [
+     "3% 이상"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 7.01,
+    "end": 9.71,
+    "type": "place",
+    "caption": "이 의무가 이달 말 끝나서, 3년 연장안이 법사위까지 넘었어요.",
+    "pop": [
+     "3년 연장안"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 9.71,
+    "end": 11.28,
+    "type": "clip",
+    "caption": "이 의무가 이달 말 끝나서, 3년 연장안이 법사위까지 넘었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "assembly",
+     "title": "밤의 둥근 지붕 의회 건물 (특정 건물을 그대로 그린 것 아님)",
+     "query": "assembly",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 4,
+    "start": 11.28,
+    "end": 13.32,
+    "type": "act",
+    "caption": "문제는 국민의힘의 필리버스터. 남은 일몰 법안 8건 모두예요."
+   },
+   {
+    "n": 4,
+    "start": 13.32,
+    "end": 15.54,
+    "type": "clip",
+    "caption": "문제는 국민의힘의 필리버스터. 남은 일몰 법안 8건 모두예요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "domino",
+     "title": "도미노가 멀리서부터 차례로 쓰러져 맨 앞의 빨간 조각까지 넘어감",
+     "query": "domino",
+     "picked": "기획"
+    },
+    "pop": [
+     "8건 모두"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 15.54,
+    "end": 19.7,
+    "type": "flow",
+    "caption": "한 건에 하루씩이라, 연내 표결은 많아야 2건이란 계산이에요.",
+    "beat": "answer",
+    "pop": [
+     "많아야 2건"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 19.7,
+    "end": 23.71,
+    "type": "act",
+    "caption": "그런데 통과돼도, 31일 자정 전에 공포까지 돼야 해요.",
+    "beat": "twist",
+    "pop": [
+     "자정 전에"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 23.71,
+    "end": 26.83,
+    "type": "headline",
+    "caption": "3년 전엔 통과하고 공포까지 사흘 걸렸어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 198888,
+     "title": "real estate, property, home, key",
+     "tags": "real estate, property, home, key, handshake, contract, signing, agreement, sale, hello, transaction, business, office, document, pen, gavel, legal, buyer, selle…",
+     "query": "official document signing",
+     "picked": "자동",
+     "page": "https://pixabay.com/videos/id-198888/"
+    }
+   },
+   {
+    "n": 8,
+    "start": 26.83,
+    "end": 28.5,
+    "type": "quote",
+    "caption": "민주당은 '약속 파기'라고, 국민의힘은 '다수당과 의장 책임'이라고 해요."
+   },
+   {
+    "n": 8,
+    "start": 28.5,
+    "end": 31.42,
+    "type": "quote",
+    "caption": "민주당은 '약속 파기'라고, 국민의힘은 '다수당과 의장 책임'이라고 해요.",
+    "shot": 2
+   },
+   {
+    "n": 9,
+    "start": 31.42,
+    "end": 32.73,
+    "type": "clip",
+    "caption": "29일 본회의부터 31일 자정까지, 사흘이 갈림길이에요.",
+    "asset": {
+     "from": "cine",
+     "id": "balance",
+     "title": "저울 한쪽에 쇳덩이가 떨어지며 기욺",
+     "query": "balance",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 9,
+    "start": 32.73,
+    "end": 35.76,
+    "type": "headline",
+    "caption": "29일 본회의부터 31일 자정까지, 사흘이 갈림길이에요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 397019,
+     "title": "london, big ben, thames, fireworks",
+     "tags": "london, big ben, thames, fireworks, london eye, midnight, uk, new year, night, england, landmark, celebration, cityscape, festival, iconic, river, clock tower, …",
+     "query": "clock midnight",
+     "picked": "자동",
+     "page": "https://pixabay.com/videos/id-397019/"
+    },
+    "pop": [
+     "31일 자정"
+    ]
+   }
+  ]
+ },
+ "story": {
+  "clash": "여야가 이미 연장에 합의한 법이면 당연히 이어질 텐데, 사라질 수 있다",
+  "gap": "합의했는데 왜 끊기나",
+  "answer": "국민의힘이 남은 일몰 법안 8건 모두에 필리버스터를 예고했고, 한 건 끝내는 데 하루씩 걸려 연내 표결은 많아야 2건이라는 계산",
+  "twist": "그런데 통과돼도, 31일 자정 전에 정부 공포까지 돼야 한다",
+  "ending": "cliffhanger"
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "slug": "2026-12-25-econ-kr",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 33.307,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.38,
+    "type": "photo",
+    "caption": "SK하이닉스가 13조 투자하는데, 고르는 건 남이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:SK Hynix DDR5 Tall MRDIMM.jpg",
+     "title": "An SK Hynix DDR5 Tall MRDIMM on display at Computex 2025",
+     "query": "File:SK Hynix DDR5 Tall MRDIMM.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:SK_Hynix_DDR5_Tall_MRDIMM.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.38,
+    "end": 3.65,
+    "type": "clip",
+    "caption": "SK하이닉스가 13조 투자하는데, 고르는 건 남이에요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "coin",
+     "title": "금화가 천천히 돌고 뒤에 동전 더미",
+     "query": "coin",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.65,
+    "end": 5.33,
+    "type": "source",
+    "caption": "기준만 주고, 투자할 회사는 바깥 운용사가 고르는 펀드거든요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 191304,
+     "title": "stock market, smartphone, touchscreen, finger",
+     "tags": "stock market, smartphone, touchscreen, finger, scrolling, stock price, financial app, investment, finance, market data, price chart, line graph, share, equity, …",
+     "query": "stock market screen",
+     "picked": "자동",
+     "page": "https://pixabay.com/videos/id-191304/"
+    }
+   },
+   {
+    "n": 2,
+    "start": 5.33,
+    "end": 7.36,
+    "type": "act",
+    "caption": "기준만 주고, 투자할 회사는 바깥 운용사가 고르는 펀드거든요.",
+    "shot": 2,
+    "pop": [
+     "바깥 운용사"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 7.36,
+    "end": 10.44,
+    "type": "clip",
+    "caption": "반도체, 데이터센터에 로봇, 자율주행까지. 나라 제한도 없어요.",
+    "asset": {
+     "from": "cine",
+     "id": "robot",
+     "title": "로봇 팔이 부품을 집어 옮겨 놓음",
+     "query": "robot",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 3,
+    "start": 10.44,
+    "end": 11.8,
+    "type": "clip",
+    "caption": "반도체, 데이터센터에 로봇, 자율주행까지. 나라 제한도 없어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "earth",
+     "title": "우주에서 본 지구, 동아시아가 앞으로 돌아옴",
+     "query": "earth",
+     "picked": "기획"
+    },
+    "pop": [
+     "나라 제한"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 11.8,
+    "end": 16.56,
+    "type": "compare",
+    "caption": "이유는 쌓인 현금이에요. 9월 말 순현금이 작년 말의 7.8배거든요.",
+    "pop": [
+     "7.8배"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 16.56,
+    "end": 18.98,
+    "type": "place",
+    "caption": "그래서 공장 투자와 주주환원은 그대로, AI 성장에 올라타 수익을 내겠다는 거죠.",
+    "beat": "answer"
+   },
+   {
+    "n": 5,
+    "start": 18.98,
+    "end": 21.95,
+    "type": "headline",
+    "caption": "그래서 공장 투자와 주주환원은 그대로, AI 성장에 올라타 수익을 내겠다는 거죠.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "cine",
+     "id": "power",
+     "title": "노을 속 송전탑, 전선으로 전기가 흐름",
+     "query": "power",
+     "picked": "기획"
+    },
+    "pop": [
+     "AI 성장"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 21.95,
+    "end": 25.97,
+    "type": "map",
+    "caption": "그런데 1월에도 미국 AI 투자 회사에 100억 달러를 약속했어요.",
+    "beat": "twist",
+    "pop": [
+     "1월에도"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 25.97,
+    "end": 29.79,
+    "type": "swarm",
+    "caption": "이번 펀드는 그것과 별개라, 합치면 최대 200억 달러예요.",
+    "pop": [
+     "200억 달러"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 29.79,
+    "end": 33.31,
+    "type": "photo",
+    "caption": "이 메모리로 번 돈이, 1월부터 다른 AI 회사로 가요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:SK Hynix DDR5 Tall MRDIMM.jpg",
+     "title": "An SK Hynix DDR5 Tall MRDIMM on display at Computex 2025",
+     "query": "File:SK Hynix DDR5 Tall MRDIMM.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:SK_Hynix_DDR5_Tall_MRDIMM.jpg"
+    },
+    "pop": [
+     "1월부터"
+    ]
+   }
+  ]
+ },
+ "story": {
+  "clash": "13조 원을 투자하는 회사라면 어디에 넣을지 직접 고를 텐데, SK하이닉스는 고르지 않는다",
+  "gap": "왜 남에게 맡기면서까지 13조를 넣나",
+  "answer": "현금이 1년 새 7.8배(9월 말 순현금 98.7조)로 쌓여, 공장 투자·주주환원은 그대로 두고 AI 산업 성장에 올라타 투자 수익을 내려는 것",
+  "twist": "그런데 1월에도 미국 AI 투자 회사에 100억 달러를 약속했다 (이번 펀드와 별개)",
+  "ending": "mirror"
+ }
+}

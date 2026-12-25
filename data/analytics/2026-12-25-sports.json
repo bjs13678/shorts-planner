@@ -1,0 +1,160 @@
+{
+ "slug": "2026-12-25-sports",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 28.718,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.7,
+    "type": "act",
+    "caption": "곽빈이 승수는 줄었는데, 연봉은 10억으로 뛰었어요."
+   },
+   {
+    "n": 1,
+    "start": 1.7,
+    "end": 3.23,
+    "type": "clip",
+    "caption": "곽빈이 승수는 줄었는데, 연봉은 10억으로 뛰었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "gold",
+     "title": "층층이 쌓인 금괴",
+     "query": "gold",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.23,
+    "end": 5.44,
+    "type": "compare",
+    "caption": "올해 3억 500만 원에서 세 배 넘게, 두산 비FA 역대 최고예요."
+   },
+   {
+    "n": 2,
+    "start": 5.44,
+    "end": 7.51,
+    "type": "clip",
+    "caption": "올해 3억 500만 원에서 세 배 넘게, 두산 비FA 역대 최고예요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "trophy",
+     "title": "금빛 우승컵에 꽃가루가 날림",
+     "query": "trophy",
+     "picked": "기획"
+    },
+    "pop": [
+     "역대 최고"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 7.51,
+    "end": 10.64,
+    "type": "headline",
+    "caption": "올해 승수는 2년 전보다, 4승이나 적었는데 말이죠.",
+    "asset": {
+     "from": "cine",
+     "id": "baseball",
+     "title": "내야 흙 위로 야구공이 날아와 크게 잡힘",
+     "query": "baseball",
+     "picked": "기획"
+    },
+    "pop": [
+     "4승"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.64,
+    "end": 11.94,
+    "type": "act",
+    "caption": "대신 볼넷을 줄이고, 평균자책점을 2년 전보다 2점 낮췄어요."
+   },
+   {
+    "n": 4,
+    "start": 11.94,
+    "end": 14.66,
+    "type": "clip",
+    "caption": "대신 볼넷을 줄이고, 평균자책점을 2년 전보다 2점 낮췄어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "bat_hit",
+     "title": "배트에 야구공이 맞는 순간이 아주 느리게 멈춰 보임",
+     "query": "bat_hit",
+     "picked": "기획"
+    },
+    "pop": [
+     "2점"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 14.66,
+    "end": 18.67,
+    "type": "place",
+    "caption": "그래서 평균자책점과 탈삼진, 두 부문 1위에 올랐거든요.",
+    "beat": "answer",
+    "pop": [
+     "두 부문 1위"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 18.67,
+    "end": 22.34,
+    "type": "act",
+    "caption": "그런데 1년 전엔, 부상과 부진으로 연봉이 깎였던 선수예요.",
+    "beat": "twist",
+    "pop": [
+     "깎였던"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 22.34,
+    "end": 25.35,
+    "type": "swarm",
+    "caption": "깎인 돈의 9배 넘게, 1년 만에 올려 받은 셈이죠.",
+    "pop": [
+     "9배"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 25.35,
+    "end": 27.38,
+    "type": "clip",
+    "caption": "두산 국내 투수 44년 만의, 골든글러브까지요.",
+    "asset": {
+     "from": "cine",
+     "id": "mics",
+     "title": "기자회견 마이크들과 터지는 플래시",
+     "query": "mics",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 8,
+    "start": 27.38,
+    "end": 28.72,
+    "type": "act",
+    "caption": "두산 국내 투수 44년 만의, 골든글러브까지요.",
+    "shot": 2
+   }
+  ]
+ },
+ "story": {
+  "clash": "연봉은 승수로 오른다고 생각하는데, 승수가 줄었는데 구단 최고 연봉",
+  "gap": "왜 (승수가 줄었는데 왜 최고 연봉인가)",
+  "answer": "볼넷을 줄이고 평균자책점을 2점 낮춰 평균자책점·탈삼진 두 부문 1위",
+  "twist": "1년 전엔 부상과 부진으로 연봉이 깎였던 선수",
+  "ending": "catharsis"
+ }
+}

@@ -122,6 +122,7 @@ export type Visual = ActorSpec & {
   rewind?: boolean; // 첫 장면을 다시 트는 그림 (되감기 연출이 붙는다)
   mark?: Mark | Mark[]; // 눈이 갈 곳 표시 (장면마다 최대 2개)
   outlet?: string; // source: 언론사 이름 (글자만, 로고 없음)
+  official?: boolean; // source: 기사가 아니라 회사·정부의 공식 안내문 (꼬리표가 '공식 안내')
   date?: string; // source·quote: 날짜 (12.17)
   headline?: string; // source: 기사 제목 그대로 (따옴표로 인용)
   quote?: string; // source: 본문 한 문장 인용 (선택)

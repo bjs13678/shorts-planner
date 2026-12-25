@@ -692,7 +692,7 @@ def prepare(spec, slug, scene_secs=None):
     for n, sc in enumerate(out["scenes"], 1):
         v = sc.get("visual") or {}
         if v.get("type") == "source" and v.get("outlet"):
-            credits.append({"scene": n, "type": "source", "credit": f"기사 인용: {v['outlet']} {v.get('date', '')} 「{v.get('headline', '')}」".strip(),
+            credits.append({"scene": n, "type": "source", "credit": f"{'공식 안내' if v.get('official') else '기사 인용'}: {v['outlet']} {v.get('date', '')} 「{v.get('headline', '')}」".strip(),
                             "page": v.get("url", "")})
         elif v.get("type") == "quote" and v.get("speaker"):
             credits.append({"scene": n, "type": "quote", "credit": f"발언: {v['speaker']} ({' · '.join(x for x in (v.get('platform'), v.get('date')) if x)})",

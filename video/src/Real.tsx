@@ -210,7 +210,7 @@ const SourceCard: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme, 
         <div style={{display: "flex", alignItems: "center", gap: 16}}>
           <span style={{fontWeight: 900, fontSize: 44, color: "#111"}}>{v.outlet}</span>
           {v.date && <span style={{fontWeight: 600, fontSize: 32, color: "#6B6B78"}}>{v.date}</span>}
-          <span style={{marginLeft: "auto", fontWeight: 800, fontSize: 26, color: "#fff", background: "#111", padding: "5px 14px", borderRadius: 6}}>기사 인용</span>
+          <span style={{marginLeft: "auto", fontWeight: 800, fontSize: 26, color: "#fff", background: "#111", padding: "5px 14px", borderRadius: 6}}>{v.official ? "공식 안내" : "기사 인용"}</span>
         </div>
         <div style={{height: 4, background: "#111", margin: "20px 0 28px"}} />
         <div style={{fontWeight: 900, fontSize: big, lineHeight: 1.24, color: "#111"}}>

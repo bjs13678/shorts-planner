@@ -761,5 +761,40 @@
   "handle": "핫뜨뜨",
   "niche": "tech",
   "result": "인스타 아이디로 쓸 수 없는 핸들"
+ },
+ "UCxgms-PT1HRhzyKleCI7Ijw": {
+  "checked": "2026-12-25",
+  "youtube": "Ansh Soni",
+  "handle": "morethanansh",
+  "niche": "ai",
+  "result": "같은 아이디의 비즈니스·크리에이터 계정 없음 (HTTP 400 사용자 이름이 morethanansh인 사용자를 찾을 수 없습니다.)"
+ },
+ "UCHHgUgltgjuynLS7TjLXqcQ": {
+  "checked": "2026-12-25",
+  "youtube": "명사관",
+  "handle": "명사관",
+  "niche": "politics",
+  "result": "인스타 아이디로 쓸 수 없는 핸들"
+ },
+ "UCbYnO9HmW1MxJbTiMjp4-tQ": {
+  "checked": "2026-12-25",
+  "youtube": "Soon",
+  "handle": "soontechnology",
+  "niche": "ai",
+  "result": "릴스가 적거나 조회가 낮음 (릴스 29개, 중앙값 1,618)"
+ },
+ "UCh4U3eUwSbCD4vj3uURS1tw": {
+  "checked": "2026-12-25",
+  "youtube": "인사이트 윈도우",
+  "handle": "insightwindow",
+  "niche": "market",
+  "result": "같은 아이디의 비즈니스·크리에이터 계정 없음 (HTTP 400 사용자 이름이 insightwindow인 사용자를 찾을 수 없습니다.)"
+ },
+ "UC6Mt9IO7-KbepDhjOi3FQWA": {
+  "checked": "2026-12-25",
+  "youtube": "Avi Grondin",
+  "handle": "avigrondin",
+  "niche": "ai",
+  "result": "비교 목록에 추가"
  }
 }

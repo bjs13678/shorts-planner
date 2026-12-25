@@ -1,0 +1,240 @@
+{
+ "slug": "2026-12-26-econ",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 33.562,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.49,
+    "type": "photo",
+    "caption": "제록스 주가가 나흘 만에 두 배가 넘었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Xerox AltaLink C8045 photocopier.jpg",
+     "title": "A Xerox AltaLink C8045 photocopier at an office building",
+     "query": "File:Xerox AltaLink C8045 photocopier.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Xerox_AltaLink_C8045_photocopier.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.49,
+    "end": 2.73,
+    "type": "clip",
+    "caption": "제록스 주가가 나흘 만에 두 배가 넘었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "market_up",
+     "title": "전광판에 빨간 봉이 차례로 올라감 (한국식 상승, 숫자 없음)",
+     "query": "market_up",
+     "picked": "기획"
+    },
+    "pop": [
+     "두 배"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 2.73,
+    "end": 5.05,
+    "type": "photo",
+    "caption": "그런데 복사기가 더 팔린 게 아니었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Xerox nameplate on copier.jpg",
+     "title": "I spend a lot of time making copies. Yesterday the Xerox died--for the first time. Today it was restored to health. Yeah…",
+     "query": "File:Xerox nameplate on copier.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Xerox_nameplate_on_copier.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 5.05,
+    "end": 8.09,
+    "type": "screen",
+    "caption": "그런데도 개인 투자자들은 하루에, 거의 3년 만에 가장 많이 샀어요."
+   },
+   {
+    "n": 3,
+    "start": 8.09,
+    "end": 9.21,
+    "type": "clip",
+    "caption": "그런데도 개인 투자자들은 하루에, 거의 3년 만에 가장 많이 샀어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "gold",
+     "title": "층층이 쌓인 금괴",
+     "query": "gold",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 4,
+    "start": 9.21,
+    "end": 10.58,
+    "type": "photo",
+    "caption": "필름 회사 코닥도, 마이크로필름 재생산 발표에 약 43% 뛰었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Kodak Tower Morrie Silver Way.JPG",
+     "title": "Kodak Tower as seen from Morrie Silver Way, Rochester, New York",
+     "query": "Kodak Tower",
+     "picked": "자동",
+     "page": "https://commons.wikimedia.org/wiki/File:Kodak_Tower_Morrie_Silver_Way.JPG"
+    }
+   },
+   {
+    "n": 4,
+    "start": 10.58,
+    "end": 14.4,
+    "type": "photo",
+    "caption": "필름 회사 코닥도, 마이크로필름 재생산 발표에 약 43% 뛰었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:ViewScan 4 by ST Imaging.jpg",
+     "title": "Modern-day digital Microfilm Reader. ViewScan 4 by ST Imaging.",
+     "query": "Microfilm reader",
+     "picked": "자동",
+     "page": "https://commons.wikimedia.org/wiki/File:ViewScan_4_by_ST_Imaging.jpg"
+    },
+    "pop": [
+     "43%"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 14.4,
+    "end": 16.14,
+    "type": "clip",
+    "caption": "계기는 해킹 걱정이었어요. 해킹에 대비해, 직원들에게 중요한 정보를 종이로 뽑아 두게 한 임원들이 있다는 보도가 나왔거든요.",
+    "beat": "answer",
+    "asset": {
+     "from": "pixabay",
+     "id": 14214,
+     "title": "programming, source code, computer, screen",
+     "tags": "programming, source code, computer, screen, software, system, failure, error, debugging, technology, data, terminal, coding, digital, text, scrolling, dark, tea…",
+     "query": "system failure error hacking",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-14214/"
+    }
+   },
+   {
+    "n": 5,
+    "start": 16.14,
+    "end": 18.58,
+    "type": "clip",
+    "caption": "계기는 해킹 걱정이었어요. 해킹에 대비해, 직원들에게 중요한 정보를 종이로 뽑아 두게 한 임원들이 있다는 보도가 나왔거든요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "cine",
+     "id": "lock",
+     "title": "자물쇠가 부르르 떨다 불꽃을 튀기며 터져 열리고 불빛이 파랑에서 빨강으로",
+     "query": "lock",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 5,
+    "start": 18.58,
+    "end": 22.04,
+    "type": "clip",
+    "caption": "계기는 해킹 걱정이었어요. 해킹에 대비해, 직원들에게 중요한 정보를 종이로 뽑아 두게 한 임원들이 있다는 보도가 나왔거든요.",
+    "shot": 3,
+    "beat": "answer",
+    "asset": {
+     "from": "pixabay",
+     "id": 221506,
+     "title": "binder, folder, document, file",
+     "tags": "binder, folder, document, file, filing, archive, office, paperwork, organization, sorting, hand, storage, shelf, yellow, purple, paper, record, administration, …",
+     "query": "documents binder folder hand",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-221506/"
+    },
+    "pop": [
+     "종이로"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 22.04,
+    "end": 23.76,
+    "type": "clip",
+    "caption": "그런데 두 배가 된 지금도, 올해 처음보다 47% 낮아요.",
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "market_down",
+     "title": "전광판에 파란 봉이 차례로 내려감 (한국식 하락, 숫자 없음)",
+     "query": "market_down",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 6,
+    "start": 23.76,
+    "end": 26.14,
+    "type": "stat",
+    "caption": "그런데 두 배가 된 지금도, 올해 처음보다 47% 낮아요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Xerox AltaLink C8045 photocopier.jpg",
+     "title": "A Xerox AltaLink C8045 photocopier at an office building",
+     "query": "File:Xerox AltaLink C8045 photocopier.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Xerox_AltaLink_C8045_photocopier.jpg"
+    },
+    "pop": [
+     "47%"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 26.14,
+    "end": 29.69,
+    "type": "stat",
+    "caption": "지난 분기엔 10억 달러 손실을 냈고, 배당도 멈췄거든요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:End of copier.jpg",
+     "title": "Tags garbage truck Truck Manhattan photocopier garbage nyc Xerox rite way wheels yellow usedwithattribution",
+     "query": "File:End of copier.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:End_of_copier.jpg"
+    }
+   },
+   {
+    "n": 8,
+    "start": 29.69,
+    "end": 33.56,
+    "type": "photo",
+    "caption": "종이가 정말 더 팔리는지는, 제록스도 아직 말하지 않았어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Xerox AltaLink C8045 photocopier.jpg",
+     "title": "A Xerox AltaLink C8045 photocopier at an office building",
+     "query": "File:Xerox AltaLink C8045 photocopier.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Xerox_AltaLink_C8045_photocopier.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "복사기 회사 주가가 두 배가 됐는데, 복사기가 더 팔린 게 아니다",
+  "gap": "왜 올랐나",
+  "answer": "계기는 해킹에 대비해 직원들에게 중요한 정보를 종이로 뽑아 두게 한 임원들이 있다는 보도 (공매도 청산도 함께 거론됨)",
+  "twist": "두 배가 된 지금도 올해 처음보다 47% 낮다",
+  "ending": "mirror"
+ }
+}

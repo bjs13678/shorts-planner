@@ -334,15 +334,27 @@ BRANDS = re.compile(r"\b(logo|logos|brand|trademark|facebook|instagram|youtube|t
                     r"samsung|microsoft|amazon|netflix|nike|adidas|coca|pepsi|mcdonald|starbucks|tesla)\b", re.I)
 
 
-def _rank(hits, q, need_s=0):
-    """검색 순서를 기본으로, 꼬리말(tags)에 검색어 낱말이 많은 것 먼저. 상표·로고 꼬리말은 뺀다."""
-    words = [w for w in re.split(r"\W+", q.lower()) if len(w) > 2]
+FILLER = {"the", "and", "with", "for", "from", "into", "close", "closeup", "shot", "view", "background", "concept", "using", "person", "people", "man", "woman"}
+
+
+def _words(q):
+    """검색어에서 뜻이 있는 낱말만 (복수형 s는 떼어 꼬리말의 단수형과도 맞게)."""
+    w = [x for x in re.split(r"\W+", q.lower()) if len(x) > 2]
+    return [re.sub(r"(?<=[a-z]{3})s$", "", x) for x in ([x for x in w if x not in FILLER] or w)]
+
+
+def _rank(hits, q, need_s=0, least=0):
+    """검색 순서를 기본으로, 꼬리말(tags)에 검색어 낱말이 많은 것 먼저. 상표·로고 꼬리말은 뺀다.
+    least: 꼬리말에 맞는 낱말이 이만큼도 없으면 뺀다 (말과 상관없는 그림이 붙지 않게)."""
+    words = _words(q)
     out = []
     for n, h in enumerate(hits):
         tags = (h.get("tags") or "").lower()
         if BRANDS.search(tags):
             continue
         score = sum(w in tags for w in words)
+        if score < least:
+            continue
         out.append((-score, (h.get("duration") or 99) < need_s, n, h))
     return [x[-1] for x in sorted(out, key=lambda x: x[:3])]
 
@@ -368,9 +380,11 @@ def _pixabay_asset(h):
     return {"from": "pixabay", "id": h["id"], "title": title, "tags": tags}
 
 
-def pixabay_candidates(q, kind, need_s=0, pin=None, n=3):
+def pixabay_candidates(q, kind, need_s=0, pin=None, n=3, skip=(), least=0):
     out = []
-    for h in _rank(_pixabay(kind, q, pin), q, need_s):
+    for h in _rank(_pixabay(kind, q, pin), q, need_s, 0 if pin else least):
+        if h["id"] in skip:
+            continue
         if kind == "clip":
             f = _pixabay_video_file(h)
             if not f:
@@ -390,29 +404,29 @@ def pixabay_candidates(q, kind, need_s=0, pin=None, n=3):
     return out
 
 
-def pixabay_photo(q, pin=None):
-    c = pixabay_candidates(q, "photo", pin=pin, n=1)
+def pixabay_one(q, kind, need_s=0, pin=None, skip=()):
+    """한 개 고르기. 번호(pin)가 없으면 검색어 낱말의 절반 이상이 꼬리말에 있는 것만 쓴다."""
+    least = -(-len(_words(q)) // 2)
+    c = pixabay_candidates(q, kind, need_s, pin, n=1, skip=skip, least=least)
     if not c:
-        raise AssetError(f"'{q}': Pixabay 사진 없음")
+        what = "영상" if kind == "clip" else "사진"
+        raise AssetError(f"'{q}': Pixabay에 꼬리말이 맞는 {what} 없음" + (" (맞는 것은 이 영상에서 이미 씀)" if skip and pixabay_candidates(q, kind, need_s, None, n=1, least=least) else ""))
     return c[0]
 
 
-def pixabay_video(q, need_s=0, pin=None):
-    c = pixabay_candidates(q, "clip", need_s, pin, n=1)
-    if not c:
-        raise AssetError(f"'{q}': Pixabay 영상 없음")
-    return c[0]
-
-
-def stock(q, kind, need_s=0, pin=None):
-    """무료 스톡: 키가 있는 곳에서 찾는다 (Pixabay 먼저, 그다음 Pexels). pin은 기획 때 고른 Pixabay 번호."""
+def stock(q, kind, need_s=0, pin=None, skip=()):
+    """무료 스톡: 키가 있는 곳에서 찾는다 (Pixabay 먼저, 그다음 Pexels). pin은 기획 때 고른 Pixabay 번호.
+    skip: 이 영상에서 이미 쓴 번호. 같은 그림이 두 번 나오면 성의 없어 보인다 (2026-12-25 테크 영상)."""
     why = []
     try:
-        return pixabay_video(q, need_s, pin) if kind == "clip" else pixabay_photo(q, pin)
+        return pixabay_one(q, kind, need_s, None if pin in skip else pin, skip)
     except AssetError as e:
         why.append(str(e))
     try:
-        return pexels_video(q, need_s) if kind == "clip" else pexels_photo(q)
+        got = pexels_video(q, need_s) if kind == "clip" else pexels_photo(q)
+        if got["asset"].get("id") in skip:
+            raise AssetError(f"'{q}': Pexels도 이미 쓴 것뿐")
+        return got
     except AssetError as e:
         why.append(str(e))
     raise AssetError(" / ".join(why))
@@ -441,7 +455,7 @@ def kogl(page, img):
 
 # ---------- 받기 ----------
 
-def resolve(src, kind, need_s=0):
+def resolve(src, kind, need_s=0, skip=()):
     if not isinstance(src, dict):
         raise AssetError("src 형식이 아님")
     if src.get("commons"):
@@ -449,7 +463,7 @@ def resolve(src, kind, need_s=0):
     if src.get("commons_search"):
         return commons_search(src["commons_search"])
     if src.get("stock") or src.get("pexels") or src.get("pixabay"):
-        return stock(src.get("stock") or src.get("pexels") or src.get("pixabay") or "", kind, need_s, src.get("id"))
+        return stock(src.get("stock") or src.get("pexels") or src.get("pixabay") or "", kind, need_s, src.get("id"), skip)
     if src.get("kogl") and src.get("img"):
         return kogl(src["kogl"], src["img"])
     raise AssetError(f"알 수 없는 src: {list(src)}")
@@ -531,6 +545,7 @@ def prepare(spec, slug, scene_secs=None):
     run.mkdir(parents=True, exist_ok=True)
     out = json.loads(json.dumps(shots.flatten(spec)))   # 그림마다 한 장면으로 편다 (번호 n은 편 순서)
     credits, notes = [], []
+    used = set()   # 이 영상에서 이미 쓴 스톡 번호
     want = [str(x["commons"]) for sc in out["scenes"] for x in [(sc.get("visual") or {}).get(k) for k in ("src", "bg", "photo")] if isinstance(x, dict) and x.get("commons")]
     try:   # 사진 여러 장의 이용 조건을 한 번에 묻는다 (위키미디어는 1분에 10번까지)
         _commons_info([t if t.startswith("File:") else "File:" + t for t in want])
@@ -562,7 +577,9 @@ def prepare(spec, slug, scene_secs=None):
                 if not behind:
                     v["type"] = "clip"
                 continue
-            info = resolve(src, kind, (scene_secs or {}).get(n, 0))
+            info = resolve(src, kind, (scene_secs or {}).get(n, 0), used)
+            if info["asset"].get("from") in ("pixabay", "pexels"):
+                used.add(info["asset"].get("id"))
             ext = ".mp4" if kind == "clip" else ".jpg"
             dest = run / f"s{n}{ext}"
             _download(info["url"], dest)

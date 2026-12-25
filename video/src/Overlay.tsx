@@ -3,9 +3,10 @@ import React from "react";
 import {AbsoluteFill} from "remotion";
 import {back, clamp, easeIn, easeOut, leadOf, leaving, prog, sceneAt, sceneRange, settled} from "./anim";
 import {FONT} from "./fonts";
-import {Theme, trendColor} from "./theme";
+import {onAccent, Theme, trendColor} from "./theme";
 import {MARK_LOW, MarkView, markTimes, marksOf} from "./Marks";
 import {Credit, hasMedia, HEAD_END, MEDIA_SCENES, PILL_TOP, REAL_SCENES, RealText, sameAsTitle} from "./Real";
+import {actPlace} from "./three/ActSet";
 import {actFrame, actSlots} from "./three/ActStage";
 import {teamColor} from "./three/TacticStage";
 import type {Scene, ShortProps} from "./types";
@@ -127,7 +128,7 @@ const Headline: React.FC<{scene: Scene; theme: Theme; lt: number; out: number}> 
                 {hasHl ? (
                   <>
                     {a}
-                    <span style={{position: "relative", isolation: "isolate", display: "inline-block", padding: "0 10px", color: hlOn > 0.5 ? (theme.dark ? "#0B0D18" : "#FFFFFF") : ink}}>
+                    <span style={{position: "relative", isolation: "isolate", display: "inline-block", padding: "0 10px", color: hlOn > 0.5 ? onAccent(theme.accent) : ink}}>
                       <span style={{position: "absolute", left: 0, right: 0, top: "8%", bottom: "4%", background: theme.accent, transform: `scaleX(${hlOn})`, transformOrigin: "left", borderRadius: 10, zIndex: -1, boxShadow: `0 10px 40px ${theme.accent}66`}} />
                       <span style={{textShadow: hlOn > 0 && hlOn < 0.9 ? `4px 0 0 #E8233B88, -4px 0 0 #2B6BFF88` : "none"}}>{v.highlight}</span>
                     </span>
@@ -270,7 +271,7 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number; 
       <>
         {v.title && (
           <div style={{...base, left: 0, width: W, top: PILL_TOP, textAlign: "center", opacity: a * fade, transform: `translateY(${(1 - a) * 20}px)`}}>
-            <span style={{fontWeight: 900, fontSize: 50, color: theme.text, padding: "8px 26px", borderRadius: 16, background: theme.dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.75)", border: `2px solid ${theme.accent}55`}}>{v.title}</span>
+            <span style={{fontWeight: 900, fontSize: 50, color: theme.text, padding: "8px 26px", borderRadius: 16, background: theme.dark ? (["map", "place", "scale"].includes(v.type) ? "rgba(10,13,26,0.78)" : "rgba(255,255,255,0.08)") : "rgba(255,255,255,0.75)", border: `2px solid ${theme.accent}55`}}>{v.title}</span>
           </div>
         )}
         {v.note && (
@@ -368,12 +369,15 @@ const Captions: React.FC<{scene: Scene; theme: Theme; t: number; onMedia: boolea
   const p = prog(t, at, 0.2);
   // 앞말·뒷말이 함께 있으면 줄여서 아래 안내문(1548)과 겹치지 않게 한다
   const sides = (head.length ? 1 : 0) + (tail.length ? 1 : 0);
-  const size = Math.min([140, 106, 84][sides], 860 / emWidth(pop.t));
+  // 큰 글자로 뽑고 남은 앞뒤 글자("항소하겠다고"의 "하겠다고")는 같은 상자 안에 작게 붙인다
+  const SMALL = 0.56;
+  const size = Math.min([140, 100, 80][sides], 860 / (emWidth(pop.t) + (emWidth(pop.pre ?? "") + emWidth(pop.post ?? "")) * SMALL));
   const small = sides === 2 ? 42 : 52;
   const jolt = t > at + 0.13 && t < at + 0.36 ? Math.sin((t - at) * 95) * 5 * (1 - (t - at - 0.13) / 0.23) : 0; // 찍힐 때 살짝 떨림
   return (
     <div style={wrap}>
-      {head.length > 0 && <div style={{opacity: a, transform: `translateY(${(1 - a) * 12}px)`, marginBottom: 2}}>{line(head, Math.min(small, 900 / wide(head)))}</div>}
+      {/* 상자가 기울고 크게 찍히며 나와도 앞말·뒷말을 덮지 않게 사이를 띄우고 위에 그린다 */}
+      {head.length > 0 && <div style={{position: "relative", zIndex: 2, opacity: a, transform: `translateY(${(1 - a) * 12}px)`, marginBottom: 14}}>{line(head, Math.min(small, 900 / wide(head)))}</div>}
       <div
         style={{
           fontWeight: 900,
@@ -383,16 +387,18 @@ const Captions: React.FC<{scene: Scene; theme: Theme; t: number; onMedia: boolea
           fontVariantNumeric: "tabular-nums",
           padding: `${size * 0.02}px ${size * 0.2}px ${size * 0.06}px`,
           borderRadius: 18,
-          color: theme.dark ? "#0A0D1A" : "#fff",
+          color: onAccent(theme.accent),
           background: theme.accent,
           boxShadow: theme.dark ? `0 14px 44px rgba(0,0,0,0.55), 0 0 40px ${theme.accent}66` : `0 14px 34px ${theme.accent}55`,
           opacity: clamp(p * 4),
-          transform: `translateX(${jolt}px) rotate(-1.6deg) scale(${1.9 - 0.9 * easeOut(p)})`,
+          transform: `translateX(${jolt}px) rotate(-1.6deg) scale(${(sides ? 1.5 : 1.9) - (sides ? 0.5 : 0.9) * easeOut(p)})`,
         }}
       >
+        {pop.pre && <span style={{fontSize: `${SMALL}em`}}>{pop.pre}</span>}
         {pop.t}
+        {pop.post && <span style={{fontSize: `${SMALL}em`, marginLeft: "0.03em"}}>{pop.post}</span>}
       </div>
-      {tail.length > 0 && <div style={{opacity: easeOut(prog(t, words[tail[0]].s - 0.08, 0.12)), marginTop: 2}}>{line(tail, Math.min(small, 900 / wide(tail)))}</div>}
+      {tail.length > 0 && <div style={{position: "relative", zIndex: 2, opacity: easeOut(prog(t, words[tail[0]].s - 0.08, 0.12)), marginTop: 14}}>{line(tail, Math.min(small, 900 / wide(tail)))}</div>}
     </div>
   );
 };
@@ -430,6 +436,14 @@ const Rewind: React.FC<{lt: number}> = ({lt}) => {
   );
 };
 
+// 꼬리말(기준일·출처·알림)은 작아서 배경 위에서 묻히기 쉽다: 바닥이 깔린 장면은 더 진하게, 테두리 빛을 준다
+const footLook = (media: boolean, onSet: boolean, theme: Theme): React.CSSProperties =>
+  media || (onSet && theme.dark)
+    ? {color: "rgba(255,255,255,0.8)", textShadow: "0 1px 5px rgba(0,0,0,0.75)", opacity: 0.95}
+    : onSet
+      ? {color: "#2B2542", textShadow: "0 0 7px rgba(255,255,255,0.75)", opacity: 0.95}
+      : {color: theme.sub, opacity: 0.9};
+
 // 장면이 바뀌는 순간 짧게 번쩍
 const Flash: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, theme, t}) => {
   let a = 0;
@@ -449,6 +463,8 @@ export const Overlay: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, 
   const out = leaving(p, i, t, end);
   const first = i === 0;
   const media = hasMedia(scene.visual);
+  const place = scene.visual.type === "act" && actPlace(scene.visual) !== null; // 인물이 장소에 서 있다: 바닥이 자막 뒤까지 온다
+  const onSet = place || ["place", "map", "tactic", "scale"].includes(scene.visual.type);
   const pinned = media && MEDIA_SCENES.includes(scene.visual.type); // 사진·영상 장면의 표시는 사진에 붙어 함께 움직인다 (Real.tsx)
   const times = pinned ? [] : markTimes(scene, first);
   return (
@@ -463,12 +479,12 @@ export const Overlay: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, 
       {media && !REAL_SCENES.includes(scene.visual.type) && <Credit text={scene.visual.media!.credit} theme={theme} a={1} tag={scene.visual.media!.cine ? "3D 그래픽" : "자료사진"} />}
       {!pinned && marksOf(scene.visual).map((m, k) => <MarkView key={`${i}-${k}`} m={m} x={(m.at?.[0] ?? 0.5) * W} y={(m.at?.[1] ?? 0.42) * 1920} w={W} lt={t - start} at={times[k]} low={MARK_LOW} />)}
       {/* 경기장·전술판처럼 밝은 바닥이 자막 뒤까지 오는 장면은 자막 자리를 어둡게 깔아 준다 */}
-      {theme.dark && ["place", "tactic", "scale"].includes(scene.visual.type) && (
-        <div style={{position: "absolute", left: 0, top: 1220, width: W, height: 480, background: "linear-gradient(transparent, rgba(5,8,18,0.22) 16%, rgba(5,8,18,0.6) 36%, rgba(5,8,18,0.6) 66%, rgba(5,8,18,0.22) 84%, transparent)", opacity: easeOut(prog(t, start, 0.4))}} />
+      {theme.dark && (place || ["place", "tactic", "scale"].includes(scene.visual.type)) && (
+        <div style={{position: "absolute", left: 0, top: place ? 1270 : 1220, width: W, height: place ? 430 : 480, background: "linear-gradient(transparent, rgba(5,8,18,0.22) 16%, rgba(5,8,18,0.6) 36%, rgba(5,8,18,0.6) 66%, rgba(5,8,18,0.22) 84%, transparent)", opacity: easeOut(prog(t, start, 0.4))}} />
       )}
       <Captions scene={scene} theme={theme} t={t} onMedia={media} />
       {p.footnote && (
-        <div style={{...base, left: 60, width: W - 120, top: 1592, textAlign: "center", fontWeight: 500, fontSize: 24, color: media ? "rgba(255,255,255,0.72)" : theme.sub, opacity: 0.9}}>{p.footnote}</div>
+        <div style={{...base, left: 60, width: W - 120, top: 1592, textAlign: "center", fontWeight: onSet ? 600 : 500, fontSize: 24, ...footLook(media, onSet, theme)}}>{p.footnote}</div>
       )}
       {theme.id === "news" && <Ticker p={p} theme={theme} t={t} />}
       <Flash p={p} theme={theme} t={t} />

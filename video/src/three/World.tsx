@@ -7,6 +7,7 @@ import {back, clamp, easeIn, easeOut, leadOf, leaving, lerp, prog, rand, sceneAt
 import {hasMedia} from "../Real";
 import {Theme, trendColor3 as trendColor} from "../theme";
 import type {Scene, ShortProps} from "../types";
+import {ActSet, actPlace} from "./ActSet";
 import {ActStage, actFrame} from "./ActStage";
 import {FlowStage} from "./FlowStage";
 import {HeadlineStage} from "./HeadlineStage";
@@ -53,13 +54,14 @@ const Env: React.FC<{theme: Theme}> = ({theme}) => {
   return null;
 };
 
-const Lights: React.FC<{theme: Theme}> = ({theme}) => (
+// soft: 인물이 장소에 서 있는 장면. 뒤가 비어 있을 때보다 빛을 낮춰야 살색과 옷 색이 하얗게 날아가지 않는다
+const Lights: React.FC<{theme: Theme; soft?: boolean}> = ({theme, soft}) => (
   <>
-    <ambientLight intensity={theme.dark ? 0.25 : 0.55} />
-    <hemisphereLight args={["#ffffff", theme.accent, theme.dark ? 0.35 : 0.5]} />
+    <ambientLight intensity={soft ? 0.2 : theme.dark ? 0.25 : 0.55} />
+    <hemisphereLight args={["#ffffff", theme.accent, soft ? 0.25 : theme.dark ? 0.35 : 0.5]} />
     <directionalLight
       position={[3, 7, 6]}
-      intensity={theme.dark ? 2.0 : 2.4}
+      intensity={soft ? (theme.dark ? 1.7 : 1.9) : theme.dark ? 2.0 : 2.4}
       castShadow
       shadow-mapSize-width={1024}
       shadow-mapSize-height={1024}
@@ -70,7 +72,7 @@ const Lights: React.FC<{theme: Theme}> = ({theme}) => (
       shadow-bias={-0.0005}
     />
     <directionalLight position={[-5, 2, -4]} intensity={theme.dark ? 3.0 : 1.2} color={theme.accent} />
-    {theme.dark && <pointLight position={[0, STAGE_Y + 0.5, 2.5]} intensity={6} distance={8} color={theme.accent} />}
+    {theme.dark && !soft && <pointLight position={[0, STAGE_Y + 0.5, 2.5]} intensity={6} distance={8} color={theme.accent} />}
   </>
 );
 
@@ -137,13 +139,19 @@ const Particles: React.FC<{theme: Theme; t: number; burst: number}> = ({theme, t
   return <group>{pts}</group>;
 };
 
-const CameraRig: React.FC<{t: number; lt: number; punch: number}> = ({t, lt, punch}) => {
+// pan: 인물 뒤에 장소가 있을 때 옆으로 천천히 돌며 다가간다 (1 오른쪽으로, -1 왼쪽으로, 0 제자리). 배경이 인물과 다르게 움직여 깊이가 산다
+const CameraRig: React.FC<{t: number; lt: number; punch: number; pan?: number}> = ({t, lt, punch, pan = 0}) => {
   const {camera} = useThree();
   useLayoutEffect(() => {
-    const dolly = Math.min(lt, 6) * 0.07;
-    camera.position.set(Math.sin(t * 0.31) * 0.28, 1.6 + Math.sin(t * 0.23) * 0.12, 10 - dolly - punch * 0.6);
+    if (pan) {
+      const k = Math.min(lt, 7);
+      camera.position.set(pan * (-0.75 + 0.36 * k), 1.6, 10.55 - 0.55 * easeOut(prog(lt, 0, 0.7)) - k * 0.07);
+    } else {
+      const dolly = Math.min(lt, 6) * 0.07;
+      camera.position.set(Math.sin(t * 0.31) * 0.28, 1.6 + Math.sin(t * 0.23) * 0.12, 10 - dolly - punch * 0.6);
+    }
     camera.lookAt(0, LOOK_Y, 0);
-  }, [camera, t, lt, punch]);
+  }, [camera, t, lt, punch, pan]);
   return null;
 };
 
@@ -401,6 +409,22 @@ export const World: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, th
   const low = scene.visual.type === "act" ? 0 : ["hook", "stat", "message"].includes(scene.visual.type) ? 0.3 : 0.17;
   const spin = ["act", "object", "headline"].includes(scene.visual.type) ? 0 : 1; // 캐릭터·모형은 돌면서 나오지 않게 (모형은 스스로 돈다)
   const punch = scene.visual.type === "hook" ? spring(lt - (i === 0 ? -0.05 : 0.6), 1.6, 4) * 0.4 * (1 - out) : 0;
+  const place = scene.visual.type === "act" ? actPlace(scene.visual) : null;
+  if (place) {
+    // 인물은 장소의 바닥을 딛고 서 있다: 떠오르거나 가라앉지 않고 발을 중심으로 살짝 커지며 나온다
+    const y = STAGE_Y + lay.y;
+    return (
+      <>
+        <Env theme={theme} />
+        <Lights theme={theme} soft />
+        <CameraRig t={t} lt={lt} punch={0} pan={i % 2 ? -1 : 1} />
+        <ActSet key={`set${i}`} kind={place} v={scene.visual} theme={theme} lt={lt} floorY={y} />
+        <group key={i} position={[0, y, 0]} scale={lay.s * lerp(0.9, 1, back(inn, 1.8))}>
+          <ActStage scene={scene} theme={theme} lt={lt} t={t} />
+        </group>
+      </>
+    );
+  }
   return (
     <>
       <Env theme={theme} />

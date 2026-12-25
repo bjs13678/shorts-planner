@@ -13,6 +13,7 @@ import {textTexture} from "./textures";
 type V3 = [number, number, number];
 type Item = {label: string; value: number; text?: string};
 const GOLD = "#F2B92B";
+const DROP_TOP = 1.3; // 동전이 떨어지기 시작하는 높이 (위쪽 제목 꼬리표 아래). 높은 탑일수록 짧게 떨어진다
 
 const Tag: React.FC<{lines: string[]; position: V3; scale: number; color: string; opacity?: number; size?: number; weight?: number}> = ({lines, position, scale, color, opacity = 1, size = 84, weight = 900}) => {
   const h = lines.length > 1 ? 280 : 150;
@@ -67,8 +68,9 @@ const Stack: React.FC<{items: Item[]; theme: Theme; lt: number}> = ({items, them
     for (let j = 0; j < counts[i]; j++) {
       const p = prog(lt, 0.25 + i * 0.2 + j * 0.045, 0.3);
       if (p <= 0) continue;
-      const y = base + T * (j + 0.5) + (1 - easeIn(p) ** 0.5) * 1.8 * (1 - p);
-      mats.push(coinM(x + (rand(i * 97 + j) - 0.5) * 0.04, y, (rand(i * 31 + j) - 0.5) * 0.04, rand(j * 7 + i) * 6));
+      const rest = base + T * (j + 0.5);
+      const y = rest + (1 - easeIn(p) ** 0.5) * Math.min(1.8, Math.max(0.3, DROP_TOP - rest)) * (1 - p);
+      mats.push(coinM(x + (rand(i * 97 + j) - 0.5) * 0.04, y, (rand(i * 31 + j) - 0.5) * 0.04, rand(j * 7 + i) * 6, 0, clamp(p * 6, 0.001)));
     }
   });
   const ink = theme.dark ? "#ffffff" : "#1F1A2E";
@@ -193,11 +195,12 @@ const Fill: React.FC<{v: Scene["visual"]; theme: Theme; lt: number}> = ({v, them
   const total = clamp(Math.round(v.total ?? 100), 1, 100);
   const part = clamp(Math.round(v.part ?? 0), 0, total);
   const icon = v.icon ?? "person";
+  // 칸 수가 적으면 그만큼 크게 그려 화면을 채운다 (10칸을 100칸 크기로 그리면 점처럼 보인다)
   const cols = total <= 20 ? 5 : 10;
   const rows = Math.ceil(total / cols);
-  const rowStep = cols === 10 ? 0.27 : 0.5;
-  const colStep = rowStep * 0.75;
-  const cy = 0;
+  const colStep = Math.min(3.5 / cols, (3.1 / rows) * 0.9);
+  const rowStep = Math.min(3.1 / rows, colStep * 1.3);
+  const cy = -0.2;
   const body = useMemo(() => new THREE.CapsuleGeometry(0.22, 0.1, 6, 12), []);
   const head = useMemo(() => new THREE.SphereGeometry(0.15, 16, 12), []);
   const coin = useMemo(() => new THREE.CylinderGeometry(0.3, 0.3, 0.08, 32).rotateX(Math.PI / 2), []);
@@ -209,7 +212,7 @@ const Fill: React.FC<{v: Scene["visual"]; theme: Theme; lt: number}> = ({v, them
   const bodies: THREE.Matrix4[] = [];
   const heads: THREE.Matrix4[] = [];
   const colors: THREE.Color[] = [];
-  const unit = rowStep * 0.96; // 아이콘 한 칸 크기
+  const unit = icon === "person" ? Math.min(rowStep * 1.08, colStep * 1.5) : Math.min(colStep, rowStep) * 1.62; // 아이콘 한 칸 크기
   for (let k = 0; k < total; k++) {
     const c = k % cols, r = Math.floor(k / cols);
     const x = (c - (cols - 1) / 2) * colStep;

@@ -269,9 +269,14 @@ def check(spec, slug, brief=""):
         look.append("클리프행어인데 다음에 정해질 날짜나 갈림길이 마지막 문장에 없다")
     if end == "catharsis" and len(last) > 28:
         look.append(f"카타르시스의 마지막 문장이 {len(last)}자다. 짧게 끊을수록 시원하다")
-    before = [o for s, o in others(spec, slug) if o.get("account") == spec.get("account") and (o.get("story") or {}).get("ending")]
-    if before and before[-1]["story"]["ending"] == end:
-        look.append(f"같은 계정의 바로 앞 영상도 {ENDINGS.get(end, end)}로 끝났다. 이야기에 맞으면 다른 결말을 쓴다")
+    ends = [(s, o["story"]["ending"], o.get("account")) for s, o in others(spec, slug) if (o.get("story") or {}).get("ending")]
+    turn = lambda x: (x[:10], x[11:] != "econ", x)   # 올라가는 차례: 07시 미국 주식이 그날 첫 편
+    before = sorted((e for e in ends if e[2] == spec.get("account") and turn(e[0]) < turn(slug)), key=lambda e: turn(e[0]))
+    if before and before[-1][1] == end:
+        bad.append(f"같은 계정의 바로 앞 영상({before[-1][0]})도 {ENDINGS.get(end, end)} 결말이다. 셋 중 다른 것으로 바꾼다")
+    same = [s for s, e, _ in ends if s[:10] == slug[:10] and e == "mirror"]
+    if end == "mirror" and len(same) >= 2:
+        bad.append(f"오늘 미러링으로 끝나는 영상이 벌써 둘이다 ({', '.join(same)}). 카타르시스나 클리프행어로 맺는다")
 
     # 가운데: 걸음
     if sum(len(TURN.findall(x)) for x in cap) < 2:

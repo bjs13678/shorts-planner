@@ -3,10 +3,12 @@
     python scripts/video/assets.py find "Bank of Korea" "제롬 파월"         # 기획 때: 쓸 수 있는 위키미디어 사진 고르기 (이름 6개까지 한 번에)
     python scripts/video/assets.py find "stadium crowd" --stock-video       # 무료 스톡 영상 후보 (Pixabay·Pexels 키 필요)
     python scripts/video/assets.py look "File:이름.jpg" 130137              # 고른 사진·스톡 번호를 output/preview/look-1.jpg …에 받아 눈으로 보기
+    python scripts/video/assets.py look "Category:IPhone Duo"               # 그 분류에서 쓸 만한 사진·영상 12개를 한꺼번에 보기
     python scripts/video/assets.py check briefs/2026-12-18-econ.video.json  # 스펙의 자료를 실제로 받아 보고 출처 보기
 
 장면 visual에 "src"(photo·clip) 또는 "bg"(숫자·기사·발언·글자 장면 뒤에 까는 사진)가 있으면 여기서 찾아 받아 "media"를 붙인다. 쓸 수 있는 곳:
   {"commons": "File:이름.jpg"}            위키미디어 공용 사진 한 장 (이용 조건을 API로 다시 확인)
+  {"commons": "File:이름.webm", "from": 4}  위키미디어 공용 영상 (clip 장면). from은 몇 초부터 쓸지 (8초까지 잘라 쓴다)
   {"commons_search": "Bank of Korea"}     렌더 때 찾아서 고른다: 백과사전 대표 사진 → 이름이 설명에 있는 사진 (사람·회사·건물의 정확한 이름만)
   {"stock": "stadium crowd night", "id": 103462}   무료 스톡 (clip 장면이면 영상). Pixabay 먼저, 없으면 Pexels.
                                           id는 find로 꼬리말을 보고 고른 Pixabay 번호 (없으면 검색해서 가장 맞는 것)
@@ -41,9 +43,12 @@ UA = "shorts-asset-fetcher/1.0 (license-checked news visuals)"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 COMMONS_SEARCH = "https://commons.wikimedia.org/w/rest.php/v1/search/page"
 PHOTO_FILE = re.compile(r"^File:.+\.(jpe?g|png|webp|tiff?)$", re.I)
+FILM_FILE = re.compile(r"^File:.+\.(webm|ogv|mp4|mov|mpe?g)$", re.I)
+DULL_FILE = re.compile(r"logo|icon|vector|diagram|signature|screenshot|coat of arms|\bflag\b|\bmap\b|wikipedia|\.png$", re.I)   # 뒤로 미룰 파일 이름
+FILM_MB, FILM_SECS = 60, 8    # 위키미디어 영상: 원본이 이보다 크면 작은 판을 받고, 한 장면에 쓸 만큼만 자른다
 HANGUL = re.compile(r"[가-힣]")
 FIND_SECS = 35    # 기획 때 사진 찾기 한 번에 쓰는 시간. 기획 비서는 40초쯤에서 기다리기를 멈춘다
-FIND_NAMES = 6    # 한 번에 찾는 이름 수. 위키미디어는 1분에 10번까지만 받아 준다 (백과 2 + 검색 6 + 이용 조건 2)
+FIND_NAMES = 6    # 한 번에 찾는 이름 수. 위키미디어는 1분에 10번까지만 받아 준다 (백과 2 + 분류 있는지 1 + 이름마다 분류나 검색 6 + 이용 조건 1)
 MEDIA_TYPES = {"photo", "clip"}  # 화면 전체가 사진·영상인 장면
 BG_TYPES = {"source", "quote", "stat", "headline", "message", "hook"}  # 뒤에 실제 사진·영상을 깔 수 있는 글자 장면 ("bg")
 CODE_SCENES = {"map", "place", "screen", "swarm", "scale", "tactic"}  # 3D 렌더러에만 있는 장면 (2D에선 fallback)
@@ -99,7 +104,8 @@ def _plain(s, n=40):
 
 # ---------- 위키미디어 공용 ----------
 # 이름만 밝힌 프로그램은 1분에 10번까지 (mediawiki.org/wiki/Wikimedia_APIs/Rate_limits). 넘으면 429와 함께 몇 초 뒤에 오라고 알려 준다.
-# 글자 검색은 자주 "너무 바쁨"으로 거절된다. 그래서 여러 이름을 묶어 묻고, 검색이 막히면 검색을 거치지 않는 길(백과사전 대표 사진, 같은 이름의 분류)로 찾는다.
+# 글자 검색은 자주 "너무 바쁨"으로 거절되고, 사람들이 모아 둔 사진은 이름이 같은 분류에 있다. 그래서 분류를 먼저 뒤지고 없을 때만 검색한다.
+# (2026-12-25 접는 아이폰: 검색은 외국어 화면이 찍힌 3장뿐이었는데, 분류에는 제품 사진 40여 장과 손으로 접었다 펴는 영상 4편이 있었다)
 
 def _pause(e, k):
     """막혔을 때 쉬는 시간: 서버가 알려 준 초(Retry-After), 없으면 조금씩 길게."""
@@ -139,6 +145,8 @@ def _wiki(url, params, until, tries=8):
 
 
 _INFO = {}   # 파일 이름 → 이용 조건까지 담긴 정보. 같은 사진을 두 번 묻지 않는다
+_ASK = {"iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600,
+        "iiextmetadatafilter": "LicenseShortName|Artist|Credit|UsageTerms|NonFree|LicenseUrl|ImageDescription|DateTimeOriginal"}
 
 
 def _commons_info(titles, until=None):
@@ -147,9 +155,7 @@ def _commons_info(titles, until=None):
     ask = [t for t in dict.fromkeys(titles) if t not in _INFO]
     for i in range(0, len(ask), 50):
         d = _wiki(COMMONS, {
-            "format": "json", "action": "query", "titles": "|".join(ask[i:i + 50]), "prop": "imageinfo",
-            "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600,
-            "iiextmetadatafilter": "LicenseShortName|Artist|Credit|UsageTerms|NonFree|LicenseUrl|ImageDescription|DateTimeOriginal"}, until)
+            "format": "json", "action": "query", "titles": "|".join(ask[i:i + 50]), "prop": "imageinfo", **_ASK}, until)
         q = d.get("query") or {}
         got = {p.get("title"): p for p in (q.get("pages") or {}).values()}
         to = {x["from"]: x["to"] for x in q.get("normalized") or []}
@@ -159,7 +165,7 @@ def _commons_info(titles, until=None):
 
 
 def _leads(names, until):
-    """이름이 백과사전 문서 제목과 같으면 그 문서의 대표 사진과 영어 이름. {이름: (파일 이름, 영어 이름, 같은 이름이 여럿인가)}"""
+    """이름이 백과사전 문서 제목과 같으면 그 문서의 대표 사진과 영어 이름. {이름: (파일 이름, 영어 이름, 같은 이름이 여럿인가, 영어 문서 제목 그대로)}"""
     out = {}
     for lang, group in (("ko", [n for n in names if HANGUL.search(n)]), ("en", [n for n in names if not HANGUL.search(n)])):
         if not group:
@@ -179,26 +185,44 @@ def _leads(names, until):
             f = "File:" + p["pageimage"].replace("_", " ") if p.get("pageimage") else ""
             many = "disambiguation" in (p.get("pageprops") or {})   # 동음이의어 문서: 누구인지 이름만으로는 모른다
             en = "" if many else (p.get("langlinks") or [{}])[0].get("title", "")
-            out[n] = (f if PHOTO_FILE.search(f) and not many else "", re.sub(r"\s*\(.*\)$", "", en), many)
+            full = en if lang == "ko" else "" if many or p.get("missing") or not p else p.get("title", "")
+            out[n] = (f if PHOTO_FILE.search(f) and not many else "", re.sub(r"\s*\(.*\)$", "", en), many, full)
     return out
 
 
+def _cats(names, until):
+    """이름과 같은 위키미디어 분류가 있는지 한 번에 묻는다. {이름: 분류 제목} (파일이 하나도 없는 분류는 뺀다)"""
+    if not names:
+        return {}
+    d = _wiki(COMMONS, {"format": "json", "formatversion": 2, "action": "query", "prop": "categoryinfo",
+                        "titles": "|".join("Category:" + n for n in dict.fromkeys(names.values()))}, until, tries=2).get("query") or {}
+    to = {x["from"]: x["to"] for x in d.get("normalized") or []}
+    has = {p.get("title"): (p.get("categoryinfo") or {}).get("files", 0) for p in d.get("pages") or []}
+    out = {}
+    for q, n in names.items():
+        t = to.get("Category:" + n, "Category:" + n)
+        if has.get(t):
+            out[q] = t
+    return out
+
+
+def _cat_files(cat, until, tries=2):
+    """분류에 든 사진·영상 (새로 올라온 것 먼저 50개). 이용 조건까지 한 번에 받아 _INFO에 넣는다."""
+    d = _wiki(COMMONS, {"format": "json", "action": "query", "generator": "categorymembers", "gcmtitle": cat, "gcmtype": "file", "gcmlimit": 50,
+                        "gcmsort": "timestamp", "gcmdir": "desc", "prop": "imageinfo", **_ASK}, until, tries)
+    pages = [p for p in ((d.get("query") or {}).get("pages") or {}).values() if p.get("imageinfo") and (PHOTO_FILE.search(p["title"]) or FILM_FILE.search(p["title"]))]
+    _INFO.update({p["title"]: p for p in pages})
+
+    def order(p):   # 세로·정사각 사진 먼저, 로고·도표·화면 갈무리는 뒤로
+        ii = p["imageinfo"][0]
+        return bool(DULL_FILE.search(p["title"])), ii.get("height", 0) < ii.get("width", 1) * 0.95, p.get("index", 0)
+    return [p["title"] for p in sorted(pages, key=order)]
+
+
 def _commons_titles(q, until, tries=2):
-    """사진 파일 이름 찾기: 검색 → (막히면) 같은 이름의 분류에 든 사진."""
-    try:
-        d = _wiki(COMMONS_SEARCH, {"q": q, "limit": 40}, until, tries)
-        return [p["title"] for p in d.get("pages") or [] if PHOTO_FILE.search(p.get("title", ""))]
-    except AssetError as e:
-        busy = e
-    try:
-        d = _wiki(COMMONS, {"format": "json", "action": "query", "list": "categorymembers", "cmtitle": f"Category:{q[:1].upper()}{q[1:]}",
-                            "cmtype": "file", "cmlimit": 60}, until, tries)
-    except AssetError:
-        raise busy from None
-    got = [m["title"] for m in (d.get("query") or {}).get("categorymembers", []) if PHOTO_FILE.search(m["title"])]
-    if not got:
-        raise busy
-    return got
+    """글자 검색으로 사진 파일 이름 찾기 (같은 이름의 분류가 없거나 사진이 몇 장 없을 때)."""
+    d = _wiki(COMMONS_SEARCH, {"q": q, "limit": 40}, until, tries)
+    return [p["title"] for p in d.get("pages") or [] if PHOTO_FILE.search(p.get("title", ""))]
 
 
 def _named(q, f):
@@ -207,7 +231,8 @@ def _named(q, f):
     return all(w in text for w in re.sub(r"[\W_]+", " ", q.lower()).split())
 
 
-def _commons_pick(page, need_photo=True):
+def _commons_pick(page, film=False):
+    """쓸 수 있는 사진(film이면 영상)인지 이용 조건·크기를 보고 받을 주소와 출처를 돌려준다."""
     ii = (page.get("imageinfo") or [{}])[0]
     m = {k: (v or {}).get("value", "") for k, v in (ii.get("extmetadata") or {}).items()}
     lic = _plain(m.get("LicenseShortName", ""), 60)
@@ -215,13 +240,17 @@ def _commons_pick(page, need_photo=True):
         raise AssetError(f"{page.get('title')}: 위키미디어 공용에 없음")
     if str(m.get("NonFree", "")).lower() in ("true", "1") or BAD_LICENSE.search(lic) or not OK_LICENSE.search(lic):
         raise AssetError(f"{page.get('title')}: 이용 조건이 맞지 않음 ({lic or '표시 없음'})")
-    if need_photo and not ii.get("mime", "").startswith("image/"):
-        raise AssetError(f"{page.get('title')}: 사진이 아님 ({ii.get('mime')})")
+    if film != bool(FILM_FILE.search(page.get("title", ""))) or not (film or ii.get("mime", "").startswith("image/")):
+        raise AssetError(f"{page.get('title')}: {'영상' if film else '사진'}이 아님 ({ii.get('mime')})")
     if min(ii.get("width", 0), ii.get("height", 0)) < 600:
-        raise AssetError(f"{page.get('title')}: 사진이 너무 작음 ({ii.get('width')}×{ii.get('height')})")
+        raise AssetError(f"{page.get('title')}: {'영상' if film else '사진'}이 너무 작음 ({ii.get('width')}×{ii.get('height')})")
+    if film and (ii.get("duration") or 0) < 1.5:
+        raise AssetError(f"{page.get('title')}: 영상이 너무 짧음")
     artist = _plain(m.get("Artist") or m.get("Credit") or "작가 미상", 36)
-    return {"url": ii.get("thumburl") or ii["url"], "w": ii.get("thumbwidth") or ii["width"], "h": ii.get("thumbheight") or ii["height"],
-            "credit": f"사진: {artist} / {lic} / 위키미디어 공용", "page": ii.get("descriptionurl", ""),
+    got = ({"url": ii["url"], "w": ii["width"], "h": ii["height"], "duration": round(ii["duration"], 1), "bytes": ii.get("size", 0), "film": True} if film else
+           {"url": ii.get("thumburl") or ii["url"], "w": ii.get("thumbwidth") or ii["width"], "h": ii.get("thumbheight") or ii["height"]})
+    return {**got, "still": ii.get("thumburl") or ii["url"],
+            "credit": f"{'영상' if film else '사진'}: {artist} / {lic} / 위키미디어 공용", "page": ii.get("descriptionurl", ""),
             "license": lic, "license_url": m.get("LicenseUrl", ""),
             "about": _plain(m.get("ImageDescription", ""), 90), "taken": _plain(m.get("DateTimeOriginal", ""), 20),
             "asset": {"from": "commons", "id": page.get("title", ""), "title": _plain(m.get("ImageDescription", ""), 120) or page.get("title", "")}}
@@ -229,40 +258,54 @@ def _commons_pick(page, need_photo=True):
 
 def commons(title):
     title = title if title.startswith("File:") else "File:" + title
-    return _commons_pick(_commons_info([title])[0])
+    return _commons_pick(_commons_info([title])[0], bool(FILM_FILE.search(title)))
 
 
-def commons_find(names, n=6, secs=FIND_SECS, tries=2):
-    """이름마다 쓸 수 있는 사진 n장까지: 백과사전 대표 사진 → 이름이 제목·설명에 있는 사진 → 나머지 검색 결과.
-    {이름: 사진 목록 또는 못 찾은 까닭(글자)}. secs초 안에 끝낸다. 사진마다 lead(대표 사진)·named(이름이 적혀 있음)·many(같은 이름이 여럿)."""
+def commons_find(names, n=6, secs=FIND_SECS, tries=2, films=0):
+    """이름마다 쓸 수 있는 사진 n장까지: 백과사전 대표 사진 → 같은 이름의 분류에 든 사진 → 이름이 제목·설명에 있는 사진 → 나머지 검색 결과.
+    films이면 그 분류의 영상도 그 수까지 뒤에 붙인다. {이름: 목록 또는 못 찾은 까닭(글자)}. secs초 안에 끝낸다.
+    사진마다 lead(대표 사진)·cat(그 이름의 분류)·named(이름이 적혀 있음)·many(같은 이름이 여럿)."""
     names = list(dict.fromkeys(x.strip() for x in names if x.strip()))[:FIND_NAMES]
     end = time.time() + secs
     leads = _leads(names, time.time() + secs * 0.4)
-    found, why, words = {}, {}, {}
+    found, why, words, incat, cat = {}, {}, {}, {}, {}
+    full = {q: leads.get(q, ("", "", False, ""))[3] or ("" if HANGUL.search(q) else q) for q in names}
+    try:   # 같은 이름의 분류가 있는 것 (한글 이름은 영어 문서 제목을 알 때만)
+        cat = _cats({q: t for q, t in full.items() if t}, end - secs * 0.3)
+    except AssetError:
+        pass
     for q in names:
-        lead, en, _ = leads.get(q, ("", "", False))
+        lead, en, _, _ = leads.get(q, ("", "", False, ""))
         words[q] = en or q
-        found[q] = [lead] if lead else []
-        try:
-            found[q] += _commons_titles(words[q], end - secs * 0.25, tries)[:16]
-        except AssetError as e:
-            why[q] = str(e)
+        found[q], incat[q] = [lead] if lead else [], []
+        if q in cat:
+            try:
+                incat[q] = _cat_files(cat[q], end - secs * 0.2, tries)
+            except AssetError as e:
+                why[q] = str(e)
+        if sum(bool(PHOTO_FILE.search(t)) for t in incat[q]) < 4:
+            try:
+                found[q] += _commons_titles(words[q], end - secs * 0.2, tries)[:16]
+            except AssetError as e:
+                why[q] = str(e)
     try:
         _commons_info([t for ts in found.values() for t in ts], end)
     except AssetError as e:
         why = {q: str(e) for q in names}
     out = {}
     for q in names:
-        lead, _, many = leads.get(q, ("", "", False))
-        ok = []
-        for t in dict.fromkeys(found[q]):
+        lead, _, many, _ = leads.get(q, ("", "", False, ""))
+        ok, reel = [], []
+        for t in dict.fromkeys(found[q][:1 if lead else 0] + incat[q] + found[q]):
+            film = bool(FILM_FILE.search(t))
             try:
-                f = _commons_pick(_INFO.get(t) or {"title": t, "missing": ""})
+                f = _commons_pick(_INFO.get(t) or {"title": t, "missing": ""}, film)
             except AssetError:
                 continue
-            ok.append({"title": t, "lead": t == lead, "named": _named(words[q], f) or _named(q, f), "many": many, **f})
-        ok.sort(key=lambda f: (not f["lead"], not f["named"]))
-        out[q] = ok[:n] or why.get(q) or []
+            (reel if film else ok).append({"title": t, "lead": t == lead, "cat": cat.get(q, "") if t in incat[q] else "", "many": many,
+                                           "named": t in incat[q] or _named(words[q], f) or _named(q, f), **f})
+        ok.sort(key=lambda f: (not f["lead"], not f["cat"], not f["named"]))
+        out[q] = ok[:n] + reel[:films] or why.get(q) or []
     return out
 
 
@@ -273,7 +316,7 @@ def commons_search(q):
         raise AssetError(f"'{q}': {got or '이용 조건이 맞는 사진 없음'}")
     if got[0]["many"]:
         raise AssetError(f"'{q}': 같은 이름이 여럿이라 누구인지 알 수 없음")
-    if not got[0]["lead"] and (HANGUL.search(q) or not got[0]["named"]):   # 한글 이름은 동명이인이 많아 대표 사진일 때만
+    if not got[0]["lead"] and not got[0]["cat"] and (HANGUL.search(q) or not got[0]["named"]):   # 한글 이름은 동명이인이 많아 대표 사진이나 그 문서의 분류일 때만
         raise AssetError(f"'{q}': 그 이름의 사진인지 확실하지 않음 (엉뚱한 사진일 수 있음)")
     return got[0]
 
@@ -484,6 +527,40 @@ def _download(url, dest):
         raise AssetError("사진 파일이 아님")
 
 
+def _small_film(title, secs):
+    """원본이 너무 클 때 위키미디어가 만들어 둔 작은 판의 주소."""
+    d = _wiki(COMMONS, {"format": "json", "action": "query", "titles": title, "prop": "videoinfo", "viprop": "derivatives"}, time.time() + 120)
+    vi = next(iter((d.get("query") or {}).get("pages", {}).values()), {}).get("videoinfo") or [{}]
+    ok = [x for x in vi[0].get("derivatives", []) if "webm" in x.get("type", "") and min(x.get("width", 0), x.get("height", 0)) >= 600
+          and (x.get("bandwidth") or 9e9) * secs / 8 <= FILM_MB * 1e6]
+    if not ok:
+        raise AssetError(f"{title}: 영상 파일이 너무 큼")
+    return max(ok, key=lambda x: x["height"])["src"]
+
+
+def _film(info, dest, start=0.0):
+    """위키미디어 영상을 받아 한 장면에 쓸 만큼만 잘라 mp4로 바꾼다. (너비, 높이, 초)를 돌려준다."""
+    import subprocess
+    from render3d import ffmpeg
+    try:
+        exe = ffmpeg()
+    except ImportError:
+        raise AssetError("영상 바꾸는 도구(ffmpeg)가 여기에 없음 (만들 때 GitHub에는 있다)") from None
+    raw = dest.with_suffix(".src")
+    _download(info["url"] if info["bytes"] <= FILM_MB * 1e6 else _small_film(info["asset"]["id"], info["duration"]), raw)
+    start = min(max(0.0, start), max(0.0, info["duration"] - 2))
+    secs = round(min(FILM_SECS, info["duration"] - start), 2)
+    w, h = (1080, round(info["h"] * 540 / info["w"]) * 2) if info["h"] >= info["w"] else (round(info["w"] * 540 / info["h"]) * 2, 1080)
+    try:
+        subprocess.run([exe, "-loglevel", "error", "-y", "-ss", str(start), "-t", str(secs), "-i", str(raw), "-an", "-vf", f"scale={w}:{h},fps=30",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(dest)], check=True, timeout=240)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+        raise AssetError(f"{info['asset']['id']}: 영상을 바꾸지 못함 ({type(e).__name__})") from None
+    finally:
+        raw.unlink(missing_ok=True)
+    return w, h, secs
+
+
 def _size(path):
     try:
         from PIL import Image
@@ -581,10 +658,20 @@ def prepare(spec, slug, scene_secs=None):
             info = resolve(src, kind, (scene_secs or {}).get(n, 0), used)
             if info["asset"].get("from") in ("pixabay", "pexels"):
                 used.add(info["asset"].get("id"))
+            if info.get("film") and kind == "photo":   # 사진 장면이나 배경에 영상 파일을 적었다: 그대로 영상으로
+                kind = "clip"
+                v["type"] = v["type"] if behind else "clip"
+            elif kind == "clip" and info["asset"].get("from") in ("commons", "kogl") and not info.get("film"):   # 영상 장면에 사진을 적었다
+                kind = "photo"
+                v["type"] = v["type"] if behind else "photo"
             ext = ".mp4" if kind == "clip" else ".jpg"
             dest = run / f"s{n}{ext}"
-            _download(info["url"], dest)
-            w, h = (info["w"], info["h"]) if kind == "clip" else _size(dest)
+            if info.get("film"):
+                start = src.get("from")
+                w, h, info["duration"] = _film(info, dest, float(start) if isinstance(start, (int, float)) else 0.0)
+            else:
+                _download(info["url"], dest)
+                w, h = (info["w"], info["h"]) if kind == "clip" else _size(dest)
             media = {"file": f"runs/{slug}/assets/{dest.name}", "kind": "video" if kind == "clip" else "photo",
                      "w": w or info.get("w", 0), "h": h or info.get("h", 0), "credit": info["credit"],
                      **({"duration": info["duration"]} if info.get("duration") else {}),
@@ -647,6 +734,77 @@ def credit_text(credits):
     return "자료 출처\n" + "\n".join(lines)
 
 
+def _look(asks):
+    """고르기 전에 눈으로 보기: 파일 이름·스톡 번호·분류("Category:…")를 작은 그림으로 받는다. 여러 장이면 번호를 붙여 한 장에 모은다."""
+    out = ROOT / "output" / "preview"
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("look*.jpg"):
+        old.unlink()
+    items = []   # (이름, 그림 주소, 설명)
+    small = lambda u: re.sub(r"/\d+px-", "/500px-", u)  # noqa: E731
+    for x in asks:
+        try:
+            if x.startswith("Category:"):
+                until, got = time.time() + FIND_SECS, []
+                for t in _cat_files(x, until):
+                    try:
+                        got.append((t, _commons_pick(_INFO[t], bool(FILM_FILE.search(t)))))
+                    except AssetError:
+                        continue
+                films = [g for g in got if g[1].get("film")]
+                got = [g for g in got if not g[1].get("film")][:12 - len(films[:4])] + films[:4]
+                if not got:
+                    print(f"{x}: 쓸 수 있는 사진이 없음")
+                items += [(t, small(f["still"]), f) for t, f in got]
+            elif x.isdigit():   # 스톡 영상 번호는 대표 그림
+                h = _pixabay("clip", "", int(x))
+                url = next((f["thumbnail"] for f in ((h[0].get("videos") or {}) if h else {}).values() if f.get("thumbnail")), "")
+                if not url:
+                    raise AssetError("그 번호의 영상이 없음")
+                items.append((x, url, {}))
+            else:
+                f = commons(x)
+                items.append((x, small(f["still"]) if len(asks) > 1 else f["still"], f))
+        except AssetError as e:
+            print(f"{x} → 못 받음 ({e})")
+    files = []
+    for name, url, f in items[:12]:
+        dest = out / f"look-{len(files) + 1}.jpg"
+        try:
+            _download(url, dest)
+        except AssetError as e:
+            print(f"{name} → 못 받음 ({e})")
+            dest.unlink(missing_ok=True)
+            continue
+        files.append(dest)
+        size = f" · {'영상 ' + str(f['duration']) + '초 · ' if f.get('film') else ''}{'세로' if f['h'] > f['w'] * 1.15 else '가로'} · {f['license']} · {f.get('taken') or ''} {f.get('about') or ''}" if f else ""
+        print(f"{len(files)}. {name}{size}")
+        time.sleep(0.2)
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        print("→ " + ", ".join(str(d.relative_to(ROOT)) for d in files))
+        return
+    if len(files) < 2:
+        print("→ " + ", ".join(str(d.relative_to(ROOT)) for d in files))
+        return
+    ims = []
+    for d in files:
+        im = Image.open(d).convert("RGB")
+        im.thumbnail((380, 380))
+        ims.append(im)
+    cols = min(4, len(ims))
+    sheet = Image.new("RGB", (cols * 390, (len(ims) + cols - 1) // cols * 390), "white")
+    pen = ImageDraw.Draw(sheet)
+    for i, im in enumerate(ims):
+        x, y = i % cols * 390, i // cols * 390
+        sheet.paste(im, (x, y))
+        pen.rectangle([x, y, x + 34, y + 22], fill="black")
+        pen.text((x + 8, y + 4), str(i + 1), fill="white")
+    sheet.save(out / "look.jpg", quality=85)
+    print(f"→ 한 장으로 모은 그림: {(out / 'look.jpg').relative_to(ROOT)}")
+
+
 def _cli():
     if len(sys.argv) >= 3 and sys.argv[1] == "find":
         q = sys.argv[2]
@@ -668,7 +826,7 @@ def _cli():
         names = [x for x in sys.argv[2:] if not x.startswith("--")]
         if len(names) > FIND_NAMES:
             print(f"# 한 번에 {FIND_NAMES}개까지 찾아요. 나머지는 1분 뒤에: {', '.join(names[FIND_NAMES:])}")
-        for name, found in commons_find(names).items():
+        for name, found in commons_find(names, 10 if len(names) == 1 else 6, films=3).items():
             if len(names) > 1:
                 print(f"# {name}")
             if isinstance(found, str):
@@ -677,31 +835,19 @@ def _cli():
                 continue
             if not found:
                 print("이용 조건이 맞는 사진이 없어요. 다른 검색어(영어)로 찾거나 3D 장면으로 만드세요.")
+            elif next((f["cat"] for f in found if f["cat"]), ""):
+                print(f"# 같은 이름의 분류가 있어요. 한눈에 보고 고르기: python3 scripts/video/assets.py look \"{next(f['cat'] for f in found if f['cat'])}\"")
             elif found[0]["many"]:
                 print("⚠️ 이 이름을 쓰는 사람·물건이 여럿이에요. about을 읽고 맞는 사진만 고르세요. 없으면 영어 이름에 직업을 붙여 다시 찾으세요.")
             for f in found:
                 orient = "세로" if f["h"] > f["w"] * 1.15 else "가로"
-                print(json.dumps({"src": {"commons": f["title"]}, "license": f["license"], "credit": f["credit"],
+                print(json.dumps({"src": {"commons": f["title"]}, **({"kind": "영상 (clip 장면에)", "seconds": f["duration"]} if f.get("film") else {}),
+                                  "license": f["license"], "credit": f["credit"],
                                   "size": f"{f['w']}x{f['h']} {orient}", "taken": f.get("taken", ""), "about": f.get("about", ""),
                                   **({"note": "백과사전 대표 사진"} if f["lead"] else {} if f["named"] else {"note": "이름이 제목·설명에 없음"})}, ensure_ascii=False))
         return
-    if len(sys.argv) >= 3 and sys.argv[1] == "look":   # 고르기 전에 눈으로 본다
-        out = ROOT / "output" / "preview"
-        out.mkdir(parents=True, exist_ok=True)
-        for i, x in enumerate(sys.argv[2:8], 1):
-            try:
-                if x.isdigit():   # 스톡 영상 번호는 대표 그림
-                    h = _pixabay("clip", "", int(x))
-                    url = next((f["thumbnail"] for f in ((h[0].get("videos") or {}) if h else {}).values() if f.get("thumbnail")), "")
-                    if not url:
-                        raise AssetError("그 번호의 영상이 없음")
-                else:
-                    url = commons(x if x.startswith("File:") else "File:" + x)["url"]
-                dest = out / f"look-{i}.jpg"
-                _download(url, dest)
-                print(f"{x} → {dest.relative_to(ROOT)}")
-            except AssetError as e:
-                print(f"{x} → 못 받음 ({e})")
+    if len(sys.argv) >= 3 and sys.argv[1] == "look":
+        _look(sys.argv[2:14])
         return
     if len(sys.argv) >= 3 and sys.argv[1] == "check":
         sp = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))

@@ -1,0 +1,214 @@
+{
+ "date": "2026-12-26",
+ "slug": "2026-12-26-sports",
+ "account": "sports",
+ "topic": "워니가 KBL 역대 최다 11호 트리플더블을 쓴 날, SK는 삼성에 94-95로 졌다: 0.8초 전 자유투 하나, 그리고 성탄절 S더비 4연패를 끊은 삼성",
+ "niche": "sports",
+ "label": "어제 경기",
+ "auto_publish": true,
+ "title_bar": "역대 최다 기록\n그런데 졌다?",
+ "story": {
+  "clash": "역대 최다 기록을 쓴 선수의 팀은 이겼을 것 같은데 졌다",
+  "gap": "어떻게 졌나",
+  "answer": "마지막 0.8초, 자유투 두 개 중 둘째 구가 빗나가 1점 차로 졌다",
+  "twist": "이긴 삼성은 성탄절 S더비에서만 내리 네 번 졌던 팀이었다",
+  "ending": "mirror"
+ },
+ "footnote": "2026.12.25 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출",
+ "scenes": [
+  {
+   "say": "워니가 역대 최다 트리플더블을 쓴 날, 에스케이는 졌어요.",
+   "caption": "워니가 역대 최다 트리플더블을 쓴 날, SK는 졌어요.",
+   "pop": "역대 최다",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Jameelwarney2.jpg"
+    },
+    "title": "워니 대학 시절 사진",
+    "focus": [
+     0.58,
+     0.4
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "역대 최다",
+     "at": [
+      0.2,
+      0.78
+     ],
+     "size": 0.5
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "basketball"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "cine": "basketball"
+     },
+     "cue": "SK는",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "swish"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "상대 삼성이 삼점슛을 열여섯 개나 꽂았거든요.",
+   "caption": "상대 삼성이 3점슛을 16개나 꽂았거든요.",
+   "visual": {
+    "type": "stat",
+    "label": "삼성 3점슛 성공",
+    "value": "16",
+    "unit": "개",
+    "note": "36개 시도 · 12월 25일",
+    "bg": {
+     "cine": "swish"
+    }
+   }
+  },
+  {
+   "say": "워니가 끝까지 쫓았지만, 마지막 삼점슛은 빗나갔어요.",
+   "caption": "워니가 끝까지 쫓았지만, 마지막 3점슛은 빗나갔어요.",
+   "visual": {
+    "type": "act",
+    "who": "basketball",
+    "name": "워니",
+    "do": "dribble",
+    "set": "court",
+    "mood": "serious",
+    "reenact": true,
+    "look": {
+     "hairStyle": "buzz",
+     "hair": "#141010",
+     "skin": "#5A3A28"
+    },
+    "height": 1.05,
+    "mark": {
+     "shape": "x",
+     "at": [
+      0.5,
+      0.35
+     ],
+     "size": 0.4,
+     "when": "빗나갔어요"
+    }
+   }
+  },
+  {
+   "say": "그래도 종료 직전 자유투 두 개를 얻었는데, 둘째 구가 림을 외면했어요.",
+   "caption": "그래도 종료 직전 자유투 두 개를 얻었는데, 둘째 구가 림을 외면했어요.",
+   "beat": "answer",
+   "pop": "둘째 구",
+   "visual": {
+    "type": "screen",
+    "kind": "score",
+    "title": "종료 직전",
+    "score": {
+     "league": "KBL 정규리그",
+     "home": "SK",
+     "away": "삼성",
+     "h": 93,
+     "a": 95,
+     "status": "0.8초 전",
+     "events": [
+      {
+       "min": "0.8초",
+       "text": "자유투 2개",
+       "side": "home"
+      }
+     ]
+    },
+    "source": "KBL·보도 종합"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons_search": "Basketball rim"
+     },
+     "cue": "둘째 구가",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "mark": {
+      "shape": "x",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "size": 0.45,
+      "when": "외면했어요"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "bat_hit"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 삼성은, 성탄절 에스 더비에서만 내리 네 번 졌던 팀이었어요.",
+   "caption": "그런데 삼성은, 성탄절 S더비에서만 내리 네 번 졌던 팀이었어요.",
+   "beat": "twist",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Seoul Sports Complex.jpg"
+    },
+    "title": "12월 25일 잠실",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "basketball"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "stat",
+     "label": "삼성 성탄절 S더비",
+     "value": "4",
+     "unit": "연패 끝",
+     "note": "이날 95대 94 승리",
+     "cue": "네 번",
+     "bg": {
+      "commons": "File:Seoul Sports Complex.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "say": "역대 최다의 날, 승부는 자유투 한 개였어요.",
+   "caption": "역대 최다의 날, 승부는 자유투 한 개였어요.",
+   "visual": {
+    "type": "again",
+    "mark": {
+     "shape": "stamp",
+     "text": "1점 차",
+     "at": [
+      0.2,
+      0.78
+     ],
+     "size": 0.5
+    }
+   }
+  }
+ ]
+}

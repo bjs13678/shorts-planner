@@ -215,6 +215,20 @@ def _tear(here, nxt):
     return 0 if REST_AT.search(here) else 4
 
 
+def _quoted(idx, words):
+    """따옴표로 묶인 짧은 말('수신 끔')의 안쪽 자리들. 여기서 끊으면 메뉴 이름 같은 말이 두 화면으로 갈라진다."""
+    inside, start = set(), None
+    for k, j in enumerate(idx):
+        t = words[j]["t"]
+        if start is None and re.match(r"^\(?['\"‘“]", t):
+            start = k
+        if start is not None and re.search(r"[^(]['\"’”]", t):   # 닫는 따옴표
+            if _chars(idx[start:k + 1], words) <= LAST_CHARS:
+                inside |= set(range(start + 1, k + 1))
+            start = None
+    return inside
+
+
 def _split(idx, words):
     """단어 번호들을 한 줄(PAGE_CHARS)에 들어가게 나눈다. 글자 수가 고르고, 붙어야 할 말이 갈라지지 않는 곳에서 끊는다."""
     if not idx:
@@ -223,6 +237,7 @@ def _split(idx, words):
     if len(idx) > 1 and PAGE_CHARS < sum(n) <= LAST_CHARS:   # 한두 글자 넘칠 뿐이면 한 줄로 ("연봉은 10억으로 뛰었어요.")
         return [list(idx)]
     target = sum(n) / max(1, -(-sum(n) // PAGE_CHARS))
+    quoted = _quoted(idx, words)
     best = [(0.0, 0)] + [(float("inf"), 0)] * len(idx)
     for e in range(1, len(idx) + 1):
         for b in range(e):
@@ -230,7 +245,7 @@ def _split(idx, words):
             over = max(0, size - PAGE_CHARS) if e - b > 1 else 0
             cost = best[b][0] + 3 + 0.12 * (size - target) ** 2 + 3 * min(over, LAST_CHARS - PAGE_CHARS) + 12 * max(0, over - (LAST_CHARS - PAGE_CHARS))
             if e < len(idx):
-                cost += _tear(words[idx[e - 1]]["t"], words[idx[e]]["t"])
+                cost += _tear(words[idx[e - 1]]["t"], words[idx[e]]["t"]) + (15 if e in quoted else 0)
             elif b and e - b == 1 and size <= 5:   # 마지막에 짧은 한 단어("했어요.")만 혼자 남지 않게
                 cost += 6
             if cost < best[e][0]:

@@ -233,5 +233,11 @@
   "variant": "B",
   "at": "2026-12-26 06:20",
   "by": "auto"
+ },
+ "2026-12-26-sports": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-26 06:26",
+  "by": "auto"
  }
 }

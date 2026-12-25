@@ -14,7 +14,7 @@
   "twist": "이긴 삼성은 성탄절 S더비에서만 내리 네 번 졌던 팀이었다",
   "ending": "mirror"
  },
- "footnote": "2026.12.25 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출",
+ "footnote": "2026.12.25 기준 · 워니 사진은 2016년 대학 시절",
  "scenes": [
   {
    "say": "워니가 역대 최다 트리플더블을 쓴 날, 에스케이는 졌어요.",
@@ -34,8 +34,8 @@
      "shape": "stamp",
      "text": "역대 최다",
      "at": [
-      0.2,
-      0.78
+      0.62,
+      0.72
      ],
      "size": 0.5
     },
@@ -80,29 +80,41 @@
    "say": "워니가 끝까지 쫓았지만, 마지막 삼점슛은 빗나갔어요.",
    "caption": "워니가 끝까지 쫓았지만, 마지막 3점슛은 빗나갔어요.",
    "visual": {
-    "type": "act",
-    "who": "basketball",
-    "name": "워니",
-    "do": "dribble",
-    "set": "court",
-    "mood": "serious",
-    "reenact": true,
-    "look": {
-     "hairStyle": "buzz",
-     "hair": "#141010",
-     "skin": "#5A3A28"
+    "type": "photo",
+    "src": {
+     "commons": "File:Jameelwarney1.jpg"
     },
-    "height": 1.05,
-    "mark": {
-     "shape": "x",
-     "at": [
-      0.5,
-      0.35
-     ],
-     "size": 0.4,
-     "when": "빗나갔어요"
+    "focus": [
+     0.6,
+     0.3
+    ],
+    "title": "워니 대학 시절 사진",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "basketball"
+     }
     }
-   }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Jameelwarney3.jpg"
+     },
+     "focus": [
+      0.56,
+      0.5
+     ],
+     "cue": "마지막",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "basketball"
+      }
+     }
+    }
+   ]
   },
   {
    "say": "그래도 종료 직전 자유투 두 개를 얻었는데, 둘째 구가 림을 외면했어요.",
@@ -132,20 +144,17 @@
    },
    "shots": [
     {
-     "type": "photo",
+     "type": "clip",
      "src": {
-      "commons_search": "Basketball rim"
+      "stock": "basketball hoop net",
+      "id": 208442
      },
      "cue": "둘째 구가",
-     "focus": [
-      0.5,
-      0.5
-     ],
      "mark": {
       "shape": "x",
       "at": [
        0.5,
-       0.5
+       0.45
       ],
       "size": 0.45,
       "when": "외면했어요"
@@ -153,7 +162,7 @@
      "fallback": {
       "type": "clip",
       "src": {
-       "cine": "bat_hit"
+       "cine": "basketball"
       }
      }
     }
@@ -203,8 +212,8 @@
      "shape": "stamp",
      "text": "1점 차",
      "at": [
-      0.2,
-      0.78
+      0.62,
+      0.72
      ],
      "size": 0.5
     }

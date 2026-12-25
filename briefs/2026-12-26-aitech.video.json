@@ -447,6 +447,7 @@
     "type": "screen",
     "kind": "settings",
     "title": "아이폰에서",
+    "note": "연구진: 27.3.1에도 통하는 다른 결함은 애플에 알림 (세부 미공개)",
     "path": [
      {
       "title": "일반",

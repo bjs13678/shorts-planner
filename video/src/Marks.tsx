@@ -55,19 +55,33 @@ export const MarkView: React.FC<{m: Mark; x: number; y: number; w: number; lt: n
     );
   }
   const want = (w * (m.size ?? (shape === "arrow" ? 0.24 : 0.3))) / 2;
-  const r = shape === "circle" ? Math.min(want, Math.max(w * 0.07, (low - y0) / 1.06)) : shape === "box" ? Math.min(want, Math.max(w * 0.07, (low - y0) / 0.76)) : want;
-  const x = shape === "x" ? within(x0, span[0] + r, span[1] - r) : x0;
-  const y = shape === "x" ? Math.max(high + r, Math.min(y0, low - r, tag && x - r < tag[0] - 14 ? tag[1] - r : low)) : y0;
+  // 화살표는 위에서 내려온다. 위에 자리가 모자라면 아래에서 올라오고, 그래도 모자라면 줄인다
+  const under = shape === "arrow" && y0 - high < want * 2.4 && low - y0 > y0 - high;
+  const room = under ? low - y0 : y0 - high;
+  const r = shape === "circle" ? Math.min(want, Math.max(w * 0.07, (low - y0) / 1.06)) : shape === "box" ? Math.min(want, Math.max(w * 0.07, (low - y0) / 0.76)) : shape === "arrow" ? Math.min(want, Math.max(w * 0.07, room / 2.4)) : want;
+  let [x, y] = [x0, y0];
+  if (shape === "x") {
+    x = within(x0, span[0] + r, span[1] - r);
+    y = Math.max(high + r, Math.min(y0, low - r, tag && x - r < tag[0] - 14 ? tag[1] - r : low));
+  } else if (shape === "arrow") {
+    x = within(x0, span[0] + r * 0.6, span[1] - r * 0.6);
+  } else {
+    // 동그라미·네모가 창 끝에 걸리면, 짚은 자리가 안에 남는 만큼만 안으로 옮긴다
+    const [ex, ey] = shape === "box" ? [r + 10, r * 0.7 + 10] : [r * 1.08 + 10, r * 1.1 + 10];
+    const [dx, dy] = [within(x0, span[0] + ex, span[1] - ex) - x0, Math.max(0, high + ey - y0)];
+    const share = Math.min(1, (r * 0.75) / (Math.hypot(dx, dy) || 1));
+    [x, y] = [x0 + dx * share, y0 + dy * share];
+  }
   const d = easeOut(p);
   const line: React.SVGProps<SVGPathElement> = {fill: "none", stroke: col, strokeLinecap: "round", strokeLinejoin: "round", pathLength: 1, strokeDasharray: 1.02, strokeDashoffset: 1.02 * (1 - d)};
   const glow = {filter: "drop-shadow(0 0 3px rgba(255,255,255,0.95)) drop-shadow(0 6px 14px rgba(0,0,0,0.55))"};
   if (shape === "arrow") {
     // 오른쪽 위에서 휘어 내려와 가리킨다 (자리가 화면 오른쪽이면 왼쪽에서). 끝이 살짝 까딱거린다
-    const side = x > 640 ? -1 : 1;
+    const side = x > (span[0] + span[1]) / 2 + 100 ? -1 : 1;
     const k = 1 + 0.06 * Math.sin(lt * 9);
     return (
       <svg width={400} height={400} viewBox="-200 -200 400 400" style={{position: "absolute", left: x - 200, top: y - 200, overflow: "visible", ...glow}}>
-        <g transform={`scale(${(side * r) / 100} ${r / 100}) translate(0 ${-22 * k})`}>
+        <g transform={`scale(${(side * r) / 100} ${((under ? -1 : 1) * r) / 100}) translate(0 ${-22 * k})`}>
           <path d="M 150 -205 C 40 -200 0 -140 0 -34" strokeWidth={24} {...line} />
           <path d="M -46 -74 L 0 -14 L 46 -74" strokeWidth={24} {...line} />
         </g>

@@ -269,9 +269,14 @@ def check(spec, slug, brief=""):
         look.append("클리프행어인데 다음에 정해질 날짜나 갈림길이 마지막 문장에 없다")
     if end == "catharsis" and len(last) > 28:
         look.append(f"카타르시스의 마지막 문장이 {len(last)}자다. 짧게 끊을수록 시원하다")
-    before = [o for s, o in others(spec, slug) if o.get("account") == spec.get("account") and (o.get("story") or {}).get("ending")]
-    if before and before[-1]["story"]["ending"] == end:
-        look.append(f"같은 계정의 바로 앞 영상도 {ENDINGS.get(end, end)}로 끝났다. 이야기에 맞으면 다른 결말을 쓴다")
+    ends = [(s, o["story"]["ending"], o.get("account")) for s, o in others(spec, slug) if (o.get("story") or {}).get("ending")]
+    turn = lambda x: (x[:10], x[11:] != "econ", x)   # 올라가는 차례: 07시 미국 주식이 그날 첫 편
+    before = sorted((e for e in ends if e[2] == spec.get("account") and turn(e[0]) < turn(slug)), key=lambda e: turn(e[0]))
+    if before and before[-1][1] == end:
+        bad.append(f"같은 계정의 바로 앞 영상({before[-1][0]})도 {ENDINGS.get(end, end)} 결말이다. 셋 중 다른 것으로 바꾼다")
+    same = [s for s, e, _ in ends if s[:10] == slug[:10] and e == "mirror"]
+    if end == "mirror" and len(same) >= 2:
+        bad.append(f"오늘 미러링으로 끝나는 영상이 벌써 둘이다 ({', '.join(same)}). 카타르시스나 클리프행어로 맺는다")
 
     # 가운데: 걸음
     if sum(len(TURN.findall(x)) for x in cap) < 2:
@@ -318,7 +323,7 @@ def check(spec, slug, brief=""):
         bad.append("AI·테크 편에 직접 지은 물건(object)도 설정 화면(screen)도 없다. 이야기의 핵심(어디가 어떻게 되어서 그런가)을 object로 지어 보여 준다")
     real = sum(bool(s.get("commons") or s.get("kogl") or s.get("commons_search")) for x in raw for s in src_of(x))
     if not real:
-        bad.append("진짜 사진이 한 장도 없다. 사람 사진이 없으면 그 구장·도시·회사 건물·제품을 assets.py find로 찾는다 (find가 막히면 commons_search로 적어 둔다)")
+        bad.append("진짜 사진이 한 장도 없다. assets.py photos(확인해 둔 목록)에서 그 기관·회사·장소를 고르고, 없으면 find로 찾는다 (find가 막히면 commons_search로 적어 둔다)")
     if sum("stock" in s for x in raw for s in src_of(x)) > 2:
         look.append("스톡 자료가 3개 이상이다. 2개까지")
     seen = json.loads((ROOT / "scripts/video/clips.json").read_text(encoding="utf-8"))["clips"]   # 눈으로 확인해 둔 스톡 영상
@@ -356,6 +361,8 @@ def check(spec, slug, brief=""):
                     bad.append(f"장면 {i}: 없는 표시 모양 {m.get('shape')} (circle·arrow·x·stamp·box)")
                 if at is not None and not (isinstance(at, list) and len(at) == 2 and all(isinstance(q, (int, float)) and 0 <= q <= 1 for q in at)):
                     bad.append(f"장면 {i}: 표시 자리 at은 [0~1, 0~1]이다: {at}")
+                elif at and (x.get("type") not in ("photo", "clip", "again") or (x.get("type") == "clip" and any(c.get("cine") for c in src_of(x)))) and not 0.21 <= at[1] <= 0.68:
+                    look.append(f"장면 {i}: 표시 자리 {at}은 제목이나 자막에 가린다. 3D 영상·글자 화면에서 보이는 곳은 세로 0.21~0.68이다")
                 if isinstance(m.get("when"), str) and flat(m["when"]) not in words:
                     bad.append(f"장면 {i}: 표시의 when \"{m['when']}\"가 자막에 없다")
                 if m.get("shape") == "stamp" and not 1 <= len(m.get("text") or "") <= 6:

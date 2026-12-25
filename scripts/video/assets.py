@@ -1,6 +1,7 @@
 """실제 자료(사진·영상)를 이용 조건을 확인하고 내려받는다. 영상 만들기 전에 한 번 (make_variants.py).
 
     python scripts/video/assets.py find "Bank of Korea" "제롬 파월"         # 기획 때: 쓸 수 있는 위키미디어 사진 고르기 (이름 6개까지 한 번에)
+    python scripts/video/assets.py photos [국회]                             # 눈으로 확인해 둔 진짜 사진 목록 (위키미디어 횟수를 쓰지 않음)
     python scripts/video/assets.py clips [휴대폰 충전]                        # 눈으로 확인해 둔 무료 영상 목록 (번호·보이는 것. 키 없이도 됨)
     python scripts/video/assets.py find "stadium crowd" --stock-video       # 위 목록에서 찾고, 키가 있으면 Pixabay에서도 새로 찾기
     python scripts/video/assets.py look "File:이름.jpg" 130137              # 고른 사진·스톡 번호를 output/preview/look-1.jpg …에 받아 눈으로 보기
@@ -379,8 +380,9 @@ def pexels_video(q, need_s=0):
 # 기획은 열쇠 없이 번호를 고르고, 만들 때 GitHub에서 그 번호로 받는다.
 
 CLIPS = Path(__file__).with_name("clips.json")
+PHOTOS = Path(__file__).with_name("photos.json")   # 같은 방식의 사진 목록 (위키미디어 공용. 2026-12-26: 정치·시장 편은 진짜 사진이 0~1장이었고, 기획 때 검색이 자주 막혔다)
 CLIP_CDN = "https://cdn.pixabay.com/video/"
-_CLIPS = {}
+_CLIPS, _PHOTOS = {}, {}
 
 
 def clips():
@@ -388,6 +390,13 @@ def clips():
     if not _CLIPS and CLIPS.exists():
         _CLIPS.update(json.loads(CLIPS.read_text(encoding="utf-8"))["clips"])
     return _CLIPS
+
+
+def photos():
+    """{파일 이름: {group, see(보이는 것), en·ko(찾는 말), taken?(찍은 해), focus?(가운데로 둘 곳)}}"""
+    if not _PHOTOS and PHOTOS.exists():
+        _PHOTOS.update(json.loads(PHOTOS.read_text(encoding="utf-8"))["photos"])
+    return _PHOTOS
 
 
 # 그림을 고를 때 빠져도 되는 말. 이 밖의 낱말이 하나라도 없으면 다른 것을 찍은 영상이다 (야구장 → 축구장)
@@ -407,10 +416,17 @@ def _clip_has(c, w):
     return w in have if len(w) < 2 else any(len(h) > 1 and (h.startswith(w) or w.startswith(h)) for h in have)
 
 
-def clip_find(q):
+def _model_nos(s):
+    """제품 이름의 숫자 (아이폰 18 → 18, K-9 → k9). 찍은 해와 달(2026년 9월)은 뺀다."""
+    return set(re.findall(r"[a-z]*\d+(?!\d*[년월])", re.sub(r"(?<=[a-z])-(?=\d)", "", s.lower())))
+
+
+def clip_find(q, shelf=None):
     """목록에서 낱말이 많이 맞는 것부터 [(맞은 낱말 수, 번호, 항목)]. 어디에나 맞는 말(밤·손·화면)만 맞은 것은 뒤로 보낸다."""
     ws = _ask_words(q)
-    out = [(sum(_clip_has(c, w) for w in ws), any(w not in SOFT and _clip_has(c, w) for w in ws), i, c) for i, c in clips().items()]
+    nos = _model_nos(q) - set(ws)
+    out = [(sum(_clip_has(c, w) for w in ws) + len(nos & _model_nos(f"{c['ko']} {c['en']} {c['see']}")), any(w not in SOFT and _clip_has(c, w) for w in ws), i, c)
+           for i, c in (clips() if shelf is None else shelf).items()]
     return [(hit, i, c) for hit, _, i, c in sorted(out, key=lambda x: (-x[1], -x[0])) if hit]
 
 
@@ -420,15 +436,15 @@ def clip_pick(q, skip=()):
     return next((int(i) for _, i, c in clip_find(q) if key and int(i) not in skip and all(_clip_has(c, w) for w in key)), None)
 
 
-def _lately(days=7):
-    """최근 며칠 스펙에서 쓴 스톡 번호 → 그 영상 이름."""
+def _lately(days=7, what=r'"stock"[^{}]*?"id":\s*(\d+)'):
+    """최근 며칠 스펙에서 쓴 스톡 번호(what이 사진이면 파일 이름) → 그 영상 이름."""
     out, day = {}, None
     for f in sorted((ROOT / "briefs").glob("20*.video.json"), reverse=True):
         d = date.fromisoformat(f.name[:10])
         day = day or max(d, date.today())
         if (day - d).days > days:
             break
-        for m in re.finditer(r'"stock"[^{}]*?"id":\s*(\d+)', f.read_text(encoding="utf-8")):
+        for m in re.finditer(what, f.read_text(encoding="utf-8")):
             out.setdefault(m.group(1), f.name[5:-len(".video.json")])
     return out
 
@@ -450,6 +466,28 @@ def _clips(ask):
         print(f"{i} {c['see']} · {c['secs']}초{old}" + (f" → \"src\": {json.dumps({'stock': c['en'], 'id': int(i)}, ensure_ascii=False)}" if q else ""))
     if not q:
         print("적는 법: \"src\": {\"stock\": \"영어 낱말\", \"id\": 번호} · 눈으로 보려면: assets.py look 번호 번호 …")
+
+
+def _photos(ask, few=0):
+    """확인해 둔 사진 보기: 낱말을 주면 맞는 것만. few면 그 수까지만, 없으면 조용히 넘어간다 (find가 먼저 부른다)."""
+    q = " ".join(ask)
+    lately = _lately(what=r'"commons":\s*"(File:[^"]+)"')
+    rows = [(t, c) for _, t, c in clip_find(q, photos())[:few or 14]] if q else list(photos().items())
+    if not rows:
+        if not few:
+            print(f"확인해 둔 사진에 '{q}'가 없어요. find로 위키미디어에서 찾아 주세요.")
+        return
+    group = ""
+    for t, c in rows:
+        if not q and c["group"] != group:
+            group = c["group"]
+            print(f"## {group}")
+        old = f" · 최근 씀({lately[t]})" if t in lately else ""
+        year = f" · {c['taken']}년" if c.get("taken") and c["taken"] not in c["see"] else ""
+        look = f", \"focus\": {json.dumps(c['focus'])}" if c.get("focus") else ""
+        print(f"{c['see']}{year}{old} → \"src\": {json.dumps({'commons': t}, ensure_ascii=False)}{look}" if q else f"{c['see']}{year}{old} · {t}")
+    if not q:
+        print("적는 법: \"src\": {\"commons\": \"File:…\"} · 눈으로 보려면: assets.py look \"File:…\" …")
 
 
 # ---------- Pixabay (무료 사진·영상, Pixabay Content License: 상업 이용 가능, 출처 표기 요청) ----------
@@ -920,6 +958,10 @@ def _cli():
                                  ensure_ascii=False))
             return
         names = [x for x in sys.argv[2:] if not x.startswith("--")]
+        for name in names[:FIND_NAMES]:
+            if clip_find(name, photos()):
+                print(f"# {name}: 눈으로 확인해 둔 사진")
+                _photos([name], 6)
         if len(names) > FIND_NAMES:
             print(f"# 한 번에 {FIND_NAMES}개까지 찾아요. 나머지는 1분 뒤에: {', '.join(names[FIND_NAMES:])}")
         for name, found in commons_find(names, 10 if len(names) == 1 else 6, films=3).items():
@@ -942,8 +984,8 @@ def _cli():
                                   "size": f"{f['w']}x{f['h']} {orient}", "taken": f.get("taken", ""), "about": f.get("about", ""),
                                   **({"note": "백과사전 대표 사진"} if f["lead"] else {} if f["named"] else {"note": "이름이 제목·설명에 없음"})}, ensure_ascii=False))
         return
-    if len(sys.argv) >= 2 and sys.argv[1] == "clips":
-        _clips(sys.argv[2:])
+    if len(sys.argv) >= 2 and sys.argv[1] in ("clips", "photos"):
+        (_clips if sys.argv[1] == "clips" else _photos)(sys.argv[2:])
         return
     if len(sys.argv) >= 3 and sys.argv[1] == "look":
         _look(sys.argv[2:14])

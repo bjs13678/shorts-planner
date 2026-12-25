@@ -4,7 +4,7 @@
     python scripts/analytics.py now <slug> [d1|d3]  # 시각과 상관없이 지금 모아 저장 (기본 d3)
     python scripts/analytics.py dry <slug>          # 저장·알림 없이 모은 결과만 보여 줌 (시험용, Gemini는 --gemini 붙일 때만)
     python scripts/analytics.py next                # 다음 수집까지 남은 초 (없으면 빈 줄)
-    python scripts/analytics.py check               # 권한 확인: 유튜브 분석·인스타 인사이트·Gemini (아무것도 저장 안 함)
+    python scripts/analytics.py check               # 권한 확인: 유튜브 분석(조회가 어디서·어느 나라에서 왔는지도)·인스타 인사이트·Gemini (아무것도 저장 안 함)
 
 모으는 것 (data/analytics/<slug>.json):
     timeline     영상의 장면별 시각·종류·자막 (게시할 때 렌더 기록에서, 없으면 대본 길이로 추정)
@@ -696,6 +696,17 @@ def dry(slug, gemini=False):
     print(summary(rec, "d3"))
 
 
+def yt_reach(cl, since):
+    """채널 조회가 어디서(쇼츠 피드·검색…), 어느 나라에서, 며칠에 왔는지. 조회가 0에 가까운 계정이 추천을 못 받는 것인지, 엉뚱한 나라에 보이는 것인지 가른다."""
+    span = {"startDate": since, "endDate": now_kst().strftime("%Y-%m-%d"), "metrics": "views"}
+    pair = lambda dim, more={}: {r[dim]: r["views"] for r in cl.report({**span, "dimensions": dim, "sort": "-views", **more}) if r["views"]}  # noqa: E731
+    days = {}
+    for r in cl.report({**span, "dimensions": "day,insightTrafficSourceType"}):
+        if r["views"]:
+            days.setdefault(r["day"][5:], {})[r["insightTrafficSourceType"]] = r["views"]
+    return {"어디서": pair("insightTrafficSourceType"), "나라": pair("country", {"maxResults": 12}), "날짜별": dict(sorted(days.items()))}
+
+
 def check():
     """권한만 확인한다. 아무것도 저장하지 않는다."""
     c = cfg()
@@ -711,6 +722,9 @@ def check():
             try:
                 cl.report({"startDate": week, "endDate": today, "metrics": "views"})
                 print("    유튜브 분석(평균 시청·이탈 곡선): ✅ 읽을 수 있음")
+                first = min((p["yt"]["at"][:10] for p in posts.values() if isinstance(p.get("yt"), dict) and p.get("account") == aid), default=week)
+                for k, v in yt_reach(cl, first).items():
+                    print(f"      {k}: {json.dumps(v, ensure_ascii=False)}")
             except PublishError as e:
                 why = YT_OFF if api_off(e) else "분석 권한 없음 → connect.py yt로 다시 연결" if scope_missing(e) else scrub(str(e))[:150]
                 print("    유튜브 분석: ⬜ " + why)

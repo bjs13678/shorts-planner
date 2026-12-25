@@ -1,7 +1,7 @@
 // 실제 자료 장면: 사진(photo)·영상(clip)은 3D 위·글자 아래 층(MediaLayer)에, 기사 인용(source)·발언(quote)·데이터 그래프(chart)는 글자 층(RealText)에 그린다.
 // 사진·영상은 scripts/video/assets.py가 이용 조건을 확인하고 내려받은 것만 쓴다 (media). 출처는 화면 구석에 늘 적는다.
 import React from "react";
-import {AbsoluteFill, Img, Loop, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, Img, interpolate, Loop, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {back, clamp, easeInOut, easeOut, prog, sceneRange, settled} from "./anim";
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
@@ -62,6 +62,7 @@ const MediaScene: React.FC<{s: Scene; v: Visual; theme: Theme; dur: number; inde
   const [zoom, pan] = m.cine ? [1, 0] : MOVES[index % MOVES.length](k);
   const snap = 0.05 * (1 - easeOut(prog(lt, 0, 0.2))); // 바뀌는 순간 탁 다가왔다 멈춘다
   const {rate, skip} = cinePlay(m, dur);
+  const dy = m.cine && m.shift ? interpolate(skip + lt * rate, m.shift.map((p) => p[0]), m.shift.map((p) => p[1]), {easing: easeInOut, extrapolateLeft: "clamp", extrapolateRight: "clamp"}) : 0;
   const loopFrames = m.kind === "video" && m.duration && !m.cine ? Math.max(30, Math.floor(m.duration * fps) - 2) : 0;
   // 자료를 창에 꽉 채운다 (넘치는 쪽은 focus를 중심으로 자름). 표시(mark)는 자료 안의 자리로 찍어 함께 움직인다
   // 옆으로 아주 긴 사진을 꽉 채우면 한 귀퉁이만 커다랗게 보여 무엇인지 모른다 → 덜 키우고 남는 위아래에는 같은 사진을 흐리게 깐다
@@ -75,7 +76,7 @@ const MediaScene: React.FC<{s: Scene; v: Visual; theme: Theme; dur: number; inde
     <AbsoluteFill style={{background: "#000"}}>
       <div style={{position: "absolute", left: 0, top, width: W, height: H, overflow: "hidden"}}>
         {wide && dh < H && <Img src={staticFile(m.file)} style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "blur(38px) brightness(0.5)", transform: "scale(1.2)"}} />}
-        <div style={{position: "absolute", inset: 0, transform: `translateX(${pan}px) scale(${zoom + snap})`, transformOrigin: `${fx * 100}% ${fy * 100}%`}}>
+        <div style={{position: "absolute", inset: 0, transform: `translate(${pan}px, ${dy}px) scale(${zoom + snap})`, transformOrigin: `${fx * 100}% ${fy * 100}%`}}>
           {loopFrames && loopFrames < dur * fps ? (
             <Loop durationInFrames={loopFrames}>
               <Frame m={m} style={style} />

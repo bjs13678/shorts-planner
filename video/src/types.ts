@@ -63,6 +63,7 @@ export type Media = {
   duration?: number; // 영상 길이(초)
   cine?: boolean; // 우리가 코드로 만든 실사풍 3D 영상 (천천히 다가가기·반복 없이 그대로 틀고 "3D 그래픽" 표시)
   hit?: number; // cine: 사건이 일어나는 때(초). 짧은 장면에서도 그 순간이 나오게 앞을 건너뛴다
+  shift?: [number, number][]; // cine: 볼 것이 제목 띠에 가리는 동안 그림을 내려 준다 [[영상 안의 초, 내릴 픽셀], …]. 제목 띠 높이(404)보다 작게
   asset?: {from?: string; id?: string | number; title?: string; tags?: string; query?: string; picked?: string; page?: string}; // 어디서 고른 무엇인지 (렌더 기록용)
 };
 export type SeriesPoint = {label: string; value: number};

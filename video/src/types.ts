@@ -138,7 +138,9 @@ export type Visual = ActorSpec & {
   places?: MapPlace[]; // map: 이름표를 붙일 곳 (최대 5)
   flows?: MapFlow[]; // map: 오가는 흐름 (최대 3)
   countries?: string[]; // map: 솟아오르며 빛날 나라 (최대 6)
-  place?: "exchange" | "stadium" | "factory" | "assembly"; // place: 카메라가 날아 들어가는 장소
+  // place 장면: 카메라가 날아 들어가는 장소 (exchange·stadium·factory·assembly)
+  // act 장면: 인물 뒤에 세울 곳 (three/ActSet.tsx의 ACT_PLACES, 비우면 하는 일에 맞게 자동, none이면 빈 바탕)
+  place?: "exchange" | "stadium" | "factory" | "assembly" | "ballpark" | "pitch" | "arena" | "press" | "bench" | "office" | "room" | "street" | "none";
   board?: string[]; // place: 전광판 글자 (거래소 시세 줄, 경기장 점수판, 의사당 화면)
   sport?: "soccer" | "baseball" | "basketball"; // place stadium: 경기장 종류
   kind?: "ticker" | "score" | "alerts" | "settings"; // screen: 시세판·점수판·알림·설정 화면
@@ -167,7 +169,7 @@ export type Scene = {
   visual: Visual;
   words: Word[];
   pages: number[][];
-  pops?: Array<{a: number; b: number; t: string} | null>; // 자막 화면마다 큰 글자로 찍을 핵심 단어 (words.py가 정함)
+  pops?: Array<{a: number; b: number; t: string; pre?: string; post?: string} | null>; // 자막 화면마다 큰 글자로 찍을 핵심 단어 (words.py가 정함)
   sfx?: Array<string | {name: string; at?: string | number; vol?: number}>; // 기획이 넣은 소리 (sound.ts). 빈 목록이면 배경 소리 없음
 };
 

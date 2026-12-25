@@ -23,6 +23,10 @@ const ACCENT_LIGHT: Record<string, string> = {
   leisure: "#16A34A",
 };
 
+// 강조색 상자 위의 글자색: 밝은 테마의 강조색은 진해서 흰 글자, 어두운 테마의 강조색은 밝아서 검은 글자
+// (사진 위에서는 밝은 테마도 어두운 화면으로 다루므로 theme.dark가 아니라 색으로 정한다)
+export const onAccent = (accent: string) => (Object.values(ACCENT_LIGHT).includes(accent) ? "#FFFFFF" : "#0A0D1A");
+
 export type Theme = {
   id: ThemeId;
   dark: boolean;

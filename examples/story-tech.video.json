@@ -76,12 +76,22 @@
       "say": "폰을 끄고, 손전등으로 안쪽을 비춰 보는 거예요.",
       "caption": "폰을 끄고, 손전등으로 안쪽을 비춰 보는 거예요.",
       "visual": {
-        "type": "act",
-        "who": "host",
-        "do": "hold_up",
-        "hold": "phone",
-        "mood": "calm",
-        "title": "전원 끄고 비추기"
+        "type": "clip",
+        "src": {
+          "stock": "flashlight hand",
+          "id": 130137
+        },
+        "title": "전원 끄고 비추기",
+        "fallback": {
+          "type": "photo",
+          "src": {
+            "commons": "File:LED Flashlights.jpg"
+          },
+          "fallback": {
+            "type": "message",
+            "lines": ["손전등으로", "비춰 보세요"]
+          }
+        }
       }
     },
     {
@@ -174,13 +184,18 @@
           }
         },
         {
-          "type": "act",
-          "who": "host",
-          "do": "point",
-          "prop": "phone",
-          "mood": "happy",
+          "type": "photo",
+          "src": {
+            "commons": "File:High-power-blower-pro-m.jpg"
+          },
           "title": "바람으로 빼기",
-          "cue": "바람을"
+          "cue": "바람을",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "phone"
+            }
+          }
         }
       ]
     },
@@ -218,13 +233,13 @@
       "caption": "그러니까 새로 살 건, 충전기가 아니에요. 이 구멍부터 보세요.",
       "pop": "이 구멍부터",
       "visual": {
-        "type": "clip",
+        "type": "photo",
         "src": {
-          "cine": "plug"
+          "commons": "File:Baseus CCCP20UE 20W USB charger-0.jpg"
         },
         "mark": {
           "shape": "x",
-          "at": [0.42, 0.62],
+          "at": [0.5, 0.5],
           "size": 0.6,
           "when": "충전기가"
         },

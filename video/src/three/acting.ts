@@ -3,7 +3,7 @@ import {back, clamp, easeIn, easeInOut, easeOut, lerp, prog} from "../anim";
 import type {ActorSpec} from "../types";
 import {blend, Hold, idle, Look, Pose, talkMouth, walk} from "./Blocky";
 
-const SKIN = "#F1C9A5";
+const SKIN = "#F2BD92";
 
 export const LOOKS: Record<string, Look> = {
   politician: {skin: SKIN, hair: "#0F0D0C", hairStyle: "side", jacket: "#1E2B4D", shirt: "#F4F6FA", tie: "#C8243A", pants: "#1A2440", shoes: "#151515"},
@@ -58,7 +58,9 @@ export function lookOf(a: Actor, accent: string): Look {
     const l = a.look as Partial<Look>;
     for (const k of Object.keys(l) as (keyof Look)[]) if (l[k] !== undefined && l[k] !== null) (look as Record<string, unknown>)[k] = l[k];
     if (a.look.jacket && a.who === "athlete") look.shirt = a.look.jacket;
+    if (a.who === "athlete_cap") look.hairStyle = "cap"; // 머리 모양을 적어도 모자는 벗기지 않는다 (모자가 이 인물의 특징)
   }
+  if (a.who === "athlete_cap" && !look.trim) look.trim = look.cap; // 띠 색은 모자 색을 따른다
   return look;
 }
 

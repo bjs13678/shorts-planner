@@ -23,6 +23,7 @@ export type Look = {
   mustache?: string; // 콧수염 색
   jersey?: boolean; // 민소매 유니폼
   shorts?: boolean; // 반바지 (+ 흰 양말)
+  trim?: string; // 야구 유니폼의 띠 색: 속소매·벨트·양말·목둘레
 };
 
 export type Pose = {
@@ -496,9 +497,17 @@ const Arm: React.FC<{look: Look; side: -1 | 1; a: [number, number]; sleeve: THRE
         </mesh>
       </>
     ) : (
-      <mesh geometry={sleeve} position={[0, -0.43, 0]} castShadow>
-        <Mat c={look.jacket} />
-      </mesh>
+      <>
+        <mesh geometry={sleeve} position={[0, -0.43, 0]} castShadow>
+          <Mat c={look.jacket} />
+        </mesh>
+        {look.trim && (
+          <mesh position={[0, -0.63, 0]}>
+            <boxGeometry args={[0.44, 0.44, 0.46]} />
+            <Mat c={look.trim} />
+          </mesh>
+        )}
+      </>
     )}
     <mesh position={[0, -0.95, 0]} castShadow>
       <boxGeometry args={[0.36, 0.22, 0.38]} />
@@ -557,9 +566,17 @@ export const Blocky: React.FC<{look: Look; pose: Pose; hold?: Hold; holdSide?: -
               </mesh>
             </>
           ) : (
-            <mesh geometry={leg} position={[0, -0.5, 0]} castShadow>
-              <Mat c={look.pants} />
-            </mesh>
+            <>
+              <mesh geometry={leg} position={[0, -0.5, 0]} castShadow>
+                <Mat c={look.pants} />
+              </mesh>
+              {look.trim && (
+                <mesh position={[0, -0.83, 0]}>
+                  <boxGeometry args={[0.49, 0.28, 0.52]} />
+                  <Mat c={look.trim} />
+                </mesh>
+              )}
+            </>
           )}
           <mesh position={[0, -1.03, 0.05]} castShadow>
             <boxGeometry args={[0.5, 0.14, 0.62]} />
@@ -582,6 +599,28 @@ export const Blocky: React.FC<{look: Look; pose: Pose; hold?: Hold; holdSide?: -
             <boxGeometry args={[0.34, 0.5, 0.01]} />
             <Mat c={look.shirt} />
           </mesh>
+        )}
+        {look.trim && (
+          <>
+            <mesh position={[0, 0.05, 0]}>
+              <boxGeometry args={[1.02, 0.12, 0.56]} />
+              <Mat c="#23262F" rough={0.4} />
+            </mesh>
+            <mesh position={[0, 0.05, 0.285]}>
+              <boxGeometry args={[0.16, 0.1, 0.02]} />
+              <Mat c="#D9B65A" rough={0.3} />
+            </mesh>
+            {[-0.045, 0.045].map((x) => (
+              <mesh key={x} position={[x, 0.6, 0.274]}>
+                <boxGeometry args={[0.022, 0.96, 0.012]} />
+                <Mat c={look.trim!} />
+              </mesh>
+            ))}
+            <mesh position={[0, 1.085, 0]}>
+              <boxGeometry args={[0.5, 0.08, 0.56]} />
+              <Mat c={look.trim} />
+            </mesh>
+          </>
         )}
         {num && (
           <mesh position={[0, 0.5, 0.282]}>

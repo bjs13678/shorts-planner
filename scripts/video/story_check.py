@@ -21,6 +21,32 @@ CPS = 8.2          # 1초에 읽는 글자 수 (띄어쓰기 포함)
 SLOW = {"chart", "tactic", "scale", "flow", "map", "place", "swarm", "compare"}   # 그려지는 데 시간이 걸리는 그림
 TEXTY = {"source", "quote", "stat", "headline", "message", "hook"}   # 뒤에 사진을 깔 수 있는 글자 장면
 NUMBERS = {"stat", "compare", "chart", "swarm"}
+# 블록 인물(act)은 벌어진 일을 보여 줄 때만. 이야기 형식을 처음 쓴 2026-12-25 아침 세 편에 아홉 번 나왔고, 대부분 서서 설명하는 그림이었다
+ACT_MAX = {"sports": 3, "politics": 2}   # 분야별 한 편에 몇 번까지 (나머지 분야는 1번)
+NARRATOR = {"host", "engineer", "worker", "student", "investor", "traveler", "reporter"}   # 뉴스에 나온 사람이 아니라 설명하려고 세운 인물
+STANDING = {None, "talk", "point", "think", "nod", "listen", "shrug", "hold_up", "shake_head"}   # 서서 하는 몸짓
+CARDS = {"flow", "headline", "message", "points", "hook", "source"}   # 글자로만 말하는 그림
+# 물건이 뚜렷한 창고 영상을 뒤에 깔 때(bg) 그 장면의 말에 있어야 하는 낱말. 도장·경광등처럼 뜻으로 쓰는 것은 뺐다
+ABOUT = {
+    "chip": "칩|반도체|엔비디아|하이닉스|삼성전자|마이크론|TSMC|GPU|HBM|메모리|프로세서|파운드리|AI|인공지능",
+    "battery": "배터리|충전|전기차|전지|리튬",
+    "servers": "서버|데이터|클라우드|AI|인공지능|해킹|유출|챗|검색|인터넷|모델|학습|전산",
+    "oil": "기름|석유|원유|유가|정유|휘발유|경유|주유|산유|에너지|OPEC",
+    "power": "전기|전력|송전|변압|발전|정전|에너지|원전",
+    "apartments": "아파트|집|주택|전세|월세|부동산|대출|분양|재건축|임대|이사",
+    "containers": "수출|수입|관세|무역|컨테이너|항구|해운|물류|배송|공급|선박",
+    "vaccine": "백신|약|주사|병원|의료|진료|제약|접종|바이오|임상|치료|환자",
+    "robot": "로봇|공장|자동화|제조|생산",
+    "phone": "폰|휴대|전화|앱|문자|통신|화면|알림|카메라|갤럭시",
+    "plug": "충전|케이블|단자|배터리",
+    "gold": "금값|금괴|황금|금 |금을|금이|돈|억|조|연봉",
+    "market_up": "주가|주식|증시|코스피|코스닥|나스닥|다우|S&P|지수|상승|올라|올랐|오르|급등|신고가",
+    "market_down": "주가|주식|증시|코스피|코스닥|나스닥|다우|S&P|지수|하락|내려|내렸|떨어|급락|빠졌",
+    "assembly": "국회|의원|법|정부|의회|장관|대통령|총리|여당|야당|여야|정치|본회의|상원|하원|예산",
+    "soccer": "축구|골|리그|월드컵|대표팀|공격수|미드필더|수비수|감독|이적",
+    "baseball": "야구|투수|타자|홈런|승|이닝|타율|평균자책|구단|메이저|KBO|FA",
+    "basketball": "농구|슛|리바운드|득점|NBA|KBL|가드|센터|코트",
+}
 ENDINGS = {"catharsis": "카타르시스", "cliffhanger": "클리프행어", "mirror": "미러링"}
 MARKS = {"circle", "arrow", "x", "stamp", "box"}
 TURN = re.compile(r"그런데|근데|하지만|그래서|그럼|그러면|그러니까|알고 보니|문제는|정작|오히려|사실은|거꾸로|반대로")
@@ -53,6 +79,32 @@ def used(spec):
                 k = f"창고 영상 {s['cine']}" if s.get("cine") else f"스톡 {s['id']}" if s.get("id") else f"사진 {s['commons']}" if s.get("commons") else ""
                 if k:
                     out.setdefault(k, i)
+    return out
+
+
+def twice(spec):
+    """한 영상에서 두 번 쓴 스톡·창고 영상 (첫 장면을 다시 트는 again은 뺀다): [(이름, [장면 …])]."""
+    out = {}
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        for v in [sc.get("visual") or {}, *(sc.get("shots") or [])]:
+            for s in src_of(v) if isinstance(v, dict) else []:
+                k = f"창고 영상 {s['cine']}" if s.get("cine") else f"스톡 {s.get('id') or repr(s['stock'])}" if s.get("stock") else ""
+                if k:
+                    out.setdefault(k, []).append(i)
+    return [(k, n) for k, n in out.items() if len(n) > 1]
+
+
+def off_topic(spec):
+    """뒤에 깐 창고 영상이 그 장면의 말과 상관없는 곳: [(장면, 이름)]. 앞 장면의 말과 큰 제목까지 본다."""
+    out, prev = [], ""
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        cap = sc.get("caption") or sc.get("say", "")
+        for v in [sc.get("visual") or {}, *(sc.get("shots") or [])]:
+            name = (v.get("bg") or {}).get("cine") if isinstance(v.get("bg"), dict) else None
+            words = " ".join([cap, prev, spec.get("title_bar") or "", " ".join(v.get("lines") or []), *(str(v.get(k) or "") for k in ("label", "kicker", "headline", "text", "note", "sub"))])
+            if name in ABOUT and not re.search(ABOUT[name], words):
+                out.append((i, name))
+        prev = cap
     return out
 
 
@@ -184,8 +236,10 @@ def check(spec, slug, brief=""):
             look.append(f"답과 반전의 그림 종류가 같다({a.get('type')}). 확 다른 그림이어야 뒤집히는 느낌이 난다")
     if ans:
         at = [p for p in pics if p[0] == ans[-1] + 1][0][2] / max(1, secs)
-        if not 0.4 <= at <= 0.82:
-            look.append(f"답이 전체의 {at * 100:.0f}% 지점에서 나온다. 55~75%쯤이 좋다")
+        if at < 0.4:
+            bad.append(f"답이 전체의 {at * 100:.0f}% 지점에서 벌써 나온다. 궁금한 채로 55~75%까지 간다: 답 앞에 '그런데 더 이상한 것' 한 걸음을 넣거나, 답 뒤의 설명을 앞으로 옮긴다")
+        elif at > 0.82:
+            look.append(f"답이 전체의 {at * 100:.0f}% 지점에서야 나온다. 55~75%쯤이 좋다")
     if tw:
         s = cap[tw[0]]
         if not re.match(r"\s*(그런데|근데|하지만|정작|사실)", s):
@@ -224,7 +278,7 @@ def check(spec, slug, brief=""):
         look.append("\"그런데\"·\"그래서\"가 거의 없다. 사실을 차례로 읽고 있지 않나")
     many = [i + 1 for i, x in enumerate(cap) if len(re.findall(r"\d[\d,.]*", x)) >= 3]
     if many:
-        look.append(f"한 문장에 숫자가 셋 이상이다 (장면 {', '.join(map(str, many))})")
+        bad.append(f"한 문장에 숫자가 셋 이상이다 (장면 {', '.join(map(str, many))}). 하나만 말하고 나머지는 캡션으로 보낸다")
 
     # 그림
     kinds = [p[4].get("type") for p in pics]
@@ -243,12 +297,38 @@ def check(spec, slug, brief=""):
         bad.append(f"목록 화면(points)이 {kinds.count('points')}개다. 1개까지")
     bare = sorted({p[0] for p in pics if p[4].get("type") in TEXTY and not p[4].get("bg") and not p[4].get("photo")})
     if bare:
-        look.append(f"뒤에 사진이 없는 글자 화면: 장면 {', '.join(map(str, bare))}. bg로 진짜 사진이나 3D 영상을 깐다")
-    real = sum(bool(s.get("commons") or s.get("kogl")) for x in raw for s in src_of(x))
+        bad.append(f"뒤에 사진이 없는 글자 화면: 장면 {', '.join(map(str, bare))}. 말에 나온 사람·회사·물건의 사진이나 맞는 3D 영상을 bg로 깐다")
+
+    # 인물은 사건일 때만, 핵심은 실물로
+    acts = [(p[0], p[4]) for p in pics if p[4].get("type") == "act"]
+    top = ACT_MAX.get(spec.get("niche"), ACT_MAX.get(spec.get("account"), 1))
+    if len(acts) > top:
+        bad.append(f"블록 인물(act)이 {len(acts)}번 나온다 (장면 {', '.join(str(i) for i, _ in acts)}). 이 분야는 {top}번까지다. 말에 나온 물건을 짓거나(object) 진짜 사진·사건 3D·설정 화면으로 바꾼다")
+    stand = [(i, v) for i, v in acts if v.get("who") in NARRATOR and v.get("do") in STANDING and not v.get("reenact")]
+    if stand:
+        bad.append("설명하려고 세워 둔 인물: " + ", ".join(f"장면 {i}({v.get('who')}·{v.get('do') or 'talk'})" for i, v in stand) + ". 그 말이 가리키는 것 자체를 보여 준다")
+    dos = [(v.get("who"), v.get("do")) for _, v in acts]
+    if len(set(dos)) < len(dos):
+        bad.append("같은 인물이 같은 동작을 두 번 한다: " + ", ".join(sorted({f"{w}·{d}" for w, d in dos if dos.count((w, d)) > 1})) + ". 다른 그림으로 바꾼다")
+    if ans:
+        shown = [p[4] for p in pics if p[0] - 1 in ans]
+        if all((v.get("type") in CARDS and not v.get("bg")) or (v.get("type") == "act" and v.get("do") in STANDING) for v in shown):
+            bad.append(f"답 장면({', '.join(str(i + 1) for i in ans)})이 글자 카드나 서 있는 인물뿐이다. 왜 그런지가 눈에 보이게 그 물건·장소·움직임을 object·photo·screen·map으로 보여 준다")
+    if spec.get("account") == "aitech" and not {"object", "screen"} & set(kinds):
+        bad.append("AI·테크 편에 직접 지은 물건(object)도 설정 화면(screen)도 없다. 이야기의 핵심(어디가 어떻게 되어서 그런가)을 object로 지어 보여 준다")
+    real = sum(bool(s.get("commons") or s.get("kogl") or s.get("commons_search")) for x in raw for s in src_of(x))
     if not real:
-        look.append("진짜 사진이 한 장도 없다. 이름이 나온 사람·회사·물건을 assets.py find로 찾아봤나")
+        bad.append("진짜 사진이 한 장도 없다. 사람 사진이 없으면 그 구장·도시·회사 건물·제품을 assets.py find로 찾는다 (find가 막히면 commons_search로 적어 둔다)")
     if sum("stock" in s for x in raw for s in src_of(x)) > 2:
         look.append("스톡 자료가 3개 넘게 있다. 2개까지")
+    blind = sorted({i for i, sc in enumerate(scenes, 1) for x in [sc.get("visual") or {}, *(sc.get("shots") or [])] if isinstance(x.get("src"), dict)
+                    and x["src"].get("stock") and not x["src"].get("id") and (x.get("fallback") or {}).get("type", "message") in CARDS})
+    if blind:
+        bad.append(f"스톡 영상에 번호(id)가 없고 대신 나올 그림(fallback)이 글자 화면이다 (장면 {', '.join(map(str, blind))}). assets.py find로 꼬리말을 보고 번호를 적거나 fallback을 3D 영상·사진으로 바꾼다")
+    for k, at in twice(spec):
+        bad.append(f"한 영상에서 같은 자료를 두 번 쓴다: {k} (장면 {', '.join(map(str, at))})")
+    for i, name in off_topic(spec):
+        bad.append(f"장면 {i}: 뒤에 깐 창고 영상 {name}이 그 말과 상관없다. 말에 나온 것의 사진·영상으로 바꾼다")
     names = json.loads((ROOT / "video/public/cine/cine.json").read_text(encoding="utf-8"))
     for x in raw:
         for s in src_of(x):

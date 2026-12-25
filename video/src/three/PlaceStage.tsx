@@ -15,7 +15,7 @@ type Shot = {from: V3; fromLook: V3; to: V3; toLook: V3; drift: V3};
 
 export const PLACE_FLY = 2.4;
 
-function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) {
+export function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) {
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
@@ -77,7 +77,7 @@ function boardTexture(lines: string[], o: {w: number; h: number; ink: string; bg
 }
 
 // 모니터 화면: 숫자 없는 캔들 무늬
-function chartScreen(seed: number) {
+export function chartScreen(seed: number) {
   return canvasTex(256, 160, (g) => {
     g.fillStyle = "#06101F";
     g.fillRect(0, 0, 256, 160);
@@ -94,7 +94,7 @@ function chartScreen(seed: number) {
 }
 
 // 같은 모양을 여러 개 (책상·의자·관중)
-const Many: React.FC<{geo: THREE.BufferGeometry; mat: THREE.Material; mats: THREE.Matrix4[]; colors?: THREE.Color[]}> = ({geo, mat, mats, colors}) => {
+export const Many: React.FC<{geo: THREE.BufferGeometry; mat: THREE.Material; mats: THREE.Matrix4[]; colors?: THREE.Color[]}> = ({geo, mat, mats, colors}) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     const m = ref.current;
@@ -107,7 +107,7 @@ const Many: React.FC<{geo: THREE.BufferGeometry; mat: THREE.Material; mats: THRE
   return <instancedMesh ref={ref} args={[geo, mat, Math.max(1, mats.length)]} frustumCulled={false} castShadow={false} receiveShadow={false} />;
 };
 
-const M = (x: number, y: number, z: number, ry = 0, s: V3 = [1, 1, 1]) =>
+export const M = (x: number, y: number, z: number, ry = 0, s: V3 = [1, 1, 1]) =>
   new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(...s));
 
 const Board: React.FC<{lines: string[]; w: number; h: number; pos: V3; rotY?: number; theme: Theme; big?: boolean; glow?: number}> = ({lines, w, h, pos, rotY = 0, theme, big, glow = 1}) => {
@@ -432,7 +432,7 @@ function waferTexture(accent: string) {
   });
 }
 
-const Factory: React.FC<{v: Scene["visual"]; theme: Theme; lt: number}> = ({v, theme, lt}) => {
+export const Factory: React.FC<{v: Scene["visual"]; theme: Theme; lt: number}> = ({v, theme, lt}) => {
   const dark = theme.dark;
   const lines = v.board ?? [];
   const machines = useMemo(() => {
@@ -630,8 +630,10 @@ const SHOTS: Record<string, Shot> = {
 
 function shotFor(kind: string, v: Scene["visual"]): Shot {
   if (kind === "stadium") {
+    // 관중석 안쪽(앞줄 바로 위)까지 들어와 멈춘다. 바깥에서 멈추면 화면 아래 절반이 관중석 뒷벽만 보인다.
+    // 전광판은 위쪽 제목 꼬리표 아래에 오게 조금 내려다본다
     const {fw} = fieldSize(v.sport);
-    return {from: [fw / 2 + 26, 26, 12], fromLook: [0, 0, 0], to: [fw / 2 + 9, 6, 0], toLook: [-4, 1.8, 0], drift: [-0.15, 0, 0]};
+    return {from: [fw / 2 + 13, 24, 9], fromLook: [-8, 0, 0], to: [fw / 2 + 3, 3.7, 0], toLook: [-(fw / 2 + 1.4), 1.75, 0], drift: [-0.15, 0, 0]};
   }
   return SHOTS[kind] ?? SHOTS.exchange;
 }

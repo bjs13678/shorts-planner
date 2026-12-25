@@ -52,7 +52,8 @@ function plan(v: Visual, lt: number, len: number, dark: boolean, aspect: number)
   const model = new THREE.Matrix4().makeTranslation(0, lift + bob, 0).multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0, yaw, bank))).multiply(new THREE.Matrix4().makeScale(s, s, s)).multiply(new THREE.Matrix4().makeTranslation(-mid.x, -box.min.y, -mid.z));
   // 카메라: 어느 쪽으로 돌아도 화면 가운데 칸(제목과 자막 사이)에 들어오게 거리를 잡는다
   const spread = 1 + (v.reveal === "explode" ? 0.5 * open : 0), W = widthAt(parts, box, mid, yaw, !!v.joints?.length) * s * spread, H = size.y * s * spread, D = (size.x * Math.abs(Math.sin(yaw)) + size.z * Math.abs(Math.cos(yaw))) * s;
-  const t = Math.tan((FOV * Math.PI) / 360), need = Math.max((W * 1.16) / (2 * t * aspect), (H * 1.04) / (2 * t * (v.title ? 0.47 : lerp(0.47, 0.56, clamp(H / Math.max(W, 1e-3) - 1))))) + D * 0.42;
+  const top = v.view === "top";   // 위에서 보면 앞뒤 길이가 거리를 덜 먹는다: 더 다가간다
+  const t = Math.tan((FOV * Math.PI) / 360), need = Math.max((W * (top ? 1.05 : 1.16)) / (2 * t * aspect), (H * 1.04) / (2 * t * (v.title ? 0.47 : lerp(0.47, 0.56, clamp(H / Math.max(W, 1e-3) - 1))))) + (top ? D * 0.24 + H * 0.35 : D * 0.42);
   const view = v.view ?? "orbit", push = view === "push" ? lerp(1.28, 0.9, k) : lerp(1.08, 1.0, k), dist = need * push;
   const flat = view === "orbit" && (stage === "road" || stage === "sea" || stage === "dirt");
   const up = flat ? lerp(0.07, 0.13, k) : view === "low" ? lerp(0.02, 0.07, k) : view === "top" ? lerp(1.05, 0.85, k) : lerp(0.2, 0.32, k), side = view === "orbit" || view === "low" ? lerp(-0.1, 0.1, k) : 0;

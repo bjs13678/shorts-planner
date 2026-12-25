@@ -2,7 +2,7 @@
 
 인스타그램 릴스·유튜브 쇼츠 계정 3개에 올릴 영상의 기획안을 계정마다 하루 1편씩(경제·시사는 미국 주식 07:00 + 한국 주식 18:00 + 정치 18:00, 하루 3편) 매일 자동으로 만든다. 다섯 편 모두 자동 검사를 통과하면 **승인 없이** 게시 시각에 올라간다 (2026-12-24부터). 계정은 **AI·테크**(AI, 테크), **경제·시사**(미국·한국 주식, 정치), **스포츠**이고 `config.json`의 accounts에 있다. 여가 생활 분야는 쉬는 중이다(`enabled: false`). 기획안에는 주제, 이야기 설계(시작·답·반전·결말), 33초 대본(경제·시사는 37초), 팩트체크, 캡션이 들어간다.
 
-**영상 방식 (2026-12-24부터):** 사실을 차례로 읽지 않고 이야기 한 편으로 만든다. 시작은 인지충돌·비주얼 훅·호기심갭을 한꺼번에, 반전은 답이 나온 바로 그 자리에 하나, 결말은 카타르시스·클리프행어·미러링 중 하나. 규칙은 `PLANNER.md` 맨 앞 절과 5절, 본보기는 `examples/story-sports.video.json`·`story-tech.video.json`, 검사는 `scripts/video/story_check.py`.
+**영상 방식 (2026-12-24부터):** 사실을 차례로 읽지 않고 이야기 한 편으로 만든다. 시작은 인지충돌·비주얼 훅·호기심갭을 한꺼번에, 반전은 답이 나온 바로 그 자리에 하나, 결말은 카타르시스·클리프행어·미러링 중 하나. 규칙은 `PLANNER.md` 맨 앞 절과 5절, 본보기는 `examples/story-fold.video.json`(화면의 기준)·`story-sports.video.json`·`story-tech.video.json`, 검사는 `scripts/video/story_check.py`.
 
 - **실행:** 클라우드 예약 작업이 매일 두 번 `PLANNER.md`를 따라 돈다 (config `planner_runs`). 06:00 아침 실행: 미국 주식 → AI·테크 → 스포츠. 16:00 오후 실행(한국 증시 15:30 마감 뒤): 한국 주식 → 정치.
 - **결과:** `claude/daily-briefs` 브랜치의 `briefs/YYYY-MM-DD-{계정id}.md`에 쌓인다 (계정마다 따로 커밋·푸시). 주제 기록은 `data/content_map.json`, 훅 기록은 `data/hook_bank.json`, 교훈은 `data/lessons.md`에 남는다.
@@ -45,7 +45,7 @@
 | `scripts/video/make_variants.py` | config의 예시안을 한 번에 만든다 → `output/<slug>/` |
 | `scripts/daily_report.py` | 하루 한 번 보내는 소식: 올린 영상 · 배운 점 · 클로드에 맡길 일. `show [날짜]`로 보내지 않고 볼 수 있다 |
 | `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록과 올리기 꾸러미(`poll`), 계속 들으며 바로 답하기(`listen`), 아직 안 정한 오늘 영상(`waiting`), 꾸러미만 다시 보내기(`kit <slug> <안> [--video 파일]`), 채팅 ID 찾기(`chat-id`). 봇에게 **채널 글을 전달**하면 리서치 자료(`data/sources/inbox.json`)로 저장하고 그 공개 채널을 매일 읽는 목록(`telegram_channels.json`)에 넣는다. **인스타 프로필 주소나 @아이디**를 보내면 릴스 비교 계정(`instagram_accounts.json`)에 넣는다. 답장이 아닌 메시지에 링크가 있으면 자료로 저장한다 |
-| `examples/*.video.json` | 영상 스펙 예시. **새 방식 본보기는 `story-sports.video.json`(클리프행어)·`story-tech.video.json`(미러링)** 이고, 나머지는 장면 종류를 보는 예시다 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`, 실사풍 3D `real3d.video.json`) |
+| `examples/*.video.json` | 영상 스펙 예시. **새 방식 본보기는 `story-fold.video.json`(미러링, 진짜 제품 영상과 모형 두 개)·`story-sports.video.json`(클리프행어)·`story-tech.video.json`(미러링)** 이고, 나머지는 장면 종류를 보는 예시다 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`, 실사풍 3D `real3d.video.json`) |
 
 ## 비밀값
 

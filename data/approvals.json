@@ -209,5 +209,11 @@
   "variant": "A",
   "at": "2026-12-25 06:21",
   "by": "auto"
+ },
+ "2026-12-25-econ-kr": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2026-12-25 16:14",
+  "by": "auto"
  }
 }

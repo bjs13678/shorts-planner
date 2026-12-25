@@ -247,7 +247,7 @@ def check(spec, slug, brief=""):
         if len(s) > 46:
             look.append(f"반전 문장이 {len(s)}자다. 40자 안쪽 한 문장이 세다")
         table = brief.split("## 팩트체크", 1)[-1].split("\n## ", 1)[0] if "## 팩트체크" in brief else ""
-        if table and max((alike(story.get("twist") or s, r.split("|")[1]) for r in table.split("\n") if r.count("|") >= 3), default=0) < 0.3:
+        if table and "(반전" not in table and max((alike(story.get("twist") or s, r.split("|")[1]) for r in table.split("\n") if r.count("|") >= 3), default=0) < 0.3:
             look.append("팩트체크 표에 반전 문장이 안 보인다. 확인한 출처를 한 줄로 넣는다")
 
     # 결말
@@ -321,7 +321,13 @@ def check(spec, slug, brief=""):
         bad.append("진짜 사진이 한 장도 없다. 사람 사진이 없으면 그 구장·도시·회사 건물·제품을 assets.py find로 찾는다 (find가 막히면 commons_search로 적어 둔다)")
     if sum("stock" in s for x in raw for s in src_of(x)) > 2:
         look.append("스톡 자료가 3개 이상이다. 2개까지")
-    seen = set(json.loads((ROOT / "scripts/video/clips.json").read_text(encoding="utf-8"))["clips"])   # 눈으로 확인해 둔 스톡 영상
+    seen = json.loads((ROOT / "scripts/video/clips.json").read_text(encoding="utf-8"))["clips"]   # 눈으로 확인해 둔 스톡 영상
+    for i, sc in enumerate(scenes, 1):   # 이름이 아닌 흔한 말("Basketball rim")로 찾으면 엉뚱한 사진이 골라진다
+        for q in (s["commons_search"] for x in [sc.get("visual") or {}, *(sc.get("shots") or [])] for s in src_of(x) if s.get("commons_search")):
+            w = str(q).split()
+            if re.fullmatch(r"[A-Za-z' \-]+", str(q)) and not any(t[0].isupper() for t in w[1:]) and (len(w) > 1 or w[0].islower()):
+                near = [f"{k} {c['see']}" for k, c in seen.items() if {t.lower() for t in w} & set(c.get("en", "").lower().split())][:3]
+                look.append(f"장면 {i}: commons_search \"{q}\"는 고유한 이름이 아니라서 엉뚱한 사진이 골라지기 쉽다. " + (f"확인해 둔 영상에서 고른다: {', '.join(near)}" if near else "find로 찾은 File: 이름이나 assets.py clips 목록의 번호로 바꾼다"))
     films = [(i, s) for i, sc in enumerate(scenes, 1) for x in [sc.get("visual") or {}, *(sc.get("shots") or [])] for s in src_of(x)
              if s.get("stock") and (x.get("type") == "clip" or s.get("video"))]
     blind = sorted({i for i, s in films if not s.get("id")})

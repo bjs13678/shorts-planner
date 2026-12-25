@@ -1,7 +1,7 @@
 // 눈이 갈 곳을 짚는 표시: 손으로 그린 듯한 빨간 동그라미, 화살표, X, 도장, 네모.
 // 사진·영상 위에서는 사진과 함께 움직이고(Real.tsx), 그 밖의 장면에서는 화면에 바로 찍힌다(Overlay.tsx).
 import React from "react";
-import {clamp, easeOut, prog} from "./anim";
+import {clamp, easeOut, emWidth, prog} from "./anim";
 import {FONT} from "./fonts";
 import type {Mark, Scene, Visual} from "./types";
 
@@ -26,9 +26,15 @@ export function markTimes(s: Scene, first: boolean): number[] {
   });
 }
 
+// 이 자리를 짚는 표시(동그라미·화살표·네모)는 옮기면 뜻이 달라진다. 도장·X는 옮겨도 된다
+export const points = (m: Mark) => !["stamp", "x"].includes(m.shape ?? "circle");
+const within = (v: number, a: number, b: number) => (a > b ? (a + b) / 2 : clamp(v, a, b));
+
 // low: 이 아래(자막 자리)로는 내려가지 않는다. 도장·X는 위로 올리고, 가리키는 자리가 정해진 동그라미·네모는 줄인다
+// high·span: 보이는 창의 위 끝과 왼쪽·오른쪽 끝. 도장·X가 밖으로 잘리지 않게 안으로 들인다 (2026-12-26 "역대 최다" 도장이 "다"만 보임)
+// tag: 왼쪽 아래 사진 설명표의 [오른쪽 끝, 위 끝]. 도장·X가 설명표와 겹치면 그 위로 올린다
 export const MARK_LOW = 1318;
-export const MarkView: React.FC<{m: Mark; x: number; y: number; w: number; lt: number; at: number; low: number}> = ({m, x, y: y0, w, lt, at, low}) => {
+export const MarkView: React.FC<{m: Mark; x: number; y: number; w: number; lt: number; at: number; low: number; high?: number; span?: [number, number]; tag?: [number, number]}> = ({m, x: x0, y: y0, w, lt, at, low, high = 0, span = [0, w], tag}) => {
   const shape = m.shape ?? "circle";
   const p = at < 0 ? 1 : prog(lt, at, shape === "stamp" || shape === "x" ? 0.16 : 0.3);
   if (p <= 0) return null;
@@ -37,7 +43,10 @@ export const MarkView: React.FC<{m: Mark; x: number; y: number; w: number; lt: n
   if (shape === "stamp") {
     const text = (m.text ?? "").slice(0, 7);
     const size = Math.min(230, (w * (m.size ?? 0.62)) / Math.max(1.6, text.length * 0.92 + 0.5));
-    const y = Math.min(y0, low - size * 0.82 - size * text.length * 0.09);
+    const [bw, bh] = [size * (emWidth(text) + 0.02 * text.length + 0.65), size * 1.46]; // 테두리와 안쪽 여백까지
+    const [hx, hy] = [(bw * 0.982 + bh * 0.191) / 2, (bw * 0.191 + bh * 0.982) / 2]; // 11도 기운 네모의 반폭·반높이
+    const x = within(x0, span[0] + hx, span[1] - hx);
+    const y = Math.max(high + hy, Math.min(y0, low - size * 0.82 - size * text.length * 0.09, tag && x - hx < tag[0] - 14 ? tag[1] - hy - 8 : low));
     const jolt = at >= 0 && lt > at + 0.14 && lt < at + 0.34 ? Math.sin((lt - at) * 90) * 7 * (1 - (lt - at - 0.14) / 0.2) : 0;
     return (
       <div style={{position: "absolute", left: x, top: y, transform: `translate(-50%, -50%) translateX(${jolt}px) rotate(-11deg) scale(${2.3 - 1.3 * easeOut(p)})`, opacity: clamp(p * 5)}}>
@@ -47,7 +56,8 @@ export const MarkView: React.FC<{m: Mark; x: number; y: number; w: number; lt: n
   }
   const want = (w * (m.size ?? (shape === "arrow" ? 0.24 : 0.3))) / 2;
   const r = shape === "circle" ? Math.min(want, Math.max(w * 0.07, (low - y0) / 1.06)) : shape === "box" ? Math.min(want, Math.max(w * 0.07, (low - y0) / 0.76)) : want;
-  const y = shape === "x" ? Math.min(y0, low - r) : y0;
+  const x = shape === "x" ? within(x0, span[0] + r, span[1] - r) : x0;
+  const y = shape === "x" ? Math.max(high + r, Math.min(y0, low - r, tag && x - r < tag[0] - 14 ? tag[1] - r : low)) : y0;
   const d = easeOut(p);
   const line: React.SVGProps<SVGPathElement> = {fill: "none", stroke: col, strokeLinecap: "round", strokeLinejoin: "round", pathLength: 1, strokeDasharray: 1.02, strokeDashoffset: 1.02 * (1 - d)};
   const glow = {filter: "drop-shadow(0 0 3px rgba(255,255,255,0.95)) drop-shadow(0 6px 14px rgba(0,0,0,0.55))"};

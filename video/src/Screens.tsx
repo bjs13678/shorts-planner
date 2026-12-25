@@ -2,7 +2,7 @@
 // 실제 앱·방송 화면을 흉내 내지 않은 일반 모양만 쓰고(로고·상표 없음), 숫자와 글은 기획안 값만 쓴다.
 // 화면 구석에는 늘 "화면 재현"이라고 적는다 (Real.tsx의 RealText가 붙임).
 import React from "react";
-import {alertAt, back, clamp, easeInOut, easeOut, prog} from "./anim";
+import {alertAt, back, clamp, easeInOut, easeOut, emWidth, prog} from "./anim";
 import {FONT} from "./fonts";
 import {DOWN, Theme, UP} from "./theme";
 import type {SettingsItem, SettingsPage, Visual} from "./types";
@@ -102,18 +102,19 @@ const ScoreScreen: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme,
     return String(Math.round(n * easeOut(prog(lt, at, 0.8))));
   };
   const pop = back(prog(lt, 1.35, 0.45), 2.4);
+  const events = (s.events ?? []).slice(0, 4);
+  const z = events.length <= 1 ? 1.36 : 1; // 사건이 하나뿐이면 키워서 아래 빈자리를 줄인다
   const Team: React.FC<{name: string; color: string}> = ({name, color}) => (
     <div style={{width: 260, textAlign: "center"}}>
-      <div style={{width: 132, height: 132, borderRadius: 999, margin: "0 auto", background: color, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 60, color: "#fff", boxShadow: `0 12px 30px ${color}55`}}>{name.slice(0, 1)}</div>
-      <div style={{marginTop: 16, fontWeight: 900, fontSize: 44, color: c.ink, whiteSpace: "nowrap"}}>{name}</div>
+      <div style={{width: 118 + 32 * z, height: 118 + 32 * z, borderRadius: 999, margin: "0 auto", background: color, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 52 + 14 * z, color: "#fff", boxShadow: `0 12px 30px ${color}55`}}>{name.slice(0, 1)}</div>
+      <div style={{marginTop: 16 * z, fontWeight: 900, fontSize: Math.min(44 * z, 250 / Math.max(1, emWidth(name))), color: c.ink, whiteSpace: "nowrap"}}>{name}</div>
     </div>
   );
-  const events = (s.events ?? []).slice(0, 4);
   return (
-    <Tilt lt={lt} top={500}>
-      <div style={{background: c.card, borderRadius: 40, padding: "30px 36px 34px", boxShadow: c.shadow}}>
-        {s.league && <div style={{textAlign: "center", fontWeight: 800, fontSize: 30, color: c.sub}}>{s.league}</div>}
-        <div style={{display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 22}}>
+    <Tilt lt={lt} top={z > 1 ? 560 : 500}>
+      <div style={{background: c.card, borderRadius: 40, padding: `${30 * z}px 36px ${34 * z}px`, boxShadow: c.shadow}}>
+        {s.league && <div style={{textAlign: "center", fontWeight: 800, fontSize: 30 * z, color: c.sub}}>{s.league}</div>}
+        <div style={{display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 22 * z}}>
           <Team name={s.home} color={theme.accent} />
           <div style={{fontWeight: 900, fontSize: 132, color: c.ink, fontVariantNumeric: "tabular-nums", transform: `scale(${0.9 + 0.1 * pop})`, whiteSpace: "nowrap"}}>
             {num(s.h, 0.5)}
@@ -123,20 +124,20 @@ const ScoreScreen: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme,
           <Team name={s.away} color={theme.dark ? "#5B6B8C" : "#7C8AA8"} />
         </div>
         {s.status && (
-          <div style={{textAlign: "center", marginTop: 14}}>
-            <span style={{display: "inline-flex", alignItems: "center", gap: 12, fontWeight: 900, fontSize: 32, color: ended ? c.sub : "#fff", background: ended ? c.line : UP, padding: "8px 22px", borderRadius: 999}}>
+          <div style={{textAlign: "center", marginTop: 14 * z}}>
+            <span style={{display: "inline-flex", alignItems: "center", gap: 12, fontWeight: 900, fontSize: 32 * z, color: ended ? c.sub : "#fff", background: ended ? c.line : UP, padding: "8px 22px", borderRadius: 999}}>
               {!ended && <span style={{width: 14, height: 14, borderRadius: 99, background: "#fff", opacity: 0.4 + 0.6 * Math.abs(Math.sin(lt * 4))}} />}
               {s.status}
             </span>
           </div>
         )}
         {events.length > 0 && (
-          <div style={{marginTop: 24, borderTop: `2px solid ${c.line}`, paddingTop: 14}}>
+          <div style={{marginTop: 24 * z, borderTop: `2px solid ${c.line}`, paddingTop: 14 * z}}>
             {events.map((e, i) => {
               const on = easeOut(prog(lt, 1.2 + i * 0.3, 0.4));
               const right = e.side === "away";
               return (
-                <div key={i} style={{display: "flex", justifyContent: right ? "flex-end" : "flex-start", gap: 14, alignItems: "center", fontSize: 32, fontWeight: 700, color: c.ink, padding: "8px 6px", opacity: on, transform: `translateY(${(1 - on) * 16}px)`}}>
+                <div key={i} style={{display: "flex", justifyContent: right ? "flex-end" : "flex-start", gap: 14, alignItems: "center", fontSize: 32 * z, fontWeight: 700, color: c.ink, padding: "8px 6px", opacity: on, transform: `translateY(${(1 - on) * 16}px)`}}>
                   {e.min && <span style={{fontWeight: 900, color: theme.accent, fontVariantNumeric: "tabular-nums"}}>{e.min}</span>}
                   <span>{e.text}</span>
                 </div>

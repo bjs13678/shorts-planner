@@ -272,6 +272,8 @@ def collect_yt(cl, prec, rec, missing):
                          "dimensions": "insightTrafficSourceType", "metrics": "views"})   # 조회가 어디서 왔나 (SHORTS = 쇼츠 피드)
         if src:
             out["traffic"] = {r["insightTrafficSourceType"]: r["views"] for r in sorted(src, key=lambda r: -r["views"])}
+        if (out.get("traffic") or {}).get("YT_SEARCH"):
+            out["searches"] = yt_searches(cl, day0, vid, 15)   # 무슨 말을 검색해 들어왔나
     except PublishError as e:
         if api_off(e):
             missing.append(f"유튜브 평균 시청·공유·이탈 곡선: {YT_OFF}")
@@ -696,6 +698,14 @@ def dry(slug, gemini=False):
     print(summary(rec, "d3"))
 
 
+def yt_searches(cl, since, vid=None, n=25):
+    """유튜브에서 사람들이 무슨 말을 검색해 들어왔는지 (많은 순). 쇼츠 피드가 안 보여 주는 계정은 검색이 거의 유일한 문이다."""
+    rows = cl.report({"startDate": since, "endDate": now_kst().strftime("%Y-%m-%d"), "metrics": "views", "sort": "-views", "maxResults": n,
+                      "dimensions": "insightTrafficSourceDetail",
+                      "filters": "insightTrafficSourceType==YT_SEARCH" + (f";video=={vid}" if vid else "")})
+    return {r["insightTrafficSourceDetail"]: r["views"] for r in rows if r["views"]}
+
+
 def yt_reach(cl, since):
     """채널 조회가 어디서(쇼츠 피드·검색…), 어느 나라에서, 며칠에 왔는지. 조회가 0에 가까운 계정이 추천을 못 받는 것인지, 엉뚱한 나라에 보이는 것인지 가른다."""
     span = {"startDate": since, "endDate": now_kst().strftime("%Y-%m-%d"), "metrics": "views"}
@@ -704,7 +714,16 @@ def yt_reach(cl, since):
     for r in cl.report({**span, "dimensions": "day,insightTrafficSourceType"}):
         if r["views"]:
             days.setdefault(r["day"][5:], {})[r["insightTrafficSourceType"]] = r["views"]
-    return {"어디서": pair("insightTrafficSourceType"), "나라": pair("country", {"maxResults": 12}), "날짜별": dict(sorted(days.items()))}
+    return {"어디서": pair("insightTrafficSourceType"), "나라": pair("country", {"maxResults": 12}), "날짜별": dict(sorted(days.items())),
+            "검색어": yt_searches(cl, since)}
+
+
+def yt_owner(cl):
+    """채널 주인에게만 보이는 상태. 세 계정을 나란히 견주려고 본다."""
+    _, r = http("GET", f"{YT}/channels?part=status,snippet&mine=true", headers=cl._bearer())
+    it = (r.get("items") or [{}])[0]
+    st = it.get("status", {})
+    return {"긴 영상": st.get("longUploadsStatus"), "아동용": st.get("madeForKids"), "나라": it.get("snippet", {}).get("country")}
 
 
 def check():
@@ -723,7 +742,7 @@ def check():
                 cl.report({"startDate": week, "endDate": today, "metrics": "views"})
                 print("    유튜브 분석(평균 시청·이탈 곡선): ✅ 읽을 수 있음")
                 first = min((p["yt"]["at"][:10] for p in posts.values() if isinstance(p.get("yt"), dict) and p.get("account") == aid), default=week)
-                for k, v in yt_reach(cl, first).items():
+                for k, v in {"채널 상태": yt_owner(cl), **yt_reach(cl, first)}.items():
                     print(f"      {k}: {json.dumps(v, ensure_ascii=False)}")
             except PublishError as e:
                 why = YT_OFF if api_off(e) else "분석 권한 없음 → connect.py yt로 다시 연결" if scope_missing(e) else scrub(str(e))[:150]

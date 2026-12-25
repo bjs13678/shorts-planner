@@ -1,0 +1,487 @@
+{
+ "date": "2026-12-26",
+ "slug": "2026-12-26-aitech",
+ "account": "aitech",
+ "topic": "'연락처만'으로 해 둔 아이폰 AirDrop에 PDF가 저절로 열린 이유(주인인 척한 기기)와 오늘 할 일: iOS 27.3.1 업데이트, 못 하면 '수신 끔'",
+ "niche": "tech",
+ "label": "내 폰 보안",
+ "auto_publish": true,
+ "title_bar": "연락처만 해 둔\n아이폰에 무슨 일?",
+ "story": {
+  "clash": "'연락처만'으로 해 두면 모르는 파일은 못 들어온다고 믿는데, 탭 없이 PDF가 열렸다",
+  "gap": "어떻게 열렸나",
+  "answer": "보낸 기기가 폰 주인인 '나'인 척해서, 묻지도 않고 받아 열었다",
+  "twist": "그 '나'의 정보는 내 연락처에 있는 사람이 화면에 아무것도 안 뜬 채 모을 수 있었다",
+  "ending": "mirror"
+ },
+ "footnote": "2026.12.25 보도 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "'연락처만' 해 둔 아이폰, 파일이 저절로 열렸어요.",
+   "caption": "'연락처만' 해 둔 아이폰, 파일이 저절로 열렸어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:IPhone 17 Pro 2026.jpg"
+    },
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "자동 열림",
+     "at": [
+      0.52,
+      0.42
+     ],
+     "size": 0.55
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     },
+     "cue": "파일이",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "chip"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "보안 연구진 시험에서, 수락 버튼 없이 피디에프가 열렸대요.",
+   "caption": "보안 연구진 시험에서, 수락 버튼 없이 PDF가 열렸대요.",
+   "pop": "수락 버튼 없이",
+   "visual": {
+    "type": "screen",
+    "kind": "alerts",
+    "title": "연구진 시험 재현",
+    "date": "12월 25일 금요일",
+    "alerts": [
+     {
+      "app": "파일",
+      "title": "PDF 열림",
+      "text": "수락을 누르지 않았는데"
+     }
+    ]
+   }
+  },
+  {
+   "say": "그래서 할 일은 하나. 설정, 일반, 소프트웨어 업데이트로 가서 올리세요.",
+   "caption": "그래서 할 일은 하나. 설정, 일반, 소프트웨어 업데이트로 가서 올리세요.",
+   "visual": {
+    "type": "screen",
+    "kind": "settings",
+    "title": "아이폰에서",
+    "note": "iOS 27.3.1 · 12월 21일 배포",
+    "path": [
+     {
+      "title": "설정",
+      "items": [
+       "알림",
+       "집중 모드",
+       "스크린 타임",
+       "일반"
+      ],
+      "tap": "일반"
+     },
+     {
+      "title": "일반",
+      "items": [
+       "정보",
+       "소프트웨어 업데이트",
+       "AirDrop"
+      ],
+      "tap": "소프트웨어 업데이트"
+     },
+     {
+      "title": "소프트웨어 업데이트",
+      "items": [
+       "iOS 27.3.1",
+       "다운로드 및 설치"
+      ],
+      "tap": "다운로드 및 설치"
+     }
+    ]
+   }
+  },
+  {
+   "say": "그런데 '연락처만'인데, 어떻게 열렸을까요?",
+   "caption": "그런데 '연락처만'인데, 어떻게 열렸을까요?",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Apple iPhone 18 Pro & Apple iPhone 17 Pro (2026-11-13).jpg"
+    },
+    "focus": [
+     0.3,
+     0.5
+    ],
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.29,
+      0.5
+     ],
+     "size": 0.45,
+     "when": "어떻게"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   }
+  },
+  {
+   "say": "보낸 기기가 주인인 '나'인 척했거든요. 그래서 묻지도 않고 열었대요.",
+   "caption": "보낸 기기가 주인인 '나'인 척했거든요. 그래서 묻지도 않고 열었대요.",
+   "beat": "answer",
+   "pop": "'나'인 척",
+   "visual": {
+    "type": "object",
+    "title": "주인인 척한 기기",
+    "stage": "light",
+    "view": "orbit",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "round",
+      "size": [
+       0.74,
+       1.52,
+       0.08
+      ],
+      "pos": [
+       -0.62,
+       0.8,
+       0
+      ],
+      "color": "#3A3F47",
+      "finish": "brushed"
+     },
+     {
+      "shape": "screen",
+      "size": [
+       0.66,
+       1.42
+      ],
+      "pos": [
+       -0.62,
+       0.8,
+       0.045
+      ],
+      "text": "나?",
+      "color": "#C0392B"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       0.05,
+       0.01
+      ],
+      "pos": [
+       -0.62,
+       1.46,
+       0.05
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "color": "#15181E",
+      "finish": "glass"
+     },
+     {
+      "shape": "round",
+      "size": [
+       0.74,
+       1.52,
+       0.08
+      ],
+      "pos": [
+       0.62,
+       0.8,
+       0
+      ],
+      "color": "#D9DCE1",
+      "finish": "brushed"
+     },
+     {
+      "shape": "screen",
+      "size": [
+       0.66,
+       1.42
+      ],
+      "pos": [
+       0.62,
+       0.8,
+       0.045
+      ],
+      "text": "PDF",
+      "color": "#2F6BFF"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       0.05,
+       0.01
+      ],
+      "pos": [
+       0.62,
+       1.46,
+       0.05
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "color": "#15181E",
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.34,
+       0.44,
+       0.03
+      ],
+      "pos": [
+       -0.62,
+       0.55,
+       0.075
+      ],
+      "color": "#EDEFF2",
+      "finish": "matte",
+      "group": "file"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.24,
+       0.03,
+       0.032
+      ],
+      "pos": [
+       -0.62,
+       0.66,
+       0.092
+      ],
+      "color": "#C0392B",
+      "finish": "matte",
+      "group": "file"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.24,
+       0.03,
+       0.032
+      ],
+      "pos": [
+       -0.62,
+       0.58,
+       0.092
+      ],
+      "color": "#A9AFBA",
+      "finish": "matte",
+      "group": "file"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.24,
+       0.03,
+       0.032
+      ],
+      "pos": [
+       -0.62,
+       0.5,
+       0.092
+      ],
+      "color": "#A9AFBA",
+      "finish": "matte",
+      "group": "file"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.18,
+       0.03,
+       0.032
+      ],
+      "pos": [
+       -0.62,
+       0.42,
+       0.092
+      ],
+      "color": "#A9AFBA",
+      "finish": "matte",
+      "group": "file"
+     },
+     {
+      "shape": "tube",
+      "size": [
+       0.012
+      ],
+      "path": [
+       [
+        -0.25,
+        1.1,
+        0.1
+       ],
+       [
+        0,
+        1.25,
+        0.15
+       ],
+       [
+        0.25,
+        1.1,
+        0.1
+       ]
+      ],
+      "color": "#2F6BFF",
+      "finish": "glow"
+     }
+    ],
+    "joints": [
+     {
+      "group": "file",
+      "at": 1.2,
+      "secs": 1.0,
+      "shift": [
+       1.24,
+       0,
+       0
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "주인인 척",
+      "at": [
+       -0.62,
+       1.3,
+       0.06
+      ]
+     },
+     {
+      "text": "묻지 않고 열림",
+      "at": [
+       0.62,
+       0.3,
+       0.06
+      ]
+     }
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   }
+  },
+  {
+   "say": "그런데 그 '나'의 정보는, 내 연락처 속 사람이 몰래 모을 수 있었대요.",
+   "caption": "그런데 그 '나'의 정보는, 내 연락처 속 사람이 몰래 모을 수 있었대요.",
+   "beat": "twist",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "hacker hooded computer dark",
+     "id": 289001
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "servers"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "stock": "texting typing phone hands",
+      "id": 202987
+     },
+     "cue": "몰래",
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "size": 0.4
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "업데이트 못 하는 기기라면, '연락처만' 말고 '수신 끔'으로 바꿔 두세요.",
+   "caption": "업데이트 못 하는 기기라면, '연락처만' 말고 '수신 끔'으로 바꿔 두세요.",
+   "visual": {
+    "type": "screen",
+    "kind": "settings",
+    "title": "아이폰에서",
+    "path": [
+     {
+      "title": "일반",
+      "items": [
+       "정보",
+       "소프트웨어 업데이트",
+       "AirDrop"
+      ],
+      "tap": "AirDrop"
+     },
+     {
+      "title": "AirDrop",
+      "items": [
+       "수신 끔",
+       "연락처만"
+      ],
+      "tap": "수신 끔"
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "again",
+     "mark": {
+      "shape": "stamp",
+      "text": "수신 끔",
+      "at": [
+       0.5,
+       0.45
+      ],
+      "size": 0.55
+     },
+     "cue": "'수신 끔'으로"
+    }
+   ]
+  }
+ ]
+}

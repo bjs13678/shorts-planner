@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-25",
+  "slug": "2026-12-25-econ-pol",
+  "account": "econ",
+  "topic": "여야가 합의한 공공기관 청년 3% 채용 의무, 1월 1일 끊길 수 있는 이유: 일몰 법안 8건 필리버스터와 31일 자정 공포 시한",
+  "niche": "politics",
+  "label": "달라지는 제도",
+  "post_time": "18:00",
+  "auto_publish": true,
+  "title_bar": "청년 채용 의무\n새해엔 끊긴다?",
+  "footnote": "2026.12.24 보도 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출",
+  "story": {
+    "clash": "여야가 이미 연장에 합의한 법이면 당연히 이어질 텐데, 사라질 수 있다",
+    "gap": "합의했는데 왜 끊기나",
+    "answer": "국민의힘이 남은 일몰 법안 8건 모두에 필리버스터를 예고했고, 한 건 끝내는 데 하루씩 걸려 연내 표결은 많아야 2건이라는 계산",
+    "twist": "그런데 통과돼도, 31일 자정 전에 정부 공포까지 돼야 한다",
+    "ending": "cliffhanger"
+  },
+  "scenes": [
+    {
+      "say": "여야 합의에도, 청년 채용 의무가 사라질 수 있어요.",
+      "caption": "여야 합의에도, 청년 채용 의무가 사라질 수 있어요.",
+      "pop": [],
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "vote"
+        },
+        "fallback": {
+          "type": "hook",
+          "lines": [
+            "청년 채용 의무",
+            "끊긴다?"
+          ],
+          "highlight": "끊긴다?"
+        }
+      },
+      "shots": [
+        {
+          "type": "act",
+          "who": "student",
+          "name": "공공기관 취준생",
+          "do": "worry",
+          "mood": "worried",
+          "cue": "청년 채용"
+        }
+      ]
+    },
+    {
+      "say": "공공기관은 해마다 정원 삼 퍼센트 이상 청년을 뽑아야 하거든요.",
+      "caption": "공공기관은 해마다 정원 3% 이상 청년을 뽑아야 하거든요.",
+      "pop": "3% 이상",
+      "visual": {
+        "type": "swarm",
+        "mode": "fill",
+        "title": "100명 중 3명 이상",
+        "total": 100,
+        "part": 3,
+        "icon": "person"
+      }
+    },
+    {
+      "say": "이 의무가 이달 말 끝나서, 삼 년 연장안이 법사위까지 넘었어요.",
+      "caption": "이 의무가 이달 말 끝나서, 3년 연장안이 법사위까지 넘었어요.",
+      "pop": "3년 연장안",
+      "visual": {
+        "type": "place",
+        "place": "assembly",
+        "title": "법사위까지 통과",
+        "board": [
+          "상임위 통과 11.30",
+          "법사위 통과 12.8",
+          "본회의만 남음"
+        ]
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "assembly"
+          },
+          "cue": "법사위까지",
+          "fallback": {
+            "type": "message",
+            "lines": [
+              "법사위까지",
+              "통과"
+            ],
+            "highlight": "통과"
+          }
+        }
+      ]
+    },
+    {
+      "say": "문제는 국민의힘의 필리버스터. 남은 일몰 법안 팔 건 모두예요.",
+      "caption": "문제는 국민의힘의 필리버스터. 남은 일몰 법안 8건 모두예요.",
+      "pop": "8건 모두",
+      "visual": {
+        "type": "act",
+        "who": "politician",
+        "name": "무제한 토론",
+        "do": "talk",
+        "mood": "serious",
+        "set": "podium",
+        "reenact": true,
+        "colors": {
+          "tie": "#7A8191"
+        },
+        "title": "필리버스터"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "domino"
+          },
+          "cue": "남은",
+          "fallback": {
+            "type": "message",
+            "lines": [
+              "일몰 법안",
+              "8건 모두"
+            ],
+            "highlight": "8건 모두"
+          }
+        }
+      ]
+    },
+    {
+      "say": "한 건에 하루씩이라, 연내 표결은 많아야 두 건이란 계산이에요.",
+      "caption": "한 건에 하루씩이라, 연내 표결은 많아야 2건이란 계산이에요.",
+      "beat": "answer",
+      "pop": "많아야 2건",
+      "visual": {
+        "type": "flow",
+        "title": "왜 해를 넘기나",
+        "steps": [
+          {
+            "text": "8건 모두 필리버스터",
+            "sub": "다음 본회의는 29일"
+          },
+          {
+            "text": "한 건에 24시간",
+            "sub": "종결동의 뒤 24시간 지나야 표결"
+          },
+          {
+            "text": "연내 표결 최대 2건",
+            "sub": "12.24 보도의 계산"
+          }
+        ]
+      }
+    },
+    {
+      "say": "그런데 통과돼도, 삼십일일 자정 전에 공포까지 돼야 해요.",
+      "caption": "그런데 통과돼도, 31일 자정 전에 공포까지 돼야 해요.",
+      "beat": "twist",
+      "pop": "자정 전에",
+      "visual": {
+        "type": "act",
+        "who": "official",
+        "do": "sign",
+        "set": "desk",
+        "mood": "serious",
+        "title": "공포까지 돼야"
+      }
+    },
+    {
+      "say": "삼 년 전엔 통과하고 공포까지 사흘 걸렸어요.",
+      "caption": "3년 전엔 통과하고 공포까지 사흘 걸렸어요.",
+      "pop": [],
+      "visual": {
+        "type": "headline",
+        "kicker": "3년 전 연장 때",
+        "lines": [
+          "28일 통과",
+          "사흘 뒤 공포"
+        ],
+        "highlight": "사흘 뒤",
+        "sub": "2023년 12월 청년고용촉진법",
+        "bg": {
+          "stock": "official document signing",
+          "video": true
+        }
+      }
+    },
+    {
+      "say": "민주당은 약속 파기라고, 국민의힘은 다수당과 의장 책임이라고 해요.",
+      "caption": "민주당은 '약속 파기'라고, 국민의힘은 '다수당과 의장 책임'이라고 해요.",
+      "pop": [],
+      "visual": {
+        "type": "quote",
+        "speaker": "한병도",
+        "role": "더불어민주당 원내대표",
+        "platform": "발언",
+        "date": "12.24",
+        "text": "국민의힘이 파기한 것은 여야 간의 약속이자 국민과의 약속",
+        "url": "https://www.sidae.com/article/2026122414150175984"
+      },
+      "shots": [
+        {
+          "type": "quote",
+          "speaker": "정점식",
+          "role": "국민의힘 원내대표",
+          "platform": "발언",
+          "date": "12.24",
+          "text": "연내 처리가 불가능하게 됐다면 그건 우리 당의 책임이 아니라 다수당인 민주당과 국회의장의 책임",
+          "url": "https://www.sidae.com/article/2026122414150175984",
+          "cue": "국민의힘은"
+        }
+      ]
+    },
+    {
+      "say": "이십구일 본회의부터 삼십일일 자정까지, 사흘이 갈림길이에요.",
+      "caption": "29일 본회의부터 31일 자정까지, 사흘이 갈림길이에요.",
+      "pop": "31일 자정",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "balance"
+        },
+        "fallback": {
+          "type": "message",
+          "lines": [
+            "29일 본회의",
+            "31일 자정"
+          ],
+          "highlight": "31일 자정"
+        }
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "다음에 볼 날짜",
+          "lines": [
+            "29일 본회의",
+            "31일 자정"
+          ],
+          "highlight": "31일 자정",
+          "sub": "넘기면 1월 1일부터 끊김",
+          "bg": {
+            "stock": "clock midnight",
+            "video": true
+          },
+          "cue": "31일"
+        }
+      ]
+    }
+  ]
+}

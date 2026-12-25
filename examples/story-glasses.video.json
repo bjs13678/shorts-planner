@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-25",
+  "slug": "story-glasses",
+  "account": "econ",
+  "niche": "market",
+  "label": "밤사이 미국 기업",
+  "post_time": "07:00",
+  "auto_publish": true,
+  "topic": "메타 AI 안경 네덜란드 판매 금지: 산 사람이 아니라 '찍히는 사람'의 사생활 때문",
+  "title_bar": "메타 안경\n판매 금지 이유",
+  "story": {"clash": "판매 금지는 보통 산 사람을 지키려는 것인데, 이번엔 안 산 사람을 지키려는 것이다", "gap": "안 산 사람이 왜?", "answer": "안경 카메라에 찍히는 사람을 지켜 줄 장치가 부족하다는 판단", "twist": "네덜란드 사람이 찍힌 영상은 AI 학습에도 못 쓰게 됐다", "ending": "mirror"},
+  "scenes": [
+    {
+      "say": "메타 안경이 판매 금지된 건, 안 산 사람 때문이에요.",
+      "caption": "메타 안경이 판매 금지된 건, 안 산 사람 때문이에요.",
+      "visual": {"type": "photo", "src": {"commons": "File:Meta Glasses - 4.jpg"}, "focus": [0.5, 0.45], "mark": {"shape": "stamp", "text": "판매 금지", "when": "판매"}, "fallback": {"type": "clip", "src": {"cine": "stamp"}}},
+      "shots": [{"type": "clip", "src": {"stock": "pedestrian walking city street low-angle", "id": 1694}, "cue": "안 산", "fallback": {"type": "clip", "src": {"cine": "earth"}}}]
+    },
+    {
+      "say": "네덜란드 법원이, 지금 당장 팔지 말라고 했거든요.",
+      "caption": "네덜란드 법원이, 지금 당장 팔지 말라고 했거든요.",
+      "visual": {"type": "clip", "src": {"cine": "gavel"}},
+      "shots": [{"type": "photo", "src": {"commons": "File:Meta Glasses - 1.jpg"}, "cue": "지금", "focus": [0.5, 0.62], "mark": {"shape": "x", "at": [0.52, 0.62], "size": 0.6, "when": "팔지"}, "fallback": {"type": "clip", "src": {"cine": "gate"}}}]
+    },
+    {
+      "say": "작년에 팔린 스마트 안경, 열에 여덟이 메타 건데도요.",
+      "caption": "작년에 팔린 스마트 안경, 열에 여덟이 메타 건데도요.",
+      "pop": "열에 여덟",
+      "visual": {
+        "type": "object",
+        "title": "작년 판매 10개 중",
+        "stage": "light",
+        "view": "top",
+        "motion": "turntable",
+        "parts": [
+          {"shape": "torus", "size": [0.2, 0.045], "pos": [-0.89, 0.25, -0.6], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "torus", "size": [0.2, 0.045], "pos": [-0.35, 0.25, -0.6], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "box", "size": [0.14, 0.05, 0.05], "pos": [-0.62, 0.31, -0.6], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "box", "size": [0.045, 0.06, 0.42], "pos": [-1.1, 0.31, -0.81], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "box", "size": [0.045, 0.06, 0.42], "pos": [-0.14, 0.31, -0.81], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "torus", "size": [0.2, 0.045], "pos": [0.35, 0.25, -0.6], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "torus", "size": [0.2, 0.045], "pos": [0.89, 0.25, -0.6], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "box", "size": [0.14, 0.05, 0.05], "pos": [0.62, 0.31, -0.6], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "box", "size": [0.045, 0.06, 0.42], "pos": [0.14, 0.31, -0.81], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "box", "size": [0.045, 0.06, 0.42], "pos": [1.1, 0.31, -0.81], "color": "#2F6BFF", "finish": "gloss", "group": "meta", "repeat": {"n": 4, "step": [0, 0, 0.56]}},
+          {"shape": "torus", "size": [0.2, 0.045], "pos": [-0.89, 0.25, -1.16], "color": "#A9AFBA", "finish": "matte", "repeat": {"n": 2, "step": [1.24, 0, 0]}},
+          {"shape": "torus", "size": [0.2, 0.045], "pos": [-0.35, 0.25, -1.16], "color": "#A9AFBA", "finish": "matte", "repeat": {"n": 2, "step": [1.24, 0, 0]}},
+          {"shape": "box", "size": [0.14, 0.05, 0.05], "pos": [-0.62, 0.31, -1.16], "color": "#A9AFBA", "finish": "matte", "repeat": {"n": 2, "step": [1.24, 0, 0]}},
+          {"shape": "box", "size": [0.045, 0.06, 0.42], "pos": [-1.1, 0.31, -1.37], "color": "#A9AFBA", "finish": "matte", "repeat": {"n": 2, "step": [1.24, 0, 0]}},
+          {"shape": "box", "size": [0.045, 0.06, 0.42], "pos": [-0.14, 0.31, -1.37], "color": "#A9AFBA", "finish": "matte", "repeat": {"n": 2, "step": [1.24, 0, 0]}}
+        ],
+        "joints": [{"group": "meta", "at": 1.2, "secs": 0.45, "shift": [0, 0.4, 0]}],
+        "callouts": [{"text": "메타 약 8개", "at": [0.89, 0.45, 1.08], "group": "meta"}],
+        "note": "세계 시장의 약 80%",
+        "fallback": {"type": "swarm", "mode": "fill", "title": "10개 중 8개", "total": 10, "part": 8, "icon": "dot"}
+      }
+    },
+    {
+      "say": "이미 산 안경은 써도 되는 걸로 보여요. 그럼 뭐가 문제일까요?",
+      "caption": "이미 산 안경은 써도 되는 걸로 보여요. 그럼 뭐가 문제일까요?",
+      "visual": {"type": "photo", "src": {"commons": "File:Ray-Ban Meta Gen 1 smart glasses with charging case.jpg"}, "focus": [0.5, 0.55], "fallback": {"type": "clip", "src": {"cine": "phone"}}},
+      "shots": [{"type": "photo", "src": {"commons": "File:Meta Glasses - 3.jpg"}, "cue": "그럼", "focus": [0.5, 0.45], "fallback": {"type": "clip", "src": {"cine": "phone"}}}]
+    },
+    {
+      "say": "문제는, 여기 달린 카메라였어요. 찍히는 사람을 지킬 장치가 부족하대요.",
+      "caption": "문제는, 여기 달린 카메라였어요. 찍히는 사람을 지킬 장치가 부족하대요.",
+      "beat": "answer",
+      "visual": {"type": "photo", "src": {"commons": "File:Camera of Meta Glasses.jpg"}, "focus": [0.5, 0.4], "mark": {"shape": "circle", "at": [0.51, 0.28], "size": 0.34, "when": "여기"}, "fallback": {"type": "clip", "src": {"cine": "phone"}}},
+      "shots": [
+        {
+          "type": "object",
+          "title": "찍히는 사람",
+          "stage": "light",
+          "view": "top",
+          "motion": "turntable",
+          "parts": [
+            {
+              "shape": "extrude",
+              "size": [0.02],
+              "points": [[-0.11, 0.56], [-0.131, 0.64], [-0.19, 0.699], [-0.27, 0.72], [-0.73, 0.72], [-0.81, 0.699], [-0.869, 0.64], [-0.89, 0.56], [-0.89, 0.28], [-0.869, 0.2], [-0.81, 0.141], [-0.73, 0.12], [-0.27, 0.12], [-0.19, 0.141], [-0.131, 0.2], [-0.11, 0.28]],
+              "pos": [0, 0, -0.62],
+              "color": "#5C6B7A",
+              "finish": "glass"
+            },
+            {
+              "shape": "tube",
+              "size": [0.058],
+              "path": [
+                [-0.1, 0.56, -0.62],
+                [-0.123, 0.645, -0.62],
+                [-0.185, 0.707, -0.62],
+                [-0.27, 0.73, -0.62],
+                [-0.73, 0.73, -0.62],
+                [-0.815, 0.707, -0.62],
+                [-0.877, 0.645, -0.62],
+                [-0.9, 0.56, -0.62],
+                [-0.9, 0.28, -0.62],
+                [-0.877, 0.195, -0.62],
+                [-0.815, 0.133, -0.62],
+                [-0.73, 0.11, -0.62],
+                [-0.27, 0.11, -0.62],
+                [-0.185, 0.133, -0.62],
+                [-0.123, 0.195, -0.62],
+                [-0.1, 0.28, -0.62],
+                [-0.1, 0.56, -0.62]
+              ],
+              "color": "#1A1C21",
+              "finish": "gloss"
+            },
+            {"shape": "round", "size": [0.2, 0.24, 0.13], "pos": [-0.97, 0.63, -0.62], "color": "#1A1C21", "finish": "gloss"},
+            {"shape": "round", "size": [0.075, 0.17, 0.95], "pos": [-1.03, 0.62, -1.1400000000000001], "color": "#1A1C21", "finish": "gloss"},
+            {
+              "shape": "extrude",
+              "size": [0.02],
+              "points": [[0.89, 0.56], [0.869, 0.64], [0.81, 0.699], [0.73, 0.72], [0.27, 0.72], [0.19, 0.699], [0.131, 0.64], [0.11, 0.56], [0.11, 0.28], [0.131, 0.2], [0.19, 0.141], [0.27, 0.12], [0.73, 0.12], [0.81, 0.141], [0.869, 0.2], [0.89, 0.28]],
+              "pos": [0, 0, -0.62],
+              "color": "#5C6B7A",
+              "finish": "glass"
+            },
+            {
+              "shape": "tube",
+              "size": [0.058],
+              "path": [
+                [0.9, 0.56, -0.62],
+                [0.877, 0.645, -0.62],
+                [0.815, 0.707, -0.62],
+                [0.73, 0.73, -0.62],
+                [0.27, 0.73, -0.62],
+                [0.185, 0.707, -0.62],
+                [0.123, 0.645, -0.62],
+                [0.1, 0.56, -0.62],
+                [0.1, 0.28, -0.62],
+                [0.123, 0.195, -0.62],
+                [0.185, 0.133, -0.62],
+                [0.27, 0.11, -0.62],
+                [0.73, 0.11, -0.62],
+                [0.815, 0.133, -0.62],
+                [0.877, 0.195, -0.62],
+                [0.9, 0.28, -0.62],
+                [0.9, 0.56, -0.62]
+              ],
+              "color": "#1A1C21",
+              "finish": "gloss"
+            },
+            {"shape": "round", "size": [0.2, 0.24, 0.13], "pos": [0.97, 0.63, -0.62], "color": "#1A1C21", "finish": "gloss"},
+            {"shape": "round", "size": [0.075, 0.17, 0.95], "pos": [1.03, 0.62, -1.1400000000000001], "color": "#1A1C21", "finish": "gloss"},
+            {"shape": "tube", "size": [0.05], "path": [[-0.13, 0.55, -0.62], [0, 0.6, -0.6], [0.13, 0.55, -0.62]], "color": "#1A1C21", "finish": "gloss"},
+            {"shape": "round", "size": [1.9, 0.07, 0.12], "pos": [0, 0.735, -0.62], "color": "#1A1C21", "finish": "gloss"},
+            {"shape": "cylinder", "size": [0.082, 0.03], "pos": [-0.97, 0.64, -0.54], "rot": [90, 0, 0], "color": "#0B0C0F", "finish": "gloss"},
+            {"shape": "torus", "size": [0.082, 0.014], "pos": [-0.97, 0.64, -0.525], "color": "#C9CDD4", "finish": "chrome"},
+            {"shape": "cylinder", "size": [0.036, 0.012], "pos": [-0.97, 0.64, -0.52], "rot": [90, 0, 0], "color": "#FF4B3E", "finish": "glow"},
+            {"shape": "cylinder", "size": [0.04, 0.02], "pos": [0.97, 0.64, -0.545], "rot": [90, 0, 0], "color": "#FFFFFF", "finish": "glow"},
+            {"shape": "box", "size": [0.83, 0.03, 0.03], "pos": [0, 0.03, 0.72], "color": "#FF2A1A", "finish": "plastic"},
+            {"shape": "box", "size": [0.83, 0.03, 0.03], "pos": [0, 1.02, 0.72], "color": "#FF2A1A", "finish": "plastic"},
+            {"shape": "box", "size": [0.03, 0.99, 0.03], "pos": [-0.4, 0.525, 0.72], "color": "#FF2A1A", "finish": "plastic"},
+            {"shape": "box", "size": [0.03, 0.99, 0.03], "pos": [0.4, 0.525, 0.72], "color": "#FF2A1A", "finish": "plastic"},
+            {"shape": "tube", "size": [0.011], "path": [[-0.97, 0.64, -0.51], [-0.4, 0.03, 0.72]], "color": "#FF2A1A", "finish": "plastic"},
+            {"shape": "tube", "size": [0.011], "path": [[-0.97, 0.64, -0.51], [0.4, 0.03, 0.72]], "color": "#FF2A1A", "finish": "plastic"},
+            {"shape": "tube", "size": [0.011], "path": [[-0.97, 0.64, -0.51], [0.4, 1.02, 0.72]], "color": "#FF2A1A", "finish": "plastic"},
+            {"shape": "tube", "size": [0.011], "path": [[-0.97, 0.64, -0.51], [-0.4, 1.02, 0.72]], "color": "#FF2A1A", "finish": "plastic"},
+            {"shape": "lathe", "size": [], "points": [[0.02, 0], [0.19, 0.01], [0.2, 0.05], [0.14, 0.22], [0.17, 0.5], [0.15, 0.6], [0.05, 0.66]], "pos": [-1.15, 0, 0.72], "color": "#2F6BFF", "finish": "plastic", "group": "man"},
+            {"shape": "sphere", "size": [0.15], "pos": [-1.15, 0.8, 0.72], "color": "#F1C9A5", "finish": "plastic", "group": "man"},
+            {"shape": "lathe", "size": [], "points": [[0.02, 0], [0.19, 0.01], [0.2, 0.05], [0.14, 0.22], [0.17, 0.5], [0.15, 0.6], [0.05, 0.66]], "pos": [1.0, 0, 0.3], "color": "#AEB4BF", "finish": "plastic"},
+            {"shape": "sphere", "size": [0.15], "pos": [1.0, 0.8, 0.3], "color": "#F1C9A5", "finish": "plastic"}
+          ],
+          "joints": [{"group": "man", "at": 0.2, "secs": 0.9, "shift": [1.15, 0, 0]}],
+          "callouts": [{"text": "안경 카메라", "at": [-0.97, 0.69, -0.54]}, {"text": "안 산 사람", "at": [-1.15, 0.86, 0.72], "group": "man"}],
+          "note": "모형 · 실제 크기 아님",
+          "cue": "찍히는",
+          "fallback": {"type": "source", "outlet": "BBC", "date": "12.24", "headline": "Sale of Meta smart glasses banned in Netherlands", "highlight": "banned", "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o"}
+        }
+      ]
+    },
+    {
+      "say": "그런데 네덜란드 사람이 찍힌 영상은, 에이아이 학습에도 못 쓰게 됐어요.",
+      "caption": "그런데 네덜란드 사람이 찍힌 영상은, AI 학습에도 못 쓰게 됐어요.",
+      "beat": "twist",
+      "pop": "AI 학습",
+      "visual": {"type": "clip", "src": {"stock": "amsterdam canal bicycle people", "id": 213096}, "fallback": {"type": "clip", "src": {"cine": "earth"}}},
+      "shots": [{"type": "clip", "src": {"cine": "blackout"}, "cue": "AI", "fallback": {"type": "clip", "src": {"cine": "servers"}}}]
+    },
+    {
+      "say": "메타는 항소한다지만, 계속 팔면 하루 십만 유로 벌금이 붙을 수 있어요.",
+      "caption": "메타는 항소한다지만, 계속 팔면 하루 10만 유로 벌금이 붙을 수 있어요.",
+      "pop": "10만 유로",
+      "visual": {"type": "photo", "src": {"commons": "File:Meta Headquarters Sign.jpg"}, "focus": [0.5, 0.45], "fallback": {"type": "clip", "src": {"cine": "earth"}}},
+      "shots": [{"type": "clip", "src": {"cine": "coins_fall"}, "title": "1월 18일부터", "cue": "계속", "fallback": {"type": "clip", "src": {"cine": "coin"}}}]
+    },
+    {"say": "안경은 산 사람 거라도, 찍힌 얼굴은 아니니까요.", "caption": "안경은 산 사람 거라도, 찍힌 얼굴은 아니니까요.", "visual": {"type": "again", "focus": [0.06, 0.45], "mark": {"shape": "arrow", "at": [0.07, 0.36], "size": 0.3, "when": "찍힌"}}}
+  ],
+  "footnote": "2026.12.24 보도 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 재구성"
+}

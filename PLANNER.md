@@ -32,7 +32,7 @@
 6. **33초 안팎, 270자 이내** (경제·시사는 37초·300자). 말은 1초에 약 8.2자 나간다.
 7. 이 모든 것을 **확인된 사실로만** 한다. 재미있으라고 없는 반전을 만들거나 부풀리지 않는다. 궁금하게 열어 놓고 답을 안 주는 영상도 만들지 않는다.
 
-쓰는 법은 5단계, 화면은 '영상 스펙 형식'에 있다. 통째로 따라 할 본보기: `examples/story-fold.video.json`(테크, 미러링. **화면은 이것을 기준으로 한다**), `examples/story-sports.video.json`(스포츠, 클리프행어), `examples/story-tech.video.json`(테크, 미러링). 푸시하기 전에 `python3 scripts/video/story_check.py {slug}`로 지켰는지 확인한다.
+쓰는 법은 5단계, 화면은 '영상 스펙 형식'에 있다. 통째로 따라 할 본보기: `examples/story-fold.video.json`(테크, 미러링. **화면은 이것을 기준으로 한다**), `examples/story-glasses.video.json`(경제·시사, 미러링. **주식·정치 편은 이것을 먼저 본다**), `examples/story-sports.video.json`(스포츠, 클리프행어), `examples/story-tech.video.json`(테크, 미러링). 푸시하기 전에 `python3 scripts/video/story_check.py {slug}`로 지켰는지 확인한다.
 
 ## 0. 시작 준비
 
@@ -396,8 +396,9 @@ research done 기록의 summary 끝에 `· 자료: 뉴스 N건·텔레그램 M�
 
 ## 영상 스펙 형식
 
-**통째로 본받을 예시**(시작·답·반전·결말, 그림 바꾸기, 표시, 되감기까지 새 방식): `examples/story-fold.video.json`, `examples/story-sports.video.json`, `examples/story-tech.video.json`.
+**통째로 본받을 예시**(시작·답·반전·결말, 그림 바꾸기, 표시, 되감기까지 새 방식): `examples/story-fold.video.json`, `examples/story-glasses.video.json`, `examples/story-sports.video.json`, `examples/story-tech.video.json`.
 `story-fold`에서 볼 것: 0초에 그 물건이 움직이는 진짜 영상(접는 손)으로 열고 → '오히려'에서 화면이 깨진다 → 말로 하면 어려운 '왜'만 모형 두 개로 보여 준다(필름이 내려와 붙기, 접으면 필름이 버티고 금이 가기) → 나머지는 모두 그 제품의 진짜 사진·영상이고 표시(화살표·X·도장·동그라미)가 말을 따라 찍힌다. 블록 인물은 한 번도 안 나온다. 사진은 위키미디어의 그 제품 분류(`look "Category:…"`)를 열어 보고 **말과 맞는 것**만 골랐다: 안쪽 화면을 말할 때 뒷면 카메라 사진을 쓰지 않는다. 예시의 주제·문장은 이미 나간 것이라 다시 쓰지 않는다.
+`story-glasses`에서 볼 것(주식·정치 편): 회사·법원·벌금 이야기인데 화면의 주인공은 **손에 잡히는 물건**(안경)이다 → '80%'를 막대그래프로 그리지 않고 안경 열 개 중 여덟 개가 떠오르는 모형으로 보여 준다 → 말로 하면 어려운 관계(안경을 쓴 사람이 아니라 앞을 지나가던 사람이 찍힌다)는 모형 하나로 → 법원은 판사봉, 기업은 본사 간판 사진, 나라는 그 나라의 거리 영상으로 바로 알아보게 한다 → 말하지 않은 날짜는 그림의 `title`에 적어 한 문장에 숫자를 하나만 남긴다 → 마지막은 첫 사진을 `focus`로 옮겨, 처음에는 못 본 카메라를 화살표로 짚는다.
 
 장면 유형을 쓰는 법만 보는 예시(2026-12-24 전 방식이라 첫 장면·마무리·걸음은 따라 하지 않는다): `examples/kospi.video.json`(시황), `examples/ai-tip.video.json`(AI 꿀팁), `examples/politics.video.json`(정치 제도 설명), `examples/sports.video.json`(스포츠 규칙 설명), `examples/econ-why.video.json`(이유를 푸는 시황: flow·headline), `examples/object.video.json`(물건 3D 모형), `examples/real3d.video.json`(실사풍 창고 영상·재질·속 보여 주기·부품 펼치기, 내용은 꾸며 낸 시험용), `examples/basketball.video.json`(농구 슛·드리블 재연), `examples/new-scenes.video.json`(축구 전술판·휴대폰과 컴퓨터 설정 화면·큰 글자·효과음, 내용은 꾸며 낸 시험용). 영상은 코드가 3D 애니메이션으로 그리고(그림·영상 생성 없음) 이용 조건이 확인된 실제 자료를 섞는다. 화면 요소를 아래 유형(3D 열 가지 + 코드로 그린 볼거리 다섯 가지 + 실제 자료 다섯 가지)으로만 쓴다. 장면 수와 순서는 대본과 같게 한다. 실제 자료 예시: `examples/real.video.json`, 코드로 그린 볼거리 예시: `examples/code-scenes.video.json`.
 
@@ -471,7 +472,7 @@ research done 기록의 summary 끝에 `· 자료: 뉴스 N건·텔레그램 M�
   - `"when":"자막 속 말"`을 적으면 그 말에 맞춰 찍힌다 (숫자면 장면 시작 뒤 초). 첫 장면은 안 적으면 0초부터 찍혀 있다.
   - 사진에 찍을 자리는 어림하지 말고 사진을 내려받아 눈으로 보고 정한다. 사람 얼굴에는 X·도장을 찍지 않는다. 자막 자리까지 내려오는 표시는 자동으로 올라가거나 작아지니 아래쪽을 가리켜야 하면 `focus`로 그 부분을 위로 올린다.
 - `bg` (`source`·`quote`·`stat`·`headline`·`message`·`hook`에): 글자 뒤에 까는 진짜 사진이나 3D 영상. `"bg":{"commons":"File:…"}`, `"bg":{"cine":"servers"}`, `"bg":{"stock":"…","video":true}`. 어둡게 눌러 글자가 먼저 보이게 해 준다. `quote`에는 말한 사람의 사진을 깐다 (3D 창고 영상은 안 된다). 못 받으면 빈 바탕으로 나온다.
-- `{"type":"again"}`: 첫 장면의 그림을 되감기와 함께 다시 튼다 (미러링 결말). `mark`를 새로 적을 수 있다: `{"type":"again","mark":{"shape":"x","at":[0.5,0.5]}}`.
+- `{"type":"again"}`: 첫 장면의 그림을 되감기와 함께 다시 튼다 (미러링 결말). `mark`를 새로 적을 수 있다: `{"type":"again","mark":{"shape":"x","at":[0.5,0.5]}}`. `focus`를 같이 적으면 첫 사진의 다른 자리를 보여 준다 (처음에는 못 본 것을 마지막에 짚을 때).
 - `visual` 유형 (글자 수를 지켜야 화면에 들어간다):
   - `hook`: `{"type":"hook","lines":["줄1","줄2"],"highlight":"강조할 부분"}`. 한 줄 9자 이내, 2~3줄. 보여 줄 실물이 정말 없을 때만 쓰고 `bg`를 깐다.
   - `stat`: `{"type":"stat","label":"무엇의 수치","value":"+0.25","unit":"%p","delta":"+1.71%","trend":"up|down","note":"기준 시점·한 줄 설명"}`. value는 숫자 하나만 (콤마·소수점·부호 가능, `0~35` 같은 범위는 쓰지 말고 대표 숫자 하나를 value에, 범위는 note에), unit·delta·trend·note는 선택. 금융은 상승 up(빨강), 하락 down(파랑).

@@ -99,40 +99,58 @@
    "channel": "슬이뷰",
    "published": "2026-12-15",
    "duration_s": 108,
-   "views": 477651,
-   "likes": 3437,
-   "comments": 34,
+   "views": 543744,
+   "likes": 4130,
+   "comments": 36,
    "url": "https://www.youtube.com/watch?v=q4clB0lbb6k",
    "top_comments": [
     {
-     "text": "대체공휴일은 누갖만든건가요~~",
-     "likes": 5,
-     "at": "2026-12-22 12:46",
-     "replies": 0
-    },
-    {
      "text": "2027년 새해부터 바뀌는 정책 미리 알려주셔서 감사합니다! 스크랩해 둘게요 👍",
-     "likes": 3,
+     "likes": 7,
      "at": "2026-12-20 08:10",
      "replies": 1
     },
     {
      "text": "프리랜서 원천징수가 진짜 2.2% 낮춰지나요?!",
-     "likes": 9,
+     "likes": 15,
      "at": "2026-12-18 10:27",
      "replies": 1
     },
     {
+     "text": "대체공휴일은 누갖만든건가요~~",
+     "likes": 9,
+     "at": "2026-12-22 12:46",
+     "replies": 0
+    },
+    {
      "text": "나이가 많아서\n메모를 하면서 들으니까\n불편해서요 ...",
-     "likes": 5,
+     "likes": 7,
      "at": "2026-12-15 15:15",
      "replies": 0
     },
     {
      "text": "디지털온누리상품권은어디서다운받는건가요?아니면어떻게 지원받나요?",
-     "likes": 2,
+     "likes": 3,
      "at": "2026-12-22 11:40",
      "replies": 2
+    },
+    {
+     "text": "아파트가아닌곳은 상관없나여?",
+     "likes": 0,
+     "at": "2026-12-24 15:10",
+     "replies": 0
+    },
+    {
+     "text": "저 온누리 상품권 😢",
+     "likes": 3,
+     "at": "2026-12-16 21:52",
+     "replies": 0
+    },
+    {
+     "text": "국민연금에 부들부들되는 두 손 너무 귀여워",
+     "likes": 5,
+     "at": "2026-12-17 07:18",
+     "replies": 0
     },
     {
      "text": "부양가족소득공제?",
@@ -141,33 +159,15 @@
      "replies": 0
     },
     {
-     "text": "이거보다 얼마나더 천천히 말합니까요",
-     "likes": 4,
-     "at": "2026-12-16 06:21",
+     "text": "현재 결혼한사람도 신고 해당되나요?",
+     "likes": 1,
+     "at": "2026-12-19 11:17",
      "replies": 1
-    },
-    {
-     "text": "국민연금에 부들부들되는 두 손 너무 귀여워",
-     "likes": 4,
-     "at": "2026-12-17 07:18",
-     "replies": 0
     },
     {
      "text": "2026년혼인신고는 100만원인데\n2027년 혼인신고 혜택은 뭐가 있나요?",
      "likes": 0,
      "at": "2026-12-22 11:40",
-     "replies": 1
-    },
-    {
-     "text": "저 온누리 상품권 😢",
-     "likes": 1,
-     "at": "2026-12-16 21:52",
-     "replies": 0
-    },
-    {
-     "text": "현재 결혼한사람도 신고 해당되나요?",
-     "likes": 0,
-     "at": "2026-12-19 11:17",
      "replies": 1
     },
     {
@@ -177,26 +177,38 @@
      "replies": 0
     },
     {
-     "text": "5년만 살면된다고?  😮  먼가 이상",
-     "likes": 2,
-     "at": "2026-12-19 13:54",
-     "replies": 0
-    },
-    {
-     "text": "국민이 보기에 정치인들의 학력 거짓말하면 나락가는데 심각성을 모르는 듯",
-     "likes": 7,
-     "at": "2026-12-16 16:21",
-     "replies": 0
-    },
-    {
      "text": "혼인신고 내년부터 100준다고 올린 유투버님 있던데 누가 맞는거죠?",
      "likes": 1,
      "at": "2026-12-16 04:46",
      "replies": 1
     },
     {
+     "text": "국민이 보기에 정치인들의 학력 거짓말하면 나락가는데 심각성을 모르는 듯",
+     "likes": 9,
+     "at": "2026-12-16 16:21",
+     "replies": 0
+    },
+    {
+     "text": "먼데요",
+     "likes": 0,
+     "at": "2026-12-24 06:31",
+     "replies": 0
+    },
+    {
+     "text": "이거보다 얼마나더 천천히 말합니까요",
+     "likes": 4,
+     "at": "2026-12-16 06:21",
+     "replies": 1
+    },
+    {
+     "text": "에휴",
+     "likes": 0,
+     "at": "2026-12-22 01:09",
+     "replies": 0
+    },
+    {
      "text": "투표잘하자. 에휴",
-     "likes": 5,
+     "likes": 6,
      "at": "2026-12-19 17:46",
      "replies": 0
     },
@@ -205,12 +217,6 @@
      "likes": 4,
      "at": "2026-12-15 14:54",
      "replies": 5
-    },
-    {
-     "text": "에휴",
-     "likes": 0,
-     "at": "2026-12-22 01:09",
-     "replies": 0
     }
    ]
   }
@@ -255,6 +261,64 @@
      },
      "ig_views": {
       "median": 2,
+      "n": 11
+     }
+    }
+   }
+  },
+  "d3": {
+   "at": "2026-12-25 19:04",
+   "hours_after": 71.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/5k7DkLpeaFo",
+    "views": 3,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 60,
+    "analytics": {
+     "views": 2,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 26,
+     "averageViewPercentage": 44.67,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)",
+    "traffic": {
+     "YT_SEARCH": 2,
+     "YT_CHANNEL": 0
+    }
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhP5kFdpM_p/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 1,
+     "reach": 1,
+     "saved": 0,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 690,
+     "ig_reels_video_view_total_time": 1381,
+     "reels_skip_rate": 100,
+     "avg_watch_s": 0.7
+    }
+   },
+   "vs_usual": {
+    "yt": 3.0,
+    "ig": 0.33,
+    "base": {
+     "yt_views": {
+      "median": 1,
+      "n": 11
+     },
+     "ig_views": {
+      "median": 3,
       "n": 11
      }
     }

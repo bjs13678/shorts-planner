@@ -416,10 +416,17 @@ def _clip_has(c, w):
     return w in have if len(w) < 2 else any(len(h) > 1 and (h.startswith(w) or w.startswith(h)) for h in have)
 
 
+def _model_nos(s):
+    """제품 이름의 숫자 (아이폰 18 → 18, K-9 → k9). 찍은 해와 달(2026년 9월)은 뺀다."""
+    return set(re.findall(r"[a-z]*\d+(?!\d*[년월])", re.sub(r"(?<=[a-z])-(?=\d)", "", s.lower())))
+
+
 def clip_find(q, shelf=None):
     """목록에서 낱말이 많이 맞는 것부터 [(맞은 낱말 수, 번호, 항목)]. 어디에나 맞는 말(밤·손·화면)만 맞은 것은 뒤로 보낸다."""
     ws = _ask_words(q)
-    out = [(sum(_clip_has(c, w) for w in ws), any(w not in SOFT and _clip_has(c, w) for w in ws), i, c) for i, c in (clips() if shelf is None else shelf).items()]
+    nos = _model_nos(q) - set(ws)
+    out = [(sum(_clip_has(c, w) for w in ws) + len(nos & _model_nos(f"{c['ko']} {c['en']} {c['see']}")), any(w not in SOFT and _clip_has(c, w) for w in ws), i, c)
+           for i, c in (clips() if shelf is None else shelf).items()]
     return [(hit, i, c) for hit, _, i, c in sorted(out, key=lambda x: (-x[1], -x[0])) if hit]
 
 
@@ -476,7 +483,7 @@ def _photos(ask, few=0):
             group = c["group"]
             print(f"## {group}")
         old = f" · 최근 씀({lately[t]})" if t in lately else ""
-        year = f" · {c['taken']}년" if c.get("taken") else ""
+        year = f" · {c['taken']}년" if c.get("taken") and c["taken"] not in c["see"] else ""
         look = f", \"focus\": {json.dumps(c['focus'])}" if c.get("focus") else ""
         print(f"{c['see']}{year}{old} → \"src\": {json.dumps({'commons': t}, ensure_ascii=False)}{look}" if q else f"{c['see']}{year}{old} · {t}")
     if not q:

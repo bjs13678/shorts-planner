@@ -44,4 +44,4 @@ jobs:
         run: |
           test -f scripts/video/assets.py || { echo "실제 자료 스크립트가 아직 이 브랜치에 없음"; exit 0; }
           echo "위키미디어 공용:"; python3 scripts/video/assets.py find "Bank of Korea" | head -2
-          echo "무료 스톡 영상:"; python3 scripts/video/assets.py find "stock market screen" --stock-video | head -2
+          echo "무료 스톡 영상:"; python3 scripts/video/assets.py find "stock market screen" --stock-video | sed -n '/새로 찾/,$p' | head -3   # 앞부분은 열쇠 없이도 나오는 확인해 둔 목록

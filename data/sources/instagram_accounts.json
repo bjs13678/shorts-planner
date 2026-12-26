@@ -34,5 +34,11 @@
   "niche": "ai",
   "auto": true,
   "note": "유튜브 'Avi Grondin' 채널과 같은 아이디 (자동으로 찾음)"
+ },
+ "polinewworld": {
+  "added_at": "2026-12-27 08:57",
+  "niche": "politics",
+  "auto": true,
+  "note": "유튜브 '정치신세계' 채널과 같은 아이디 (자동으로 찾음)"
  }
 }

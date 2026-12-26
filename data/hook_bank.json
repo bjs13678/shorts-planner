@@ -1771,5 +1771,27 @@
     "ratio": 17.7,
     "verified": false,
     "platform": "instagram"
+  },
+  {
+    "saved_at": "2026-12-27T06:14:00+09:00",
+    "niche": "market",
+    "hook": "5년도 모자라, 삼성·하이닉스에 7년치 달라 #shorts",
+    "hook_type": "숫자형",
+    "source_title": "경제판다",
+    "url": "https://www.youtube.com/shorts/5wYJ23p8oMo",
+    "views": 75855,
+    "ratio": 201.2,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-27T06:14:00+09:00",
+    "niche": "market",
+    "hook": "정용진 이마트가 분기 최대 매출에도 사원·대리급에 권고사직을 꺼낸 이유",
+    "hook_type": "통념깨기형",
+    "source_title": "닉의 뉴욕일지",
+    "url": "https://www.youtube.com/shorts/3vKnwVTTteM",
+    "views": 90875,
+    "ratio": 29.7,
+    "verified": false
   }
 ]

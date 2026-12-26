@@ -1,0 +1,276 @@
+{
+ "date": "2026-12-27",
+ "slug": "2026-12-27-econ",
+ "account": "econ",
+ "topic": "미국 아이 900만 명 계좌에 스페이스X 주식 두 주씩: 정부가 만든 '트럼프 계좌'에 스페이스X와 머스크가 한 주씩 기부, 그런데 받은 건 전체 계좌의 8분의 1(신청한 계좌만), 18살 되는 해 전엔 못 꺼냄",
+ "niche": "market",
+ "label": "이번 주 미국 기업",
+ "post_time": "07:00",
+ "auto_publish": true,
+ "title_bar": "아이 900만 명\n왜 주주가 됐나",
+ "story": {
+  "clash": "부모가 사 주지도 않았는데, 미국 아이 900만 명이 하루 만에 스페이스X 주주가 됐다",
+  "gap": "어떻게(누가 왜 넣었나)",
+  "answer": "정부가 아이들 앞으로 만들어 둔 '트럼프 계좌'에 스페이스X와 머스크가 한 주씩 넣어 줬다",
+  "twist": "주식이 들어간 건 전체 계좌의 8분의 1쯤뿐이다 (부모가 신청한 계좌만)",
+  "ending": "mirror"
+ },
+ "footnote": "2026.12.22 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "아이 구백만 명이, 하루 만에 스페이스엑스 주주가 됐어요.",
+   "caption": "아이 900만 명이, 하루 만에 스페이스X 주주가 됐어요.",
+   "pop": "900만 명",
+   "visual": {
+    "type": "object",
+    "title": "12월 21일 입금",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "phone",
+      "ui": {
+       "app": "투자 계좌",
+       "title": "스페이스X 2주",
+       "sub": "아이 계좌 입금",
+       "rows": [
+        [
+         "주식 입금",
+         "완료"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "일반 휴대폰 모형, 화면은 다시 그린 것"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Liftoff of SpaceX IFT-5 (54064037095).jpg"
+     },
+     "cue": "스페이스X",
+     "focus": [
+      0.57,
+      0.45
+     ],
+     "mark": {
+      "shape": "stamp",
+      "text": "새 주주",
+      "at": [
+       0.4,
+       0.72
+      ],
+      "size": 0.55
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "earth"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 부모가 사 준 게 아니에요. 삼백 달러 넘는 주식 두 주가, 그냥 들어왔어요.",
+   "caption": "그런데 부모가 사 준 게 아니에요. 300달러 넘는 주식 두 주가, 그냥 들어왔어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "stock chart phone trading",
+     "id": 191303
+    },
+    "mark": {
+     "shape": "x",
+     "at": [
+      0.5,
+      0.5
+     ],
+     "size": 0.45,
+     "when": "아니에요"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "coin"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "alerts",
+     "title": "12월 21일 아이 계좌",
+     "date": "12월 21일 월요일",
+     "alerts": [
+      {
+       "app": "증권",
+       "title": "스페이스X 2주 입금",
+       "text": "두 주 합쳐 300달러 넘어"
+      }
+     ],
+     "cue": "300달러"
+    }
+   ]
+  },
+  {
+   "say": "그러자 단 하루에, 백만 개 계좌가 새로 신청됐어요. 하루 최고 기록이었어요.",
+   "caption": "그러자 단 하루에, 100만 개 계좌가 새로 신청됐어요. 하루 최고 기록이었어요.",
+   "pop": "최고 기록",
+   "visual": {
+    "type": "stat",
+    "label": "하루에 신청된 아이 계좌",
+    "value": "100",
+    "unit": "만 개",
+    "trend": "up",
+    "note": "12월 22일 미국 재무부 발표",
+    "bg": {
+     "cine": "mics"
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "cine": "trophy"
+     },
+     "cue": "하루 최고",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "coin"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "정부가 아이들 앞으로 만들어 둔 '트럼프 계좌'에, 스페이스엑스와 머스크가 한 주씩 넣어 준 거예요.",
+   "caption": "정부가 아이들 앞으로 만들어 둔 '트럼프 계좌'에, 스페이스X와 머스크가 한 주씩 넣어 준 거예요.",
+   "beat": "answer",
+   "pop": "트럼프 계좌",
+   "visual": {
+    "type": "object",
+    "title": "트럼프 계좌",
+    "motion": "turntable",
+    "stage": "light",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "트럼프 계좌",
+       "sub": "정부가 만든 아이 투자 계좌",
+       "rows": [
+        [
+         "스페이스X",
+         "1주"
+        ],
+        [
+         "일론 머스크",
+         "1주"
+        ]
+       ],
+       "stamp": "입금"
+      }
+     }
+    ],
+    "note": "계좌 내역을 다시 그린 것",
+    "view": "top"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Elon onstage tonight (55284153690).jpg"
+     },
+     "cue": "스페이스X와",
+     "focus": [
+      0.4,
+      0.35
+     ],
+     "mark": {
+      "shape": "arrow",
+      "at": [
+       0.38,
+       0.62
+      ],
+      "size": 0.3
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "coin"
+      }
+     }
+    },
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:SpaceX IFT-5 Climbing Overhead (54063904214).jpg"
+     },
+     "cue": "한 주씩",
+     "focus": [
+      0.75,
+      0.4
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "earth"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 주식이 들어간 건, 전체 계좌의 팔분의 일쯤이에요.",
+   "caption": "그런데 주식이 들어간 건, 전체 계좌의 8분의 1쯤이에요.",
+   "beat": "twist",
+   "visual": {
+    "type": "swarm",
+    "mode": "fill",
+    "title": "계좌 100개 중 약 13개",
+    "total": 100,
+    "part": 13,
+    "icon": "person"
+   }
+  },
+  {
+   "say": "부모가 신청한 계좌에만 들어갔거든요.",
+   "caption": "부모가 신청한 계좌에만 들어갔거든요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "받는 조건",
+    "lines": [
+     "부모가",
+     "신청해야",
+     "들어온다"
+    ],
+    "highlight": "신청해야",
+    "sub": "미신청 계좌는 비어 있음",
+    "bg": {
+     "stock": "baby swing playground",
+     "id": 31516,
+     "video": true
+    }
+   }
+  },
+  {
+   "say": "그 두 주는, 열여덟 살 되는 해 전엔 못 꺼내요.",
+   "caption": "그 두 주는, 18살 되는 해 전엔 못 꺼내요.",
+   "visual": {
+    "type": "again",
+    "mark": {
+     "shape": "stamp",
+     "text": "18살까지",
+     "at": [
+      0.5,
+      0.55
+     ],
+     "size": 0.6
+    }
+   }
+  }
+ ]
+}

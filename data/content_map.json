@@ -730,5 +730,17 @@
     "brief": "briefs/2026-12-27-aitech.md",
     "ending": "catharsis",
     "twist": "그런데 골을 넣은 브루노조차, 호날두가 닿은 줄 알았대요."
+  },
+  {
+    "date": "2026-12-27",
+    "account": "sports",
+    "niche": "sports",
+    "topic": "DB 이정현(39)의 KBL 최다 767경기 연속 출전이 벤치에서 끝난 날: 감독 '내가 여유가 없어서 대기록이 깨졌다', DB는 71-76 역전패, 28일 KT전에 나서면 다시 1부터",
+    "hook": "이정현의 767경기 연속 출전이, 벤치에 앉은 채 끝났어요.",
+    "hook_type": "스토리형",
+    "status": "planned",
+    "brief": "briefs/2026-12-27-sports.md",
+    "ending": "cliffhanger",
+    "twist": "그런데 그렇게 버티고도, DB는 71대 76으로 졌어요."
   }
 ]

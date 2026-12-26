@@ -1,0 +1,195 @@
+{
+ "slug": "2026-12-27-econ",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 27.73,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.9,
+    "type": "clip",
+    "caption": "아이 900만 명이, 하루 만에 스페이스X 주주가 됐어요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "12월 21일 입금",
+     "picked": "기획"
+    },
+    "pop": [
+     "900만 명"
+    ]
+   },
+   {
+    "n": 1,
+    "start": 1.9,
+    "end": 3.53,
+    "type": "photo",
+    "caption": "아이 900만 명이, 하루 만에 스페이스X 주주가 됐어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Liftoff of SpaceX IFT-5 (54064037095).jpg",
+     "title": "Liftoff of Starship for its fifth integrated flight test.",
+     "query": "File:Liftoff of SpaceX IFT-5 (54064037095).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Liftoff_of_SpaceX_IFT-5_(54064037095).jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.53,
+    "end": 5.46,
+    "type": "clip",
+    "caption": "그런데 부모가 사 준 게 아니에요. 300달러 넘는 주식 두 주가, 그냥 들어왔어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 191303,
+     "title": "smartphone, mobile trading, financial market, candlestick chart",
+     "tags": "smartphone, mobile trading, financial market, candlestick chart, stock chart, currency, investment, finance, trader, hand, touchscreen, market analysis, price m…",
+     "query": "stock chart phone trading",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-191303/"
+    }
+   },
+   {
+    "n": 2,
+    "start": 5.46,
+    "end": 8.15,
+    "type": "screen",
+    "caption": "그런데 부모가 사 준 게 아니에요. 300달러 넘는 주식 두 주가, 그냥 들어왔어요.",
+    "shot": 2,
+    "pop": [
+     "300달러"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 8.15,
+    "end": 11.4,
+    "type": "stat",
+    "caption": "그러자 단 하루에, 100만 개 계좌가 새로 신청됐어요. 하루 최고 기록이었어요.",
+    "asset": {
+     "from": "cine",
+     "id": "mics",
+     "title": "기자회견 마이크들과 터지는 플래시",
+     "query": "mics",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 3,
+    "start": 11.4,
+    "end": 12.71,
+    "type": "clip",
+    "caption": "그러자 단 하루에, 100만 개 계좌가 새로 신청됐어요. 하루 최고 기록이었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "trophy",
+     "title": "금빛 우승컵에 꽃가루가 날림",
+     "query": "trophy",
+     "picked": "기획"
+    },
+    "pop": [
+     "최고 기록"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 12.71,
+    "end": 15.54,
+    "type": "clip",
+    "caption": "정부가 아이들 앞으로 만들어 둔 '트럼프 계좌'에, 스페이스X와 머스크가 한 주씩 넣어 준 거예요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s7",
+     "title": "트럼프 계좌",
+     "picked": "기획"
+    },
+    "pop": [
+     "트럼프 계좌"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 15.54,
+    "end": 16.92,
+    "type": "photo",
+    "caption": "정부가 아이들 앞으로 만들어 둔 '트럼프 계좌'에, 스페이스X와 머스크가 한 주씩 넣어 준 거예요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Elon onstage tonight (55284153690).jpg",
+     "title": "with Lars at the Fremont factory, for the fnal Model S and X deliveries",
+     "query": "File:Elon onstage tonight (55284153690).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Elon_onstage_tonight_(55284153690).jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 16.92,
+    "end": 18.62,
+    "type": "photo",
+    "caption": "정부가 아이들 앞으로 만들어 둔 '트럼프 계좌'에, 스페이스X와 머스크가 한 주씩 넣어 준 거예요.",
+    "shot": 3,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:SpaceX IFT-5 Climbing Overhead (54063904214).jpg",
+     "title": "Starship in flight during its fifth integrated flight test.",
+     "query": "File:SpaceX IFT-5 Climbing Overhead (54063904214).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:SpaceX_IFT-5_Climbing_Overhead_(54063904214).jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 18.62,
+    "end": 22.29,
+    "type": "swarm",
+    "caption": "그런데 주식이 들어간 건, 전체 계좌의 8분의 1쯤이에요.",
+    "beat": "twist"
+   },
+   {
+    "n": 6,
+    "start": 22.29,
+    "end": 24.39,
+    "type": "headline",
+    "caption": "부모가 신청한 계좌에만 들어갔거든요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 31516,
+     "title": "child, playground, swing, swinging",
+     "tags": "child, playground, swing, swinging, childhood, play, sand, outdoor, recreation, leisure, movement, back-view, jacket, chain, swing-seat, park, fun, young-child,…",
+     "query": "baby swing playground",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-31516/"
+    }
+   },
+   {
+    "n": 7,
+    "start": 24.39,
+    "end": 27.73,
+    "type": "clip",
+    "caption": "그 두 주는, 18살 되는 해 전엔 못 꺼내요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "picked": "기획"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "부모가 사 주지도 않았는데, 미국 아이 900만 명이 하루 만에 스페이스X 주주가 됐다",
+  "gap": "어떻게(누가 왜 넣었나)",
+  "answer": "정부가 아이들 앞으로 만들어 둔 '트럼프 계좌'에 스페이스X와 머스크가 한 주씩 넣어 줬다",
+  "twist": "주식이 들어간 건 전체 계좌의 8분의 1쯤뿐이다 (부모가 신청한 계좌만)",
+  "ending": "mirror"
+ }
+}

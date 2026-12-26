@@ -1,0 +1,714 @@
+{
+ "date": "2026-12-26",
+ "slug": "2026-12-26-econ-pol",
+ "account": "econ",
+ "topic": "인터넷으로 산 로또 고액 당첨금, 1월 9일 추첨분부터 은행 대신 예치금 계좌로: 22일 복권위원회 의결, 판매점에서 산 종이 로또는 그대로 은행 방문",
+ "niche": "politics",
+ "label": "달라지는 제도",
+ "post_time": "18:00",
+ "auto_publish": true,
+ "title_bar": "인터넷 로또 1등\n돈은 어디서?",
+ "story": {
+  "clash": "인터넷으로 사고 확인한 로또인데, 당첨금은 인터넷으로 못 받는다",
+  "gap": "언제부터, 어떻게 바뀌나",
+  "answer": "1월 9일 추첨분부터 인터넷 구매분은 실명 인증과 세금 원천징수 뒤 온라인 예치금 계좌로 받는다",
+  "twist": "그런데 판매점에서 산 종이 로또는 지금처럼 은행에 가야 한다",
+  "ending": "cliffhanger"
+ },
+ "footnote": "2026.12.23 보도 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "인터넷 로또 일등, 당첨금은 인터넷으로 못 받아요.",
+   "caption": "인터넷 로또 1등, 당첨금은 인터넷으로 못 받아요.",
+   "pop": "못 받아요",
+   "visual": {
+    "type": "object",
+    "title": "인터넷 로또 1등",
+    "motion": "float",
+    "view": "orbit",
+    "stage": "light",
+    "parts": [
+     {
+      "shape": "round",
+      "size": [
+       0.78,
+       1.58,
+       0.09
+      ],
+      "pos": [
+       0,
+       0.83,
+       0
+      ],
+      "color": "#15181E",
+      "finish": "glass"
+     },
+     {
+      "shape": "screen",
+      "size": [
+       0.7,
+       1.46
+      ],
+      "pos": [
+       0,
+       0.83,
+       0.05
+      ],
+      "text": "1등 당첨"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       -0.75,
+       0.13,
+       0.55
+      ],
+      "color": "#F2C230",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       -0.45,
+       0.13,
+       0.7
+      ],
+      "color": "#3B7DD8",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       -0.15,
+       0.13,
+       0.78
+      ],
+      "color": "#E0483E",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       0.15,
+       0.13,
+       0.78
+      ],
+      "color": "#9AA0A6",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       0.45,
+       0.13,
+       0.7
+      ],
+      "color": "#4CB050",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       0.75,
+       0.13,
+       0.55
+      ],
+      "color": "#F2C230",
+      "finish": "plastic"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.95,
+       0.08,
+       0.45
+      ],
+      "pos": [
+       0,
+       0.04,
+       0
+      ],
+      "color": "#D9DCE0",
+      "finish": "matte"
+     }
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "은행 가야?",
+     "at": [
+      0.5,
+      0.3
+     ],
+     "size": 0.55,
+     "when": "못 받아요"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "smartphone phone finger touch screen",
+      "id": 103
+     }
+    }
+   }
+  },
+  {
+   "say": "당첨금이 이백만 원을 넘으면, 엔에이치농협은행에 직접 가야 하거든요.",
+   "caption": "당첨금이 200만 원을 넘으면, NH농협은행에 직접 가야 하거든요.",
+   "visual": {
+    "type": "stat",
+    "label": "직접 은행에 가는 기준",
+    "value": "200",
+    "unit": "만 원 초과",
+    "note": "2026년 12월 현재 · 인터넷 구매분 포함",
+    "bg": {
+     "stock": "smartphone phone finger touch screen",
+     "id": 103,
+     "video": true
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "cue": "NH농협은행에",
+     "src": {
+      "commons_search": "NongHyup Bank"
+     },
+     "title": "직접 방문",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "coins_fall"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 이십이일, 정부 복권위원회가 이 방식을 바꾸기로 의결했어요.",
+   "caption": "그런데 22일, 정부 복권위원회가 이 방식을 바꾸기로 의결했어요.",
+   "pop": "의결",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:정부세종청사 중앙동.jpg"
+    },
+    "title": "12월 22일 복권위원회",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "assembly"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "cue": "바꾸기로",
+     "kicker": "12월 22일 의결",
+     "lines": [
+      "고액 당첨금",
+      "받는 방식",
+      "바뀐다"
+     ],
+     "highlight": "바뀐다",
+     "sub": "기획예산처 복권위원회",
+     "bg": {
+      "commons": "File:정부세종청사 중앙동.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "say": "일월 구일 추첨분부터는, 실명 인증하고 세금을 떼면 예치금 계좌로 바로 받아요.",
+   "caption": "1월 9일 추첨분부터는, 실명 인증하고 세금을 떼면 예치금 계좌로 바로 받아요.",
+   "beat": "answer",
+   "pop": "1월 9일",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "smartphone phone app finger hand",
+     "id": 131161
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "flow",
+     "cue": "실명 인증하고",
+     "title": "1월 9일 추첨분부터",
+     "steps": [
+      {
+       "text": "실명 인증",
+       "sub": "인터넷 구매분"
+      },
+      {
+       "text": "세금 원천징수",
+       "sub": "떼고 지급"
+      },
+      {
+       "text": "예치금 계좌로",
+       "sub": "은행 방문 없이"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "그런데 판매점에서 종이로 산 로또는, 지금처럼 은행에 가야 해요.",
+   "caption": "그런데 판매점에서 종이로 산 로또는, 지금처럼 은행에 가야 해요.",
+   "beat": "twist",
+   "pop": "종이",
+   "visual": {
+    "type": "object",
+    "title": "판매점 종이 로또",
+    "motion": "turntable",
+    "view": "top",
+    "stage": "wood",
+    "parts": [
+     {
+      "shape": "box",
+      "size": [
+       1.6,
+       0.02,
+       0.8
+      ],
+      "pos": [
+       0,
+       0.01,
+       0
+      ],
+      "color": "#F4F1EA",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.6,
+       0.025,
+       0.03
+      ],
+      "pos": [
+       0,
+       0.012,
+       0.38
+      ],
+      "color": "#D9393E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.6,
+       0.025,
+       0.03
+      ],
+      "pos": [
+       0,
+       0.012,
+       -0.38
+      ],
+      "color": "#D9393E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.02,
+       0.025,
+       0.7
+      ],
+      "pos": [
+       -0.6,
+       0.012,
+       0
+      ],
+      "color": "#D9393E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.02,
+       0.025,
+       0.7
+      ],
+      "pos": [
+       -0.39999999999999997,
+       0.012,
+       0
+      ],
+      "color": "#D9393E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.02,
+       0.025,
+       0.7
+      ],
+      "pos": [
+       -0.19999999999999996,
+       0.012,
+       0
+      ],
+      "color": "#D9393E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.02,
+       0.025,
+       0.7
+      ],
+      "pos": [
+       1.1102230246251565e-16,
+       0.012,
+       0
+      ],
+      "color": "#D9393E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.02,
+       0.025,
+       0.7
+      ],
+      "pos": [
+       0.20000000000000007,
+       0.012,
+       0
+      ],
+      "color": "#D9393E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.02,
+       0.025,
+       0.7
+      ],
+      "pos": [
+       0.4,
+       0.012,
+       0
+      ],
+      "color": "#D9393E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.02,
+       0.025,
+       0.7
+      ],
+      "pos": [
+       0.6000000000000002,
+       0.012,
+       0
+      ],
+      "color": "#D9393E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.08,
+       0.03,
+       0.05
+      ],
+      "pos": [
+       -0.5,
+       0.015,
+       0.2
+      ],
+      "color": "#15181E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.08,
+       0.03,
+       0.05
+      ],
+      "pos": [
+       -0.3,
+       0.015,
+       -0.1
+      ],
+      "color": "#15181E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.08,
+       0.03,
+       0.05
+      ],
+      "pos": [
+       -0.1,
+       0.015,
+       0.25
+      ],
+      "color": "#15181E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.08,
+       0.03,
+       0.05
+      ],
+      "pos": [
+       0.1,
+       0.015,
+       -0.2
+      ],
+      "color": "#15181E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.08,
+       0.03,
+       0.05
+      ],
+      "pos": [
+       0.3,
+       0.015,
+       0.05
+      ],
+      "color": "#15181E",
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.08,
+       0.03,
+       0.05
+      ],
+      "pos": [
+       0.5,
+       0.015,
+       -0.25
+      ],
+      "color": "#15181E",
+      "finish": "matte"
+     }
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "은행으로",
+     "at": [
+      0.5,
+      0.3
+     ],
+     "size": 0.55,
+     "when": "은행에"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "coin"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "alerts",
+     "cue": "은행에",
+     "title": "판매점 구매분",
+     "date": "1월 9일 이후에도",
+     "alerts": [
+      {
+       "app": "알림",
+       "title": "판매점 구매 고액 당첨",
+       "text": "지금처럼 은행 직접 방문",
+       "time": "변동 없음"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "일월 구일 추첨부터, 어디서 샀느냐로 받는 길이 갈려요.",
+   "caption": "1월 9일 추첨부터, 어디서 샀느냐로 받는 길이 갈려요.",
+   "pop": [],
+   "visual": {
+    "type": "object",
+    "title": "1월 9일 추첨부터",
+    "motion": "turntable",
+    "view": "orbit",
+    "stage": "light",
+    "parts": [
+     {
+      "shape": "round",
+      "size": [
+       0.78,
+       1.58,
+       0.09
+      ],
+      "pos": [
+       0,
+       0.83,
+       0
+      ],
+      "color": "#15181E",
+      "finish": "glass"
+     },
+     {
+      "shape": "screen",
+      "size": [
+       0.7,
+       1.46
+      ],
+      "pos": [
+       0,
+       0.83,
+       0.05
+      ],
+      "text": "1등 당첨"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       -0.75,
+       0.13,
+       0.55
+      ],
+      "color": "#F2C230",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       -0.45,
+       0.13,
+       0.7
+      ],
+      "color": "#3B7DD8",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       -0.15,
+       0.13,
+       0.78
+      ],
+      "color": "#E0483E",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       0.15,
+       0.13,
+       0.78
+      ],
+      "color": "#9AA0A6",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       0.45,
+       0.13,
+       0.7
+      ],
+      "color": "#4CB050",
+      "finish": "plastic"
+     },
+     {
+      "shape": "sphere",
+      "size": [
+       0.13
+      ],
+      "pos": [
+       0.75,
+       0.13,
+       0.55
+      ],
+      "color": "#F2C230",
+      "finish": "plastic"
+     },
+     {
+      "shape": "box",
+      "size": [
+       0.95,
+       0.08,
+       0.45
+      ],
+      "pos": [
+       0,
+       0.04,
+       0
+      ],
+      "color": "#D9DCE0",
+      "finish": "matte"
+     }
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "smartphone phone finger touch screen",
+      "id": 103
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "slug": "2026-12-26-sports",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 21.435,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.42,
+    "type": "photo",
+    "caption": "워니가 역대 최다 트리플더블을 쓴 날, SK는 졌어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Jameelwarney2.jpg",
+     "title": "Jameel Warney (20) playing in the 2016 America East Tournament final against Vermont.",
+     "query": "File:Jameelwarney2.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Jameelwarney2.jpg"
+    },
+    "pop": [
+     "역대 최다"
+    ]
+   },
+   {
+    "n": 1,
+    "start": 2.42,
+    "end": 3.49,
+    "type": "clip",
+    "caption": "워니가 역대 최다 트리플더블을 쓴 날, SK는 졌어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "basketball",
+     "title": "농구 코트에 공이 튀어 오름",
+     "query": "basketball",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.49,
+    "end": 6.35,
+    "type": "stat",
+    "caption": "그날 삼성은 3점슛을 16개나 꽂았어요.",
+    "asset": {
+     "from": "cine",
+     "id": "swish",
+     "title": "농구공이 림을 깨끗이 통과하고 그물이 출렁",
+     "query": "swish",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 3,
+    "start": 6.35,
+    "end": 7.86,
+    "type": "photo",
+    "caption": "워니가 끝까지 쫓았지만, 마지막 3점슛은 빗나갔어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Jameelwarney1.jpg",
+     "title": "Jameel Warney playing for the Stony Brook Seawolves in 2016.",
+     "query": "File:Jameelwarney1.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Jameelwarney1.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 7.86,
+    "end": 9.65,
+    "type": "photo",
+    "caption": "워니가 끝까지 쫓았지만, 마지막 3점슛은 빗나갔어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Jameelwarney3.jpg",
+     "title": "Jameel Warney (20) playing in the 2016 America East Tournament final against Vermont.",
+     "query": "File:Jameelwarney3.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Jameelwarney3.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 9.65,
+    "end": 12.12,
+    "type": "screen",
+    "caption": "그래도 종료 직전 자유투 두 개를 얻었는데, 둘째 구가 림을 외면했어요.",
+    "beat": "answer"
+   },
+   {
+    "n": 4,
+    "start": 12.12,
+    "end": 14.38,
+    "type": "clip",
+    "caption": "그래도 종료 직전 자유투 두 개를 얻었는데, 둘째 구가 림을 외면했어요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "pixabay",
+     "id": 208442,
+     "title": "basketball hoop, basketball, hoop, net",
+     "tags": "basketball hoop, basketball, hoop, net, frayed, backboard, metal rim, low-angle, cloudy sky, cloud, overcast, urban, street, outdoor, sport, streetball, silhoue…",
+     "query": "basketball hoop net",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-208442/"
+    },
+    "pop": [
+     "둘째 구"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 14.38,
+    "end": 16.96,
+    "type": "photo",
+    "caption": "그런데 삼성은, 성탄절 S더비에서만 내리 네 번 졌던 팀이었어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Seoul Sports Complex.jpg",
+     "title": "Seoul Sports Complex",
+     "query": "File:Seoul Sports Complex.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Seoul_Sports_Complex.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 16.96,
+    "end": 18.41,
+    "type": "stat",
+    "caption": "그런데 삼성은, 성탄절 S더비에서만 내리 네 번 졌던 팀이었어요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Seoul Sports Complex.jpg",
+     "title": "Seoul Sports Complex",
+     "query": "File:Seoul Sports Complex.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Seoul_Sports_Complex.jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 18.41,
+    "end": 21.43,
+    "type": "photo",
+    "caption": "역대 최다의 날, 승부는 자유투 한 개였어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Jameelwarney2.jpg",
+     "title": "Jameel Warney (20) playing in the 2016 America East Tournament final against Vermont.",
+     "query": "File:Jameelwarney2.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Jameelwarney2.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "역대 최다 기록을 쓴 선수의 팀은 이겼을 것 같은데 졌다",
+  "gap": "어떻게 졌나",
+  "answer": "마지막 0.8초, 자유투 두 개 중 둘째 구가 빗나가 1점 차로 졌다",
+  "twist": "이긴 삼성은 성탄절 S더비에서만 내리 네 번 졌던 팀이었다",
+  "ending": "mirror"
+ }
+}

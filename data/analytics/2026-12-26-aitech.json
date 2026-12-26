@@ -1,0 +1,154 @@
+{
+ "slug": "2026-12-26-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 29.13,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.54,
+    "type": "photo",
+    "caption": "'연락처만' 해 둔 아이폰, 파일이 저절로 열렸어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone 17 Pro 2026.jpg",
+     "title": "iPhone 17 Pro Max was released on September 19, 2025. Photo locationː Timeline Apple Store - SM City Cabanatuan. Km. 112…",
+     "query": "File:IPhone 17 Pro 2026.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_2026.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.54,
+    "end": 3.05,
+    "type": "clip",
+    "caption": "'연락처만' 해 둔 아이폰, 파일이 저절로 열렸어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "phone",
+     "title": "상표 없는 휴대폰이 돌아 화면이 켜짐",
+     "query": "phone",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.05,
+    "end": 6.79,
+    "type": "screen",
+    "caption": "보안 연구진 시험에서, 수락 버튼 없이 PDF가 열렸대요.",
+    "pop": [
+     "수락 버튼 없이"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.79,
+    "end": 11.56,
+    "type": "screen",
+    "caption": "그래서 할 일은 하나. 설정, 일반, 소프트웨어 업데이트로 가서 올리세요."
+   },
+   {
+    "n": 4,
+    "start": 11.56,
+    "end": 14.9,
+    "type": "photo",
+    "caption": "그런데 '연락처만'인데, 어떻게 열렸을까요?",
+    "asset": {
+     "from": "commons",
+     "id": "File:Apple iPhone 18 Pro & Apple iPhone 17 Pro (2026-11-13).jpg",
+     "title": "Apple iPhone 18 Pro silver (left) & Apple iPhone 17 Pro silver (right)",
+     "query": "File:Apple iPhone 18 Pro & Apple iPhone 17 Pro (2026-11-13).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Apple_iPhone_18_Pro_%26_Apple_iPhone_17_Pro_(2026-11-13).jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 14.9,
+    "end": 19.54,
+    "type": "clip",
+    "caption": "보낸 기기가 주인인 '나'인 척했거든요. 그래서 묻지도 않고 열었대요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s6",
+     "title": "주인인 척한 기기",
+     "picked": "기획"
+    },
+    "pop": [
+     "'나'인 척"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 19.54,
+    "end": 22.54,
+    "type": "clip",
+    "caption": "그런데 그 '나'의 정보는, 내 연락처 속 사람이 몰래 모을 수 있었대요.",
+    "beat": "twist",
+    "asset": {
+     "from": "pixabay",
+     "id": 289001,
+     "title": "hacker, hooded-person, computer, monitor",
+     "tags": "hacker, hooded-person, computer, monitor, code, programming, cybersecurity, data, terminal, workstation, technology, silhouette, darkness, screen, network, soft…",
+     "query": "hacker hooded computer dark",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-289001/"
+    }
+   },
+   {
+    "n": 6,
+    "start": 22.54,
+    "end": 24.03,
+    "type": "clip",
+    "caption": "그런데 그 '나'의 정보는, 내 연락처 속 사람이 몰래 모을 수 있었대요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "pixabay",
+     "id": 202987,
+     "title": "smartphone, mobile-phone, touchscreen, typing",
+     "tags": "smartphone, mobile-phone, touchscreen, typing, texting, hand, finger, communication, messaging, digital-device, technology, screen, close-up, wireless, internet…",
+     "query": "texting typing phone hands",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-202987/"
+    }
+   },
+   {
+    "n": 7,
+    "start": 24.03,
+    "end": 26.84,
+    "type": "screen",
+    "caption": "업데이트 못 하는 기기라면, '연락처만' 말고 '수신 끔'으로 바꿔 두세요."
+   },
+   {
+    "n": 7,
+    "start": 26.84,
+    "end": 29.13,
+    "type": "photo",
+    "caption": "업데이트 못 하는 기기라면, '연락처만' 말고 '수신 끔'으로 바꿔 두세요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone 17 Pro 2026.jpg",
+     "title": "iPhone 17 Pro Max was released on September 19, 2025. Photo locationː Timeline Apple Store - SM City Cabanatuan. Km. 112…",
+     "query": "File:IPhone 17 Pro 2026.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_2026.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "'연락처만'으로 해 두면 모르는 파일은 못 들어온다고 믿는데, 탭 없이 PDF가 열렸다",
+  "gap": "어떻게 열렸나",
+  "answer": "보낸 기기가 폰 주인인 '나'인 척해서, 묻지도 않고 받아 열었다",
+  "twist": "그 '나'의 정보는 내 연락처에 있는 사람이 화면에 아무것도 안 뜬 채 모을 수 있었다",
+  "ending": "mirror"
+ }
+}

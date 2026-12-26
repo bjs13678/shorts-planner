@@ -1,0 +1,167 @@
+{
+ "slug": "2026-12-26-econ-pol",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 24.741,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 3.3,
+    "type": "clip",
+    "caption": "인터넷 로또 1등, 당첨금은 인터넷으로 못 받아요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "인터넷 로또 1등",
+     "picked": "기획"
+    },
+    "pop": [
+     "못 받아요"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 3.3,
+    "end": 5.2,
+    "type": "stat",
+    "caption": "당첨금이 200만 원을 넘으면, NH농협은행에 직접 가야 하거든요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 103,
+     "title": "smartphone, touchscreen, finger, hand",
+     "tags": "smartphone, touchscreen, finger, hand, tapping, scrolling, mobile phone, device, technology, communication, browsing, reading, display, screen, white, desk, clo…",
+     "query": "smartphone phone finger touch screen",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-103/"
+    }
+   },
+   {
+    "n": 2,
+    "start": 5.2,
+    "end": 7.58,
+    "type": "photo",
+    "caption": "당첨금이 200만 원을 넘으면, NH농협은행에 직접 가야 하거든요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:2020-04-09 16.42.19 Wonju Cityhall NongHyup Bank.jpg",
+     "title": "Wonju Cityhall, April 9, 2020",
+     "query": "NongHyup Bank",
+     "picked": "자동",
+     "page": "https://commons.wikimedia.org/wiki/File:2020-04-09_16.42.19_Wonju_Cityhall_NongHyup_Bank.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 7.58,
+    "end": 10.42,
+    "type": "photo",
+    "caption": "그런데 22일, 정부 복권위원회가 이 방식을 바꾸기로 의결했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:정부세종청사 중앙동.jpg",
+     "title": "세종특별자치시 어진동에 있는 정부세종청사 중앙동",
+     "query": "File:정부세종청사 중앙동.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EB%B6%80%EC%84%B8%EC%A2%85%EC%B2%AD%EC%82%AC_%EC%A4%91%EC%95%99%EB%8F%99.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 10.42,
+    "end": 11.83,
+    "type": "headline",
+    "caption": "그런데 22일, 정부 복권위원회가 이 방식을 바꾸기로 의결했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:정부세종청사 중앙동.jpg",
+     "title": "세종특별자치시 어진동에 있는 정부세종청사 중앙동",
+     "query": "File:정부세종청사 중앙동.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EB%B6%80%EC%84%B8%EC%A2%85%EC%B2%AD%EC%82%AC_%EC%A4%91%EC%95%99%EB%8F%99.jpg"
+    },
+    "pop": [
+     "의결"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 11.83,
+    "end": 13.44,
+    "type": "clip",
+    "caption": "1월 9일 추첨분부터는, 실명 인증하고 세금을 떼면 예치금 계좌로 바로 받아요.",
+    "beat": "answer",
+    "asset": {
+     "from": "pixabay",
+     "id": 131161,
+     "title": "smartphone, mobile phone, touchscreen, hand",
+     "tags": "smartphone, mobile phone, touchscreen, hand, finger, scrolling, tapping, messaging, text message, chat, application, technology, communication, close-up, indoor…",
+     "query": "smartphone phone app finger hand",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-131161/"
+    },
+    "pop": [
+     "1월 9일"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 13.44,
+    "end": 17.1,
+    "type": "flow",
+    "caption": "1월 9일 추첨분부터는, 실명 인증하고 세금을 떼면 예치금 계좌로 바로 받아요.",
+    "shot": 2,
+    "beat": "answer"
+   },
+   {
+    "n": 5,
+    "start": 17.1,
+    "end": 20.05,
+    "type": "clip",
+    "caption": "그런데 판매점에서 종이로 산 로또는, 지금처럼 은행에 가야 해요.",
+    "beat": "twist",
+    "asset": {
+     "from": "real3d",
+     "id": "s8",
+     "title": "판매점 종이 로또",
+     "picked": "기획"
+    },
+    "pop": [
+     "종이"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 20.05,
+    "end": 21.09,
+    "type": "screen",
+    "caption": "그런데 판매점에서 종이로 산 로또는, 지금처럼 은행에 가야 해요.",
+    "shot": 2,
+    "beat": "twist"
+   },
+   {
+    "n": 6,
+    "start": 21.09,
+    "end": 24.74,
+    "type": "clip",
+    "caption": "1월 9일 추첨부터, 어디서 샀느냐로 받는 길이 갈려요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s10",
+     "title": "1월 9일 추첨부터",
+     "picked": "기획"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "인터넷으로 사고 확인한 로또인데, 당첨금은 인터넷으로 못 받는다",
+  "gap": "언제부터, 어떻게 바뀌나",
+  "answer": "1월 9일 추첨분부터 인터넷 구매분은 실명 인증과 세금 원천징수 뒤 온라인 예치금 계좌로 받는다",
+  "twist": "그런데 판매점에서 산 종이 로또는 지금처럼 은행에 가야 한다",
+  "ending": "cliffhanger"
+ }
+}

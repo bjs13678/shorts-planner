@@ -129,6 +129,81 @@ def timing(spec):
     return out, t
 
 
+def marks_of(v):
+    m = v.get("mark")
+    return m if isinstance(m, list) else [m] if isinstance(m, dict) else []
+
+
+def unseen(spec, pics):
+    """찍히기 전이나 찍히자마자 다음 그림으로 바뀌는 표시: [(장면, 그림 번호, 표시)]. 다음 그림이 없는 자리는 말이 끝날 때까지 본다."""
+    out = []
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        cap, mine = flat(sc.get("caption") or sc.get("say", "")), [p for p in pics if p[0] == i]
+        for p in mine:
+            for m in marks_of(p[4]):
+                w = m.get("when")
+                if isinstance(w, str) and flat(w) and flat(w) in cap:
+                    at = mine[0][2] + (mine[-1][3] - mine[0][2]) * cap.index(flat(w)) / max(1, len(cap))
+                elif isinstance(w, (int, float)):
+                    at = p[2] + w
+                else:
+                    continue
+                if p is not mine[-1] and p[3] - at < 0.5:
+                    out.append((i, p[1], m))
+    return out
+
+
+def rebuilt(spec):
+    """같은 물건(object)을 같은 배경으로 두 번 보여 주는 곳: [(앞 장면, 뒤 장면)]."""
+    seen, out = {}, []
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        for v in [sc.get("visual") or {}, *(sc.get("shots") or [])]:
+            if v.get("type") != "object":
+                continue
+            k = json.dumps([v.get("parts"), v.get("stage")], sort_keys=True)
+            if k in seen:
+                out.append((seen[k], i))
+            seen.setdefault(k, i)
+    return out
+
+
+def not_looked(spec):
+    """확인해 둔 목록에도 없고 look으로 보지도 않은 위키미디어 사진: [(장면, 이름)]."""
+    name = lambda x: str(x).replace("_", " ").strip()  # noqa: E731
+    known = set(json.loads((ROOT / "scripts/video/photos.json").read_text(encoding="utf-8"))["photos"])
+    log = ROOT / "output" / "preview" / "seen.json"
+    known = {name(k) for k in known | set(json.loads(log.read_text(encoding="utf-8")) if log.exists() else [])}
+    out = {}
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        for x in [sc.get("visual") or {}, *(sc.get("shots") or [])]:
+            for s in src_of(x):
+                if s.get("commons") and name(s["commons"]) not in known:
+                    out.setdefault(name(s["commons"]), i)
+    return [(i, k) for k, i in out.items()]
+
+
+KIT = {"phone": ("휴대폰", r"휴대폰|스마트폰|핸드폰|아이폰|갤럭시|폰 화면"), "car": ("자동차", r"자동차|택시|승용차|세단|SUV|전기차"),
+       "paper": ("종이", r"용지|영수증|통지서|고지서|계약서|종이|서류")}
+
+
+def by_hand(spec):
+    """완성 모형(kits.py)이 있는데 조각으로 쌓은 물건: [(장면, 모형 이름, 우리말)]."""
+    out = []
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        for v in [sc.get("visual") or {}, *(sc.get("shots") or [])]:
+            parts = [p for p in v.get("parts") or [] if isinstance(p, dict)]
+            if v.get("type") != "object" or v.get("reveal") or v.get("joints") or {p.get("shape") for p in parts} & set(KIT):   # 속을 보여 주거나 움직이는 것은 직접 지은 것이 맞다
+                continue
+            words = " ".join([str(v.get("title") or ""), *(str(c.get("text") or "") for c in v.get("callouts") or [] if isinstance(c, dict))])
+            tall = any(p.get("shape") == "screen" and len(p.get("size") or []) > 1 and p["size"][1] >= p["size"][0] * 1.6 for p in parts)
+            wheels = sum((p.get("repeat") or {}).get("n", 1) for p in parts if p.get("shape") == "wheel")
+            for k, (ko, rx) in KIT.items():
+                if re.search(rx, words) or (k == "phone" and tall) or (k == "car" and wheels == 4):
+                    out.append((i, k, ko))
+                    break
+    return out
+
+
 def others(spec, slug):
     """최근 7일 같은 계정, 그리고 같은 날 다른 계정의 스펙: [(slug, spec)]."""
     m = re.match(r"(\d{4}-\d\d-\d\d)-", slug)
@@ -293,6 +368,15 @@ def check(spec, slug, brief=""):
     short = [p for p in pics if p[3] - p[2] < 1.0]
     if short:
         look.append("너무 빨리 지나가 못 알아볼 그림: " + ", ".join(f"장면 {p[0]}의 {p[1]}번째(약 {p[3] - p[2]:.1f}초)" for p in short))
+    quick = [p for p in pics if 1.0 <= p[3] - p[2] < shots.READ.get(p[4].get("type"), 0) - 0.05]
+    if quick:
+        look.append("글자를 다 읽기 전에 지나가는 화면: " + ", ".join(f"장면 {p[0]}의 {p[1]}번째({p[4].get('type')} 약 {p[3] - p[2]:.1f}초)" for p in quick) + ". cue를 더 앞의 말로 옮긴다")
+    for i, k, m in unseen(spec, pics):
+        bad.append(f"장면 {i}의 {k}번째 그림: 표시({m.get('text') or m.get('shape', 'circle')})가 찍히자마자 다음 그림으로 바뀌어 안 보인다. 표시의 when(지금 \"{m['when']}\")은 다음 그림의 cue보다 앞에 나오는 말로 적는다")
+    for i, k, ko in by_hand(spec):
+        look.append(f"장면 {i}: {ko} 모형을 조각으로 쌓았다. 완성 모형 {{\"shape\":\"{k}\",…}}을 쓴다" + (" (버스·트럭·오토바이면 그대로)" if k == "car" else ": 화면·글씨까지 그려 준다"))
+    for a, b in rebuilt(spec):
+        look.append(f"같은 물건을 같은 배경으로 두 번 보여 준다 (장면 {a}, 장면 {b}). 뒤 장면은 달라진 모습(움직임·결과)이나 다른 그림으로 바꾼다")
     avg = secs / max(1, len(pics))
     if avg > 3.2:
         bad.append(f"그림이 평균 {avg:.1f}초마다 바뀐다. 1.5~3초가 되게 shots를 더 넣는다")
@@ -324,6 +408,10 @@ def check(spec, slug, brief=""):
     real = sum(bool(s.get("commons") or s.get("kogl") or s.get("commons_search")) for x in raw for s in src_of(x))
     if not real:
         bad.append("진짜 사진이 한 장도 없다. assets.py photos(확인해 둔 목록)에서 그 기관·회사·장소를 고르고, 없으면 find로 찾는다 (find가 막히면 commons_search로 적어 둔다)")
+    blur = not_looked(spec)
+    if blur:
+        bad.append(f"눈으로 안 본 사진 {len(blur)}장 (장면 {', '.join(str(i) for i, _ in blur)}). 한 번에 열어 말한 것이 한눈에 보이는지, 다른 곳으로 보이지 않는지 확인한다: "
+                   "python3 scripts/video/assets.py look " + " ".join(f'"{k}"' for _, k in blur) + " (막혀서 못 본 사진은 assets.py photos 목록의 것으로 바꾼다)")
     if sum("stock" in s for x in raw for s in src_of(x)) > 2:
         look.append("스톡 자료가 3개 이상이다. 2개까지")
     seen = json.loads((ROOT / "scripts/video/clips.json").read_text(encoding="utf-8"))["clips"]   # 눈으로 확인해 둔 스톡 영상
@@ -355,7 +443,7 @@ def check(spec, slug, brief=""):
         for x in [sc.get("visual") or {}, *(sc.get("shots") or [])]:
             if isinstance(x.get("cue"), str) and flat(x["cue"]) not in words:
                 bad.append(f"장면 {i}: cue \"{x['cue']}\"가 자막에 없다")
-            for m in x["mark"] if isinstance(x.get("mark"), list) else [x["mark"]] if isinstance(x.get("mark"), dict) else []:
+            for m in marks_of(x):
                 at = m.get("at")
                 if m.get("shape", "circle") not in MARKS:
                     bad.append(f"장면 {i}: 없는 표시 모양 {m.get('shape')} (circle·arrow·x·stamp·box)")

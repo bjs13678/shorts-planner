@@ -111,6 +111,22 @@ def faces(p):
         for a, b in zip(pts, pts[1:] + pts[:1]):
             out += [((*a, -d), (*b, -d), (*b, d)), ((*a, -d), (*b, d), (*a, d))]
         return out
+    if sh == "loft":
+        rt0, rb0, _, belly = [g(i, 0) for i in range(4)]
+        rings = []
+        for x, y0, y1, w0, w1 in p["sections"]:
+            h = max(1e-4, y1 - y0)
+            rt, rb = min(rt0, h * .6), min(rb0, h * .3)
+            half = [(0, y0), (w0 - rb, y0)] + [(w0 + (w1 - w0) * t + belly * math.sin(math.pi * t), y0 + rb + (h - rt - rb) * t) for t in (0, .33, .67, 1)] + [(w1 - rt * .3, y1 - rt * .3), (w1 - rt, y1), (0, y1)]
+            rings.append([(x, y, z) for z, y in half + [(-z, y) for z, y in half[-2:0:-1]]])
+        out = []
+        for a, b in zip(rings, rings[1:]):
+            for k in range(len(a)):
+                j = (k + 1) % len(a)
+                out += [(a[k], b[k], b[j]), (a[k], b[j], a[j])]
+        for q in (rings[0], rings[-1]):
+            out += [(q[0], q[k], q[k + 1]) for k in range(1, len(q) - 1)]
+        return out
     if sh == "tube":
         r, pts, out = s[0], p["path"], []
         for a, b in zip(pts, pts[1:]):
@@ -280,7 +296,7 @@ def main():
         out = ROOT / "output" / "preview" / f"{slug}-s{n}{f'-{k}' if k > 1 else ''}.png"
         loose, wide = view(v, out)
         print(f"{name}: {out.relative_to(ROOT)}" + (f"\n- 다른 조각과 떨어져 있는 조각 번호: {loose} (일부러 띄운 것이 아니면 pos를 고친다)" if loose else "")
-              + (f"\n- 가로가 세로의 {wide:.1f}배라 세로 화면에서는 작은 띠로 보인다 (단면·부품이면 세워서 짓거나 보여 줄 부분만 남긴다)" if wide > 1.8 and v.get("motion") not in ("drive", "fly") else ""))
+              + (f"\n- 가로가 세로의 {wide:.1f}배라 세로 화면에서는 작은 띠로 보인다 (단면·부품이면 세워서 짓거나 보여 줄 부분만 남긴다)" if wide > 1.8 and v.get("motion") not in ("drive", "fly") and not v.get("kit") else ""))
     sys.exit(bad)
 
 

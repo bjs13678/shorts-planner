@@ -11,9 +11,17 @@
 """
 import json
 import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import kits  # noqa: E402
 
 MAX_EXTRA = 3
 MIN_SHOT = 0.7  # 이보다 짧은 그림은 뺀다 (초)
+# 글자를 읽어야 하는 그림이 적어도 떠 있을 시간 (2026-12-26 로또 편의 알림 화면이 1.0초, 큰 글자가 1.4초 만에 지나감)
+READ = {"flow": 2.2, "points": 2.0, "quote": 2.0, "screen": 1.7, "headline": 1.7, "compare": 1.7, "source": 1.7, "chart": 1.7, "stat": 1.4}
+KEEP = 0.9      # 그 시간을 내주는 앞 그림에 남겨 둘 시간
 BEDS = {"crowd", "city", "factory", "room", "rain", "clock", "heartbeat", "관중", "거리", "공장", "웅성거림", "비", "시계", "심장"}
 
 
@@ -44,6 +52,8 @@ def flatten(spec):
         extra = [v for v in (sc.pop("shots", None) or []) if isinstance(v, dict) and v.get("type")][:MAX_EXTRA]
         for k, v in enumerate([sc.get("visual") or {}, *extra]):
             cue = v.pop("cue", None)
+            if v.get("type") == "object":   # 완성 모형(자동차·휴대폰·종이)을 조각으로 푼다
+                kits.unpack(v)
             one = {**sc, "visual": v, "_of": i, "_shot": k, "_cue": cue}
             if k and one.get("sfx"):   # 짧은 소리는 첫 그림에만, 깔리는 소리는 끝까지
                 keep = [x for x in one["sfx"] if (x if isinstance(x, str) else x.get("name")) in BEDS] if isinstance(one["sfx"], list) else []
@@ -93,6 +103,14 @@ def split(tm, group):
         t = round(t - 0.04, 3)
         if t - cuts[-1][0] >= MIN_SHOT and b - t >= MIN_SHOT:
             cuts.append((t, sc))
+    for k in range(len(cuts) - 1, 0, -1):   # 글자 화면이 읽기 전에 지나가면 조금 앞 말머리에서 바꾼다
+        t, sc = cuts[k]
+        end = cuts[k + 1][0] if k + 1 < len(cuts) else b
+        need = READ.get((sc.get("visual") or {}).get("type"), 0)
+        if end - t < need:
+            low = cuts[k - 1][0] + max(KEEP, READ.get((cuts[k - 1][1].get("visual") or {}).get("type"), 0))
+            heads = [round(w["s"] - 0.04, 3) for w in words if low <= w["s"] - 0.04 < t]
+            cuts[k] = (max((h for h in heads if end - h >= need), default=min(heads, default=t)), sc)
     out = []
     for k, (t, sc) in enumerate(cuts):
         end = cuts[k + 1][0] if k + 1 < len(cuts) else b

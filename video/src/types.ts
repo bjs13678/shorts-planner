@@ -34,8 +34,8 @@ export type ActorSpec = {
 
 // object 장면: 뉴스 속 물건을 기본 도형 조각으로 지은 3D 모형
 export type Part = {
-  shape: "box" | "round" | "sphere" | "capsule" | "cylinder" | "cone" | "torus" | "wheel" | "screen" | "lathe" | "extrude" | "tube";
-  size: number[]; // box·round·screen [가로,세로,깊이], sphere [반지름], capsule·cylinder·cone [반지름,길이], torus [반지름,굵기], wheel [반지름,폭], extrude [두께], tube [굵기 반지름], lathe []
+  shape: "box" | "round" | "sphere" | "capsule" | "cylinder" | "cone" | "torus" | "wheel" | "screen" | "lathe" | "extrude" | "tube" | "loft";
+  size: number[]; // box·round·screen [가로,세로,깊이], sphere [반지름], capsule·cylinder·cone [반지름,길이], torus [반지름,굵기], wheel [반지름,폭], extrude [두께], tube [굵기 반지름], lathe [], loft [위 모서리, 아래 모서리, 가운데 솟음, 옆 배부름]
   pos?: [number, number, number];
   rot?: [number, number, number]; // 도 단위
   color?: string;
@@ -46,7 +46,14 @@ export type Part = {
   group?: string; // 함께 움직이는 묶음 이름 (joints)
   shell?: boolean; // 속 보여 주기(reveal cut)에서 잘려 나가는 겉껍데기
   text?: string; // screen에 띄울 글자·이모지 한두 개
+  sections?: number[][]; // loft: 앞뒤로 이어 붙일 단면 [x, 아래, 위, 아래 반너비, 위 반너비] (자동차 차체)
+  ui?: ScreenUi; // screen: 휴대폰 화면이나 종이 (three/ui.ts가 그림)
+  round?: number; // screen: 둥근 모서리
+  slick?: boolean; // wheel: 승용차 타이어 (굵은 돌기 없이)
+  ink?: string; // screen: 글자색
 };
+// 휴대폰 화면(phone)이나 종이(paper)에 적힌 것. 완성 모형 phone·paper(scripts/video/kits.py)가 쓴다
+export type ScreenUi = {phone?: boolean; paper?: boolean; app?: string; title?: string; sub?: string; rows?: Array<[string, string] | string>; button?: string; code?: boolean; stamp?: string; color?: string; dark?: boolean; time?: string};
 export type Callout = {text: string; at: [number, number, number]; group?: string};
 // 묶음의 움직임: 문이 열리고(turn), 서랍이 나오고(shift), 날개가 돈다(spin)
 export type Joint = {group: string; at?: number; secs?: number; turn?: [number, number, number]; shift?: [number, number, number]; pivot?: [number, number, number]; spin?: number; axis?: "x" | "y" | "z"};

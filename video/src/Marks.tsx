@@ -17,11 +17,14 @@ export function wordAt(s: Scene, say: string): number | null {
   return k < 0 ? null : s.words[k].s - s.start;
 }
 // 표시가 찍히는 때: 첫 장면은 0초부터(적어 둔 때가 있으면 그때), 나머지는 0.3초 뒤부터 차례로
+// 그림이 바뀌기 전에 적어도 SEEN초는 보인다 (2026-12-26 두 편 모두 when이 다음 그림의 cue와 같은 말이라 도장·화살표가 한 번도 안 보임)
+const SEEN = 0.9;
 export function markTimes(s: Scene, first: boolean): number[] {
+  const last = Math.max(0, s.end - s.start - SEEN);
   return marksOf(s.visual).map((m, k) => {
-    if (typeof m.when === "number") return Math.max(0, m.when);
+    if (typeof m.when === "number") return clamp(m.when, 0, last);
     const w = m.when ? wordAt(s, m.when) : null;
-    if (w !== null) return Math.max(0, w - 0.04);
+    if (w !== null) return clamp(w - 0.04, 0, last);
     return first ? -1 : 0.3 + k * 0.45;
   });
 }

@@ -1,0 +1,140 @@
+{
+ "slug": "kits",
+ "account": "econ",
+ "niche": "politics",
+ "topic": "완성 모형 쓰는 법 (휴대폰·종이·자동차)",
+ "title_bar": "완성 모형\n이렇게 쓴다",
+ "note": "모형 쓰는 법만 보는 예시. 이야기 형식은 story-*.video.json을 따른다. 뒤 장면은 같은 휴대폰이라도 화면(ui)이 달라져야 한다",
+ "scenes": [
+  {
+   "say": "인터넷 로또 일 등, 당첨금은 인터넷으로 못 받았어요.",
+   "caption": "인터넷 로또 1등, 당첨금은 인터넷으로 못 받았어요.",
+   "visual": {
+    "type": "object",
+    "title": "지금까지는",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "phone",
+      "ui": {
+       "app": "인터넷 복권",
+       "title": "1등 당첨",
+       "rows": [
+        [
+         "계좌 입금",
+         "불가"
+        ],
+        [
+         "받는 곳",
+         "은행 지점"
+        ]
+       ],
+       "button": "은행 찾기"
+      }
+     }
+    ],
+    "note": "일반 휴대폰 모형, 화면은 다시 그린 것"
+   }
+  },
+  {
+   "say": "종이로 산 로또는 지금처럼 은행에 가야 해요.",
+   "caption": "종이로 산 로또는 지금처럼 은행에 가야 해요.",
+   "visual": {
+    "type": "object",
+    "title": "판매점 종이 로또",
+    "motion": "turntable",
+    "stage": "wood",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "로또 용지",
+       "sub": "판매점 구매",
+       "rows": [
+        [
+         "A 자동",
+         "○ ○ ○ ○ ○ ○"
+        ],
+        [
+         "B 자동",
+         "○ ○ ○ ○ ○ ○"
+        ]
+       ],
+       "code": true
+      }
+     }
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "은행으로",
+     "when": "지금처럼",
+     "at": [
+      0.5,
+      0.6
+     ]
+    }
+   }
+  },
+  {
+   "say": "일월 구일부터는, 실명 인증만 하면 계좌로 들어와요.",
+   "caption": "1월 9일부터는, 실명 인증만 하면 계좌로 들어와요.",
+   "visual": {
+    "type": "object",
+    "title": "1월 9일 추첨부터",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "phone",
+      "ui": {
+       "app": "인터넷 복권",
+       "title": "1등 당첨",
+       "sub": "1월 9일 추첨부터",
+       "rows": [
+        [
+         "실명 인증",
+         "완료"
+        ],
+        [
+         "세금",
+         "떼고 입금"
+        ]
+       ],
+       "button": "계좌로 받기"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "say": "운전석이 빈 택시가 혼자 달려요.",
+   "caption": "운전석이 빈 택시가 혼자 달려요.",
+   "visual": {
+    "type": "object",
+    "title": "무인 택시 재구성",
+    "motion": "drive",
+    "stage": "road",
+    "parts": [
+     {
+      "shape": "car",
+      "style": "hatch",
+      "color": "#E9EBEE",
+      "roof": "sensors",
+      "inside": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "빈 운전석",
+      "at": [
+       0.2,
+       1.1,
+       -0.4
+      ]
+     }
+    ],
+    "note": "공개 자료 바탕 재구성"
+   }
+  }
+ ],
+ "footnote": "완성 모형 예시"
+}

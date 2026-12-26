@@ -100,7 +100,7 @@ def _get(url, headers=None, binary=False, tries=4):
 
 
 def _plain(s, n=40):
-    s = html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+    s = re.sub(r"<[^>]*(>|$)", "", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()   # 두 번 감싼 꼬리표도 뺀다
     s = re.sub(r"\s+", " ", s)
     return s[:n] + ("…" if len(s) > n else "")
 
@@ -869,6 +869,10 @@ def _look(asks):
         old.unlink()
     items = []   # (이름, 그림 주소, 설명)
     small = lambda u: re.sub(r"/\d+px-", "/500px-", u)  # noqa: E731
+    try:   # 파일 여러 장은 한 번에 묻는다 (1분에 10번까지라 하나씩 물으면 금방 막힌다)
+        _commons_info([x for x in asks if x.startswith("File:")])
+    except AssetError as e:
+        print(f"한 번에 못 물어봄 ({e}). 하나씩 다시 해 봄")
     for x in asks:
         try:
             if x.startswith("Category:"):
@@ -896,7 +900,7 @@ def _look(asks):
                 items.append((x, small(f["still"]) if len(asks) > 1 else f["still"], f))
         except AssetError as e:
             print(f"{x} → 못 받음 ({e})")
-    files = []
+    files, viewed = [], []
     for name, url, f in items[:12]:
         dest = out / f"look-{len(files) + 1}.jpg"
         try:
@@ -906,9 +910,14 @@ def _look(asks):
             dest.unlink(missing_ok=True)
             continue
         files.append(dest)
+        if name.startswith("File:"):
+            viewed.append(name)
         size = f" · {'영상 ' + str(f['duration']) + '초 · ' if f.get('film') else ''}{'세로' if f['h'] > f['w'] * 1.15 else '가로'} · {f['license']} · {f.get('taken') or ''} {f.get('about') or ''}" if f else ""
         print(f"{len(files)}. {name}{size}")
         time.sleep(0.2)
+    log = out / "seen.json"   # 눈으로 본 사진 이름 (story_check.py가 안 본 사진을 짚을 때 읽는다)
+    past = json.loads(log.read_text(encoding="utf-8")) if log.exists() else []
+    log.write_text(json.dumps(sorted({*past, *viewed}), ensure_ascii=False), encoding="utf-8")
     try:
         from PIL import Image, ImageDraw
     except ImportError:

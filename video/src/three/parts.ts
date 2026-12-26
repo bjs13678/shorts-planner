@@ -55,6 +55,7 @@ export function partGeometry(p: Part, fine = false, span = 0): THREE.BufferGeome
       const g = new THREE.ExtrudeGeometry(sh, {depth: Math.max(0.001, d - b * 2), bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: fine ? 5 : 2, curveSegments: 24});
       g.translate(0, 0, -d / 2 + b); return creased(g);
     }
+    case "loft": return creased(loft(p, fine));
     case "tube": {
       const pts = (p.path ?? [[0, 0, 0], [0, 1, 0]]).map((q) => new THREE.Vector3(...q));
       return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "centripetal"), Math.max(24, pts.length * (px(s[0] ?? 0.05) < 10 ? 8 : 16)), s[0] ?? 0.05, fine ? Math.round(Math.min(20, Math.max(8, 5 * Math.sqrt(px(s[0] ?? 0.05))))) : 12);
@@ -65,6 +66,22 @@ export function partGeometry(p: Part, fine = false, span = 0): THREE.BufferGeome
       return r > 0 ? new RoundedBoxGeometry(w, h, d, fine ? (px(r) < 6 ? 3 : 6) : 4, r) : new THREE.BoxGeometry(w, h, d);
     }
   }
+}
+// 단면을 앞뒤로 이어 만든 모양 (자동차 차체·유리칸). 단면마다 아래는 평평하고, 옆은 살짝 배부르고, 위는 둥글게 넘어간다
+function loft(p: Part, fine: boolean) {
+  const S = p.sections ?? [], [rt0 = 0.05, rb0 = 0.02, crown0 = 0, belly = 0] = p.size ?? [], nb = 3, ns = fine ? 10 : 6, nt = fine ? 8 : 5, nc = fine ? 8 : 5;
+  const ring = ([, y0, y1, w0, w1]: number[]) => {
+    const h = Math.max(1e-4, y1 - y0), rt = Math.min(rt0, h * 0.6, w1 * 0.9), rb = Math.min(rb0, h * 0.3, w0 * 0.9), up = Math.min(crown0, rt * 0.9), half: Array<[number, number]> = [[0, y0]];
+    for (let k = 0; k <= nb; k++) { const a = (k / nb) * (Math.PI / 2); half.push([w0 - rb + rb * Math.sin(a), y0 + rb - rb * Math.cos(a)]); }
+    for (let k = 1; k < ns; k++) { const t = k / ns; half.push([w0 + (w1 - w0) * t + belly * Math.sin(Math.PI * t), y0 + rb + (h - rt - rb) * t]); }
+    for (let k = 0; k <= nt; k++) { const a = (k / nt) * (Math.PI / 2); half.push([w1 - rt + rt * Math.cos(a), y1 - rt + (rt - up) * Math.sin(a)]); }
+    for (let k = nc - 1; k >= 0; k--) { const t = k / nc; half.push([(w1 - rt) * t, y1 - up * t * t]); }
+    return [...half, ...half.slice(1, -1).reverse().map(([z, y]) => [-z, y] as [number, number])];
+  };
+  const rs = S.map(ring), M = rs[0]?.length ?? 0, v: number[] = [], put = (i: number, j: number) => v.push(S[i][0], rs[i][j % M][1], rs[i][j % M][0]);
+  for (let i = 0; i + 1 < S.length; i++) for (let j = 0; j < M; j++) { put(i, j); put(i + 1, j); put(i + 1, j + 1); put(i, j); put(i + 1, j + 1); put(i, j + 1); }
+  for (const [i, turn] of [[0, 0], [S.length - 1, 1]]) for (let j = 0; j < M; j++) { v.push(S[i][0], (S[i][1] + S[i][2]) / 2, 0); put(i, j + turn); put(i, j + 1 - turn); }
+  return new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
 }
 // 완만한 곳은 매끈하게, 꺾인 곳은 또렷하게 (꺾임 35도 기준)
 function creased(g: THREE.BufferGeometry) {

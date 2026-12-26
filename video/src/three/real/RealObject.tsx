@@ -11,6 +11,7 @@ import {Cine, Panel, useStudio} from "./cine";
 import {Bokeh, Floor, glide, Haze, Sun, useCam, V3, v2} from "./kit";
 import {canvas, canvasMap, fbm, grayMap, noise3, normalMap, smooth} from "./maps";
 import {cutDepth, noCut, skinOf, SkinUniforms} from "./skins";
+import {plate, uiCanvas} from "../ui";
 
 export type RealProps = {visual: Visual; lt: number; frame: number; len: number; samples: number; dark: boolean; accent: string; width: number; height: number};
 type Stage = NonNullable<Visual["stage"]>;
@@ -43,8 +44,9 @@ function plan(v: Visual, lt: number, len: number, dark: boolean, aspect: number)
   const open = v.reveal ? easeInOut(prog(lt, Math.min(1.1, len * 0.2), 1.5)) : 0;
   const float = v.motion === "fly" || v.motion === "float" || stage === "sky" || stage === "space";
   const long = clamp((Math.max(size.x, 1e-3) / Math.max(size.y, 1e-3) - 1.6) / 1.6); // 긴 물건은 더 비스듬히 봐야 크게 잡힌다
-  const base = v.motion === "drive" ? lerp(-0.62, -0.92, long) : v.reveal === "cut" ? lerp(-0.42, -0.62, long) : lerp(-0.78, -1.02, long);
-  const yaw = lerp(base, base + (v.motion === "drive" ? 0.34 : v.reveal === "cut" ? 0.3 : lerp(0.72, 0.5, long)), k);
+  const sheet = v.view === "top" && size.y < Math.max(size.x, size.z) * 0.12;   // 누워 있는 종이: 글이 읽히게 조금만 돌린다
+  const base = sheet ? -0.4 : v.motion === "drive" ? lerp(-0.62, -0.92, long) : v.reveal === "cut" ? lerp(-0.42, -0.62, long) : lerp(-0.78, -1.02, long);
+  const yaw = lerp(base, base + (sheet || v.motion === "drive" ? 0.34 : v.reveal === "cut" ? 0.3 : lerp(0.72, 0.5, long)), k);
   const sunk = stage === "sea" ? ((v.waterline ?? box.min.y + size.y * 0.16) - box.min.y) * s : 0;
   const bob = float ? 0.05 * Math.sin(lt * 1.5) : stage === "sea" ? 0.02 * Math.sin(lt * 1.3) : 0;
   const bank = v.motion === "fly" ? 0.05 + 0.04 * Math.sin(lt * 1.1) : stage === "sea" ? 0.014 * Math.sin(lt * 1.1 + 1) : 0;
@@ -81,7 +83,7 @@ const Wheel: React.FC<{p: Part; scale: number; roll: number; cut: SkinUniforms |
     <group ref={(q) => { if (q) q.userData.shutter = (s: number) => { q.rotation.z = -(roll + (roll > 0 ? (s * SPEED) / scale : 0)) / Math.max(r, 0.02); }; }} rotation={[0, 0, -roll / Math.max(r, 0.02)]}>
       <group rotation={[Math.PI / 2, 0, 0]}><mesh geometry={g.tire} material={m.rubber} castShadow receiveShadow /><mesh geometry={g.rim} material={m.rim} castShadow /><mesh geometry={g.disc} material={m.dark} /><mesh geometry={g.hub} material={m.rim} castShadow />
         {Array.from({length: 5}, (_, i) => <mesh key={i} geometry={g.bolt} material={m.dark} position={[Math.cos(i * 1.2566) * r * 0.095, 0, Math.sin(i * 1.2566) * r * 0.095]} />)}
-        {Array.from({length: 36}, (_, i) => <mesh key={i} geometry={g.lug} material={m.rubber} position={[Math.cos((i * Math.PI) / 18) * r, (i % 2 ? 1 : -1) * w * 0.2, Math.sin((i * Math.PI) / 18) * r]} rotation={[0, (-i * Math.PI) / 18, 0]} />)}</group>
+        {!p.slick && Array.from({length: 36}, (_, i) => <mesh key={i} geometry={g.lug} material={m.rubber} position={[Math.cos((i * Math.PI) / 18) * r, (i % 2 ? 1 : -1) * w * 0.2, Math.sin((i * Math.PI) / 18) * r]} rotation={[0, (-i * Math.PI) / 18, 0]} />)}</group>
       {Array.from({length: 5}, (_, i) => <mesh key={i} geometry={g.sp} material={m.rim} rotation={[0, 0, i * 1.2566]} position={[0, 0, w * 0.2]} castShadow />)}
       {Array.from({length: 5}, (_, i) => <mesh key={`b${i}`} geometry={g.sp} material={m.rim} rotation={[0, 0, i * 1.2566]} position={[0, 0, -w * 0.2]} castShadow />)}
     </group>
@@ -92,16 +94,22 @@ const Glass2: React.FC<{p: Part}> = ({p}) => { // 화면 조각: 유리판 아�
   const [w, h] = [p.size[0] ?? 1, p.size[1] ?? 0.6];
   const tex = useMemo(() => {
     const W = 1024, H = Math.max(64, Math.round((W * h) / w)), {c, g} = canvas(W, H), t = p.text ?? ""; g.fillStyle = p.color ?? "#0A1020"; g.fillRect(0, 0, W, H);
-    const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "rgba(90,160,255,.28)"); gr.addColorStop(1, "rgba(90,160,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.fillStyle = "#BFEFFF"; g.strokeStyle = "#BFEFFF";
+    const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "rgba(90,160,255,.28)"); gr.addColorStop(1, "rgba(90,160,255,0)"); if (!p.ink) { g.fillStyle = gr; g.fillRect(0, 0, W, H); } g.fillStyle = p.ink ?? "#BFEFFF"; g.strokeStyle = g.fillStyle;
     if (t === "face") { for (const x of [0.33, 0.67]) { g.beginPath(); g.ellipse(W * x, H * 0.42, W * 0.06, H * 0.15, 0, 0, 7); g.fill(); } g.lineWidth = W * 0.035; g.lineCap = "round"; g.beginPath(); g.arc(W / 2, H * 0.52, W * 0.15, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); }
     else if (t) { let z = H * 0.5; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `900 ${z}px ${FONT}`; while (z > 12 && g.measureText(t).width > W * 0.84) { z -= 6; g.font = `900 ${z}px ${FONT}`; } g.fillText(t, W / 2, H / 2); }
     return canvasMap(c);
-  }, [w, h, p.text, p.color]);
+  }, [w, h, p.text, p.color, p.ink]);
   return (<group><mesh position={[0, 0, -0.012 * w]} castShadow><boxGeometry args={[w * 1.05, h * 1.07, 0.02 * w]} /><meshPhysicalMaterial color="#0E1014" roughness={0.35} metalness={0.5} /></mesh>
     <mesh><planeGeometry args={[w, h]} /><meshPhysicalMaterial color="#000" roughness={0.08} clearcoat={1} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={1.5} /></mesh></group>);
 };
 
-const Model: React.FC<{v: Visual; pl: Plan; lt: number; accent: string}> = ({v, pl, lt, accent}) => {
+// 휴대폰 화면(유리 밑에서 빛남)과 종이(빛을 받고 그림자가 짐)
+const Sheet: React.FC<{p: Part; dim?: boolean}> = ({p, dim}) => {
+  const id = JSON.stringify(p), geo = useMemo(() => plate(p.size[0] ?? 1, p.size[1] ?? 0.6, p.round), [id]), tex = useMemo(() => canvasMap(uiCanvas(p)), [id]); // eslint-disable-line
+  return <mesh geometry={geo} receiveShadow>{p.ui?.paper ? <meshPhysicalMaterial map={tex} color={dim ? "#3A3A3A" : "#FFFFFF"} roughness={0.86} side={THREE.DoubleSide} /> : <meshPhysicalMaterial color="#000" roughness={0.06} clearcoat={1} clearcoatRoughness={0.03} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={dim ? 0.12 : 1.12} />}</mesh>;
+};
+
+const Model: React.FC<{v: Visual; pl: Plan; lt: number; accent: string; dim?: boolean}> = ({v, pl, lt, accent, dim}) => {
   const id = JSON.stringify(v.parts), cut = useMemo<SkinUniforms>(() => ({uCut: {value: noCut()}, uEdge: {value: new THREE.Color(accent).multiplyScalar(1.6)}}), [accent]);
   const depth = useMemo(() => cutDepth(cut), [cut]);
   const list = useMemo(() => {
@@ -122,7 +130,7 @@ const Model: React.FC<{v: Visual; pl: Plan; lt: number; accent: string}> = ({v, 
         const c = (p.group && centers.get(p.group)) || center, full = jointMatrix(p.group, v.joints, c, lt); if (v.reveal === "explode") { const o = apart(c, pl); full.premultiply(new THREE.Matrix4().makeTranslation(o.x, o.y, o.z)); } full.multiply(m);
         const glassy = p.finish === "glass" || p.finish === "glow";
         return <group key={i} matrixAutoUpdate={false} ref={(g) => { if (g) { g.matrix.copy(full); g.matrixWorldNeedsUpdate = true; } }}>
-          {p.shape === "wheel" ? <Wheel p={p} scale={pl.s} roll={roll} cut={null} /> : p.shape === "screen" ? <Glass2 p={p} /> : <mesh geometry={geo!} material={mat!} castShadow={!glassy} receiveShadow={!glassy} customDepthMaterial={shell ? depth : undefined} renderOrder={p.finish === "glass" ? 3 : 0} />}
+          {p.shape === "wheel" ? <Wheel p={p} scale={pl.s} roll={roll} cut={null} /> : p.shape === "screen" ? (p.ui ? <Sheet p={p} dim={dim} /> : <Glass2 p={p} />) : <mesh geometry={geo!} material={mat!} castShadow={!glassy} receiveShadow={!glassy} customDepthMaterial={shell ? depth : undefined} renderOrder={p.finish === "glass" ? 3 : 0} />}
         </group>;
       })}
     </group>
@@ -211,7 +219,7 @@ const Inside: React.FC<RealProps & {pl: Plan}> = ({visual: v, lt, frame, samples
     {st === "space" && <><Stars /><Planet lt={lt} /></>}
     <Sun at={S.sun} power={S.power} color={S.color} soft={st === "space" ? 0.15 : st === "light" ? 1.3 : 0.75} box={R} />
     {st === "light" && <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshStandardMaterial color="#E9E5DE" roughness={0.85} /></mesh>}
-    {(floor && st !== "light" && st !== "dirt") || st === "sea" ? <group scale={[1, -1, 1]}>{model}</group> : null}
+    {(floor && st !== "light" && st !== "dirt") || st === "sea" ? <group scale={[1, -1, 1]}><Model v={v} pl={pl} lt={lt} accent={accent} dim /></group> : null}
     {model}
     {floor && st !== "light" && <Floor kind={kind} size={40} repeat={st === "wood" ? 3 : st === "dirt" ? 8 : 3} mirror={st === "dirt" ? 0 : 0.18} bump={0.35} />}
     {st === "road" && <Road yaw={pl.yaw} lt={lt} />}

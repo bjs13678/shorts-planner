@@ -25,7 +25,7 @@ from assets import VIDEO, visual_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_PER_VIDEO = 3
-SHAPES = {"box", "round", "sphere", "capsule", "cylinder", "cone", "torus", "wheel", "screen", "lathe", "extrude", "tube"}
+SHAPES = {"box", "round", "sphere", "capsule", "cylinder", "cone", "torus", "wheel", "screen", "lathe", "extrude", "tube", "loft"}
 
 
 def num(x):
@@ -52,7 +52,10 @@ def problems(v):
             key, n = ("path", 3) if s == "tube" else ("points", 2)
             if not (isinstance(p.get(key), list) and len(p[key]) >= (2 if s != "extrude" else 3) and all(nums(q, n) for q in p[key])):
                 out.append(f"조각 {i} ({s}): {key}가 [숫자 {n}개]의 목록이어야 함")
-        if s != "lathe" and not (isinstance(size, list) and size and all(num(x) and x > 0 for x in size)):
+        if s == "loft" and not (isinstance(p.get("sections"), list) and len(p["sections"]) >= 2 and all(nums(q, 5) for q in p["sections"])):
+            out.append(f"조각 {i} (loft): sections가 [x, 아래, 위, 아래 반너비, 위 반너비]의 목록이어야 함")
+            continue
+        if s not in ("lathe", "loft") and not (isinstance(size, list) and size and all(num(x) and x > 0 for x in size)):
             out.append(f"조각 {i} ({s}): size는 0보다 큰 숫자 목록이어야 함")
         for k in ("pos", "rot"):
             if p.get(k) is not None and not nums(p[k], 3):

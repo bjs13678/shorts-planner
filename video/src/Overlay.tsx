@@ -480,7 +480,7 @@ export const Overlay: React.FC<{p: ShortProps; theme: Theme; t: number}> = ({p, 
         <SceneText key={i} scene={scene} theme={theme} lt={t - start + leadOf(scene)} out={out} first={first} title={p.title_bar} />
       )}
       {media && !REAL_SCENES.includes(scene.visual.type) && <Credit text={scene.visual.media!.credit} theme={theme} a={1} tag={scene.visual.media!.cine ? "3D 그래픽" : "자료사진"} />}
-      {!pinned && marksOf(scene.visual).map((m, k) => <MarkView key={`${i}-${k}`} m={m} x={(m.at?.[0] ?? 0.5) * W} y={(m.at?.[1] ?? 0.42) * 1920} w={W} lt={t - start} at={times[k]} low={MARK_LOW} high={HEAD_END + 12} span={[16, W - 16]} />)}
+      {!pinned && marksOf(scene.visual).map((m, k) => <MarkView key={`${i}-${k}`} m={m} x={(m.at?.[0] ?? 0.5) * W} y={(m.at?.[1] ?? 0.42) * 1920} w={W} lt={t - start} at={times[k]} low={MARK_LOW} high={scene.visual.title ? PILL_TOP + 96 : HEAD_END + 12} span={[16, W - 16]} />)}
       {/* 경기장·전술판처럼 밝은 바닥이 자막 뒤까지 오는 장면은 자막 자리를 어둡게 깔아 준다 */}
       {theme.dark && (place || ["place", "tactic", "scale"].includes(scene.visual.type)) && (
         <div style={{position: "absolute", left: 0, top: place ? 1270 : 1220, width: W, height: place ? 430 : 480, background: "linear-gradient(transparent, rgba(5,8,18,0.22) 16%, rgba(5,8,18,0.6) 36%, rgba(5,8,18,0.6) 66%, rgba(5,8,18,0.22) 84%, transparent)", opacity: easeOut(prog(t, start, 0.4))}} />

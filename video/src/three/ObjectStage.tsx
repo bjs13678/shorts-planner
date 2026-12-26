@@ -8,6 +8,7 @@ import type {Callout, Part, Scene} from "../types";
 import {Glow, useRoundedBox} from "./props";
 import {boxOf, expandParts, groupCenters, jointMatrix, partGeometry} from "./parts";
 import {glowTexture, textTexture} from "./textures";
+import {plate, uiCanvas} from "./ui";
 
 const DEG = Math.PI / 180;
 const FIT_W = 2.6; // 모형이 들어갈 가로
@@ -34,6 +35,7 @@ function halfOf(p: Part): [number, number, number] {
       break;
     case "lathe":
     case "extrude":
+    case "loft":
     case "tube": {
       const b = boxOf([{...p, pos: undefined, rot: undefined}]); // 가운데가 아닌 쪽으로 치우친 모양이라 넉넉하게
       h = [Math.max(-b.min.x, b.max.x), Math.max(-b.min.y, b.max.y), Math.max(-b.min.z, b.max.z)];
@@ -64,7 +66,7 @@ export function fitOf(parts: Part[]) {
   const lo = [Infinity, Infinity, Infinity];
   const hi = [-Infinity, -Infinity, -Infinity];
   for (const p of parts) {
-    if (p.shape === "lathe" || p.shape === "extrude" || p.shape === "tube") {   // 한쪽으로 치우친 모양은 실제 범위로
+    if (p.shape === "lathe" || p.shape === "extrude" || p.shape === "tube" || p.shape === "loft") {   // 한쪽으로 치우친 모양은 실제 범위로
       const b = boxOf([p]);
       b.min.toArray().forEach((q, k) => (lo[k] = Math.min(lo[k], q)));
       b.max.toArray().forEach((q, k) => (hi[k] = Math.max(hi[k], q)));
@@ -164,7 +166,7 @@ const ScreenPart: React.FC<{p: Part; t: number}> = ({p, t}) => {
     x.colorSpace = THREE.SRGBColorSpace;
     return x;
   }, [canvas]);
-  screenTexture(p.text ?? "", p.color ?? "#0E1426", "#7FE7FF", t, canvas);
+  screenTexture(p.text ?? "", p.color ?? "#0E1426", p.ink ?? "#7FE7FF", t, canvas);
   tex.needsUpdate = true;
   return (
     <mesh>
@@ -172,6 +174,13 @@ const ScreenPart: React.FC<{p: Part; t: number}> = ({p, t}) => {
       <meshBasicMaterial map={tex} toneMapped={false} side={THREE.DoubleSide} />
     </mesh>
   );
+};
+
+// 휴대폰 화면(빛남)과 종이(빛을 받음)
+const UiPart: React.FC<{p: Part}> = ({p}) => {
+  const id = JSON.stringify(p), geo = useMemo(() => plate(p.size[0] ?? 1, p.size[1] ?? 0.6, p.round), [id]); // eslint-disable-line
+  const tex = useMemo(() => { const x = new THREE.CanvasTexture(uiCanvas(p)); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x; }, [id]); // eslint-disable-line
+  return <mesh geometry={geo} receiveShadow={!!p.ui?.paper}>{p.ui?.paper ? <meshStandardMaterial map={tex} roughness={0.9} side={THREE.DoubleSide} /> : <meshBasicMaterial map={tex} toneMapped={false} />}</mesh>;
 };
 
 const RoundPart: React.FC<{p: Part}> = ({p}) => {
@@ -194,10 +203,11 @@ const PartMesh: React.FC<{p: Part; t: number; roll: number}> = ({p, t, roll}) =>
       body = <RoundPart p={p} />;
       break;
     case "screen":
-      body = <ScreenPart p={p} t={t} />;
+      body = p.ui ? <UiPart p={p} /> : <ScreenPart p={p} t={t} />;
       break;
     case "lathe":
     case "extrude":
+    case "loft":
     case "tube":
       body = <ShapePart p={p} />;
       break;
@@ -342,8 +352,16 @@ function poseOf(motion: string | undefined, lt: number, len = 9) {
 export const ObjectStage: React.FC<{scene: Scene; theme: Theme; lt: number}> = ({scene, theme, lt}) => {
   const v = scene.visual;
   const partsId = JSON.stringify(v.parts ?? []);
-  const parts = useMemo(() => expandParts(v.parts ?? []).slice(0, 160).map(plain), [partsId]); // eslint-disable-line
-  const fit = useMemo(() => fitOf(parts), [parts]);
+  const {parts, fit} = useMemo(() => {
+    const flat = expandParts(v.parts ?? []).slice(0, 160).map(plain), f = fitOf(flat);
+    if (v.view !== "top" || f.h > 0.3 || v.joints?.length) return {parts: flat, fit: f};
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 64 * DEG);   // 누워 있는 종이·카드는 글이 읽히게 카메라 쪽으로 세운다
+    const up = flat.map((p) => {
+      const e = new THREE.Euler().setFromQuaternion(q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...((p.rot ?? [0, 0, 0]).map((r) => r * DEG) as [number, number, number])))));
+      return {...p, pos: new THREE.Vector3(...(p.pos ?? [0, 0, 0])).applyQuaternion(q).toArray() as [number, number, number], rot: [e.x / DEG, e.y / DEG, e.z / DEG] as [number, number, number]};
+    });
+    return {parts: up, fit: fitOf(up)};
+  }, [partsId, v.view]); // eslint-disable-line
   const centers = useMemo(() => groupCenters(parts), [parts]);
   const joint = (group?: string) => jointMatrix(group, v.joints, (group && centers.get(group)) || new THREE.Vector3(), lt);
   const shadow = useMemo(() => glowTexture("#000000"), []);

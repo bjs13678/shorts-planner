@@ -71,16 +71,17 @@ const TickerScreen: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme
           const on = easeOut(prog(lt, at, 0.45));
           const sg = sign(r.change);
           const col = sg > 0 ? UP : sg < 0 ? DOWN : c.sub;
+          const num = (x?: string) => (x ?? "").replace(/[^\d.%]/g, ""), once = !r.value || num(r.value) === num(r.change);   // 등락률만 아는 종목: 같은 숫자를 두 번 적지 않는다
           return (
             <div key={i} style={{display: "flex", alignItems: "center", height: rowH, borderTop: `2px solid ${c.line}`, opacity: on, transform: `translateX(${(1 - on) * 70}px)`}}>
               <div style={{flex: 1, minWidth: 0}}>
                 <div style={{fontWeight: 800, fontSize: 44, color: c.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"}}>{r.name}</div>
                 {r.note && <div style={{fontWeight: 600, fontSize: 26, color: c.sub, marginTop: 2}}>{r.note}</div>}
               </div>
-              <div style={{fontWeight: 900, fontSize: 46, color: sg ? col : c.ink, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap"}}>{countText(r.value, easeOut(prog(lt, at, 0.9)))}</div>
+              {!once && <div style={{fontWeight: 900, fontSize: 46, color: sg ? col : c.ink, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap"}}>{countText(r.value, easeOut(prog(lt, at, 0.9)))}</div>}
               {r.change && !/^\s*[-−–]?\s*$/.test(r.change) && (
-                <div style={{marginLeft: 22, minWidth: 168, textAlign: "center", fontWeight: 900, fontSize: 34, color: "#fff", background: col, borderRadius: 14, padding: "9px 14px", fontVariantNumeric: "tabular-nums", transform: `scale(${back(prog(lt, at + 0.45, 0.4), 2)})`}}>
-                  {r.change}
+                <div style={{marginLeft: 22, minWidth: once ? 236 : 168, textAlign: "center", fontWeight: 900, fontSize: once ? 50 : 34, color: "#fff", background: col, borderRadius: 14, padding: "9px 14px", fontVariantNumeric: "tabular-nums", transform: `scale(${back(prog(lt, at + 0.45, 0.4), 2)})`}}>
+                  {once ? countText(r.change, easeOut(prog(lt, at + 0.3, 0.8))) : r.change}
                 </div>
               )}
             </div>

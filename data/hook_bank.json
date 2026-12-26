@@ -1793,5 +1793,49 @@
     "views": 90875,
     "ratio": 29.7,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-27T06:33:00+09:00",
+    "niche": "ai",
+    "hook": "Only humans can watch this video #shorts",
+    "hook_type": "통념깨기형",
+    "source_title": "Anuj Mehta",
+    "url": "https://www.youtube.com/shorts/t1E5FhDgV_k",
+    "views": 814901,
+    "ratio": 1072.9,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-27T06:33:00+09:00",
+    "niche": "tech",
+    "hook": "유재석이 막 접자 난감해진 아이폰 듀오",
+    "hook_type": "스토리형",
+    "source_title": "잇튜브",
+    "url": "https://www.youtube.com/shorts/klruA_BAUAA",
+    "views": 137584,
+    "ratio": 62.2,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-27T06:33:00+09:00",
+    "niche": "tech",
+    "hook": "조심하라는 거 정말 많은 아이폰 듀오",
+    "hook_type": "경고형",
+    "source_title": "나즐TV",
+    "url": "https://www.youtube.com/shorts/tSh_ErjddhQ",
+    "views": 78218,
+    "ratio": 51.7,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-27T06:33:00+09:00",
+    "niche": "sports",
+    "hook": "KIA 팬이 못 잊는 6시 30분 대첩",
+    "hook_type": "스토리형",
+    "source_title": "야구보다가",
+    "url": "https://www.youtube.com/shorts/2gQDMyCDH4o",
+    "views": 715708,
+    "ratio": 173.7,
+    "verified": false
   }
 ]

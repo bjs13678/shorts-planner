@@ -85,11 +85,18 @@
    "channel": "서울휴대폰성지 폰플릭스",
    "published": "2026-12-18",
    "duration_s": 31,
-   "views": 68151,
-   "likes": 613,
+   "views": 72471,
+   "likes": 649,
    "comments": 6,
+   "state": "정상",
    "url": "https://www.youtube.com/watch?v=Fb70qa1xd2g",
    "top_comments": [
+    {
+     "text": "",
+     "likes": 0,
+     "at": "2026-12-22 09:01",
+     "replies": 0
+    },
     {
      "text": "알뜰런 되요??",
      "likes": 0,
@@ -100,12 +107,6 @@
      "text": "전 이미 1테라를 사서  아직 반도 쓰지 못해서 앞을ㆍ도 더 쓸듯요!",
      "likes": 0,
      "at": "2026-12-20 15:02",
-     "replies": 0
-    },
-    {
-     "text": "",
-     "likes": 0,
-     "at": "2026-12-22 09:01",
      "replies": 0
     },
     {
@@ -165,6 +166,70 @@
     "base": {
      "yt_views": {
       "median": 1.0,
+      "n": 6
+     },
+     "ig_views": {
+      "median": 0.0,
+      "n": 6
+     }
+    }
+   }
+  },
+  "d3": {
+   "at": "2026-12-26 17:03",
+   "hours_after": 71.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/ZZ36fpEi3ms",
+    "views": 65,
+    "likes": 1,
+    "comments": 0,
+    "duration_s": 47,
+    "state": "정상",
+    "analytics": {
+     "views": 23,
+     "estimatedMinutesWatched": 2,
+     "averageViewDuration": 16,
+     "averageViewPercentage": 35.48,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)",
+    "traffic": {
+     "YT_SEARCH": 23
+    },
+    "searches": {
+     "로블록스": 3,
+     "로블계": 2,
+     "로블록스 통계 보는법": 1,
+     "로블록스 활동중 끄기": 1
+    }
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhSQmSds4m6/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 0,
+     "reach": 0,
+     "saved": 0,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 3897,
+     "ig_reels_video_view_total_time": 3897,
+     "reels_skip_rate": 0,
+     "avg_watch_s": 3.9
+    }
+   },
+   "vs_usual": {
+    "yt": 16.25,
+    "ig": null,
+    "base": {
+     "yt_views": {
+      "median": 4.0,
       "n": 6
      },
      "ig_views": {

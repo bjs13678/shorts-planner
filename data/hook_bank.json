@@ -1748,5 +1748,28 @@
     "ratio": 4.5,
     "platform": "instagram",
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-26",
+    "niche": "politics",
+    "hook": "대학생 국회 행진 때 4스타 출신 의원이 한 일",
+    "hook_type": "스토리형",
+    "source_title": "정치신세계 | 대학생 총궐기 국회 행진 때 4스타 김병주가 한 일",
+    "url": "https://www.youtube.com/shorts/c3tcD4WOtT4",
+    "views": 563648,
+    "ratio": 56.9,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-26",
+    "niche": "politics",
+    "hook": "청소년 사이 유행하는 카드 뽑기로 억대 빚을 지게 만드는 곳이 있다",
+    "hook_type": "경고형",
+    "source_title": "@kbsnews",
+    "url": "https://www.instagram.com/reel/DhXMTN-jdS_/",
+    "views": 3242454,
+    "ratio": 17.7,
+    "verified": false,
+    "platform": "instagram"
   }
 ]

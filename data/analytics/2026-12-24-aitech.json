@@ -92,9 +92,10 @@
    "channel": "올모아",
    "published": "2026-12-19",
    "duration_s": 33,
-   "views": 50599,
-   "likes": 314,
+   "views": 50704,
+   "likes": 315,
    "comments": 15,
+   "state": "정상",
    "url": "https://www.youtube.com/watch?v=JOFDXMAY6_g",
    "top_comments": [
     {
@@ -110,15 +111,15 @@
      "replies": 0
     },
     {
-     "text": "저는 이틀에 1번 충전해요",
-     "likes": 2,
-     "at": "2026-12-20 07:48",
-     "replies": 0
-    },
-    {
      "text": "아랏어아랏어 드러가",
      "likes": 0,
      "at": "2026-12-20 17:31",
+     "replies": 0
+    },
+    {
+     "text": "저는 이틀에 1번 충전해요",
+     "likes": 2,
+     "at": "2026-12-20 07:48",
      "replies": 0
     },
     {
@@ -172,6 +173,68 @@
     "base": {
      "yt_views": {
       "median": 1,
+      "n": 7
+     },
+     "ig_views": {
+      "median": 0,
+      "n": 7
+     }
+    }
+   }
+  },
+  "d3": {
+   "at": "2026-12-27 17:03",
+   "hours_after": 71.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/U21NVzR7548",
+    "views": 9,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 48,
+    "state": "정상",
+    "analytics": {
+     "views": 6,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 5,
+     "averageViewPercentage": 11.67,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)",
+    "traffic": {
+     "YT_SEARCH": 6
+    },
+    "searches": {
+     "아이폰 충전단자 청소": 1,
+     "핸드폰 먼지제거": 1
+    }
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhU1aSlsDCG/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 1,
+     "reach": 1,
+     "saved": 0,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 15719,
+     "ig_reels_video_view_total_time": 62879,
+     "reels_skip_rate": 0,
+     "avg_watch_s": 15.7
+    }
+   },
+   "vs_usual": {
+    "yt": 2.25,
+    "ig": null,
+    "base": {
+     "yt_views": {
+      "median": 4,
       "n": 7
      },
      "ig_views": {

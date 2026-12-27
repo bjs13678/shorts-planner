@@ -1837,5 +1837,28 @@
     "views": 715708,
     "ratio": 173.7,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-27T16:25:00+09:00",
+    "niche": "politics",
+    "hook": "총학생회장이 꺼낸 78년 전 국회 기도",
+    "hook_type": "스토리형",
+    "source_title": "찬송하세요",
+    "url": "https://www.youtube.com/shorts/GtLtEs-P29U",
+    "views": 383455,
+    "ratio": 68.8,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-27T16:25:00+09:00",
+    "niche": "market",
+    "hook": "2027 자동차 브랜드별 신차 신뢰도 티어표",
+    "hook_type": "비교형",
+    "source_title": "@oneview_economy",
+    "url": "https://www.instagram.com/reel/DhY-qrctE3d/",
+    "views": 116364,
+    "ratio": 8.7,
+    "platform": "instagram",
+    "verified": false
   }
 ]

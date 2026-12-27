@@ -1,0 +1,317 @@
+{
+ "date": "2026-12-27",
+ "slug": "2026-12-27-econ-kr",
+ "account": "econ",
+ "topic": "키움 히어로즈가 내년엔 '돈을 안 써서' 돈을 낼 수도 있다: 2027년 KBO 연봉 하한선(60억 6538만 원) 미달분의 30%, 그런데 이번 겨울 구단 최고액 외부 FA 김호령(4년 최대 55억)",
+ "niche": "market",
+ "label": "야구단의 돈",
+ "post_time": "18:00",
+ "auto_publish": true,
+ "title_bar": "키움 히어로즈\n덜 써서 낸다?",
+ "story": {
+  "clash": "구단이 돈을 내는 건 보통 너무 많이 써서인데, 키움은 너무 안 써서 낼 수도 있다",
+  "gap": "왜 안 쓴 구단이 돈을 내나",
+  "answer": "2027년부터 KBO 연봉 하한선이 생겨, 못 미치면 모자란 돈의 30%를 낸다",
+  "twist": "그런데 그 키움이 이번 겨울 구단 최고액 외부 FA(김호령 최대 55억)를 잡았다",
+  "ending": "cliffhanger"
+ },
+ "footnote": "2026.12.20 발표 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "키움 히어로즈, 돈을 안 써서 돈을 낼 수도 있어요.",
+   "caption": "키움 히어로즈, 돈을 안 써서 돈을 낼 수도 있어요.",
+   "pop": "안 써서",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Gocheok Skydome Inside.JPG"
+    },
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "안 써서?",
+     "at": [
+      0.55,
+      0.66
+     ],
+     "size": 0.55
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "baseball"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "돈을 낼",
+     "src": {
+      "stock": "piggy bank hammer smash coins",
+      "id": 138317
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "baseball"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "올해 선수 연봉으로 쓴 돈이, 열 개 구단 중 꼴찌였거든요.",
+   "caption": "올해 선수 연봉으로 쓴 돈이, 10개 구단 중 꼴찌였거든요.",
+   "pop": "꼴찌",
+   "visual": {
+    "type": "screen",
+    "kind": "ticker",
+    "title": "올해 상위 40명 연봉",
+    "text": "구단별 합계",
+    "date": "12.15",
+    "rows": [
+     {
+      "name": "LG",
+      "value": "137억2886만",
+      "note": "1위"
+     },
+     {
+      "name": "삼성",
+      "value": "137억1579만"
+     },
+     {
+      "name": "한화",
+      "value": "134억2938만"
+     },
+     {
+      "name": "NC",
+      "value": "79억685만"
+     },
+     {
+      "name": "키움",
+      "value": "48억9044만",
+      "note": "10위"
+     }
+    ],
+    "source": "KBO"
+   }
+  },
+  {
+   "say": "가장 많이 쓴 엘지의, 삼분의 일 남짓이에요.",
+   "caption": "가장 많이 쓴 LG의, 3분의 1 남짓이에요.",
+   "pop": "3분의 1",
+   "visual": {
+    "type": "swarm",
+    "mode": "stack",
+    "title": "상위 40명 연봉 합계",
+    "items": [
+     {
+      "label": "LG",
+      "value": 137.3,
+      "text": "137.3억"
+     },
+     {
+      "label": "키움",
+      "value": 48.9,
+      "text": "48.9억"
+     }
+    ]
+   }
+  },
+  {
+   "say": "그런데 지금까진, 너무 많이 써야 돈을 냈어요. 이천이십사 년 엘지가 처음 냈죠.",
+   "caption": "그런데 지금까진, 너무 많이 써야 돈을 냈어요. 2024년 LG가 처음 냈죠.",
+   "pop": "많이 써야",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Doosan Bears vs LG Twins (1).jpg"
+    },
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "baseball"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "cue": "2024년",
+     "kicker": "2024년 처음",
+     "lines": [
+      "LG",
+      "12억 납부"
+     ],
+     "highlight": "12억 납부",
+     "sub": "상한 넘은 돈의 절반",
+     "bg": {
+      "commons": "File:Jamsil Baseball Stadium in 2018.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "say": "내년부턴 덜 써도 내요. 하한선에 모자란 돈의 삼십 퍼센트를요.",
+   "caption": "내년부턴 덜 써도 내요. 하한선에 모자란 돈의 30%를요.",
+   "beat": "answer",
+   "pop": "30%",
+   "visual": {
+    "type": "compare",
+    "title": "2027년 하한선",
+    "items": [
+     {
+      "label": "하한선",
+      "value": 60.65,
+      "text": "60.7억"
+     },
+     {
+      "label": "키움 올해",
+      "value": 48.9,
+      "text": "48.9억"
+     }
+    ],
+    "note": "올해 기준 약 11억7천만 원 모자람"
+   },
+   "shots": [
+    {
+     "type": "object",
+     "cue": "모자란",
+     "title": "하한선 미달이면",
+     "motion": "turntable",
+     "stage": "light",
+     "view": "top",
+     "parts": [
+      {
+       "shape": "paper",
+       "ui": {
+        "title": "하한선 미달",
+        "sub": "2027 시즌부터",
+        "rows": [
+         [
+          "첫 미달",
+          "미달분 30%"
+         ],
+         [
+          "내는 곳",
+          "유소년 기금"
+         ]
+        ],
+        "stamp": "납부"
+       }
+      }
+     ],
+     "note": "KBO 이사회 의결 내용 재구성"
+    }
+   ]
+  },
+  {
+   "say": "그런데 그 키움이, 이번 겨울 구단 최고액 외부 에프에이를 잡았어요.",
+   "caption": "그런데 그 키움이, 이번 겨울 구단 최고액 외부 FA를 잡았어요.",
+   "beat": "twist",
+   "pop": "최고액",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "bat_hit"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "baseball"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Gocheok Sky Dome inside WBSC Premier 12 2019.jpg"
+     },
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "mark": {
+      "shape": "stamp",
+      "text": "최고액",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "size": 0.5
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "bat_hit"
+      }
+     },
+     "cue": "구단"
+    }
+   ]
+  },
+  {
+   "say": "외야수 김호령, 최대 오십오억 계약이에요.",
+   "caption": "외야수 김호령, 최대 55억 계약이에요.",
+   "pop": "김호령",
+   "visual": {
+    "type": "object",
+    "title": "12월 20일 발표",
+    "motion": "turntable",
+    "stage": "wood",
+    "view": "top",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "FA 계약",
+       "sub": "외야수 김호령",
+       "rows": [
+        [
+         "기간",
+         "4년"
+        ],
+        [
+         "최대",
+         "55억 원"
+        ],
+        [
+         "옵션",
+         "20억 원"
+        ]
+       ],
+       "stamp": "최고액"
+      }
+     }
+    ],
+    "note": "발표 내용을 옮긴 재구성"
+   }
+  },
+  {
+   "say": "하한선을 넘을지는, 내년 시즌이 끝나야 갈려요.",
+   "caption": "하한선을 넘을지는, 내년 시즌이 끝나야 갈려요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "2027 시즌 뒤",
+    "lines": [
+     "하한선",
+     "넘을까"
+    ],
+    "highlight": "넘을까",
+    "sub": "미달이면 모자란 돈의 30%",
+    "bg": {
+     "commons": "File:Gocheok Sky Dome (36530170325).jpg"
+    }
+   }
+  }
+ ]
+}

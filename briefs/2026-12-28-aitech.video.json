@@ -1,0 +1,266 @@
+{
+  "date": "2026-12-28",
+  "slug": "2026-12-28-aitech",
+  "account": "aitech",
+  "topic": "갤럭시가 저절로 112·119에 전화를 거는 이유: 측면 버튼을 빠르게 5번 누르면 켜지는 '긴급 SOS', 그런데 이 기능은 끌 수 없다(삼성전자서비스 안내) — 대신 '통화 버튼을 밀어 전화 걸기'를 켜면 밀어야만 걸린다",
+  "niche": "tech",
+  "label": "폰 꿀팁",
+  "auto_publish": true,
+  "title_bar": "내 갤럭시가\n왜 112에?",
+  "story": {
+    "clash": "저절로 112에 전화가 걸리면 고장이라고 생각하는데, 삼성은 고장이 아니라 기능 때문이라고 안내한다",
+    "gap": "무엇이 전화를 거나 (왜)",
+    "answer": "옆(측면) 버튼을 빠르게 5번 누르면 '긴급 SOS'가 켜져 112·119 같은 번호로 전화를 건다",
+    "twist": "그런데 이 기능은 아예 끌 수가 없다",
+    "ending": "mirror"
+  },
+  "footnote": "2026.10.20 삼성전자서비스 안내 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "갤럭시가 혼자 백십이에 걸었는데, 고장이 아니래요.",
+      "caption": "갤럭시가 혼자 112에 걸었는데, 고장이 아니래요.",
+      "pop": "고장",
+      "visual": {
+        "type": "object",
+        "title": "갑자기 이 화면이?",
+        "motion": "float",
+        "parts": [
+          {
+            "shape": "phone",
+            "ui": {
+              "title": "긴급 전화",
+              "sub": "112 연결 중",
+              "dark": true,
+              "button": "통화 종료",
+              "color": "#E5484D"
+            }
+          }
+        ],
+        "note": "일반 휴대폰 모형, 화면은 다시 그린 것"
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Galaxy S26.jpg"
+          },
+          "cue": "고장이",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "phone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "숫자가 줄어들고 경고음이 울린 뒤, 그대로 걸리거든요.",
+      "caption": "숫자가 줄어들고 경고음이 울린 뒤, 그대로 걸리거든요.",
+      "pop": "경고음",
+      "visual": {
+        "type": "headline",
+        "kicker": "카운트다운",
+        "lines": [
+          "숫자가",
+          "줄어든 뒤",
+          "자동 발신"
+        ],
+        "highlight": "자동 발신",
+        "sub": "알림음이 울리고 연결",
+        "bg": {
+          "commons": "File:Galaxy S26 Ultra lavender.jpg"
+        }
+      }
+    },
+    {
+      "say": "삼성 서비스센터는 이 증상만 따로 안내문을 올려 뒀어요.",
+      "caption": "삼성 서비스센터는 이 증상만 따로 안내문을 올려 뒀어요.",
+      "pop": "안내문",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Samsung headquarters.jpg"
+        },
+        "title": "삼성 공식 안내",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "phone"
+          }
+        }
+      }
+    },
+    {
+      "say": "옆 버튼을 빠르게 다섯 번 누르면, 긴급 에스오에스가 켜지거든요.",
+      "caption": "옆 버튼을 빠르게 5번 누르면, 긴급 SOS가 켜지거든요.",
+      "beat": "answer",
+      "pop": "5번",
+      "visual": {
+        "type": "object",
+        "title": "측면 버튼 5번",
+        "motion": "turntable",
+        "stage": "light",
+        "view": "push",
+        "parts": [
+          {
+            "shape": "phone",
+            "ui": {
+              "title": "긴급 SOS",
+              "sub": "112·119 등으로 연결",
+              "dark": true,
+              "color": "#E5484D"
+            }
+          },
+          {
+            "shape": "capsule",
+            "size": [
+              0.075,
+              0.26
+            ],
+            "pos": [
+              0.58,
+              1.045,
+              0.0
+            ],
+            "rot": [
+              0,
+              0,
+              90
+            ],
+            "color": "#E2B394",
+            "finish": "matte",
+            "group": "finger"
+          },
+          {
+            "shape": "capsule",
+            "size": [
+              0.08,
+              0.3
+            ],
+            "pos": [
+              0.84,
+              1.0,
+              0.0
+            ],
+            "rot": [
+              0,
+              0,
+              75
+            ],
+            "color": "#DDAE8E",
+            "finish": "matte",
+            "group": "finger"
+          }
+        ],
+        "joints": [
+          {
+            "group": "finger",
+            "at": 0.4,
+            "secs": 0.25,
+            "shift": [
+              -0.05,
+              0,
+              0
+            ]
+          }
+        ],
+        "callouts": [
+          {
+            "text": "측면 버튼",
+            "at": [
+              0.38,
+              1.045,
+              0.02
+            ]
+          },
+          {
+            "text": "빠르게 5번",
+            "at": [
+              0.6,
+              1.2,
+              0.0
+            ],
+            "group": "finger"
+          }
+        ],
+        "note": "일반 휴대폰 모형, 화면은 다시 그린 것"
+      }
+    },
+    {
+      "say": "그런데 이 기능은, 아예 끌 수가 없어요.",
+      "caption": "그런데 이 기능은, 아예 끌 수가 없어요.",
+      "beat": "twist",
+      "visual": {
+        "type": "source",
+        "outlet": "삼성전자서비스",
+        "date": "10.20",
+        "official": true,
+        "headline": "갤럭시, 자동으로 긴급전화(112, 119 등)가 걸려요/발신돼요.",
+        "highlight": "자동으로",
+        "quote": "긴급 SOS 기능은 동작 컨셉 상 별도 기능의 활성화 또는 비활성화는 지원하고 있지 않으며",
+        "url": "https://www.samsungsvc.co.kr/solution/1365577",
+        "bg": {
+          "commons": "File:Galaxy S26 series.jpg"
+        }
+      }
+    },
+    {
+      "say": "대신 '통화 버튼을 밀어 전화 걸기'를 켜 두세요.",
+      "caption": "대신 '통화 버튼을 밀어 전화 걸기'를 켜 두세요.",
+      "visual": {
+        "type": "screen",
+        "kind": "settings",
+        "title": "갤럭시에서",
+        "note": "One UI 5.0 이상 · 모델마다 다를 수 있음",
+        "path": [
+          {
+            "title": "설정",
+            "items": [
+              "안전 및 긴급"
+            ],
+            "tap": "안전 및 긴급"
+          },
+          {
+            "title": "안전 및 긴급",
+            "items": [
+              "긴급 SOS"
+            ],
+            "tap": "긴급 SOS"
+          },
+          {
+            "title": "긴급 SOS",
+            "items": [
+              {
+                "text": "통화 버튼을 밀어 전화 걸기",
+                "toggle": true
+              }
+            ],
+            "tap": "통화 버튼을 밀어 전화 걸기"
+          }
+        ]
+      }
+    },
+    {
+      "say": "그러면 이 화면이 떠도, 내가 밀어야만 걸려요.",
+      "caption": "그러면 이 화면이 떠도, 내가 밀어야만 걸려요.",
+      "visual": {
+        "type": "again",
+        "mark": {
+          "shape": "stamp",
+          "text": "밀어야 걸림",
+          "at": [
+            0.5,
+            0.55
+          ],
+          "size": 0.6,
+          "when": "밀어야만"
+        }
+      }
+    }
+  ]
+}

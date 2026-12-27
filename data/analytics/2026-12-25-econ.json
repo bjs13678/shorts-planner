@@ -217,6 +217,61 @@
      }
     }
    }
+  },
+  "d3": {
+   "at": "2026-12-28 06:03",
+   "hours_after": 71.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/hDxaiavNhA4",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 32,
+    "state": "정상",
+    "analytics": {
+     "views": 0,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhWOnVqzch7/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 153,
+     "reach": 116,
+     "saved": 1,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 17709,
+     "ig_reels_video_view_total_time": 2089689,
+     "reels_skip_rate": 36.2,
+     "avg_watch_s": 17.7
+    }
+   },
+   "vs_usual": {
+    "yt": 0.0,
+    "ig": 76.5,
+    "base": {
+     "yt_views": {
+      "median": 1,
+      "n": 19
+     },
+     "ig_views": {
+      "median": 2,
+      "n": 19
+     }
+    }
+   }
   }
  },
  "comments": {

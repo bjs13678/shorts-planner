@@ -1,0 +1,184 @@
+{
+ "slug": "2026-12-28-econ",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 27.107,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.37,
+    "type": "screen",
+    "caption": "올해 미국 대형주 1등은, AI가 아니라 모더나예요."
+   },
+   {
+    "n": 1,
+    "start": 2.37,
+    "end": 3.5,
+    "type": "clip",
+    "caption": "올해 미국 대형주 1등은, AI가 아니라 모더나예요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 111538,
+     "title": "covid-19, vaccine, vaccination, vial",
+     "tags": "covid-19, vaccine, vaccination, vial, syringe, money, banknote, currency, euro, dollar, healthcare, medicine, pharmaceutical, pandemic, immunization, cost, fina…",
+     "query": "vaccine vial syringe euro money",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-111538/"
+    },
+    "pop": [
+     "모더나"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 3.5,
+    "end": 5.83,
+    "type": "scale",
+    "caption": "1년 만에 주가가 8배 넘게 뛰었어요.",
+    "pop": [
+     "8배"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 5.83,
+    "end": 7.18,
+    "type": "place",
+    "caption": "그런데 더 이상한 건, 하루 만에 두 배 넘게 뛴 날이 있었다는 거예요."
+   },
+   {
+    "n": 3,
+    "start": 7.18,
+    "end": 9.61,
+    "type": "screen",
+    "caption": "그런데 더 이상한 건, 하루 만에 두 배 넘게 뛴 날이 있었다는 거예요.",
+    "shot": 2,
+    "pop": [
+     "하루 만에"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 9.61,
+    "end": 11.7,
+    "type": "clip",
+    "caption": "그날, 암 치료제 키트루다를 파는 머크 주가도 11% 올랐어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 45675,
+     "title": "pharmaceutical, capsule, medicine, green",
+     "tags": "pharmaceutical, capsule, medicine, green, conveyor-belt, production-line, manufacturing, factory, pharmaceutical-industry, automation, machinery, industrial, co…",
+     "query": "pharmaceutical factory pills production",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-45675/"
+    }
+   },
+   {
+    "n": 4,
+    "start": 11.7,
+    "end": 13.91,
+    "type": "stat",
+    "caption": "그날, 암 치료제 키트루다를 파는 머크 주가도 11% 올랐어요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 377600,
+     "title": "pill, capsule, tablet, medicine",
+     "tags": "pill, capsule, tablet, medicine, medication, pharmaceutical, pharmacy, healthcare, treatment, supplement, vitamin, dosage, close-up, macro, white-background, re…",
+     "query": "pills medicine capsules",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-377600/"
+    },
+    "pop": [
+     "머크"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 13.91,
+    "end": 16.08,
+    "type": "clip",
+    "caption": "둘이 함께 만든 맞춤형 암 백신이, 마지막 임상에서 흑색종 재발 위험을 줄였거든요.",
+    "beat": "answer",
+    "asset": {
+     "from": "cine",
+     "id": "vaccine",
+     "title": "백신 병과 주사기",
+     "query": "vaccine",
+     "picked": "기획"
+    },
+    "pop": [
+     "암 백신"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 16.08,
+    "end": 19.34,
+    "type": "compare",
+    "caption": "둘이 함께 만든 맞춤형 암 백신이, 마지막 임상에서 흑색종 재발 위험을 줄였거든요.",
+    "shot": 2,
+    "beat": "answer"
+   },
+   {
+    "n": 6,
+    "start": 19.34,
+    "end": 22.72,
+    "type": "clip",
+    "caption": "그런데 이 백신, 아직 미국에서 승인을 못 받았어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "real3d",
+     "id": "s10",
+     "title": "판매 허가 신청",
+     "picked": "기획"
+    },
+    "pop": [
+     "아직"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 22.72,
+    "end": 24.92,
+    "type": "photo",
+    "caption": "승인할지는 미국 식품의약국이, 내년 6월 28일까지 정해요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:We Got Covid Booster Shots - Flickr - JFGryphon.jpg",
+     "title": "The US Centers for Disease Control and Prevention recommends receiving two doses of updated COVID-19 vaccine annually, s…",
+     "query": "File:We Got Covid Booster Shots - Flickr - JFGryphon.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:We_Got_Covid_Booster_Shots_-_Flickr_-_JFGryphon.jpg"
+    }
+   },
+   {
+    "n": 7,
+    "start": 24.92,
+    "end": 27.11,
+    "type": "headline",
+    "caption": "승인할지는 미국 식품의약국이, 내년 6월 28일까지 정해요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 72620,
+     "title": "syringe, hypodermic, needle, injection",
+     "tags": "syringe, hypodermic, needle, injection, droplet, liquid, fluid, medicine, medical, healthcare, dosage, close-up, macro, isolated, black-background, blue, transp…",
+     "query": "syringe drop injection vaccine",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-72620/"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "AI 주식의 해인데, 올해 미국 대형주 수익률 1등은 코로나 백신 회사 모더나다",
+  "gap": "왜 (무엇 때문에 8배가 됐나)",
+  "answer": "머크와 함께 만든 맞춤형 암 백신이 마지막 단계 임상에서 흑색종 재발 위험을 줄였다 (그날 모더나는 하루 두 배 넘게, 키트루다를 파는 머크도 11% 올랐다)",
+  "twist": "그런데 그 백신은 아직 미국에서 승인을 받지 못했다",
+  "ending": "cliffhanger"
+ }
+}

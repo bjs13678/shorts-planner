@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27 08:57",
+ "generated_at": "2026-12-27 22:53",
  "hours": 30,
  "news": {
   "bbc_business": {
@@ -9,6 +9,13 @@
     "market"
    ],
    "items": [
+    {
+     "title": "Rail passengers urged not to travel as 'extremely busy' services expected",
+     "url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo?at_medium=RSS&at_campaign=rss",
+     "at": "12-27 20:17",
+     "outlet": "BBC Business",
+     "summary": "Services are expected to be \"exceptionally busy\", rail authorities have said."
+    },
     {
      "title": "Boxing Day sales footfall down 11% year on year",
      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
@@ -24,11 +31,18 @@
      "summary": "From keeping labels intact to avoiding online scammers, experts share their tips."
     },
     {
-     "title": "Are influencers changing the way we see car boot sales?",
-     "url": "https://www.bbc.co.uk/news/articles/c6n9rnnzx3eeo?at_medium=RSS&at_campaign=rss",
-     "at": "12-26 16:11",
+     "title": "The woman who went from bankruptcy to helping others with money woes",
+     "url": "https://www.bbc.co.uk/news/articles/ck9ddlx1gnz5o?at_medium=RSS&at_campaign=rss",
+     "at": "12-27 16:22",
      "outlet": "BBC Business",
-     "summary": "Three car boot experts explain why younger shoppers may be turning to second-hand finds."
+     "summary": "Joy Edwards, from Huddersfield, says she wants to \"pay it forward\" after her own cash struggles."
+    },
+    {
+     "title": "The parkour coach helping children find their courage",
+     "url": "https://www.bbc.co.uk/news/articles/cqgllkrpj407o?at_medium=RSS&at_campaign=rss",
+     "at": "12-27 16:20",
+     "outlet": "BBC Business",
+     "summary": "A Hereford holiday scheme gives children the chance to try parkour and breakdancing."
     },
     {
      "title": "Watch: Are Boxing Day sales as popular as they used to be?",
@@ -47,24 +61,38 @@
    ],
    "items": [
     {
-     "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals - BleepingComputer",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTXpTZDhZT3VRWldScWlMYlVMMG1ic0VPbk1lb00ta0J1OHcxWVdMb0N4Z190TXlVN3VoU1NLbGNycEhYQk4zVVB5OTQ3YkZoUG8wQUI1NHQ0eThWWFk2QXlTMFZfeE95T1NTX2Vyc1BBand1QXZHRm45ZUJja3VKdlJteGlrMzAyZnV5Nk93cHRPYmVkSi1pS1VqUW9MZUN5SF9iMVRpcU8zRVRaV1c3VnJlWnpJbEdCZk9yVDkwbDVCd0k0?oc=5",
-     "at": "12-27 00:32",
-     "outlet": "BleepingComputer",
+     "title": "AI-powered hack hits over 50 Chinese payment firms, Caixin reports - Reuters",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMHpHQzA2YW5HblB1Ui10N3o1OWZXMlNpc3FzMjVMcFg3eTJ2ajBQWXh0bkx6cS1uVGk0S00wdHVydF9iaDhqODdZend3QW1SUmYxcGlPNy00TWRBRFdjX1dPRkg5WnNvQlYwRlE5cXVoandzdjB3Y1NaaUtFM3laYXdOYnRpeFl4R0FLU1VHc1BObDhrR3VkdVhLSHM1QjlFeVNsWDhUZHN2WjYyeWNpaDZ4bkk1RWt2Smc?oc=5",
+     "at": "12-27 14:35",
+     "outlet": "Reuters",
      "summary": ""
     },
     {
-     "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs - The Hacker News",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE53TlV2c2x0YzNCZXIzc09UWEFOMVlPX1E3LTlKdGVlclM0NmwzY0R2R2VFMWRmUDE5ck0xVFdmeVBGaWJiSkZUNFFjMzRPdC0wbjY1UWFiVnROVG9adE5JM0FWS0tBRUh6NFo0MU9SbGdEd3pXY2thOVJqNkNldw?oc=5",
-     "at": "12-26 17:47",
-     "outlet": "The Hacker News",
+     "title": "Bizarre Details Released for OpenAI Wedding of Experimental AI Agents - Slashdot",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWldjRWpKSTctR2kyTTNMcHd4NER5LV8zeE9Pa2tjNkxIdzhLcEVmLUxmSTBkcVFibjRlRDJuUjU4MnhmaEFSU1Jldld1b0ZrWXZuUnk4ZFhxOWhSWjZiZ3c0YnNBemI5Wm9qWjhBMjFLQ1F6MkFzUU0wd0NOcERld01SQmVqaVk1ak9ObUFwNjdZdFN2UjEwUjZNUlRoZG5xWkJLQUw2VmxRNFo5WkswRGlZNA?oc=5",
+     "at": "12-27 14:45",
+     "outlet": "Slashdot",
      "summary": ""
     },
     {
-     "title": "Meet the coders searching for AI-proof careers in unexpected places - Business Insider",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQQUhKSjIwZ19fQnFrWTRPVjd2RzlNV0R1WFMxQVNSQzN6VXV4S2ZFd0lUYmFRRkMtdHhkMU1zYnZaZG85ejd1SkxWYnRoM2s4SXhWR0NndFEtSTFBLW44TXpGVEVVdWhNNTF1TjctQlBsV2RqeVhYMV9EZDlnNk1wU2p3MnJEZFJ3TlE3OC1zbw?oc=5",
-     "at": "12-26 19:00",
-     "outlet": "Business Insider",
+     "title": "The S&P 500’s earnings growth runs through Nvidia and Micron — for now - MarketWatch",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQ2l3ZU0xOVhBWHcyRlFzSDhlbndENVl6TnkyRnBZUl9fa2dfaDhhTzRiTTA0Tkw2cGtOWG11SGRGcGZ0cE9za3l2REtULXRraW15VEMwTlJ0aC1vZmNrRVJrN0tmUEVRNnFBYklhdDhYb0RFM0pXZl82N1EzSkVSZ0VMU1RyRmpCNTV4MWtncTZZWUExNTlma1FVOTBCSjlSZW5RakdBZnFlNmVrOG84?oc=5",
+     "at": "12-26 22:01",
+     "outlet": "MarketWatch",
+     "summary": ""
+    },
+    {
+     "title": "China threatens retaliation over US AI chip export bill - NewsNation",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNa1hNaDUwYzFCaWg5cXR1LXhEdGNmLWxWcnRJYWNZNUx2a2pKbUxnMFNsUVNEVFZSWFlaajVmLThmYXg4RUhnWm1xZmh2MkNpSmlyX0N4SThabURvbGRkTUlyajdNTEFsOXBfa004WjQwWEIyWUc1WGs4dXFkZlZUMkw1Qzl0SEd5LTRWeDdrM3ZqMnhRZG9UYTJkX01TTDjSAaQBQVVfeXFMUFRGdHJCSk5KdlJ4TC1rTXc3NVNleG9VamJ4MGhNanRMc1lMUjN6QklqdUtoS0Jqc25VNVpqZGNEN0NZdm1kY1Z4NlBBZDhlTHpmU1FPaGFWT2VDODdrXzMxcGtyeFhaVTlvRVFpVUFHdkVwVWJfMkxxbFRLd2xKQzdxWkY3LWo5T0d3a0UyX1dvb2l4eWNmdkt4TEpRMXZwNFJjbkE?oc=5",
+     "at": "12-27 06:47",
+     "outlet": "NewsNation",
+     "summary": ""
+    },
+    {
+     "title": "Prediction: This Is Where SpaceX Shares Will Trade 2 Years From Now - Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWGlTNzRjRDk3RzVQZFZKM3ZOdUFKR0RxREIxSnBJOFYxUmJiTGszTXpPWGlwYTBIM0pLRDVDQzB2RlY0YkJhUklCem4tdzd0blBjOXJxdkxXQ2hOMnNwVmpJSFNZdjREenZPdTF6RTZkVjJuZVRPbWdiR0lHM2IzT2V3VXF1NDlCaWdHRk56ZmxQNWo1V1BpQXNnYkYyU1IzWHBN?oc=5",
+     "at": "12-26 18:39",
+     "outlet": "Yahoo Finance",
      "summary": ""
     },
     {
@@ -75,45 +103,31 @@
      "summary": ""
     },
     {
-     "title": "Prediction: This Is Where SpaceX Shares Will Trade 2 Years From Now - The Motley Fool",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZ3ZNTjBtLXgyd1RKaXhqY3ZsLXplbWpHQkFCYV94ZGZhb0VYV3FUNWNxUzVyWXVJSkZSQU9OMEFySTRhaTYtcGdKNmREWjFja1FzblNQclJXNEtSdWpWeXBjQ19mSjBtM0o3cU9lX1hTcVVfQ2RnbWFvR29hckpoYlJrYlBrNEstTDBuSFZmTjZNRDFkanZManJiTk4tZUw2TGFiYkdsdTRDRThpYXc?oc=5",
-     "at": "12-26 18:19",
-     "outlet": "The Motley Fool",
+     "title": "From cocktail waitress to billionaire's broker: Inside the Miami sanctuary of luxury real estate's top closer - Fox Business",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZ3B4MWk0YjNUWnRBX1N4ZGdCOEc1ZGNMQXN4c19CT2puRXZKXzdmUG1BMFgxY0ZOamZYZ2pHU2JhVDlVTEE1ZmVSWkhFdjhUcUhUSDgydkk0WkwzeGRCS0h3SUhiQy0xM0hnMnhtWU5qWFZ2eTdMa2psbnhDUzN0cnZUcFhEWl9KNXNWQjBpYldrZkJIc1ppOTgzZ1k0TEtEZEhJY21KbUV1dTBZRnRETFRHc29mQ05zSHFmUGxaZU4yRWN3UXdYM09ySmdKU25XZ2fSAdcBQVVfeXFMTjY0R1I0UWxBcjlYOEFsSUZYYU43VnJpVG5HT2JpVmoyYmpIUDZrOHdOaWZoY041cldIdkZoanNBdTR2NnZUbDRQSnJtU00tMC1BVy1JSTExY3BBUkZyVTI1LTVrWnI2SDc2QWk5QWh6NXAxOTFLY3ZFZFBjUnRqRFBxTjNiMUFFV3loaFpESXVyc2g4cXR1NkV4NDM2ZG9leUlnODh5TVYteDVrTGhURENCdE9paldfLVdTZ2g4S0pKYTN0eGRmQ2RqTjVSMzhGVGhfVGxIMVk?oc=5",
+     "at": "12-27 21:00",
+     "outlet": "Fox Business",
      "summary": ""
     },
     {
-     "title": "My 2027 Outlook: A Major Market Pivot Is Coming - Seeking Alpha",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOOXFkanY5ZXUwYXc3WTBaTVBaLWZSM3V6eUxseTJHM0pha3FZZWljYTJnemJJeWN2eFJ4MXEzVkwzSGUtd2VGUDRkZFVJcVFGa004SVV2eDZKcUdIRUtjMTlvVmg2MzNQZWVMQWpDYUduT2c1enEtQVNYcnVMSF9qVHg3aGdJaExxVVE?oc=5",
-     "at": "12-26 21:18",
-     "outlet": "Seeking Alpha",
+     "title": "Musk says SpaceX will transfer two shares to claimed US child accounts - Reuters",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVGZjZzRNbkh2QlVtQTVEX0NlNHBRUGk0VENmRlFnNGxkX3ZHMndVSnNudnFPME9hRzBrNF9vUnBKOXFleGVtMm1jSEJZUWJydHFTX3lfdDRKa2VaM0paY2Nhc01EQUNQTDVIUEl0cWlxUDJlM0wzRjhiR0lXeFYydDQ2bmFHUE5uZHNlRGNBMHJQb1FtR0xYT0ZLY3lIQ2w5STVSbDFZTkd3SUtKd3VQTlRSQklkTjlhb1FqTWNQLXV3cUxz?oc=5",
+     "at": "12-27 11:29",
+     "outlet": "Reuters",
      "summary": ""
     },
     {
-     "title": "Waffle House shooting leaves one dead, another injured after diners’ Christmas Day argument: cops - New York Post",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUERDUHNoWXdzMXppTFozRkgxYjZGTXBEYjRTWkY3TlZPbThwcDl6SXhtTXVDbjRxRG9iWkhzVHpvQjNpSUlIR2RJUUNNcG45RkJTRFByb3BNNVRBTkVDMDNnQWRQTVVUVGREZmRBcTVTTmJOZk94OUppSDkyMm5QaEZsTnYyNVF6VUNrQjR3NzNqZTVFQnlRcmluaWJVUFVNWklyRVpRak01YVNLaHc?oc=5",
-     "at": "12-26 22:31",
-     "outlet": "New York Post",
+     "title": "Second storm knocks out power across western Washington as crews restore earlier damage - KOMO",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQYUtQWEZsYmR3cWpCdl9VWlBNRUxINmsxQVNfTG9lMnM5VE5XbEEyTEN0anRDWksxazFUQnlJNFYtenlLWV9XUWpkci1yZ2ZsZjFWT3BtLWF4d2I0UXFjR1BKd2d0TDk4NmExZ3c1R3hZZjZHMmlZWFN2UWhLeGVIWHc4ejFITnc4aWlCM1lGdkhGeWVaVUVBX21VQTZpZEJJVXRySXZuWjdUbFRmQ096aWJyY3FzTG5pQlBv?oc=5",
+     "at": "12-27 09:52",
+     "outlet": "KOMO",
      "summary": ""
     },
     {
-     "title": "Study finds AI chatbots abandon safe medical advice when users push back - TechCrunch",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPYXNiYXJfNU13bms4cFZxMzd4RGFDd0tMNmdJZm16dlBwVUl0OTVyaGNMbUY1Y0tiZGdlNGhFLUpwcU10UjRjazdWOVJ1X1ZnVzRJS1ZyWnF4OFZEbnYtZWdzdlIxeEtFUHlTVWpjcTdvamdfTzNQMTZxQS1rRklQTzU1VnF5RDRHX0xTSHpzaUVFM1JxdWt1WmpBRWR5Qk9GTEhzdTUxRXBXd3M?oc=5",
-     "at": "12-27 03:25",
-     "outlet": "TechCrunch",
-     "summary": ""
-    },
-    {
-     "title": "Do We Really Need All Those Pickleball Courts? - The New York Times",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdkw3Vl9pVDRwVV9ITEgwQzFIeWtJOFhiTWxvdmxXWmxSdGdxSmQ4VDB5U2ZFa3lFM2NweEpNVkZPb29PQnNzUmFINkR5QWhqQTR5Yjg1TU5XYVJYSTE0QTVSdVo2SUMxSWJCdmZYZTBvU1k0MzBsendERkZhUF9kYUlMb3dMcU9oa3hN?oc=5",
-     "at": "12-26 19:01",
-     "outlet": "The New York Times",
-     "summary": ""
-    },
-    {
-     "title": "Trump Says He’ll Sign Chip Export Bill. China Warns of ‘Countermeasures’ - Gizmodo",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVmp0Z1hOLVhVRkVpU3lGbkZNQTVvdUtWUXh3V0FUYmJNRUVJVVV4cGxJSC0zdzFmaXVxdk5fQ2Q0a1MySFBLRUVDeWFmOHNHQUczbHNsSmpyNjVkblBkUWFLSmlKSlIteHRtNWtkWHpOaXh6bEVEQ2JZVzlmbkdrNXJ6NDR1V0p1UFkxakl2RTFqOF9HNFdoQmdFYmpxa0RV?oc=5",
-     "at": "12-26 11:01",
-     "outlet": "Gizmodo",
+     "title": "How The Boeing 737 MAX 10 Will Change Flying In 2027 - Forbes",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdUxqVDJDTU12WGJYa2lvUGdJUzNpRGU0R1lGbVpUcXJNc01LUkdDbDhSWW1ZMXFhWUpLWHB2WjZ3THFOUkRkR1BfQ0U3TTFOQWpIdFZ4cC1yX3VBZmRGa0swdDYxLXBYRUlyUmo3cE42NG81R2RUU1F4TzRrYlJKNEIxd2pwcldYYmFEOS1oN0tFVFNoejFBeDRfSGdsYldhXy0xZnBqTlBJQQ?oc=5",
+     "at": "12-26 20:00",
+     "outlet": "Forbes",
      "summary": ""
     }
    ]
@@ -126,66 +140,73 @@
    ],
    "items": [
     {
-     "title": "Does Greg Abel Know Something Wall Street Doesn’t? Berkshire Hathaway’s Buying a Stock Just 13% of Analysts Rate a Buy. - Nasdaq",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaDRjbTZQZ2V3anJ2N1pTMnY1VUp2anBocjd5WTVQRDdUMHpVS2ZsQ184TmNtNU9TZXpYU1ZjWjdONnY5RjNUb1EwRUFFWlNEOFVyLWNyVm5sSkZEY3RtekxzZzdEQXpRVkIwZVRGUnd0b09SbGMzbzYwVHBJd2M0OUluWk5DanhDX3QtUTFBMFdTSVZSM29CRzlCdDNQQnA1eXRzQ2gyamJORGtFdWFxTWxXWGpTUkIyTGJEZE1B?oc=5",
-     "at": "12-27 02:20",
+     "title": "100% of Wall Street Analysts Agree: This AI Stock Is a Buy Heading Into 2027 - Nasdaq",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPa29qYnhRVVZLdFA3UHZYY0YwRDdrcDNhYmNDUmJ5eEhVdEhreGtYeENQcHBBN0pKRTZkMnNPanRDa0xVSGZyTFEyU3ZLSkV4Q3I3ODFwdlFpSm83NkM4cEpZbUI0c1ozZk5JZURjSXY2LURkdDVTN1hfRHhBV2tZQVd6ZUktZWNBNVpFWkpaSzhvQQ?oc=5",
+     "at": "12-27 20:40",
      "outlet": "Nasdaq",
      "summary": ""
     },
     {
-     "title": "Is Wall Street too bullish for 2027? - Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQM1VOTEx3bHhjTWdFWWtSWTRrX05iWnRwVlNVWDRpYk95djQ2ZmFZM1ViRFZpUzBiZkJRQ01EMThlNzJjV1dLeW1GLWRFR3dMTDVObEl4RllvZ3JiSXR0V0JpYzZybEVUSnNhQzRKNWtHTU1tTnpWZmc4cm5uS1k1UjVVcXBiRGZaNXRHdWRHYWppZzJCMVZ4bw?oc=5",
-     "at": "12-27 01:21",
+     "title": "Wall Street’s value stocks beat growth by widest margin in decades - Financial Times",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdlN3cGVfMjBjZEhYcDJHVWNjQXlHM0hYWU9GTUtGWjd1Zmhhb2NaZ2Z2SXhKX1R4bXJXUklvMFlodFVuWUlQczRhc0hXbUFqbW9mNjMxR05IbzJuZm4tTi10dTQ5OVpmNkNhN21DZklZM1AyODFucUlnakRMM0Z4YmlwbTU?oc=5",
+     "at": "12-27 14:01",
+     "outlet": "Financial Times",
+     "summary": ""
+    },
+    {
+     "title": "The stock market's biggest 2027 trap could be hiding behind the S&P 500 rally - Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLUwwWTFYY25GV01nTzJ3OFViN0JGaHB4VjNTaFAyNGttcE5xcURDdWI1MjROcjhvNkVNSkZsaXJGTHZfTVh3UG9DMHZRWkVtYzFwbUtObFFnNV9LVjBDV2I1ZFlydVN6UmJiMUxUc2JNSEZLTVhRb1ZjcnBhOWRMa0xqeDBjaGlZaFp3VC14R2k1M3U0MlpzVUZFN2VQamhhUDg2Um1NT0dFWE9iQUFNQVYyYnFjTExBNGF6WUVmV3VHVEZVYjQxbW56X2Q?oc=5",
+     "at": "12-27 21:00",
      "outlet": "Yahoo Finance",
      "summary": ""
     },
     {
-     "title": "Analysts See 69% Upside for Coinbase Stock by 2027 - 24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQc0hiQ3F2QWpMQ0tlVXVzcUNiSzY5YjZNXzJvaWpEazNqM1BteVZGRllZNnBWT3hXR2xpOHcwVkdfcDJVSmhlUWtndFp4MkhOU3czVy1kM0NQLXZaa1JrT1NJM3pmMld6X3A2NWtCRGV3ellmX0tVUDhIT2lVZ1BYMWpIOEY5ZDBzSVAyaWV5cHIydU5udzBiVQ?oc=5",
-     "at": "12-27 01:33",
+     "title": "US stock markets this week: Wall Street ends 2nd straight week in green - Will Santa rally extend another week? - Livemint",
+     "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOTkJGZEJqY0JaLXlUTVhPMFh0VFF1SnB2X3E4c1RwaHVzcVAtVTY0MF9fY2JMWHFsS25YUzdJZXpxZDNDWDctd3liWHV2eXhXd21qQWx5ZVRYZDBBZU1ESjZNVDdkSHMweTF4eXA2WGVDblBldl84bGZFNHAtOEZjQ0F1NkpiSF9Ha28ybDg5SGxtMi1tQXJMbjNnOWdSb3BrRVF2c21wYjdHek5pdDY2UFE0NkRyNUlNQUkwSGdKN2o2aWdlOVU0VEo1WUhjQ2NxV2I5ZzZOQUtKMnN2Z0N5X241OF94SzJDUm50RzJURWZhZFZEb19GUXJ3NmpBNlJOTE5zVXYtOGvSAY4CQVVfeXFMUF9pQVRXYmo3T3Y2LTBjN245aGxKRUUzZUFNVmtOWDB4dXlwT0JTTUNHMXVUcHI1TjVjRzJiMkEwTEduWndJS3pub3BnSldRcG9xYkQtVWxwc2lNQld5MVZSVThpZjNvdTliYjV3SjA3ZGZyR2E3cUlDSU9USjB0MVRJdjcyT2MwcktEWEZYZ3dJRDFmNnJaRUJLdE94VDZOT0FXeGU0R0pSTTFxNWVJdDYxRVI2aU5wQWVwelJhTWZHbkpKM3pweEtKc3VOMHlTeVd6NjVURVZVRHlNeW9CdHpHZUR3ZmI4T2pzeEtDZDBlaTJ5aHhlN3Bhb3RlUmtOU0pmYUlQOUtHc1JyR19B?oc=5",
+     "at": "12-27 22:40",
+     "outlet": "Livemint",
+     "summary": ""
+    },
+    {
+     "title": "Forget the Magnificent Seven. Wall Street Crowns AI Giants as Tech’s 2027 Champs. - WSJ",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNX0duX3RhWWlhZk8wbXQzQmg1SWszY3hHRHBaOENrTlZOeVdCUGRHTXRKbmxRTDhiR2cxMndFa2pCLWNSaEpiRUoxS2RVV1ZUbkQwMzRoNlNabjdiaDVRUFVFMkdPMkd5Rm54VlA5VldldVZveEM4VnRBWjhEcnRxdl9ZQVlqdjR3SGo1SWN1dWdVVWZJR1NhS19aZm4yc1RMVzJodl9nNXlOU1lsRUFObFFHd0tKVEJ3RG5VM3dLMA?oc=5",
+     "at": "12-27 11:00",
+     "outlet": "WSJ",
+     "summary": ""
+    },
+    {
+     "title": "Apple's Next Earnings Cycle Could Surprise Wall Street (AAPL) - Seeking Alpha",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOc09GVF80Rm8xamVQUlZSaXJNS3RsUW5uVHpoWmthX2xpYjNLRWZZekVOU3VDRE5VU2FHNUZoZEtOb0std3JHeVE3MnJPRjU5QTI5cmViYUc0RVZlN1pyR2ktNFNVZGtUQmpraWViRi1iQVhEeEtpSEtMcGJmdVJ1M19lc1JxRmlUUE9HVFRabmVvSC1Rd01Qa0hR?oc=5",
+     "at": "12-27 21:59",
+     "outlet": "Seeking Alpha",
+     "summary": ""
+    },
+    {
+     "title": "We're Witnessing the Stock Market Do Something for Just the 6th Time Since January 1871, and History Couldn't Be Clearer About What's Next for Stocks - The Globe and Mail",
+     "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxNd1l5RnNucVliS3QtdW1GQ25ZODRza2pPWVhLS21MdGZVODlhd0pjMjk2dWZhSnZBUTJ6YXlOWjJUY2FVMV9wRGRzbDluWnpNVVdPV2V3cE5oY1k1a0dsWkpZVHdpOXFlZnNON3dfVFdrb2VTRG9LSVQ0M3E2alVjbXBVb3VGM1ZFT1ZicEwwSE1ZYWxuV0RfSXNZMVFLTktBMGo4WVp5bVZHX29Pd1I0STc5UVBlMl9PVlNFdkRjZ3JuZkhzN3I5SWJtOUZSaldZaDNmQ0JiTVc1TlJ1dDVWVUZhdVBlMHA2NDNtWmNLX1lQb3Y0c3kwUG5DZ0ltTnJvTm9SSXUwMkxRTE1mTXRDaUZvVDFja19JUmJmSHd1RUFnMU93RUx3QzJfTzl5TjRxeGI3RGNmR0pneHhNS005NnVBeU1sRldkRFRta0lEbFRMNWlV?oc=5",
+     "at": "12-27 20:57",
+     "outlet": "The Globe and Mail",
+     "summary": ""
+    },
+    {
+     "title": "Why Is Wall Street Rising as US Job Creation Stalls? - fish4news.co.uk",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1rWVBSaVdwMTBTTlNYOE8ybE8talpKek9ZR3FFeTRwWXJTSWdjLXNHamRWUk94SFAzN3lLei10UFFFdnp0RkVWZkg2M3VGN21MX2hoMEN3dk0zcXg3SWZNVVdjcHpWOEpjaG4tSzdwMjEwX09QNWtJdUdsOXctdw?oc=5",
+     "at": "12-27 22:10",
+     "outlet": "fish4news.co.uk",
+     "summary": ""
+    },
+    {
+     "title": "AbbVie is up 28% in 2026, with 24 Buys and 1 Sell. Here’s Where The Stock is Headed. - 24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdTFBR085RlFReXd3dHBTRHRSR3ZteXdOY0E4TmJRa2hxb0ZXX3E3RE1xVjYwck9oVkFITFFhb3plQUpyQTlDTDlKUTh4WF9IUjAxaFRvX3lYMmpKQkpiWXJMZGw0WEM4UnJ1N1hMRUN5YVN1Sml6SUs3aW9rX014TU5nLWFPTHdhRjN1V3pETS1JY0RfUmc?oc=5",
+     "at": "12-27 22:33",
      "outlet": "24/7 Wall St.",
      "summary": ""
     },
     {
-     "title": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell? - Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdXdHOWI3NUJFTUhTN2FicENSRlFzY0JSS2owdXNjb19NQ2lwWGx5ZUVMSm9yYS1LNTV0aGZhTWYtcWZBZXBUVTVHZk5ueWJHYTFLSU5QUWtaN1JuZ09TYXpMNmlOeDFWd3NQR2t3UDk5dk9iSHo5N2liTUJqZUswMWd5T2gtTHdMZUVwRnZqT29meDRhT3QtZGQ5ckdwYms?oc=5",
-     "at": "12-26 19:32",
-     "outlet": "Yahoo Finance",
-     "summary": ""
-    },
-    {
-     "title": "Wall Street Loves Disney Again. History Shows What Happens After Blockbuster Rallies. - 24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTldfczh4ckRSTEVTZzhFX21PTDY5Y25iQndjdnlfTVZGT2RMZ2w5MFBYbjVWaW96N2cyZVlSTkVkRVd5UEFzWklEVVBEUW5LeDB0NFp4MkxUMmdILXFxOTNLMV9GX3ZSOEpsVVpHWnJEclhXdFVKLUNWbk1UQkpsQWowdkFPR1ZJYWJlaWdWMUd1czcyTGZZUy0yTzdRM1IxTTZyNTRzc3lyM3VjNklRN1h5N3lFdG5UT3BCWXByVXNvVW5sSUE?oc=5",
-     "at": "12-26 23:03",
-     "outlet": "24/7 Wall St.",
-     "summary": ""
-    },
-    {
-     "title": "Bought Anthropic at Its $83 IPO Price? Here's What Wall Street Thinks the AI Stock Will Be Worth by the End of 2027. - The Motley Fool",
-     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNalJGeXNHYXktcnJjaUdOT0t0VWNTUW93SjdRSVVhaWp0LVlmaUtQN1FIeXFqRkxuaXJHSVJueW5sSVpoVEcxX3UxdmxSUmVOYkc4cXh1SGVXRUJyVW9PR1kzdGJpVjNPMlYwRnhPS3JxRk03c1JuUlJxekEwWmVXRWZPXzlNdGxBWTZHSDBwQ0FyYmF1Z1d6UHhQQTBoSHp5ekVDcV8xT3RtbDJaUWRsOHlrVjRnRUR2U29VckY1bkRxUG5kTWlMZ1FRWTZjbUdRc3JsYVlnalB2bUpadkkwRFlnNE1PRjlkOTR2UTZ0bk8?oc=5",
-     "at": "12-26 19:28",
-     "outlet": "The Motley Fool",
-     "summary": ""
-    },
-    {
-     "title": "Wall Street's 2027 Wish List: 3 Healthcare Stocks Worth Unwrapping Now - Nasdaq",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPU0V4ZkMzeFhfWktrTnNDc1dWci1SSjBtRnhsNWxXRkszNHdCbmNMcklBZ0VYWVNxVC1kdjQzUmdGcXM5M3V2Z1BGQ0tObU1MUVBfQmlCMHg2Sm9wWUgxVlVYYXRPZC1uQXdKemlCRjducHUtdnZRd1l5OElYX280RkNQcXNpSHJPdlFMLVk5WDFOZXoxSmlpa1U2ZHFCbXRHMWc?oc=5",
-     "at": "12-26 19:22",
+     "title": "Nvidia Stock Could Be Worth $151 or $350 by the End of 2027, According to 2 Wall Street Analysts. Here’s Who I Think Is Right. - Nasdaq",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPU1NpM21uVW0tVzByY1ZFZVNUOEt1ZFZYcWFTZXZ2WnNHZkl2alZkd0tqMVJiVDlua0FiY3IwMjFaMTJ1c0hSNkZYcnRUSE1WcEo5WFhWMlZBVHVqdHhhamZDRnEyeVU0XzJfVXh0TlFHd1lDRG9obmdvZ3F2VXdIWkE2QXNmeVdmdHA5RVhWQkw2cXVmMzFXeFVQWmhCWUpVcHpYQmtnZmNzUlVnRS14UlNMakpaTWh1T1ZJbmttaw?oc=5",
+     "at": "12-27 04:38",
      "outlet": "Nasdaq",
-     "summary": ""
-    },
-    {
-     "title": "The Calculator Company Is Beating Every Magnificent Seven Stock in 2026 - 24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU2c4dE8zS0VzNlhySUQtSFBHSVluTkhBT0Eza19kb3JEZlpiX2YyV194NTVscldLendGTS15ZWRBd1RQVjVNbmUyWC1abTZPY2wyeVFDV3B6ZEV2ZVNmZDJFbWFqSmtWUUh3bW5WdHRHX00xYS1ZT2ZiWDNTTGR5Y1VndGkyTVV6ZE1GR29Kb3c4RWJwN2V5VGxfQTMwZnBtbGNiWXBZRC14ZkcwZElDbEZKcDlYUQ?oc=5",
-     "at": "12-27 01:27",
-     "outlet": "24/7 Wall St.",
-     "summary": ""
-    },
-    {
-     "title": "Wall Street's 2027 Wish List: 3 Healthcare Stocks Worth Unwrapping Now - The Motley Fool",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYnJ1WlFSNmdLOGhHcXRwYVMwQzh6VDlrUlNCeEMxdEh0MUlrLU5Gd2Z0N2tmZ2VDMWxTdXg1d0ZNaUJoWjRNTHZRQVZ3Wjg5aFdSWnpGZWlrLWh6ODluYktmVGdQYzJzalZicGVpUmZDX3RjOU4xRFQtb2p1TktfZzNadVZPOEM3ZGpXcGFrVXZ1MVJiVTNMNFhVRDV3bUZLRHl6NnZmR0NYSDJDLVNBSEFB?oc=5",
-     "at": "12-26 19:02",
-     "outlet": "The Motley Fool",
      "summary": ""
     }
    ]
@@ -198,73 +219,66 @@
    ],
    "items": [
     {
-     "title": "Monday.com vs. Okta: Which Tech Platform Is Seeing the Better Revenue Trend? - Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOOElrZ1Btb0Zmek5uNUpMSXlrbWYtbEdiUmowZTBTa3ZDMW5kQmR2Rko0TUx4eFl5OUhXZWdNSkd3cTRaNktjNURZZm1UNDNVRU5CdUtYdTVfVi1lS3JTZ1c5Z2Z2aEsydnBMTk5BdXRnamh1Wl9ENFpXVFQzN09TX09nM1VuZnhwVWF0S1JwRV9NQQ?oc=5",
-     "at": "12-27 03:50",
-     "outlet": "Yahoo Finance",
-     "summary": ""
-    },
-    {
-     "title": "AppLovin vs. Pinterest: What Revenue Trends Over the Past Eight Quarters Tell Investors - The Motley Fool",
-     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOeEhKMUVtamVwM0VKWlNYSmNuTnpYY2E5YzVaTHpRYThNUXdSaVFMNlR4N3ZRcjBabFZ3SGdDOE9lTW1HM2F3bHRyeEkzeVdCck5BZTlJREtBMWVMMmRqUFFDN3BYc0o4eGdzczluUUJQeDhBMVZlSHM4U2pRbHoxSFlJZFZMdmdBUWNmM243VVNxbnU0d0tlRVpfOG5mZ1RlUEJuRGd0WHRmUlB5bGg3c1V6SWoxVFA2SEZGaEJMSGZhRHMxSzJYQk1hbksyQnc?oc=5",
-     "at": "12-27 05:59",
-     "outlet": "The Motley Fool",
-     "summary": ""
-    },
-    {
-     "title": "The S&P 500’s earnings growth runs through Nvidia and Micron — for now - MarketWatch",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQ2l3ZU0xOVhBWHcyRlFzSDhlbndENVl6TnkyRnBZUl9fa2dfaDhhTzRiTTA0Tkw2cGtOWG11SGRGcGZ0cE9za3l2REtULXRraW15VEMwTlJ0aC1vZmNrRVJrN0tmUEVRNnFBYklhdDhYb0RFM0pXZl82N1EzSkVSZ0VMU1RyRmpCNTV4MWtncTZZWUExNTlma1FVOTBCSjlSZW5RakdBZnFlNmVrOG84?oc=5",
-     "at": "12-26 22:01",
-     "outlet": "MarketWatch",
-     "summary": ""
-    },
-    {
-     "title": "Alabama workers with disabilities earn 71 cents on the dollar, study finds - AL.com",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSmk2SVE0d0R0Yi1CSVA1RnRPalRlcjNGTUwxRjRma0o2STc1R3JWWldXMlhEVGEwTmFxSDk0a1hsQUowaUFRcTQ2S2pWSjNOYnVQNGtiaDhUQzd5OV9CWm5xOXhXdVFqV0JhMGFWSVc5MWtTQnhYeWFOMjVZalg4Y1dFWXZYUTI4NmdyNEhkeWd6TnNYOGt4MGZmbkdrdlZXc1FmY2dlSTJBWGRBU1I40gHDAUFVX3lxTE42X1ctUVotOXRXbDhMaEpQdHp0S1BkUkRfdV9HZjRJaEhidjRuWFlWa0FhdjJ4RE1lVmFXeVdVWV9aME5qZVlNTnpfTzA2ckxYT0htbzRCTnlyeXdWaU9SaVQ3d0NJazE4TTRVakNETVVxT0xodVdRc0ozV1ZfSm5TNlc0eUJCQnpJbDVuZzlJZFg0ZTFJRXBMZ2JWWFcxdC1xY0lzM3dhWG1EYnZuUXRWZURZbU9GVFY0QU02QUVMSUhOQQ?oc=5",
-     "at": "12-27 07:15",
-     "outlet": "AL.com",
-     "summary": ""
-    },
-    {
-     "title": "Micron's Stock Fell After Earnings. Here's Why It Could Be a Buying Opportunity. - Nasdaq",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVW1nRDFnUEdGVk92LVdWSWFBMVp0c3pJdjM1YXRiT1RuQnFKeXJfMHlTZHNGMjJWY2poUkh3MjFHeGcxb2doeDNrQjZfQUwtMHM2Qm9HTGZoYWoxR21VNWNRQk9OWTJ4Nk1UT1BsQi1vVXpDXy1HclM2TUttMnRaendQR1hPYV92VzIzRDVRZ19GUWRYcUpOdi1PZWI3bmxFX0dXTFk1UDNjQQ?oc=5",
-     "at": "12-26 17:20",
+     "title": "SOLV Energy's Q3 Revenue Climbs 65% - Nasdaq",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA0WFQwZnp1V1VvSnlWMkwtdGllRWlNSTIycE1lcUtVM1ZUNXVNb2NLUlBWTkZXRVZ2Qm1oelJid2djdmZhajU1anoySG9QRUljSjJySEZmSW0tUXF3SE9Nb2NmTXZFUzVTNERnSS1xY0VDMVE?oc=5",
+     "at": "12-27 21:37",
      "outlet": "Nasdaq",
      "summary": ""
     },
     {
-     "title": "Ford: Cutting Costs With Earnings Stuck In Neutral (NYSE:F) - Seeking Alpha",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbUZSUnE0RjJfLU5GYXgwdE1SSTBxWmpWNTl5cVExZlRjZUtUMTBCd2lNeFVUckx6MWxkTVdiU0xfejF3TzM1b0lFQ25BMkNfR0xKOGFraHptME5HNjUwZHpuLUdJdUtTLVVTeDU0R1NHMzk1U29GODJlT0VJNFF1czlfSmJqTVd4dmRLc3ZLN3ViQVVE?oc=5",
-     "at": "12-27 06:16",
-     "outlet": "Seeking Alpha",
+     "title": "Franco-Nevada Q3: Revenue Up 13% on Higher Prices - The Motley Fool",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLUtqX01pQnlyWGRXYnV4U0puWHBvVUVDaUt0ajU3OHJWdkhMeUhGZVZkY0Y2dGlBaTlTbEtZWVB1Y2VIeVQ1Wk1lNmtKYlpDbUljTVZDOUdXbjd0b3pZV2RrQ3NaS2VIU2hfNGVmYTRIS3k1M2lTZkpMS25HNFBVMklyNXNJSEk3S2ZTbFM3akttaE1BZ0t0bi00cUVvLVhWOGZyOXNaQVM?oc=5",
+     "at": "12-27 22:39",
+     "outlet": "The Motley Fool",
      "summary": ""
     },
     {
-     "title": "Smart Investor: Must-Read Research, a Cautious Earnings Outlook, and the AI Bond Binge - Morningstar",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPem4yX05HcUpqVnFYMlF0NTZZTnh4MUpKUUpjamxMSXJyWGEyMWZYZjVVbjMxbG5iYmFyUkx5bkxKQkdvdHhodTRwTm1fZ0VQSGlLVTJlMUdQTHItTXFGMlVKUkhxTlYtVUxtQmVBY3lVd3IwMVFmNUx4OWxIQm9lUWg3SzlCMllGa1BSMEV4TWM1OTd2NF80ajNtTlZZeV9rSklUVVFBbUZERXBYUmc?oc=5",
-     "at": "12-26 22:00",
-     "outlet": "Morningstar",
+     "title": "UiPath vs. SentinelOne Revenue Trends: 8 Quarters Checked - OrcaRouter",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSUszdHZYR1Z5cTZkWkMzY1RycW43MFo5Sm1ZNUlvNmlVRHVKdEozZnJZT1pRUVVpWC13aXdHU204TktPdnlmLW1XSl90cThXUmZUMnBKak54RW1HbTNQSkFhVW05dFJMYVYxR0dGektwSjUtblljTWlteEJfdGpBSlphT2g4VE9DSGYwY083cDFDa0VkWkFKNUpXNDZFZDNJZmZZ?oc=5",
+     "at": "12-27 18:06",
+     "outlet": "OrcaRouter",
      "summary": ""
     },
     {
-     "title": "CoreWeave Has a $132 Billion Revenue Backlog. How Much Could That Be Worth to Investors? - 24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaGx3Y2wxbDVNSWhIY09SSHRYTThSX1VsY2ZKeklSTkwtZGJjRGZyd0NDUDlGeUJXLXpJcFJlWFpSQklra1pfaWpaM1ptTUx3em1FQURZdU5rZldvR3FjZXhYb0dDRXhZdGlkTzhfVkxVTnVzOHdEZE1QZ3NjQXVNTHJGUWRJajJLUEZiTHd5bnNTLUVyeEt3STQ4Z0tKV2hRVENTSnljdjh5Q0hoMlhiQVN5bHJLU1o1U0xfTkpoWmRxVkptWktySQ?oc=5",
-     "at": "12-27 00:03",
+     "title": "New Era's Simha: Under $200K revenue per employee is an AI-era red flag - Dealroom",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRDgydm91MmVzMnA1WUhSWGxCN3lUVUs4ZVB2OUV3cWotLV9LSmo1TjN5WDJtWUJPdVhuODNqSk9nUTA5S2haTGNqWUljX3E1MHRqOUdOTnZBbTRhOVBxc3did2VHbG8zak9vSjRDbU1mLXY1UFI4cE9zdFpTQ3l4d1NsSjlPYmNrcVNlbUZmUGpORmNMZHhraFZvdThRakc4Skk3WjRR?oc=5",
+     "at": "12-27 20:12",
+     "outlet": "Dealroom",
+     "summary": ""
+    },
+    {
+     "title": "\"Under $200K revenue per employee is a red flag for us\" - CTech",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1SFhwdDRJRkxXTVJVaXR1RTBPMkpiZy1FZDFRYmRXaEtXdHM1S1h1azNJZGVMVm45TG0wQW1DNV9CRTlEWlpqbFBReXlIYS1HNVlMU0NBUkxvNFZYeDBrbV9GSzN5aGc?oc=5",
+     "at": "12-27 16:13",
+     "outlet": "CTech",
+     "summary": ""
+    },
+    {
+     "title": "Google’s Dorchester data centers could boost school revenue - Post and Courier",
+     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOQlZUdkJSOURabFA0T0ZsX1dKZV9FSUwtNjF3SjAzQXZ6alhfOGdGSWhDaDMxR0xFbnF6dFpkaXV0eVh5RWlqa3lyQ0t1VzVPVDFmemdoTDU4U2liM2RaQ1RPcUQ1ck1EY05iNG9sNnU0T21NX0FlZ1FPSGpBU2ZOYVFHZkxpQkZ4TjktNG1Wa19oZ1JiNkk4UHUxYmFTSC1kS2dGd2xoaHc4Rk5pNVNOZkU3T05INm1mcjlWWlVYVG5HdTRPMlVIQ2p6QkxvNnBqY2FYSEdxRTd4dw?oc=5",
+     "at": "12-27 19:00",
+     "outlet": "Post and Courier",
+     "summary": ""
+    },
+    {
+     "title": "Merck Just Raised Its Dividend but the Drug Behind Nearly Half Its Revenue Faces a 2028 Patent Cliff - 24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOczdfclpCNjRjR3hEQWRMWm5fRFBLQjNjenJiUWpNeXFfQy1DdWhKaHcxeHpyOTAzWlhHSFFCWVZhNUJzLU5xWjlhMXRFMWJkZEZuODZxWld6blZVU0dMZ0NMZ0FmOF9zV2ZhVGNDM3h3RHI1YTJRQk5DT2xUYXZVYktielNPRW83NzdUT09YREo1Y25BLUFHXy1heXNTVXFMMC1hQlhvTXQ5clU4QW5UV2t3Uzh3WkJuTUM3am12VXZRTDBKdGtvM2RvNm9Ldmh0cWxXMDA3Ui1uUVM1?oc=5",
+     "at": "12-27 22:07",
      "outlet": "24/7 Wall St.",
      "summary": ""
     },
     {
-     "title": "Virtu Financial (NYSE:VIRT) Shows Accelerating Earnings Growth, Strong Cash Flow and High ROE - ChartMill",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZVdscGx5bkhBOFdUVW9PSVlSUEZ6RFBsR19lbDJWbDg0TVZteEUxTnBtZHBISzM2dUZNd19rSTd5elh0VTdDMUtYVEVvVmxpT3h4TTZENUwtaWtFbHRySk1qRjU4SGZrNkpNb2NGVlBYNW5Hdmh0VkZnSEtHMU5XUzE4Rzh3TFBSbGZINUktZmxCcEZXVm44XzMwZ3FpZVM0OWE1TlhlQzZOZEJ2eC1pemFGcEFRQlE3YnB3MGFaSHRSSjdYT01PVG9ZX0Q1VEtibUp0QkVQMU8?oc=5",
-     "at": "12-26 21:51",
-     "outlet": "ChartMill",
+     "title": "Korean films turn to streaming as box office revenue slides - The Korea Herald",
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE50WHJmcDN6bVJfWl9xdWs5ZThCNlpiekdCazdIMFBzRXFCWFFPYVAwZlNKXzA3OERSVU03Ynl3ZFdHQ1NoTEd1NDNwemV2M282bkdTcVJiRQ?oc=5",
+     "at": "12-27 16:16",
+     "outlet": "The Korea Herald",
      "summary": ""
     },
     {
-     "title": "Beef-on-dairy revenue helps Iowa dairies offset tighter milk margins - High Plains Journal",
-     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE15X195Y2RBeGpxV0tBYjNnaG80cUoyTG00UlVxSWJRNEMxYndCaDhHRGdxdUJic0Q5YXpzTmN0WWIzaWp3c1lNZzN0eHRxR1ZUVU1RS3pUU0RSWUphOHc?oc=5",
-     "at": "12-26 23:35",
-     "outlet": "High Plains Journal",
+     "title": "New federal earnings rule raises questions about the value of college degrees - WSET",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOa3RwSG8wZF9nbEJURTJKYU5WTWFrM25FU2RuZldWMmlsNU91NjMxaFFEbnF1YTVKRnpROXBiVkZ6TUJFM1hWTlVHRmlQQV94UHU3N283WUNZZGR1SkFIVnlUQnE4TTYyaUtiZDV0Tll1bFcxR0dqQlhJNDU4b0N1Skw2VW9LNlBjemNBNVdSNGJwVFlsNEpGUmdzeVY1UzgyQVQtdWI3cXRLRnlTUnk3REc4Y1g2dkprODRPQVo3eXY3OFZFNktkdw?oc=5",
+     "at": "12-27 11:30",
+     "outlet": "WSET",
      "summary": ""
     }
    ]
@@ -277,11 +291,18 @@
    ],
    "items": [
     {
-     "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
-     "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
-     "at": "12-26 15:00",
+     "title": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
+     "url": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
+     "at": "12-27 15:00",
      "outlet": "CNBC",
-     "summary": "Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand"
+     "summary": "BYD is challenging U.K. design rights for the Land Rover Defender, while Chery’s Jaecoo 7, which resembles the Evoque, has topped Britain’s new-car charts."
+    },
+    {
+     "title": "Iran's nuclear activities are 'stronger than before,' atomic energy chief says",
+     "url": "https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html",
+     "at": "12-27 22:42",
+     "outlet": "CNBC",
+     "summary": "The head of the Atomic Energy Organization of Iran said his country has no plans on allowing in international inspectors."
     },
     {
      "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
@@ -322,18 +343,32 @@
    ],
    "items": [
     {
+     "title": "My daughter, 39, earns $115,000, lives rent-free — and has $30,000 for retirement. Is it too late to catch up?",
+     "url": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories",
+     "at": "12-27 22:15",
+     "outlet": "MarketWatch",
+     "summary": "“Her employer does not offer any retirement plan.”"
+    },
+    {
+     "title": "Don’t worry too much about a broad stock-market crash. But these two hot sectors are another story.",
+     "url": "https://www.marketwatch.com/story/dont-worry-too-much-about-a-broad-stock-market-crash-but-these-two-hot-sectors-are-another-story-8d6a9507?mod=mw_rss_topstories",
+     "at": "12-27 22:15",
+     "outlet": "MarketWatch",
+     "summary": "Oil and gold industries look particularly vulnerable to crashing, according to this research"
+    },
+    {
+     "title": "‘I’m no Warren Buffett’: I just sold a property for $2.5 million. How do I replace the $150,000-a-year rental income?",
+     "url": "https://www.marketwatch.com/story/im-no-warren-buffett-i-just-sold-a-property-for-2-5-million-how-do-i-replace-the-150-000-a-year-rental-income-490148c3?mod=mw_rss_topstories",
+     "at": "12-27 15:27",
+     "outlet": "MarketWatch",
+     "summary": "“I have no other income beyond Social Security, which I started receiving at 62.”"
+    },
+    {
      "title": "‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement",
      "url": "https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f?mod=mw_rss_topstories",
      "at": "12-27 04:58",
      "outlet": "MarketWatch",
      "summary": "Our home of 30 years isn’t meant for aging in place, but we can’t afford to leave it."
-    },
-    {
-     "title": "My daughter, 39, earns $115,000, lives rent-free — and has $30,000 for retirement. Is it too late to catch up?",
-     "url": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories",
-     "at": "12-27 04:30",
-     "outlet": "MarketWatch",
-     "summary": "“Her employer does not offer any retirement plan.”"
     },
     {
      "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
@@ -376,20 +411,6 @@
      "at": "12-27 03:12",
      "outlet": "MarketWatch",
      "summary": "“She makes $40,000 a year, and I make close to $150,000.”"
-    },
-    {
-     "title": "The most popular Moneyist column of 2026 came from a man in his 70s working at Walmart",
-     "url": "https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories",
-     "at": "12-27 03:00",
-     "outlet": "MarketWatch",
-     "summary": "Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy."
-    },
-    {
-     "title": "Gifting $19,000 tax-free sounds simple — until family expectations and strings attached get in the way",
-     "url": "https://www.marketwatch.com/story/gifting-19-000-tax-free-sounds-simple-until-family-expectations-and-strings-attached-get-in-the-way-fc0ad235?mod=mw_rss_topstories",
-     "at": "12-27 02:56",
-     "outlet": "MarketWatch",
-     "summary": "Giving annual cash gifts is a common part of retirement planning, but proceed with caution."
     }
    ]
   },
@@ -400,6 +421,34 @@
     "market"
    ],
    "items": [
+    {
+     "title": "Warm Weather Disrupt Peru’s Potato Harvests, Forcing Restaurants to Ration",
+     "url": "https://www.nytimes.com/2026/12/27/world/americas/el-nino-weather-peru-potatoes.html",
+     "at": "12-27 19:01",
+     "outlet": "NYT Business",
+     "summary": "Warm weather disrupted Peru’s potato harvests before Christmas, forcing Lima’s chicken restaurants to alter or ration their fries."
+    },
+    {
+     "title": "Emma Grede Is Not a ‘People Pleaser’",
+     "url": "https://www.nytimes.com/2026/12/27/business/emma-grede-skims-good-american.html",
+     "at": "12-27 19:01",
+     "outlet": "NYT Business",
+     "summary": "The entrepreneur, who started Skims and Good American with members of the Kardashian family, has gained fame for blunt and at times contentious business advice."
+    },
+    {
+     "title": "Writers Facing a Shrinking TV Industry Find a New Home: Advertising",
+     "url": "https://www.nytimes.com/2026/12/27/business/media/writers-room-shows-advertising.html",
+     "at": "12-27 19:00",
+     "outlet": "NYT Business",
+     "summary": "As streaming and consolidation squeeze TV jobs, Hollywood writers turn to brainstorming ads for appliance and app makers."
+    },
+    {
+     "title": "The Obscure Federal Program That May Shape the Future of U.S. Science",
+     "url": "https://www.nytimes.com/2026/12/26/science/xlabs-nsf-science-funding.html",
+     "at": "12-27 22:25",
+     "outlet": "NYT Business",
+     "summary": "X-Labs offers researchers jackpot awards for extremely ambitious ideas. Some scientists welcome an alternative to the status quo, despite the administration’s record."
+    },
     {
      "title": "Do We Really Need All Those Pickleball Courts?",
      "url": "https://www.nytimes.com/2026/12/26/business/picklr-bankruptcy-pickleball-slows.html",
@@ -413,27 +462,6 @@
      "at": "12-26 19:00",
      "outlet": "NYT Business",
      "summary": "The devotion of stick-shift holdouts takes many forms in a country where a tiny fraction of new cars sold have manual transmissions — so few that they are not-so-jokingly called anti-theft devices."
-    },
-    {
-     "title": "Many French Village Bars Are Saying, ‘Last Call.’ Can This One Reopen?",
-     "url": "https://www.nytimes.com/2026/12/26/world/europe/france-tabac-bar-closures.html",
-     "at": "12-26 14:01",
-     "outlet": "NYT Business",
-     "summary": "Nearly 20,000 bars, or “tabacs,” closed in France from 2002 to 2022, depriving communities of social glue. A village in western France is trying to reverse the trend."
-    },
-    {
-     "title": "High Housing Costs Are Giving Rise to Multigenerational Living",
-     "url": "https://www.nytimes.com/2026/12/25/business/multigenerational-houses-adu.html",
-     "at": "12-26 06:05",
-     "outlet": "NYT Business",
-     "summary": "Whether it’s parents creating space for adult children, or adult children taking in aging parents, high housing costs are fueling multigenerational living."
-    },
-    {
-     "title": "Qatar, Sitting on Its Own Massive Reservoir of Gas, Is Buying From America",
-     "url": "https://www.nytimes.com/2026/12/25/business/qatar-lng-us-iran-war.html",
-     "at": "12-26 07:56",
-     "outlet": "NYT Business",
-     "summary": "Before the war, Qatar shipped virtually all its seaborne natural gas through the Strait of Hormuz. It has been forced into a different strategy."
     },
     {
      "title": "An A.I. Agent Did My Holiday Shopping. It (Mostly) Saved Christmas.",
@@ -475,10 +503,52 @@
    ],
    "items": [
     {
+     "title": "Schumer’s biggest 2027 headache? Half a dozen White House hopefuls in his caucus - The Hill",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMjZ1cmdGQllmc2QtNnEtc01GSnJETGVCVGlWckgzdzdsc0dIMDRGLWlRbEtMaF9CVFJ2TDNnMDJOUjR6WVIxVTJZVzh4YjBBM0xJNVBFZ0I2Z2JZN2xLaDVFNUYzck9NZFR6NV96ZzNuOVZfODA0T1VrdHRNakNidXEwbUtrQ3gzdHBHM2tYaUxtOEhoT1hDVTNmV0pnUDdsVGFISTkyTEc3ckhGeFROeUlPc19vQUXSAbwBQVVfeXFMTjNhaWQweEExUTZmUzBkVm03UC0ybXhoWGF3RkRSWGtXdEh3Y20tb0FpMkM2RnY4UTZzWUZzY19YdkhRbTdDdTNpd1BVS3pHVlZKQkVVVzUwY0poR01tbEIta2U4YzBHQVNMX0NUMHBOR1ZPU0JOOGJ0bm52eXZpalM3VlBWM3F3UDR3Ri1UUnRGYTNXMm0wWWlsSGh1OV9PanVrVk9GbDZKbXhVQngxZUl4d19LOEQ5WTRsYlg?oc=5",
+     "at": "12-27 20:00",
+     "outlet": "The Hill",
+     "summary": ""
+    },
+    {
+     "title": "‘Save that fire’: How a New Orleans rent strike shaped Tammi Fleming’s path to the White House - The Lens",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPZEtObFBkY1RLR2syejFuY3pydXFyUmVoZzg3aEU0SnJZbzQ5QkZiemtvdW1IX19kMnVjZkJpRDVXeUd2M3c5X3NNdUh3S1pBeTdhaEJEd2IwZjdTQ3QyOVg3X1pueHQ0TkdSMXM0Yy1NVlA2VnRkc2FBLVV4WmVUWERGRWgtaWJmSFpVQWlRWlBPUDJZS3YyMjNMMVBXOG9RTmRCZ0NPTHdJTVpER2p4cnhxZWd3VUZ5bnR4SFN5OVlEaU0y?oc=5",
+     "at": "12-27 21:01",
+     "outlet": "The Lens",
+     "summary": ""
+    },
+    {
+     "title": "Families Across America Thank President Trump For Trump Accounts - The White House (.gov)",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNmVaZXRxRnhERHowZFdFU3RveVJjcDV5X1c0WjZ5QXZiR1ZYQ2NHMk4zYktncFRpTk03Q05fVi1sZ1ctUGxEZVJRRXo5Vm9PWVJxWVVRWC03T0hXeG52UGdhQXNTNVNITERGZ3RYOW5zcjFUcFBGaEphcjZyak9PTVNiNERocldGQVBvb1N2aHNidWVsbFlUYlM5WFB5S2s3?oc=5",
+     "at": "12-27 02:45",
+     "outlet": "The White House (.gov)",
+     "summary": ""
+    },
+    {
      "title": "RELEASE: REP. HILL URGES CONGRESS TO RETURN AND PASS FY 2027 NDAA - Congressman French Hill (.gov)",
      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA5d0tZUzdOT0NxUnA2Wk5JODVlU0hHaW1TNTJFMDJONjBJbG9va1RLR3VCSnNpWlF2dUV2MWZvYnBJcDRZNEJzWXZmWFZoVVhHekFJQTZQcmNPbkg3U2NBQjFSVE5wYUNoLTVCUEl4ZlI2dw?oc=5",
      "at": "12-27 03:33",
      "outlet": "Congressman French Hill (.gov)",
+     "summary": ""
+    },
+    {
+     "title": "Perrysburg resident decorates rooms in the White House - Sent-trib",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbDRfZ1BRYlg2bTdYRzM3d3hNVmFxVGRkNDRRZm1DbzYwSl92TWYyNkg1VXhzUUgyZWtjZy1rZWg5ellxYjBSSWpyTnNyOTlzOUlHQXY0c0dYTnBIYVRWUzBoS0tfSTg5a1M5Tkp0NWdicWRPLXpuVzZ1aGZpSmVqQ2dRWE9JMk1pUXZpLURFckdhX0hCTjlZ?oc=5",
+     "at": "12-27 09:08",
+     "outlet": "Sent-trib",
+     "summary": ""
+    },
+    {
+     "title": "White House, Democrats to clash over AI policy in 120th Congress - Livingston Parish News",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVFVPX1Q2a2NITFRiMldPRUp4MDdoUnF0UjZaVExGNk90a2FkZ3BOc083bW1tSW5SWjhxN3BsYjJTSnV1amk0RVRQQUpLbWpGU2E5LWczQ0d2cno0UGlXT05SSnFud1hSVDVucHBzOHZudWVEZ0h1Zk1ERmZmemtzSjFnWnNqLXA4OF9FRU9rWnI0bjlNWmRzclFhSEdmb3RxcXczRDBjWmpqc21DNEVvdWxUT3Fudw?oc=5",
+     "at": "12-27 19:00",
+     "outlet": "Livingston Parish News",
+     "summary": ""
+    },
+    {
+     "title": "White House says U.S. warships near Cuba are on 'training exercises' - WGCU",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYTZpMVBmdlVycV8tTzF2cHpHU3phRS02VXMyeVhDV0tJYW92VnQyajZEaFF1SUtpd1pUaXpYZjB2UGJSaWtRbUJGUmtNeUtnS2VzOXlHUmJiRUNhMl9RYzJDZmJSRnRiUVpuRFNRVWdXMjYySkc3UFdON09kazZSTmpMaDRPNnhiTzNTQ0c5MzNlTDY5eFZrQVp5NnZSeEVNYnBYQmRqSQ?oc=5",
+     "at": "12-27 08:05",
+     "outlet": "WGCU",
      "summary": ""
     },
     {
@@ -489,59 +559,17 @@
      "summary": ""
     },
     {
-     "title": "White House says U.S. warships near Cuba are 'training exercises' - WGCU",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYTZpMVBmdlVycV8tTzF2cHpHU3phRS02VXMyeVhDV0tJYW92VnQyajZEaFF1SUtpd1pUaXpYZjB2UGJSaWtRbUJGUmtNeUtnS2VzOXlHUmJiRUNhMl9RYzJDZmJSRnRiUVpuRFNRVWdXMjYySkc3UFdON09kazZSTmpMaDRPNnhiTzNTQ0c5MzNlTDY5eFZrQVp5NnZSeEVNYnBYQmRqSQ?oc=5",
-     "at": "12-27 08:05",
-     "outlet": "WGCU",
+     "title": "AI Labs Work With White House on Incident Reporting: Report - The Defiant",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTEJWS2JDTnNmcm8wM2NnMWt1c1lDZzNEX2pGek1qcHZJT0xFejZsSXZ5cm1XSFhQUUZHMTlhRjRVcE1qcDA1NHlvWGVURGRSXzIxUnFGaURlZm1ybkh2MmVSODl3S004bVg1aXJxcW5fS2JMblRKWjd6RHZxQm1ORVl5S3dxWTM1dHp4ejZNTEJTSWRYYmJjeG5xQUNsNHRibEE?oc=5",
+     "at": "12-27 15:11",
+     "outlet": "The Defiant",
      "summary": ""
     },
     {
-     "title": "Lon Zanetta | Trump trying to establish permanent residence at the White House? - Augusta Free Press",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUDVURWlTRTlBQzNtLWFVTVYtSmktUVYxQWVBMlU1WThEV040cHlTOXJiSUM1QjE4cWxMdjhiakpGQm8wZldlMUV0dkNJb2VjMU5SZ1UwOS1JaHpxNjd0aXFWVUpNbUdzazM0Wk1HbkF5U3V6V1NzbFZnTHhVNHEtRG5pTUpDWUNqMEMtLTBCcGdqa291dGhpeFVtclprdDI1RUF6WHhFc0VQS2FScFJGYQ?oc=5",
-     "at": "12-27 08:05",
-     "outlet": "Augusta Free Press",
-     "summary": ""
-    },
-    {
-     "title": "White House, Democrats to clash over AI policy in 120th Congress - Carolina Coast Online",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnZFZFZELTI0RzJZQ216NWJUTHZhRm93UTVocG1COVFRQ1pDMWJJeGVsTXN3eEJKUTR6VE4yYjJlcEtUeFVQMUd5QjVNN1RsTnZuUXlWMkhmRkRQU3ZUdWpSSnUySC1rdzZLb052MEJZZHpvOWExaWJobEp1NGRad2JuV2JPaVhxTzlvYlFvY2VTUmo0RFkzZTVR?oc=5",
-     "at": "12-27 05:30",
-     "outlet": "Carolina Coast Online",
-     "summary": ""
-    },
-    {
-     "title": "A look inside the Rhode Island factory that creates the White House ornament - WHEC.com",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcEE4QTVRalZwbzFPNDE5WVo2QTltQ3ZnejN0X09yMFY5RVFQTlFRMHJDUWQtNGlaYmozaElfYWJCcW93VjFmZDdFUkwzeW9zdkRzSlhzSFdUUGlkdk9PdDQ2TjFpUG5XbFRRdGlKNksxdWxiOUlZTVZ0LVVXQXRremtyM2lacVFKM3MxbDEyeC0wQm9WWWxja3RkRmY2UmxucjRHbWNFbnA5X2h0Z1NF?oc=5",
-     "at": "12-27 01:23",
-     "outlet": "WHEC.com",
-     "summary": ""
-    },
-    {
-     "title": "A Trump White House Veteran Bought Anthropic Stock at the IPO and Nearly Doubled His Money - Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYkNjR2JzUF9sNWtqbXdZVVFxMl9za1dmTW84dDZTeG5iSVhudXBPMThtX0ZZZTdiblA0SUhlWTIxcmtxRnR3Z2xDSEZPX1NpTUFQQ1FmTkVLcExybmhJTVRwc2pHVjROcDFmWFZXaEZzZWVQRjdJWGdDVnBMenFSLTRBWGVueng2dXFaa1NxVUtfNjRhR0F0cXdET2U1Zw?oc=5",
-     "at": "12-26 23:22",
-     "outlet": "Yahoo Finance",
-     "summary": ""
-    },
-    {
-     "title": "Waltz describes Cuban regime as ‘shaky’ and ‘isolated’ - Los Angeles Times",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPemNNNGx2RXE3SlJwOTE4eWtzV3ZkM2FKak9IUlV3Sm9wTTIxWXFwOHIxV0tCeXEybHowWGtEV1YxeEJsQUZhUVQxQUN6UzJTbmpDUlg0WkUybjNPV3BKSXd2VzhRd1F4WHcwMTJ3aTR0SXpRUm5vRHNEdzJFdmZFSDFuYXFvVDhqZklfaV8wUmFkeTFqR20zVQ?oc=5",
-     "at": "12-27 06:39",
-     "outlet": "Los Angeles Times",
-     "summary": ""
-    },
-    {
-     "title": "Waltz says Cuba’s regime is ‘losing its footing, it’s shaky’ - The Hill",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWW54b0taSk41Y1FYREluRkNzQ3EwWWJPYzlaZzdhZ0ZsS0JyNWw0LVgwLXhvZ00tRTdTYW54WHBmei1ONWpCN1RwNHg4YmYzS1BzeW9FTE9SSUoxamJUMzNQNm9lNU93QVc5LTdYdXE5eFpUcnlzQ1FrQXNjaGYybEN1cUZVUnNV0gGOAUFVX3lxTE5MUEFPWDBkTVdZSElwbmNxMEhjYnNoV0JEWFR2SlNwRmNZWlZVRWVFUjN1cWFJNTVWaWhVVWxpTmlGNU53ZFktdno2QzJicG83dEIwcDdsdDRZQmt1UWpJMjVGWUkyN1ZvaDJ3N3UxVTkwdi16MWhDQlNEM2JPenZxdkdmVUNaV1V6cGZnbGc?oc=5",
-     "at": "12-27 01:14",
-     "outlet": "The Hill",
-     "summary": ""
-    },
-    {
-     "title": "WHH vs Macon County - Boys Junior Varsity Soccer 04/23/2027 | Watch Live & On Demand - NFHS Network",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZk1ldV9oVzlBV3FaZURSeUptY1hRcEhzRWdxZTRPOFd4Q2xVRnIwbDFNVm5ROVhYUDNSbEFNXzFLRjhONXQzRlR3SnNhY1lQREZvY0lYRkhDY2tTMk1CTXVzdFhGckZsZWFFRTRQTzQyRXRsNGNHSkxVd1NGWmJJWjVMS2FXeGp2RUxhYjhqcHRWYmVRZXBLQnVTQnk?oc=5",
-     "at": "12-27 03:44",
-     "outlet": "NFHS Network",
+     "title": "Trump’s White House ballroom dig exposes long-secret bunker - KXAN Austin",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSy1obTN5TmlNVWt4My1rVzdYaHJXWmphLTVKVVlwV2RhZHQyQ1RWNXRGQ2ZIcVBsdi0ybG04N0lJeGJLeTE0S29FWjVOVzNicXI2NXdHTzhSaDU4UnVINGN2YmVKYTM1VW9CTDZ4R0tDaVhzLVJXOHlyX25PU191TDg0X01VUXJQcEpGa2xR0gGTAUFVX3lxTE1nOFNnbElMRVh4b2d3Q2haVEd4bXpKaW01a0xDRDhfVDlDSW9nVTlzWHdaYWo3UU0ybm1mbmVUaUw2Mm1KZXJVY05ySVZxWXBmeHg5QncyN2hTamNjNVZ0Y0ZzbHpFeVpPaWg1aFp6NDVsd24xcUdoejhGM3hrQUhIcUwxVmtZQXc2QUpNUHlOcU13WQ?oc=5",
+     "at": "12-27 01:24",
+     "outlet": "KXAN Austin",
      "summary": ""
     }
    ]
@@ -553,6 +581,13 @@
     "market"
    ],
    "items": [
+    {
+     "title": "뉴욕증시, 산타 랠리 지속될까…FOMC 의사록·AI 규제 변수 - 산경투데이",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBkdlU2RV9HTy1IblJzQS1PNHh4NGdkQlg2b0tyVDNOR0QwbUlOeW5nR2t4WWRFeUVrRnEzZWlXTkZXT2MxSW9iRnc4U1pKaTFXYWZIQlJZZU13VHJkUElnazJCN1NiaVhqZ1ROVEJuZHDSAXRBVV95cUxNYzNJSE9ydEZ5aEpNM3NsWHRPdm1WTFhrcDE3V1g5Y09CbkZIMUE3eTZ3UHJickRkNF9TZTRUU1hTTFBiNktQZW1kanNLdXpaWWczZ3ZQNU9HYUtaSnhpNEc3eDlmN29rTnhKTEhna1QtNWlWLQ?oc=5",
+     "at": "12-27 18:56",
+     "outlet": "산경투데이",
+     "summary": ""
+    },
     {
      "title": "[뉴욕증시-주간전망] 안갯속 새해 문턱…산타 뒷심, 연준·칩 법안에 달렸다 - 연합인포맥스",
      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jSFpaVWw3UXR0LXBCM3ZqajJpaExSOXVjTlczSmFJbEFrTWhWNmV5TWp6cEdhTURSRDhPb1VGNmNsS2VENjNhazlwSEY0SXZkaVpSTmdmaFFaZXZ4X2EwYjJHVnVEVDBORl82eXV2aXE?oc=5",
@@ -568,59 +603,52 @@
      "summary": ""
     },
     {
-     "title": "산타랠리냐 차익실현이냐…폐장 앞둔 증시 향방은 [증시레이더] - 디지털데일리",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1NbXhvLUV0RFZmaXNOYmZNbnpjZDZLNy04clZYMVpmcWdSeXF2N25kbVhzb1AxQ3h1LVROVWQ2dUMwaWR5X0lvOUtkSWRtVGxtWDlneUQ1RW5aMW8tZ3JXTGtjMHM?oc=5",
-     "at": "12-27 06:00",
-     "outlet": "디지털데일리",
-     "summary": ""
-    },
-    {
-     "title": "[미국 증시] 美 주식 25일 휴장일, 왜?…뉴욕증시 재개일과 다음 휴장은? - CBC뉴스",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Wc3dlcW5oZEUwVW9HaHhKZTlpVXFLdTRFX0QzTU51ektDN25aM1pGMXN4MklFeDYycUkxN1lTLWhMVE0waEZuRF9HTXNsNG5RVU1uVUc4TmlyYUNZYUE3Rzh4czBIdUFn?oc=5",
-     "at": "12-27 02:43",
-     "outlet": "CBC뉴스",
-     "summary": ""
-    },
-    {
-     "title": "뉴욕증시, 산타 랠리 안착 시험대…FOMC 의사록·AI 칩 법안 주목 - 공감신문",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXdjhhQlpPeW93aE02NEtLNGJzazQzSUt6TEQ1UjFwZUpCdkd5TXUzZUtSVUpLa3JCeDhpQ3J0LWhyMEQwc25nbjVxTDFVdnc3bEwwXzl3ZGNkQThhWVVEcDlxTlVQa042?oc=5",
-     "at": "12-27 08:07",
-     "outlet": "공감신문",
-     "summary": ""
-    },
-    {
-     "title": "美 증시엔 산타 왔는데…코스피, 내년 초에야 매수 확대 기대 [선데이 머니카페] - 서울경제",
-     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE16eURfUHM2bjgycHdhVTI0R1duUTQxZXhzSGY3Z096cG1ZQWp0NW5fd2pQWXJneWdidjJPQ3ViaHk4WjZBREFYNXVWTnpBZTJEUkHSAVNBVV95cUxPM01IWVJRNVkzVnVVZmJReWVDRF9PVVF4QzZaSTVBWVNtVTdacW93Mk5PVFYzYlJRTUJJR205Nks3MDdRcHJHSW82SVZSYko0ZnlEWQ?oc=5",
-     "at": "12-27 07:00",
-     "outlet": "서울경제",
-     "summary": ""
-    },
-    {
-     "title": "뉴욕증시, 연준 의사록·대중 AI 칩 규제 촉각…연말 랠리 시험대 - 베타뉴스",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAtZVZPZUF0T3FRa1BGbnMwYzhzWl9tZkVCT3RBMXV1OWxRUldUeGtDckFOQnBpUE1zMDBYWmFvb3c0QWFlSEhoQ1hyRFFmUjgxTGpvM3locERPOWRVSGtXT1ZkYW4?oc=5",
-     "at": "12-27 08:15",
-     "outlet": "베타뉴스",
-     "summary": ""
-    },
-    {
-     "title": "미국주식 절세 매도 29일까지…소수점 거래는 먼저 마감 - 자본시장뉴스",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1HbzRDQ3Ita1FmZzkyYkVzZnVLSy1VTXhwNng0WDBvVEZSakllUzdEbi13WnF3T1k2aE81UFFMcXZBaWJlc2llZGdzZFdTdi1BTWhQZEZYQ0JDcmZuWXNfVVN3OXBGbzND?oc=5",
-     "at": "12-26 17:30",
+     "title": "[미국증시] GDP 전망 0.8%로 뚝…서비스 소비 식었다 - 자본시장뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAyS09LQWFKYkw5NjR6ZkxmdVlxU1Q2V1BhV1NqZy1sSVBkak5rWHNvdDNsNW0tdS1CQ1ZqRG5DUlp0Rjg0LXZfbm9TVFlMbDJtQWtqQWszRUtocTk4Y290RVBqbjVKYXJT?oc=5",
+     "at": "12-27 10:10",
      "outlet": "자본시장뉴스",
      "summary": ""
     },
     {
-     "title": "[다음 주 증시 전망] '서명' 대기 셋째 날…배당 막차·의사록까지, 28일 개장 전 '5가지 체크포인트' - 톱뉴스",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5nS29WcUNtUjhLOFVxelppbmY4MFZKY2VScm9Da3V0dmthdmtWZHNoWkdWRlE0b3RGYjQyTmloZENlVXY4WkdIWHRoR0ZnbzZ0dGlsUG5hVTRNWTlEX1dFQkpja1J3UTVtNVR1UWlMbw?oc=5",
-     "at": "12-27 06:31",
-     "outlet": "톱뉴스",
+     "title": "[뉴욕증시 브리핑] 다우존스 0.86% 오르며 50,539.15…반도체주는 수출 통제 우려에 약세 - 센머니",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLWl83V2VFY3Bvc0JvS3RmSTU0NlR1bXJlZmV4RUlraElOaWQwOXZDaDl3M0MyRDBPMnppQ1A5bDFwVVlxUjFHRnNLMDVfREk?oc=5",
+     "at": "12-27 17:41",
+     "outlet": "센머니",
      "summary": ""
     },
     {
-     "title": "미국에선 127달러, 한국에선 117만원…SK하이닉스 주가 괴리 언제 좁혀지나 - 핀포인트뉴스",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9McmRXaktRVmxtbGFFQ1RGcldtZ0ZhN0piSTBYMTJYOUhOY3hRWVg5ODJRNFFtWXVUSzVMR2JDNUlsa1c1QXBLeHJiYnMxYk00Sl9WaVV3a1pWZTRVOXJncTlLbnd1RWE0X3hvVlZJY3J4WWfSAXdBVV95cUxPMXpuZEcya0RuMjV0NzFWRmNoNnlEX0NUeHFmZWVmbFVtQ0l6RFZzQ0o0ZDFTcVllcWhRajNJSDk0Ny1QUUU5aVZjTVpMak5VSEFMaWhxdlR6MjNKS1FyYThUQ2JXQWNrVUdsd3NlLWlQZEFXeVdtaw?oc=5",
-     "at": "12-27 08:22",
-     "outlet": "핀포인트뉴스",
+     "title": "금리인상·AI회의론에…美→유럽·日·印 뭉칫돈 - 마켓인",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA5bThFam5zWTUwVG1fWHM1NXYzanRuMnlndUxyOERSTWpGNVpjYmRabXhocm1fd0ptN0xONU5zVHh1S0hJUEJHaE5Cb3VrdTBLMkt5QWpoQmhIZGxURnBpdDNxd2tOUm5ZVnpfUXZjN25meHc?oc=5",
+     "at": "12-27 19:34",
+     "outlet": "마켓인",
+     "summary": ""
+    },
+    {
+     "title": "미국 10년물 국채금리 5.04%, 물가 기대만 오른 걸까요? - 네이버 프리미엄콘텐츠",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNy1PUVJtVm90bThxUkowSDVEeW5Ld09kcFNIQzdHMXM0eDgyMnFMWjZtSXpNWmM3OENJUGlCZUJpWmZNSXBBTVJodEJmbTFzR29SSEZqek9RS05JSG1ua21scEQ3SW9OVk9JaWJQbFFKLU5BRGtxWEZsSDZzR015XzJFaVRoZHBRMXhFcWhoRlE?oc=5",
+     "at": "12-27 21:32",
+     "outlet": "네이버 프리미엄콘텐츠",
+     "summary": ""
+    },
+    {
+     "title": "\"AI 투자 늘어도 줄어도 돈 번다\"…월가가 꼽은 내년 주도주 - 한국경제",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9qYkszNHF2NE1TM3RnbFh3dV9jOTVhZm5zcl9oSVV5UlB6OXk4WmlhMlFqZE9sVUF6WHRaWVYxeTgxSGp5TjhFNTRyWDBJYXhHZlpEWUkxQmhCdw?oc=5",
+     "at": "12-27 13:36",
+     "outlet": "한국경제",
+     "summary": ""
+    },
+    {
+     "title": "[주간증시전망] 5200선 되찾은 코스피···배당락·美中 반도체 갈등 '변수' - 서울파이낸스",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9fRFdmeS1qcjBhaGlaT1ZFZ0VKZkxncE54Umw3dDZKcVh4OVQ0cWpRQmx5dy1jMDR1a2NJTFA2Yk45U0M4WHRWdnhYRU1NRklsZUN1bzFjRmtRQUpCN21OZ1VJWUlMQjE4cUE?oc=5",
+     "at": "12-27 17:00",
+     "outlet": "서울파이낸스",
+     "summary": ""
+    },
+    {
+     "title": "뉴욕 주간전망｜월가의 엇갈린 새해…산타 랠리, 금리와 AI에 달렸다 - OBC 뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1tMk95MXNtcTM3elBaR2dpclBqWHptX0ZxbDdSX3hGRmpZTmZEXzYtcHgtM1VOcXlwR1I1S3VvdkJIbGxXYlJLczZ0MlRwVkMzZVd1MjBYUWkxeDdodS1WM3U5c3FyTGV2Wmc?oc=5",
+     "at": "12-27 18:20",
+     "outlet": "OBC 뉴스",
      "summary": ""
     }
    ]
@@ -633,10 +661,66 @@
    ],
    "items": [
     {
-     "title": "BMW 그룹, 2022년 실적 및 미래 전략 발표 - 다나와 자동차",
-     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBhZnQySHd4ek4wZ0w3VUNnUXVidmhKWkZaaVg0Q0Z6OWV4emRGWmxObHRqOVd1MVUyTktBWTctY2dRNzdERC05b1FidnI1OWswenBtUE1WZi0zc1dXMVE?oc=5",
-     "at": "12-26 22:52",
+     "title": "UiPath vs. SentinelOne 매출 추세: 8개 분기 확인 - OrcaRouter",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNX0hYcnZRajFYcjJ2TnllV191NmUyT25WelREOXliYW5xX1JMNDAwcVNQQmR0Vkl2YjRnLS14NXBfWjRaRmxtNnI2ci16NkxFMHhOQ2ZGWWRtaWhHaDdqSFg4WlEyY290MjV3eXh2Y1J3Y09KMjhyY01MVEZLZi1fSW5hRXlkdGNFSzViX0lkOXpFYkc4c0wzdjlSWEFWUF9QYXR3SmxoQQ?oc=5",
+     "at": "12-27 18:06",
+     "outlet": "OrcaRouter",
+     "summary": ""
+    },
+    {
+     "title": "기아차, 2015년 3분기 경영실적 발표 - 다나와 자동차",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB1R2swNGE5RS0xRDBORkFzRm1YcWlkd3RmU1pQQTRKV1pjNGUwby12QWRzaDR4TUZjRHF1VHh4ZGhRcXFla1BEQ0RXUnBFWTlRLUVYZ0l5Yko0cXVKYUE?oc=5",
+     "at": "12-26 23:58",
      "outlet": "다나와 자동차",
+     "summary": ""
+    },
+    {
+     "title": "12월·연간 수출입 발표…'수출 빅4' 달성 유력 - 한국경제",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBDQ3B6N3RtN0xUNkVUcTVZamZNbXM2X25pVjFtNFNTcVNQa2NxVmpwMlJ1RFItQzl0eEFLY2FJRUFtZmdiYlc3SGlkNERqaEpYbzFUaTh5YUp5UQ?oc=5",
+     "at": "12-27 17:24",
+     "outlet": "한국경제",
+     "summary": ""
+    },
+    {
+     "title": "\"삼전·하닉 들고만 있을 때 아냐…내년엔 '이 섹터'로 갈아탈 수도\" - 뉴시스",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE14LXowczBLU2ZyT3VYaGJNMFVSMEZRelNNbXotQXpBT0hIclhJUENCTjlCdU43NXQwdDd1dGNDSkFlM3hRZG5VU3FJNm5qdG43UXJOdFhVTS16YjFOUk0yeTB2LS1XTGF6VUlhY1B2dXQtMHQ1Vmd6adIBeEFVX3lxTE14LXowczBLU2ZyT3VYaGJNMFVSMEZRelNNbXotQXpBT0hIclhJUENCTjlCdU43NXQwdDd1dGNDSkFlM3hRZG5VU3FJNm5qdG43UXJOdFhVTS16YjFOUk0yeTB2LS1XTGF6VUlhY1B2dXQtMHQ1Vmd6aQ?oc=5",
+     "at": "12-27 17:27",
+     "outlet": "뉴시스",
+     "summary": ""
+    },
+    {
+     "title": "SK하이닉스 \"8단 HBM4E 조기 양산\"…삼성 대비 성능 우위 강조 - 디일렉",
+     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0xdmxWR2ZyNmJqUDRZSXZCMGV2N2lBekRsZlROUGk0Vk1meGo5Z2pSV1dFcHh5c1hJU3Q3NUUtN2xqX2lnNExtZ3JXaDQ0U0dnRk52VFhxa1BENVZIRzhiZ3NVOHJEZw?oc=5",
+     "at": "12-27 12:44",
+     "outlet": "디일렉",
+     "summary": ""
+    },
+    {
+     "title": "[이번주 관심주] 안랩, 코스닥 톱텐 입성...N2SF 실적 및 AI 플랫폼에 주목 - 오피니언뉴스",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBXWjRKSWhVcS01Z1l6RnlFaGJuOE14Sm1IaF85RUVhTjhBV0hydWJYOExpMGljZEhrQ2FzVUZ2Sng5QXFHXzN0X0ExOVBrdHB6Xy04TGo4dEVLMHprcUVZVUlzS3pqVzRWdU1vSDNKTEw?oc=5",
+     "at": "12-27 09:00",
+     "outlet": "오피니언뉴스",
+     "summary": ""
+    },
+    {
+     "title": "“반도체주, 하락 전환 우려…지금 보유해야 하는 것은” - 문화일보",
+     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rS2M2V2hkeGNfdTlJWFVHeDMyOWxzRXI5S3N6XzVrSk5MemhMdnZFcERXc211VE00bDdQOGpGX3RtVnp6cFdYOGU0YnBCYXcw?oc=5",
+     "at": "12-27 18:17",
+     "outlet": "문화일보",
+     "summary": ""
+    },
+    {
+     "title": "[단독] 서울시 '3만 가구 착공' 실적에 작년·내년 물량까지 - 아주경제",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Xb3hINTRuQ3NMVzhkYnQ0VDB4R0JIQ1RyVnpfakhlRnpYNExxLTNCTVphVTZsVEdYRXZSWEdvaHo3X3VlZko1U2FFUzB2X2NPT3pQaWpjYkkyUQ?oc=5",
+     "at": "12-27 13:54",
+     "outlet": "아주경제",
+     "summary": ""
+    },
+    {
+     "title": "수주액 7조 눈앞…경기도서 3.6조 쓸어담은 IPARK현산 - 서울경제",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1YcFhxY2k4LWtXb2FJM1lJVlZUQTlUc1ZFLVBBVHVnY2Iya1UtTEZmVDhNS1lmcks3VEU4eG52dzlObVNFTjNlaUJGOTFBbGhtNHcw0gFTQVVfeXFMTVhwWHFjaTgta1dvYUkzWUlWVlRBOVRzVkUtUEFUdWdjYjJrVS1MRmZUOE1LWWZySzdURTh4bnZ3OU5tU0VOM2VpQkY5MUFsaG00dzA?oc=5",
+     "at": "12-27 17:21",
+     "outlet": "서울경제",
      "summary": ""
     },
     {
@@ -644,62 +728,6 @@
      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9jdFRvN3FCeUlZTjZUbUVUSlJNQnAyaGlrQklsVm5OQlluNUZPOVNaU2pDVXZiSW5ZS0lqekRJN2NaNkRpQWRBeDZyYXU4ZXJFMWJuN1hmZWdINUlqdEZoc9IBYEFVX3lxTE9jdFRvN3FCeUlZTjZUbUVUSlJNQnAyaGlrQklsVm5OQlluNUZPOVNaU2pDVXZiSW5ZS0lqekRJN2NaNkRpQWRBeDZyYXU4ZXJFMWJuN1hmZWdINUlqdEZocw?oc=5",
      "at": "12-27 06:05",
      "outlet": "연합뉴스",
-     "summary": ""
-    },
-    {
-     "title": "[2026 키워드-과징금] 국고채 담합 '1조3760억', 증권가 덮친 청구서 - FETV",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE92VDF0ZEpDWTZRVkoyTGc1MTkzRWpYck9taHRVclhvZ1JWY0NVSzAxcnZRZU5xeWlQRDh5anpQLUp6d3U4RlNmUF9uemlRazF2OFdkU2J3OEMyRmFOR1BQbERpQllvVGJP?oc=5",
-     "at": "12-27 07:00",
-     "outlet": "FETV",
-     "summary": ""
-    },
-    {
-     "title": "[증시 PICK] 삼성전자·SK하이닉스, 16년간 없었던 저평가 신호…2027년 반전 올까 - 데일리25",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1weGg0dWEzcTZIcnYzVGdRYzVzMXNUbUxNRXhZRV9BWFphUDBNdVQ0QjNyTHZQdG9EZHN2bmZ5dG5wRGp6Mmd6V2FHd1ljRERzelJIbzJ1bHN0T0tuTlAtdDZYS3o1Y0lBLTBVRDdB?oc=5",
-     "at": "12-27 02:36",
-     "outlet": "데일리25",
-     "summary": ""
-    },
-    {
-     "title": "46강. 분기 실적·컨센서스·어닝서프라이즈 분석 - 네이버 프리미엄콘텐츠",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTm13Yl9CNWwxR0JNNXd4LWE0WFYzd3NJbWEzV3FIbXJYWnQ1Q1FTS3hzd2x1bzFXZDEwQ2hJaW40VWsxT3IyakhUVjJVOG9iZGVxbGJEQnB6UGR2M0VxdjZRelRfSmpPQ3lkaUR1bURiNmRZR1haVGF2VmRnUE1fRXZfYy1namViQ1hzU3RFXzhHOEhw?oc=5",
-     "at": "12-26 23:41",
-     "outlet": "네이버 프리미엄콘텐츠",
-     "summary": ""
-    },
-    {
-     "title": "[2026년 공공 수주 결산] 남광토건, 수위 차지… 1兆 이상 5곳 - MTN 머니투데이방송",
-     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5MbUg4Z2ZoLV9zT3RETUI1RWdkNHViWGV0X1ZuYWFHalA3UFdSX1NPWlNSanJ4cHdINHBYNGJ3amFEXzFZb2xUcG00QzI0N085YjdQZVFpc1lFOUJHbnlz?oc=5",
-     "at": "12-27 07:00",
-     "outlet": "MTN 머니투데이방송",
-     "summary": ""
-    },
-    {
-     "title": "9000피 땐 더 오른다고, 5000피 땐 싸다고…'매수' 권한 증권가 - 더팩트",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oYTBQM2ZGcFJFR3pLaHl1a1dTN0M0ZHR5eTkxWFJScHdUMlJVZGEwTXNHempSZXU2NnJtX3dTTklnczcyRVFpYXR4OVE0UVRuWGlaQ0Z3WVBkd9IBVEFVX3lxTE5lUDZMU01YYkVzYUZid0JRSTgyTFllYXNyeXk0NEVma1ItbzNSR2dOVGUyNXY5dFM0ZkxHYnBRYmRqRTAtcmZlX3Joa0xTWGVqODBTYQ?oc=5",
-     "at": "12-27 00:00",
-     "outlet": "더팩트",
-     "summary": ""
-    },
-    {
-     "title": "호조인 실적 전망이 가민(GRMN) 주식에 대한 시장 인식을 바꿀 것인가 - Simply Wall St",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTlFWcUdnbUNjMHRuMnVWa3lxMEhZRGlkLVF2VjAxLXh3UGh4b2VzWkJPbVctTEpRWm1wU3V3VVVPekpBWjZBaXg2Nzk4U25HRWUxZkN1MnloX2pJcWlPaG9FdGx6XzBaOTZ0V0R0Mm1JRDNLdEVFVng3QWwxclM3RXdCUjFYQzNUa0xGaGtHcTlLX2hzbVHSAZsBQVVfeXFMT0VkX3hpa1pkdjhMUjY5b1hsRGZsXzA2Q2VLeGxVU0dlZzdFM1lUcktZemNxZnZPdkdISk5mYTkwaTBneXFUM1g2aUNMNnhjOUZGdlFTUmJ1ZVRaOEdmYkhPa1pVNzhwNnltVHJSQ3ExTllmSzdOVGx4dWhCNGR0TUZfRnVKMTVfSGlhWjRnZHAxTk9UX2lWazBPdlE?oc=5",
-     "at": "12-27 01:08",
-     "outlet": "Simply Wall St",
-     "summary": ""
-    },
-    {
-     "title": "[산업총평 방산] 물량전은 끝났다…이제는 ‘돈 남는 수주’로 - 한스경제",
-     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0yQ3ctNldZSjNRN2lwejAtQlplem91enRIOGhjaHRqNTk3R2pncHN1M0VkYjEwVm9INkUzQ2ZuYlpkWDczSkRWZEhha3VvNWJyUENQSWUxSWJXLTZzMW1ST0F4X0EwblcyYTNR0gFvQVVfeXFMUFdieWVYaENfSFhNLWJVZklTVXhyRjZLOTBBX3ZwMFZrZ2t5TWdNM0l4bDhRYnhna1hvdEUyM1Y2QkpBVXJQaEpJM0t1bkdCa0NicUpxY1JKS2kxMkdZSm5DMlF3MC1KZ285LUNjVldz?oc=5",
-     "at": "12-26 17:00",
-     "outlet": "한스경제",
-     "summary": ""
-    },
-    {
-     "title": "10대 건설사 정비사업 수주 70조 눈앞…현대·삼성·GS가 39조 ‘싹쓸이’ - 에너지경제신문",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBmbWZyNnlBWnNMM2lvVmdXMGpUdFZsdW84TUVtZ1Fub3pVWUtGZ1BRZmtXZk1qUW1pVS1VaUQ0NWRYN1psckplZjZBSkwwT2daTGR1M0hQdEswTGl5c3hTMzZ4VQ?oc=5",
-     "at": "12-26 09:00",
-     "outlet": "에너지경제신문",
      "summary": ""
     }
    ]
@@ -712,73 +740,73 @@
    ],
    "items": [
     {
-     "title": "'일터기본법' 연내 입법 결국 무산…'근로자추정제'도 해 넘겨 - 연합뉴스",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB2cXFYSmhqeTdPVGtOVV9OVm5iWDFJUk9FdDZTMUwxOERjcndGRjVHNUlEUW9VX3MwT0puUXUxcWkzSHRYOG1DX3dQMURhbXh6djRndW80UVhiVmM2c3d4ZNIBYEFVX3lxTFB2cXFYSmhqeTdPVGtOVV9OVm5iWDFJUk9FdDZTMUwxOERjcndGRjVHNUlEUW9VX3MwT0puUXUxcWkzSHRYOG1DX3dQMURhbXh6djRndW80UVhiVmM2c3d4ZA?oc=5",
-     "at": "12-27 06:03",
-     "outlet": "연합뉴스",
+     "title": "29일 올해 마지막 국회 본회의…여야 대치에 일몰법안 ‘안갯속’ - 국제신문",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOcUFCdjZvVEVQUkJKNEp5Y1hnUjVlT2Rtb0lTeEtvMW1QaV9PcTlvX0NqTmU3NlFCOGVNRy1oQ19EdFdSSG15MXI5OXpQUWQxU1ZyblY0a3lTUU9DVVQwS0NxRllJbG1GMFY1Q3B0YXByOGlJZXRpSTNabGItMXF0cXFoQTh2OU13ZkxOUTFR?oc=5",
+     "at": "12-27 19:12",
+     "outlet": "국제신문",
      "summary": ""
     },
     {
-     "title": "[최연혁 교수의 정치분석] ④말과 권력: 78년 한국 국회 담론의 궤적 - 5편 - 뉴스핌",
-     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBCWWtUMTVGRHpHNnUwbnM4ZHhuOUdyRXJBdlA2c3RhSVFoTEkxbEh6eUxicnBHZERWV3V0MFVSZ2x1TmY1bXVKQVNuRGhKYUNpRHduaW1mZFRHTVJJ?oc=5",
-     "at": "12-27 07:00",
-     "outlet": "뉴스핌",
+     "title": "탄핵에 멈춘 국회… 경제 입법 줄줄이 해 넘길라 - 부산파이낸셜뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9WMTZCMUxjdDFib1VCUFNhX1RycWIyWUVPTDRyVkVQYnZiOTFNQkFlRDNpTk01NTIyVEdna09WZVhxRGVLeWdTcEowUkFLTGplSFZ6cmhWZWJnb1N1?oc=5",
+     "at": "12-27 18:11",
+     "outlet": "부산파이낸셜뉴스",
      "summary": ""
     },
     {
-     "title": "세종시의회 안신일 의장, 한국지방행정연구원 육동일 원장과 지방의회법 시행 준비 논의 - 충남도민일보",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1YczhZemJSakRycUdpazctMEJzbHJ5ZGN2b3RTQ3AyNklkRjdTV2JLYTk5QjF4M19ESFhfT0JlM2lqVktGSlYyRGFIS2gzRzU2ODRGc0wwRHpWcEJ1akVuNA?oc=5",
-     "at": "12-27 06:13",
-     "outlet": "충남도민일보",
+     "title": "“해 넘기면 네 탓”…일몰법안 8건 놓고 여야 필리버스터 대치 예고 - 강원도민일보",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBESFBlUWxmWTJ1bkl5UTI0TXRsMnEzZWMxUjVCcVdPeUJFQnAzazhuSXFyMVJOWWRJcGZqZkdXM0hMR05xODB1MnViVGgtOEh6Uk9Yd0xRTXFBVDhmdkNhRXNDOW1Ddkh0?oc=5",
+     "at": "12-27 16:51",
+     "outlet": "강원도민일보",
      "summary": ""
     },
     {
-     "title": "대통령 신임 받는 ‘극과 극’ 여성 장관, 이소영과 정은경 - 조선일보",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUFBCdzdBLWR0X0FxbEFoeW9qWGVmbDFmd3RNSkV3WnlCalBMY1dMN19BelZnU0ZSbGs4YW1YTzVCSEw2VnlfU1dJOFlZRWIxVFg4em05cHRXeVk5eGFhcW1Ka0loeGh0dmFjNG1JajJ4bkxtbUNvTmM5WVctWDVLRXM2MFZWdWJKbkFReUk4bw?oc=5",
-     "at": "12-26 21:00",
-     "outlet": "조선일보",
+     "title": "세밑 일몰법안 줄다리기...\"필버 철회\" vs \"탄핵취소 먼저\" - YTN",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9OSFhZSXpMTjhpVTlqTm84NjI2VzVpaFczcUUzX093WGNiNDNsODduN2o1T25YTk5KbGRpVTNRcjZHTDhCTTVYMG9ZZVQ1NmdzTDF6aDVLVlFuTk1uWkE?oc=5",
+     "at": "12-27 19:13",
+     "outlet": "YTN",
+     "summary": ""
+    },
+    {
+     "title": "국회, 연말 '필버 대치'…일몰·세제법 8건 처리 안갯속 - 신아일보",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9NdjN6TkxSQ0Nzd0pZenFqcUNnVDg5SDNiQk5QdHVtQ1JkY0xOZml6WmdtdVV2NU5uLVhqMGxJSEhvaFNyR01XOTBPdlhSZEgxemVfcDU0RGlkdlhtX0FkMDd5eVpudmMxazlQbm1oQUc?oc=5",
+     "at": "12-27 13:13",
+     "outlet": "신아일보",
+     "summary": ""
+    },
+    {
+     "title": "조희대가 주장한 ‘강경한 성명서’는 존재하나…내란 해명이 증인 채택 변수로 - 경향신문",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE91dlVnbGswTG9CZ2kyNzljbEZNVWJpWFNoSEFtM2pqUFN0X003cHJzMDJ1bUNfNWdXeVkxSmRZQ2w5Y2RZT3oyVGR1X1dDWXBYbmtIUXN5RFpfd9IBX0FVX3lxTE0zMEJOYTFmTXF2cWpkZFc4MnpNSlJtbGlwQWVBTzVaeWxPUzI1MjVwZ0hUajJaWHlidEdGcEx3REZyYlRocUhNM3FUdEpiTXRRWUt6YUlWODNPcGc5ODBv?oc=5",
+     "at": "12-27 16:36",
+     "outlet": "경향신문",
+     "summary": ""
+    },
+    {
+     "title": "민생법안 막아선 여야 대치…29일 국회 마지막 담판 - 인천일보",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9NVEhadlo0cGN0aG8xWDhMcTdLWHVFSmQ4a3ppbHNIVVRXd1dTV1hQUlB2SW9WbTF3LTZuQXlBQW12SkpqMWZTNXlFTXZVUHJ1Ym5iLXZuTG50QnFIdS15SkV1RGdEb1pOMWRURElGVEM?oc=5",
+     "at": "12-27 14:08",
+     "outlet": "인천일보",
+     "summary": ""
+    },
+    {
+     "title": "[부산일보 선정 2026년 10대 뉴스-국내] 與, 광역단체장 12곳 차지 - 부산일보",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1XWUt5V0lwaW1saXU2cmthNjM3b1U4M0pPcDhGcEtSak5nNGRYSlZzMWNLeldWZklTRkVzUzNsakU2eFdoSWRFeEhUbG9hX0ZhTkZvTXRHMFdFTkF4eG1VdXZZNmJpcVRZX0F3dE5NTHotOTlL?oc=5",
+     "at": "12-27 18:29",
+     "outlet": "부산일보",
+     "summary": ""
+    },
+    {
+     "title": "일몰법안 처리 시한 코앞인데…여야 '네 탓 공방'만(종합) - 매일일보",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BZlVFeGd0MUowMnJpLXN4SThPVGlQUjc3UjdmYUpBbzF4UzRqbzRRQ1NXeFJrTGYwX1FKME1hYVdEOFBlVEZIeDZVQjBTZFA2YkpwNVkxTl9fZjYtNmNiQmROd2U?oc=5",
+     "at": "12-27 14:37",
+     "outlet": "매일일보",
      "summary": ""
     },
     {
      "title": "새해 되면 효력 잃는데…여야 싸움에 ‘민생 법안들’ 일몰 위기 - JTBC",
      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA2T3ViX0ZWSnhkQW9qZm9pdjdRdGJDSWxxbUNoWnp3Nm1LNFZ0WldRak15VzFNZWJzMm1uallfaGYtX0t5LUJuWUs4cWIyXzRaa2c?oc=5",
-     "at": "12-26 20:45",
+     "at": "12-27 19:05",
      "outlet": "JTBC",
-     "summary": ""
-    },
-    {
-     "title": "유용원 “핵잠 특별법 1월 특별법 본회의 통과 목표”[여의도1열] - 헤럴드경제",
-     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNeGhmWTQzSlFTMHdDV0U3d0FoRjRIUW1PRng4SGZWOFZTV2NZbUJDaURrSnpsSXBaUkkwMnBteGVBd2FCZmZsTXR2SDd3aWQ0VlVqQTR3?oc=5",
-     "at": "12-27 07:00",
-     "outlet": "헤럴드경제",
-     "summary": ""
-    },
-    {
-     "title": "AI 항만 미래 여는 ‘광양항’, 첨단항만기술원 유치 청신호 - 비즈월드",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vcEx6eWlOcnN2OHM4OHhFeFZTWWtPMEJkcUhWYmRXRWN1QTQ1dHZraG1QM0dDMkQ2TVFodXpVSl9Ic3lETDN6cTVTeVhFeFpVeXhoWnZDY2QtWFFReEVhVUZuV2NYR3U4eXc?oc=5",
-     "at": "12-26 22:42",
-     "outlet": "비즈월드",
-     "summary": ""
-    },
-    {
-     "title": "이재명 “부부싸움 해도 살림 부수진 말아야”…국힘에 두 번 호소 - OBC 뉴스",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5LS05xZTJQdHdSSHd5cFhEdzVmVHBzMGlzcmJPTFBGQktHWnlZU0xrZWljandWYmV6bEh6SUxDb29RbjhuRXJDVnZ4UFJJMkd1R0VxTkRlbF9tWjFyMkE0ZFpibDJVZmtwcUE?oc=5",
-     "at": "12-26 19:37",
-     "outlet": "OBC 뉴스",
-     "summary": ""
-    },
-    {
-     "title": "트럼프 미국 대통령, 수출 관리 현대화법 서명 의향 표명 - 부동산신문",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5pVjFuaWR6QS1XRjhqV0k3WjZQdnFUbk03V0ZjZ2lrcHluZU5qdWFwVnNnVzZvV1FEQk90ODc3NlU2UEtnMkZteUxMaHhISG5IU3c2THVIcDJhZm1DUzk5bWJyWFBtNVV1?oc=5",
-     "at": "12-26 17:41",
-     "outlet": "부동산신문",
-     "summary": ""
-    },
-    {
-     "title": "'일몰법·필리버스터' 정면충돌...여야, 세밑 책임 공방 격화 - 청년일보",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VU2s4Y2l4cmZPclBEdGNEcERfRGtMYktud0tBM3JHSzI1WldUN3RLbGRVVFZHam44amxDMFlJWG9reFhKSHlLbkNZOTdnYTluLXN2MlY3NEszdllkOWl6bk1fNXo1dHRsUGc?oc=5",
-     "at": "12-27 08:29",
-     "outlet": "청년일보",
      "summary": ""
     }
    ]
@@ -791,73 +819,73 @@
    ],
    "items": [
     {
-     "title": "한은, 지방이전 대응 TF 가동…부총재 중심 입법 대응 총력 - 연합뉴스",
-     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oRkN1SXJjZzYtZzBhZ0M4UVVxcVRTOXZJQ3NoUnNiWTE5bVJQUGNkMVR5NDRENmp4YmtmXzJVY0sxaUVaZmNDWDk1N0ZHOXB2STlQeUNhSjRTeWfSAWBBVV95cUxQVS1abWZlMUVhbGFoUUtXeHlZb0ZST2pUbzNFZUxmNDRlWFpreHNHX1RjcTNOSVJMMEVYeWFzczhZMWZwZEV4Z0o1NkFLREo3NldDaXc2X2FFUjdfUzg2SVQ?oc=5",
-     "at": "12-27 07:13",
-     "outlet": "연합뉴스",
+     "title": "농협중앙회 전북 이전, 정부 발표 넘어 후속 입법 속도 내야 - 전북일보 인터넷신문",
+     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1qYjZkazNFcjFBcEVoTWtDeUhyQVRVdTdVcHNVSE84Z0pRekJSN3Zra2dUemg3ckZCOW4xT0NzTU9MVzV5dVk2VWlkSy1PZF9tZXBaRdIBWEFVX3lxTE9vOVdWT2tWb2FBcVZ2dFRuWG1IN19CS2tGOFJXZUdNcjRUY2R1b2ltbWprTUJ5Vk5PMXNSZm9DNXZ3SXBZc3dYLXM3UjRnNHdITW9SRmF1R1Y?oc=5",
+     "at": "12-27 16:34",
+     "outlet": "전북일보 인터넷신문",
      "summary": ""
     },
     {
-     "title": "미국 정부 IRA 배터리 관련 세부 지침 변경 발표 - 다나와 자동차",
-     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9LVy0wMjJtdjl3T3dNUFZtNEFIN0VaNDVYOThSTy00eV9tekd3Qkp1Uzh2RWxvb21XQXppM1lTZWp3ZzFZMXg4V3FHV2lQT1RNN0VjNzZXOG9tb0Zmbnc?oc=5",
-     "at": "12-26 21:09",
-     "outlet": "다나와 자동차",
+     "title": "목포시, 공공기관 지방이전 정부 발표 환영...“수협중앙회는 목포로” > 뉴스 - 더코리아",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1TVVlDcFd1X0wxcm5Ta25UQlJpd0NuQTNvN0RyVUp5Q2VUX2pyUE8xeXVOcWQxQmFmcllIaERoMkpnT1BRODJkWFpCUQ?oc=5",
+     "at": "12-27 12:41",
+     "outlet": "더코리아",
      "summary": ""
     },
     {
-     "title": "국힘 \"한미 외교장관 통화 발표 엇갈려…정부 설명해야\" - 대전일보",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9oX1FybllCQlQ3M2pJNW9xcXpiMWJpQWJUbmVTcTZUS1BJcnZTRVpuTVMwLVNyaEhrbE5teWZIZksxM2RERFhWMEh2Mkg0S2RpWllMeUg3Q3A0TG14ck1DY0xqV2pPODBmcjMwcjR3SQ?oc=5",
-     "at": "12-26 20:33",
-     "outlet": "대전일보",
+     "title": "한국은행, 지방 이전 대응 TF 가동 [2차 공공기관 이전] - 부산일보",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1HMTF1WDR3amt6NDVzdW9DTEFMVUNXMmNJbFZKMVVBX1JLaUtCYk5sYVlxd09mdFlSWThrMDVlQzhSY1M1eTJmRXFQZkIzMnhxaGVacXc4QTFvZXl2M3JnRzdsajVidUN3NnhxS1lJeVV4ZFdE?oc=5",
+     "at": "12-27 18:31",
+     "outlet": "부산일보",
      "summary": ""
     },
     {
-     "title": "[현국장의 사계절]①껍데기는 가라…정부여, 제주에 희망의 알맹이를 선물하라 - 뉴스N제주",
-     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JUlZIUWNNYVE1cXVValM4R25aRjF4OExQTF85YjR4N2F3VkNnVEJRblpJMzl0QUt1QlBOd1Vnb0xRVlg3OXNkc2dnSW4zdWwxMkY0Z196U1R6S3NPV1N5VUFTRGlfcUw2VjBoag?oc=5",
-     "at": "12-27 01:49",
-     "outlet": "뉴스N제주",
+     "title": "일 정부, 들끓는 해킹에 '사이버보안 긴급대책' 발표 - 지디넷코리아",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAyTUs1OURfRU96dE1oQlo3SHlyTDRRbXM0Q0pJa2l0NUkwWlh0TFBvajcwYU8xLTdrSGxOYTU2cDh1Q2YzampfTkViMmtndjQwSkhqNy1n?oc=5",
+     "at": "12-27 12:55",
+     "outlet": "지디넷코리아",
      "summary": ""
     },
     {
-     "title": "정부 1586억 깎아준 식료품 10개 품목…7개는 가격 인하 없었다 - 센머니",
-     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9DRTI0cDBuRFhYOXBqVHNqS2k4VWJSdDBtcHktVUlEMHVURFFramwwOTdKWjBva25nVlA5VWoya1pQNVNpQXFSVVNySDRuMkFYM1F5cElwYUVlYmZNOEFFTWVlY0ExMUpRV3J2Vw?oc=5",
-     "at": "12-27 03:46",
-     "outlet": "센머니",
+     "title": "경남도, 2027년 달라지는 82개 제도·시책 발표 - 국제i저널",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HR2pacThqNHVlMDhkRUxNSE00Nm12emo2cFRmX2NuZTlzbnVqTzdhWVZBYUlTY3pqUUEzN1lKSkwxcHpTRVY5R05aYS1hcVNLd2lyNHd2XzNycVlaT3dNVG9xUHF0ZGM?oc=5",
+     "at": "12-27 20:03",
+     "outlet": "국제i저널",
      "summary": ""
     },
     {
-     "title": "진천군, 이전 공공기관과 동행을 준비한다 - 뉴데일리 충청세종",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBrU2NRYjNTYkdmZ3ZNM0FDNG9DQ19HU1NJdVhGbkxJcll6M2JkN3h1SkYtRi16eG8zR01Fb3lCamlReUlsNHluS1Q4Q0IzVWc1NHkzLV9fZ0ItVDVkVVBIMTktdGstZ1hMeWNuR19KT0RjYXJvTERTQUFB0gF_QVVfeXFMUFg0S2dlanVDZjdMOFI0U3NsdGZ0YVc5WVRxakhtUGVHbTQxd0lFMkg4c3BEZ3dETHdPYzVDY3ljSF9WNXBaX1hIdXlWZzVWeXVjNzcwWjZBOGkxMXV5R0t6Q0xhS1o3RWxYWjl0cWlDcGZTREpkdGZqUC1Yd3BKdw?oc=5",
-     "at": "12-26 16:03",
-     "outlet": "뉴데일리 충청세종",
+     "title": "경남도, 2027년 달라지는 제도·시책 82개 발표 - 쿠키뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9ZcjZoNFg1cU11TFJkLXU4Q0tVRER3bzd6XzhIUG04dTJ2YVZxSXRvVU90ZDZaR3c5ZkxNU25TcThnSFVEX2EtMXJEUUtXeEl1ZWgxTTVPSmJxeFdmQWVkUzZjdw?oc=5",
+     "at": "12-27 20:48",
+     "outlet": "쿠키뉴스",
      "summary": ""
     },
     {
-     "title": "[비즈토크] 금리 대신 '이전'이 화두 된 한은…세종행 후폭풍 - 경제 | 기사 - 더팩트",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9WNkZ2YUlnV1hoejROM2UzM2NCaGRubi0wVGpaeEhwNV9KOXljeEdvRlFGS3FQdHYxeFFNNFFGYi1IdXN3bExiekdPenZTZ0xhSTNDS0hLSFFYZw?oc=5",
-     "at": "12-27 00:00",
-     "outlet": "더팩트",
+     "title": "[기자의눈] 경남 홀대한 공공기관 이전…정부는 6곳 배정 근거 밝혀라 - 아시아투데이",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1pZDA5THNtclI5TmlTSlBqQVgtbGx2U2NPSFVTRm5BcHA3aDZ5ZUZaZ3c5cVNVUkRBWWNMdmFWTmZnT0FuNFZVZ2syb3RCeURnRjE5VkZzZ3dBcmN1WUhHRjMwOVRTOE1POWRjel93?oc=5",
+     "at": "12-27 17:08",
+     "outlet": "아시아투데이",
      "summary": ""
     },
     {
-     "title": "한은, 세종 이전 대응 TF 가동…부총재 중심으로 국회 설득 나선다 - 세계비즈",
-     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBUWlA2STV5ZU04cm03MGdROVgweThrX2plU0hORlEtdUEzSUxsMjF0VXA0SE83cHRsdy1tTWF6ZTFyTjlyUVFhdUdmTUNwQTJLeFZHdkItOA?oc=5",
-     "at": "12-27 08:40",
-     "outlet": "세계비즈",
+     "title": "경기도, 2027년부터 달라지는 행정제도·정책 발표 - 내외뉴스통신",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE16MmlMNjI0WGdvZ3RjZkwzcldTWWJkc1QzemhYS3NiTDRZVHJYaTlZMWxKejRqeU9DOVJPUTVNZC1VLUxtbk5RcnZJbmFROW1KbHVuRFpVc2NNTHduTjFNMlhSUnl0QkJUZlU0eNIBcEFVX3lxTE9wbkZWeHV1ZW5VQU4tOEtMTnNyMnRBX1lFZUZqMjlzTHVmTURMYXJCVzFMQWdjWHJlaGkwMlFoQUZwZUxGaExrMDNpSG5HX3EzbjUwOHpIS3RFa2M1MjFMdXBpWFhvTjRwd1Q3SWRzTnU?oc=5",
+     "at": "12-27 20:12",
+     "outlet": "내외뉴스통신",
      "summary": ""
     },
     {
-     "title": "공공기관 16곳 입지 놓고 유치전…전남광주 조율 시험대 - 전남일보|진일보",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1MVGUyUXNaZUd5cFNPNTRHakJKbmVfd3lBZ01lWkwxWmZha011WjJqdHVzdHhKV2FUczNtdzJOR3JJbnByMkdob0RvLVdNTUhGdlJjdnE3ZDNJZWhqRkZYX3M2WjhBazd3akFHSmZnTQ?oc=5",
-     "at": "12-26 16:01",
-     "outlet": "전남일보|진일보",
+     "title": "[사설] 부산 성장동력 확보 위해 산은 이전 포기 안 된다 - 국제신문",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc3hRZ0x6eUFyNnltWVk3ZzQ3bnd3amU5VDBaZTNxTW9aSXBaZ1ZaQ1hKNWpnb1pKRm5EWHhjU0VIaFRRdWpPN1dMb0c5YjVGcnBwa3RIaFBsbzFTTy1YN2RxLWZwYVVaZWtDUXFrWDZUd3FsbzcySmNNc2U2enlMQWRpUC1PN09lVzJHN1NZZWdMNE0?oc=5",
+     "at": "12-27 18:56",
+     "outlet": "국제신문",
      "summary": ""
     },
     {
-     "title": "공제회 9곳 전북행에 노조 ‘삭발’ 예고…28일 동시 집회 - OBC 뉴스",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5reElOcTRVSzdveUhGMXV1WnhwWS1sVmNBSHdZaUpIOXl2UkV3ZjJiV0ZRUk03RHF3SzZCblFNNi11NzJmVkFha2hYNWpuT1FnaHlrODNSSlZmZzExRTYtaE03S1drMnFidWc?oc=5",
-     "at": "12-26 23:18",
-     "outlet": "OBC 뉴스",
+     "title": "한국은행 직원들, 정부 발표문 찢고 삭발 후 청와대까지 3.2km 도보행진 - 신문고뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5jWlhyNzVrQl9EeWRHNG5sVVZiZnNTYXJObjdsbDNUMjhBNWJLS1hhSnZpV0YyYm9NMFdlMTJoQUN3SUh3Z2o0Sg?oc=5",
+     "at": "12-27 21:31",
+     "outlet": "신문고뉴스",
      "summary": ""
     }
    ]
@@ -869,15 +897,7 @@
     "ai",
     "tech"
    ],
-   "items": [
-    {
-     "title": "German voice actors who fear being dubbed out of existence by AI",
-     "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
-     "at": "12-26 09:15",
-     "outlet": "BBC Technology",
-     "summary": "Hundreds of dubbing actors have for months objected to a contract that they fear could eventually see them replaced by AI."
-    }
-   ]
+   "items": []
   },
   "cnbc_tech": {
    "name": "CNBC Tech",
@@ -898,9 +918,51 @@
    ],
    "items": [
     {
-     "title": "She sold her likeness to an AI firm — then watched her bot go viral - Yahoo",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSm95SmtUc2I2bVAwaEpaQXEzYWhmaGp3cHZabkcyM2pWN2UzRThHNHF3Q1dsZnhxcGJOZVE2Y3g1QnZ5VzRXNDZpal80Z1ZCeFp2N3A2SXUxNHN2bE9LUmN4bzE2aVE4UFdxT0tOcjJPN0dKMDlnVTI5T1drbXVNM2FTRGlxaFNLSDlPVXEyWkxZU1NTUzFrU2FUMWRXazIzZTJn?oc=5",
-     "at": "12-26 20:00",
+     "title": "Remembering ‘Project Bongo’: Could solid-state buttons finally debut on iPhone 20 Pro? - 9to5Mac",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOajlNVWxnRXE3b2ljaFpMSXFFWnBCbzVpUF9fWDcwZ09PUng5YnQxOEoxZTFkTEQwWGRtNGlBcTRUNzgxckhfUVRFVkp3S2lTcTBBTUdOUG1reV92cjdOVzVub0F5YTZyZ3prSi1qRnIwWTRNWkZwYm1XMGxRRzRiLVI5RQ?oc=5",
+     "at": "12-27 03:53",
+     "outlet": "9to5Mac",
+     "summary": ""
+    },
+    {
+     "title": "‘Godfather of AI’ warns world risks a ‘very bleak future’ if AI isn’t adequately controlled - ABC News - Breaking News, Latest News and Videos",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOTmM1SFZrYXlhNHBwRG8yQkpFZU1vUkp2X3AzVUY4bkRkekJLV29FbkVlazQ2a1VCQVlZQlRxOHcyd3lKd3VFZ2w3OFNFUVVmRFZEN2FLcDU5ZUpwaV9IU0tHWnBKWjE1VUxEdHpXcWl6UFdrUzdFMlZsVGZTT1UtX29RdjBBaEtnTzJSa0lHUHRVOTd0LWNuQWFn0gGfAUFVX3lxTE5QREVtWTJqSHlmYjBpQi1VZ0VhU2FPZTRocTFIbVp4Q3FYcFBoWkROeEFPUzJzai1jV3B0ZXRHMmNGTzJGd0NfUGJ2UHZsc2FqbjZtV21WazJQeEcxWnNaR3BRY0Q0aHhVd19mQVFjaWRicUxqYUQ2X3RMaGZvSVk3NXhJcTIyNXZaeVFVYndYd1VVYkNZQllseWk5NXFodw?oc=5",
+     "at": "12-27 19:09",
+     "outlet": "ABC News - Breaking News, Latest News and Videos",
+     "summary": ""
+    },
+    {
+     "title": "Our Phones Are Getting Bigger for an Embarrassing Reason - Slate",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBJUGN0dkMxUktZYmNkVDRSaERZTFpVM19IRGVncnBvczZ5TjV3QzZYdHNHUVRVaGFocG11TDU5dV9MdlhxYzdZLU9wZFlWUEpWVFdLR0dzUzNhYVltRnRkcC16ckV1ZDVMSnoxUjB4TUx5NXJPMHc?oc=5",
+     "at": "12-27 19:45",
+     "outlet": "Slate",
+     "summary": ""
+    },
+    {
+     "title": "December 31 Is A Dark Day For Xbox Game Pass - ScreenRant",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5WSWpYYUdOcUgyMjJINFFIWmlZNEYyNkszTjlRY2N3ZDZWNjlLOGg2Q0FFaTQ4NWlaMm1lSXJkQjZhZy1jLXRfaHRWREc5cGNiQ3lEbFlsenVpc0N0c3JPcTYxSU5pcnhSRXI0M09DcVAzTlYwckhwZA?oc=5",
+     "at": "12-26 17:00",
+     "outlet": "ScreenRant",
+     "summary": ""
+    },
+    {
+     "title": "Galaxy S27 Ultra leak hints at iPhone 18 Pro-like colors, February launch [Gallery] - 9to5Google",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9LX1ZXYWhkckVqeGQyMVN6UVNjcTRVMUw1blg5UnlZUS1ZWUphamtObjBHTFNVOUR5YnZSRWdZQmZvZzFlR0dzby1oWkhQb01yLTFoc2ZQTzgyTmhFUDExR2UyWHRRX21PVmtPWnEtMUdLWWtyQWt3SktJRQ?oc=5",
+     "at": "12-27 11:05",
+     "outlet": "9to5Google",
+     "summary": ""
+    },
+    {
+     "title": "US team solves 40-year mystery, captures enzyme behind most of Earth’s methane - Yahoo",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOMXRlRTVEdWsyQnZIXzBZT2VrYTZzS3A5WFczT0trNnpRSlIzR2gzcjdRVkNlUTZKUFFhMWRoZ3dmdFgyTjNoLWh4Zk55MmRPWE1BUi0wOFFuTVRQVkliT0UxeUVqUXh1YWdHSk9hdnVCQmZPUFJtZkJRdTdJNGM5bjlTT2taRlR5Vl9PUg?oc=5",
+     "at": "12-26 21:05",
+     "outlet": "Yahoo",
+     "summary": ""
+    },
+    {
+     "title": "Emergency-physician association urges Rockstar to remove GTA 6 scenes depicting violence against hospital staff - Yahoo",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdXpnQVNOQW9PanF2UHNiLThrZXoxNkt5QUF1MDZrdU1zTTBDemI4N3hhcnVvcXNxeFZveHE2UnFMT09STlJ5X3JxUjJkMWd4bzk5bVBfSUx6SUJaUjdKTnFKbDVIejcxS3AxVWRubXNtWl9TSTlyV24yNE8xUklrblRscTdwcDNaMlZ3RzMyMXozdXVMTEtpUVNFR2o1VnN6bFE?oc=5",
+     "at": "12-27 04:46",
      "outlet": "Yahoo",
      "summary": ""
     },
@@ -912,59 +974,17 @@
      "summary": ""
     },
     {
-     "title": "Best modifiers to choose in Escape from Tarkov's UNTAR Control guide. Analysis of most efficient upside and downside options in second season wipe of EFT - escorenews.com",
-     "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNZnJDVEo2WS1yYTRtS2lLdW1VRW5GTUVzX09fYU5zUnlodW1zbUhKUjU0X3dONmtFUEJSMkU1UGs1R3NEUVBTdnlfMVNBM2txc3BONlVqU1Z3Z3FnakZIN1ZDRzZEX2NUUlZFMEF6elExNFg0QUVocmhGbktMQU5qX3pEWjQyUWhnSWNMTDRFZFJyYnpHM1I5Wkdrc2NScHNENHBfcEJHNmtZS1hKX3BsMWViQVNzbU8tV2doRmRmY1BnOVZqRGcwaE44bGFjNmotaGJqZ1l2RjZqY2k5YUNjOVplNk5rTXBVVWxDdVMzcWxzUngtbjlWZmJGalM2UDA5azBvYUdoV1RTTVkycWw3M3Y4emZjaTJ2RWxYMw?oc=5",
-     "at": "12-27 00:20",
-     "outlet": "escorenews.com",
+     "title": "Hands-on: Belkin’s new semi solid state batteries make for a much lighter carry - 9to5Mac",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRTA0OXlrcEMwNXV1ZnIwOUxrRkdXVnViWmN6a3Z5QUhCVEM4WXBZanpiOFMweWVnYkh3SGgxb0dYNnJuUkRQd0Y0aWhkbDBxbGhKalY2ajVDbjA1TmgzS1hNWk1FWldxaWZtb3FvaTByZGtiOEFua1VsdXlqTmJjeXJHZm9HQQ?oc=5",
+     "at": "12-27 11:12",
+     "outlet": "9to5Mac",
      "summary": ""
     },
     {
-     "title": "Moore Threads Teases New Gaming GPU with 50x Ray Tracing Performance and 64 GB VRAM - TechPowerUp",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcHF2YmpGLV9laVlidjFpZHQzVl83MWNyRHVBRDA2MENnMlNUVDh3OXg3XzhiOGxPRkNDRXVrUm9fY0xsV1FhdWVTZ1ZoTC16UmEtRUduVmd1TXN3S2VxTng1V25rTUNRbWN6bGdvbHBCR0RVREIyQnphclp0MkZJbWdpNmNCMzJFc3pPOV80QVNOdS1PUW9aS0hzS0JBNmptdm13Tlh1WU9OUHV3Ui05Wm9WWTBMQ0EyVXfSAb8BQVVfeXFMTjJXV21JajJwczQxcllzdTgwS3hTZjNmX3NEZjdkWllORmpCT1BaUDUwRXhDamhYY0M4dHg4Tmt3UGEyTklFYVlScW5UeURFUUdZZVh2MGlGQ1pycjRyOWZTd0tDUEtIeWc0RGtzRWloMmw4TnljVFItT1c5LXdBYVJnRjlrOFExa19YS0p1UEl4c1VVaEc4WUxGaXNELXRyeXVLOC1JOVV3aTU0N0NINklyVXpvT0ZkeDNLRUN1YU0?oc=5",
-     "at": "12-27 03:03",
-     "outlet": "TechPowerUp",
-     "summary": ""
-    },
-    {
-     "title": "A Father, a Son and the Stick Shift That Thawed Their Icy Relationship - The New York Times",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVnJ3UTU3QTNJX19tQm1DNnJNM3RseFFLYTc0LTd2N0dMSHBQZjVyNjh6Z0tFWm40SXlHNl9iRjFSQm04Z0ZDMHdjN21XbUFCOTlrSWRjNjc2Zmw0WDZPbFlzcnc4ZnBTcWpfN2pJeURpQlZrajFiaFBnWG9QSGE4dFVXVzY?oc=5",
-     "at": "12-26 19:00",
-     "outlet": "The New York Times",
-     "summary": ""
-    },
-    {
-     "title": "Open Source, Modern Vehicle Tracking - Hackaday",
-     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5QaExkQ3JOMlNucGlrZEVQNm15M0V1cF9hNFB2SDBIYmpITkpMbTU0dG81ZzF1ZWV4dTVHTFVMbllON3BsZG4wWXZBSUc5dXRVNGo2MERvYW9YMkgtOU1Zc0lyNHh1cURBM1NrVmhibFpYMHlXdU5r?oc=5",
-     "at": "12-27 06:00",
-     "outlet": "Hackaday",
-     "summary": ""
-    },
-    {
-     "title": "\"Smooth\" unofficial Taskbar winning Windows 11 fans over at a fraction of the size - Neowin",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZnE0WnppQl9SWGxFTldOUHVBUFRrb0w2SDVZbEw0ZjBUNVd3Mkg1VlFnc2R1bko2b2JKU0VLMkVmM2RwOTU2QnpYSG91S3JBRF9vTjl6X3ZGaU9kZmltOVRfdkdPTlN3aUU2YTktRkVUSWZYSTBzQzAzOXRxR3RpZEFFaHpJZjRTRmZxbDhLQ0trVE0tU2NxaThMQ0pLUzl4RnpGZVkyNnNzVWlmYnc?oc=5",
-     "at": "12-27 02:47",
-     "outlet": "Neowin",
-     "summary": ""
-    },
-    {
-     "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use - WIRED",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeFRRVnF1X242WE9jTkdTeGtCU3BIV2duWUdVNzNQblJRN2RIbmZWOHFQM1Nld0FZa21WVTVRQXJPWmJQRmNYaXJ5aDZXRjk2OVJiTnhKWTJEWXVWb2o3T1RBVkdmRkh4UGlSelFPS0FyZHROejBzRUYyaFJYUTRDREhsRks5dUE5TS1aRXlDb1BCaWVxdFlSSHVtQnBnWEtSZklDRXIwc2ZPdw?oc=5",
-     "at": "12-26 19:30",
-     "outlet": "WIRED",
-     "summary": ""
-    },
-    {
-     "title": "You should 100% change these Android settings right now [Video] - 9to5Google",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaG1mc3VQS1dlZWNnNURVUWVlNThxd3JxSjUtY2RDY2tubEtPYndOeFZjUzhNZ3ZYZ19QWUN1aGdzdVdyZUtka3d5ZHpiSUVob1NxWUJoWmtab0VhQW5IS1B5OFRObFplVndJZnI3d0xCWTNWeU1ObG9nOTdyY3U0RTFIaU9sdWR1MEtCQU05SmhjZzN1M1hhbTZ5MA?oc=5",
-     "at": "12-27 02:00",
-     "outlet": "9to5Google",
-     "summary": ""
-    },
-    {
-     "title": "007 First Light Underwent A Major Late-Development Overhaul After Disappointing Feedback - Polygon.com",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5JOEd5b0J4TERISmE3MWdaX0xaQ1RvcjF6V1pLdm9SNWNKNFMzMVNNTE5IS2JncmdPeFRIc0lfWTBjenFqVkZqS2dLRjhBMXY4ckdBYzA1Q3hnU1ppLUxSSDdwNTZZNTFFSjNKNEhR?oc=5",
-     "at": "12-27 01:36",
-     "outlet": "Polygon.com",
+     "title": "70 Hilarious Posts That Capture The Quirks Of NYC Hipster Culture - Bored Panda",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE94VFZKU2hfN3BDakRWQVZPSDhQWS1iMEhOb1dhdEJrN3pnSkdRLWdvd0ROcnpoZ21SeVh1UnhMSWRvSDFvb3VuWVN0UURJVFQ0YU5WdVJPcTdSalpxc2NoSjZpekVLTHBX?oc=5",
+     "at": "12-27 16:52",
+     "outlet": "Bored Panda",
      "summary": ""
     }
    ]
@@ -978,73 +998,73 @@
    ],
    "items": [
     {
-     "title": "통제 못 하는 AI…\"韓도 출시 전 검증체계 갖춰야\" - 뉴시스",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5KcFRkS2E5WVAwOXptVGhXd3NlMXNlNjhZSzNvZ3lzYkFqTktyN3VqM2ZHb21iaTdFZDNkR2VHLW1lUU84ajFJVk1YYVAxTEdlTHJ2UlBTN3d3VGJxVTFhSNIBeEFVX3lxTFBPeGZjX1puSnljNTdMS2pzaTBjNkhEM2tLUnhqRGNZV2syMGxuQ1VKaVNJdUdWZ3lnd0NVR1IyY19qanY0eG84T0xMTVFOd3BCX2pXRUdSLTRzQ1l2SlIzQWdnRzdEUlg0YkpJbFEzNUJBNlNzc2JSMw?oc=5",
-     "at": "12-27 06:00",
-     "outlet": "뉴시스",
+     "title": "세차장에 걸어가라던 '모두의 AI'…답변 오류 개선 나서 - 연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yUEFlQjJVcHNSWXhHcERxRWF2ekFnNDBSQjVrSE0xU21KSzktZUdqbDkzb3hKdVFtZlZYQ2lvN0xoMEJHTXNRLWV2TUF3ZVBVcFctckVvSXlNRmdWWkVCedIBYEFVX3lxTE0yUEFlQjJVcHNSWXhHcERxRWF2ekFnNDBSQjVrSE0xU21KSzktZUdqbDkzb3hKdVFtZlZYQ2lvN0xoMEJHTXNRLWV2TUF3ZVBVcFctckVvSXlNRmdWWkVCeQ?oc=5",
+     "at": "12-27 17:39",
+     "outlet": "연합뉴스",
      "summary": ""
     },
     {
-     "title": "바운드리스(ZKC), AI 무료 구독권 출시에 장중 30원대 찍고 반락…첫 물량 대부분 공석 - 제민일보",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5HdW1LZlJURmJMSmVFWlFNZmNCc1czd09naUUxTFJUQ1dwSVNNbU55a3JuOXFsa1N1aXV5Zk1GcnYtNFVOa08wRTVKQXpvWk53SDgxTmpUT1ZHaFpWRjVkZl95TVR3NWc?oc=5",
-     "at": "12-27 04:21",
-     "outlet": "제민일보",
+     "title": "‘세차장까지 걸어갈까’ 등 질문에 대한 답변 오류…“‘모두의 AI` 서비스 개선 중”(종합) - 부산일보",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4tZWx0T214TnpPekpYVWZLMnktUmE3QUZ4NGw3RUJDZzZCc1ZOaGlfckpLT2hCMWpCd25yY2VqbGN1RDBJMzUzYkVUaThoRFNlR3VaS0lXcjNldy0xaU5IbllpOHdZZEQzcGJHNFFXcVY1UmlH?oc=5",
+     "at": "12-27 20:34",
+     "outlet": "부산일보",
      "summary": ""
     },
     {
-     "title": "라인야후, '에이전트 i' 유료화·AI 캐릭터 확대…일상 속 AI 접점 넓힌다 - 더구루",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE82dEZmX3N1NEdBdnhzVzljNXZzUTdnWXBDRHlrTFQwYk9IQUgydEpvNFNGT0RTNnN3Skw3dTBIblBMQkZkNkoxOHRvN3hPRmpVRnBTOFcxOElFZXpibVRXUnBGMA?oc=5",
-     "at": "12-27 07:25",
-     "outlet": "더구루",
+     "title": "LG, B2B 전용 AI홈 '씽큐 프로' 국내 출시 - 한국경제",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5jeVd3d0FTWmtGVVRhc3A3WllQZmNFVmpreDhCQ3U4Mk82b2RnQjZiSlB2RURxQ0JRck1UbGNOUXRUQlNuMk5SQ2NFUWtSenViNzY3dE1Zd1hqZw?oc=5",
+     "at": "12-27 17:29",
+     "outlet": "한국경제",
      "summary": ""
     },
     {
-     "title": "메타, AI 에이전트로 엔터프라이즈 확장...내년 상반기 '뮤즈 포 엔터프라이즈' 출시 - 디지털투데이",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8yMExDQ19TaUdleWh4bWhOZ19YZWZLX1VldWxBdzQtREdrOVNIeDRsZlIzZUplU2JtaHBiSk4yS05pYWJvVjRIblQybndSU2FvdlNGZHo5X292Q05pdWh0RWd2aWZNQm5Xek16c1h1TmpDMmM?oc=5",
-     "at": "12-27 08:19",
-     "outlet": "디지털투데이",
+     "title": "통제불능 AI…입법조사처 \"AI 모델 출시 전 안전성 점검 법제화 해야\" - 아주경제",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5yT0ZQSVU5dktkblE0Ry1hOTJzaHNxeUsxUzJVZlFwNWpTYW1ZY2R6alBlTzdDMVRxY2pGVEh5bmZDNzBPbnpqbGZKbXotWnoyVXQydTBJRXFUdw?oc=5",
+     "at": "12-27 13:53",
+     "outlet": "아주경제",
      "summary": ""
     },
     {
-     "title": "[월드 투데이] '주권 AI는 핵 억지력'…영국이 동맹으로 부른 韓, 모두의 AI 점수는 - 위키리크스한국",
-     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1DSlNUYjBpaDlhQ2NwTTBUeUVlNU5ad0FXSzdfQmlOLUplRkNZdlhxUzRDME9kUkh5dmt4NDQ0SUZTU1h4VTVpa0Jkb1gxSHdxOHdSNUxubURXS3pSMlRnT19BaWFkNi0tNWpUUUhKZ08?oc=5",
-     "at": "12-27 06:06",
-     "outlet": "위키리크스한국",
+     "title": "국민 주문에 달라진 ‘모두의 AI’...전화·길찾기 불편 고쳤다 - 지디넷코리아",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9LUHJKaVZhZ09kOTdwWVFrdkdCTDRpSS1pOGx0V2M2cThWZW1qRGZodVR1T3dsR20zVlZsTkx1R0NRcllTYTFFUnRMSi1ZdkFEd0UzVDlB?oc=5",
+     "at": "12-27 18:41",
+     "outlet": "지디넷코리아",
      "summary": ""
     },
     {
-     "title": "[4th리포트] AI 에이전트의 거짓말…국민 일상·기업 업무 맡겨도 되나 - 포쓰저널",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5mNTdiMXBRbEZiUHNHZVNJanlMRWZMZ2NEX2xvenlyamR4bGt2YWxNNjhNaDE2Ty1MTkxNQ3J1cnY1cDM0UDBpbi1KWmtWajYtTnVNQm9ELUtJb0dyX1hrdG5vamM?oc=5",
-     "at": "12-27 06:00",
-     "outlet": "포쓰저널",
+     "title": "LG전자, B2B AI홈 '씽큐 프로' 글로벌 확대… 북미 출시 9개월 만에 2500가구 돌파 - 매일산업뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9OVmk0eFdYdXJsWUxUUV8xTjNPN1Awc2JKM1ctZzk1LUdRM0xuX1VZOVVQQzJRZTk1d016ZFlVUzNqQUhJN0x5SnJZeVBtLTRUbWVLUG81NmtqaGQ4Q0NBdFE2Yw?oc=5",
+     "at": "12-27 16:26",
+     "outlet": "매일산업뉴스",
      "summary": ""
     },
     {
-     "title": "엔비디아, 고점 대비 41% 급락…오픈AI·앤트로픽에 도전장 - 블록미디어",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA5bkZPREpFTzRhcHl0Tk4yT2JGRXMtcDlGa3JwSEZ5ay14WVZtNGd5Qklwei1LZmI1WjhjaEVISXlSSVFEY0g2bXZmX0h5TF9lMmRLNVVRNWg?oc=5",
-     "at": "12-27 07:00",
-     "outlet": "블록미디어",
+     "title": "LG전자, B2B AI홈 솔루션 ‘씽큐 프로’ 국내 출시…유럽 등 글로벌 서비스 확대 - 이코노뉴스",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5TUV9yUExscXFia3AzaWszMmhndFVDY1U1ak1oZ0RDWmJ3RHN5ZzViUE1aRmRkd1RLcXplMHdLTWlxbFU3N3hwZTBkQmdVWWU1dFkxMUF1V1pBUkxwaWxOU1FUdHlma19vVWUyUjUtZw?oc=5",
+     "at": "12-27 18:40",
+     "outlet": "이코노뉴스",
      "summary": ""
     },
     {
-     "title": "오픈AI, 첫 자체 AI 기기 출시 임박…서울·도쿄 마케팅 인력 채용 - 위런치",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1oS0JqZjJkZHBTZFhkZi1SbXA4NWJNdnlPOFNPaGQyVFdfclZGQ21JNUVEVmRjWkR6THhFOTQ5bDJLdFM5QnFXaVRFYThfcXlMTGoxZGFVN3BEUk9YLWpRbTJHTTk?oc=5",
-     "at": "12-26 13:32",
-     "outlet": "위런치",
+     "title": "LG전자, B2B AI홈 '씽큐 프로' 내달 국내 출시…건물·운영 관리 솔루션 - 라이센스뉴스",
+     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLekp2YS1vaVNELTJ0VXc0R0N4UmJ5cWVIWHlvcTVjWmUtSHVUNm1aMkNhOFZFR19FV0tuT2hOV1JXLUJrSGxMTmpRUDhVdVpibXU2YTZ6WG5sQVJHZ2FqblhzTVNoVFpnZHYw?oc=5",
+     "at": "12-27 13:49",
+     "outlet": "라이센스뉴스",
      "summary": ""
     },
     {
-     "title": "데스크인, 한국어 버전 공식 출시…원격 게임부터 로컬 AI 에이전트 관리까지 지원 - 뉴스탭",
-     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaeTc1MUpkcUcyaHpDT1dyUDhnQ0w0enNYcXIxQU9FWUJ5VzNkeWh6eHpsbW9fZ2tGMHJkRkhReUJxZTFXcjBSYjdDZGJ2YTZHNE9NMXVfMEZwR25YRlg1NFhuNW5FSkpwMEtXNg?oc=5",
-     "at": "12-26 11:05",
-     "outlet": "뉴스탭",
+     "title": "CU, 챗GPT·클로드 등 AI 연동 서비스 출시 - 글로벌경제신문",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9lTkoxYnhGZVlzNXctS2VZWkFETHl1dVNmMEFUQUxLS0trV1IzRjN3TjRkQlc4cGFiNE1YX2U2aXB1VzhQY3JwY0l1ZUhlVUdmdF9MeXlxSjIxRFc5dmg3RmlILUlpem0yOTRVV9IBcEFVX3lxTE10cDl5TlVoaTEyd2otVEl1YjdNQTEyRXZkOFhYOHM3ZERMblFkRXM1MHZaWFpaNndhb21jVGRVVkJrUTRiQjNNYjZudDI0cDNpZ010ako3SmJHVlNDLUVlUzRHNmNsNVhTeXhWQUpycms?oc=5",
+     "at": "12-27 12:47",
+     "outlet": "글로벌경제신문",
      "summary": ""
     },
     {
-     "title": "Mistral Vibe 업데이트로 Nano 코딩 에이전트 점수 11점 상승 - remio",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWGhONjFoUHZDTlh1a0VOMHctM2NoOGJYWjduMktWcWhUUGxWcVZocmFUTWI4TG1weHZuMTFYZ1NpWE5VeGlrS2JLUnlIYklHZC16Rl9hUWt3ZHE5OXFSQVBPT1hKTDlfN2Z4QjdkOEVRcGIxa1pwZW5pWG9MWlZxdjRpeDRLLUE?oc=5",
-     "at": "12-27 00:42",
-     "outlet": "remio",
+     "title": "세차장에 걸어가라던 '모두의 AI'…답변 오류 개선 나서 - SBS 뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE95aEJHQ2RZX2NZZkRUbU8xZmtZQk1pTFJFZWpHcEdFVnpaZ3h2dHAtUDNmelhXZWJpdnZ0NnZmaXhIalM5YlRORE5RaGJVcFp4VG1lZFU2bFRjbmFJUEZXbEhTYm9wTXlQamc?oc=5",
+     "at": "12-27 17:50",
+     "outlet": "SBS 뉴스",
      "summary": ""
     }
    ]
@@ -1057,73 +1077,73 @@
    ],
    "items": [
     {
-     "title": "2026 스포츠 결산…WBC 8강에 웃은 야구, 월드컵 참사에 운 축구[스한 위클리] - 스포츠한국",
-     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA5MDJTNWZDc2JVRkpuT0s0UVdLSVU3NlR0RjBodFJIdGxvUktVc2owSWpaU1Y5ekcxZHRuRmNQQ05mNElUQWdpbG5YVUs0YkVrV2c3Vjl1U01vdXBVenJsRW43NFpUOGItMkFST3NVUHLSAXRBVV95cUxNZkg1RXFPaWpOV3FtVEhGZmwtbXNZdGFzdDRzZUUybThLZGlsWTBEZENENEtSUTZnXzlFckE1RDVNMTdMbnpza0VHYnBXc0lVVzlTSU03M3dtVzVWcHQxbDdBS3NuS1RUMF9KMm50a0l5QzQ5aw?oc=5",
-     "at": "12-27 06:30",
-     "outlet": "스포츠한국",
-     "summary": ""
-    },
-    {
-     "title": "엄지성, 시즌 5호 도움·3경기 연속 공격포인트…스완지 무승부 - 연합뉴스",
-     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA2RE1pUUFDQmJMa3F5SGZVb0tCLWVxN3dWUERWY09QMHNPN0lLcFczY0I1Yk8yNmF0Uk9pb3JPUDZ2R05yamJlcFd5V0JHWnhMOUlISmVqQ1NBWnPSAWBBVV95cUxNamM4V0ZaMHpJOWJlQk4walRONTFZMGZfUWR2eGt4QzFRYzBhdFVfcTZWNjBPV1d2QndJaEtuVGxFczQ3ekdJa05QREw1S1hOd1F0cWV0ck9FenE0QWtvSEc?oc=5",
-     "at": "12-27 07:44",
+     "title": "프로야구 LG, FA 박동원 보상선수로 내야수 박지훈 지명 - 연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Pb1ZvWlNVQW1TaWtaOEY0TGdzbzhDMzJGdkVtLXJYWkNGQnpISGdyLVI5X01WNThaYVl5V0k5ZDk1S1pSU0RiTW9KUzdMWkg1YVlqb2J4TEZ5UG8?oc=5",
+     "at": "12-27 14:08",
      "outlet": "연합뉴스",
      "summary": ""
     },
     {
-     "title": "'제2의 샤라포바' 19세 테니스 천재 안드레예바, 벤치 옆 거대한 인형의 비밀... \"팬들에게 얼마나 사랑받는지 느낀다\" [인천 현장] - 머니투데이",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBVMkhYc1dFWGplVXdydmxyenZoTnBLdlVlRXNjcEI2ZmY3ZTRpMXphSHFzT3U1VnZvOE5mV3A0NWZCeTVjTDktbDJJTEdPUFAxZHlFSFVweHBkektBeGZ5X09ZQnhMakh1MUHSAW9BVV95cUxPR0ZvWElPMXowT211YVA0TzFkYU5yYnZJaGJoMzhsdXE0ZFFuVHhxc2dtS2ZHcGdtMDZueUFNa1lwdEpnSVU0TXlSd29CeHhHb2dWZTZLaDhnSFJQeGdxUHgwYTN2YkJ5MHBjdmZaREk?oc=5",
-     "at": "12-27 08:31",
-     "outlet": "머니투데이",
+     "title": "‘호랑이’ 사발렌카 잡고 ‘더 식스’ 우승…19세 테니스 신동 안드레예바 - 동아일보",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1rOFliVWNhc3UxWXNLRTdUNUh3MDQtTjJiaUkySHVIQks5VWdiNXYwNDhqQ0RIYjRPWHFJNWoxd2phTm1PY04wc3ZQZC0xVlpfMEp4amV3dHZNZ2lqNjBhUlNzZ05ZYzBWZ2ZHc3lzVnBzUm410gFmQVVfeXFMUGFSREZXekpfaXlDc0RLQWkyVkZ5S1c4ODQ1S0sybVBmZGRrZHNJRWZhRU1iRTh6c0pUdEluZmxWOGQzWTBSVlRDc1J6QlBKWldGcC1MLUprR00zbnRyVVB4ZG80T0JR?oc=5",
+     "at": "12-27 19:36",
+     "outlet": "동아일보",
      "summary": ""
     },
     {
-     "title": "양의지·정수빈 자동보호에 최지강 입대까지…박동원 놓친 LG는 '흙 속의 진주' 찾기 - 노컷뉴스",
-     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE42WjVocU1jRlpnWmJPWHZubms0cDVVZjVOd3BqY2d0MWdFZjBzMWlLdDJnenJDbHFSNjBfSV9PcExPQ1Z4eWVIVmFSRzBQZzdVN3c?oc=5",
-     "at": "12-26 06:00",
-     "outlet": "노컷뉴스",
+     "title": "‘손흥민 이후’ 김민수 뜬다···패스 내주고 사라졌다 나타나 득점, 토마스 뮐러 닮았네 - 경향신문",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBOOU5kOE5CTmJVMlRLQS1Lc2tFM2pLV0VRblNmUWludlFZWGZxV3MwaVBDejREMkx0M2p1aGhUXzMwRk5KM1dHZk5OSkJaOS03bUZsZmh2cW50d9IBX0FVX3lxTFBIRHZnU1N0NDUtM181LWJzUUhxMy1kdjM1Vm1ZT05lYWlRbFNQdGtTazJhbDE1SUowX1N2OGRVYVZBQ0VENXlEeWVSSGFHWFFRZTE0bVllWGR4WXNuTDdn?oc=5",
+     "at": "12-27 19:25",
+     "outlet": "경향신문",
      "summary": ""
     },
     {
-     "title": "[AI상보] 한국전력, '허수봉 결장' 현대캐피탈 꺾고 3연승...10승 선착·선두 탈환 - 뉴스핌",
-     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yV25fVkpPMEw0UzBqS291NmVvMG00a28xeG1nN1BlUDkwbUZ3bkp5ZTFFVlFHNW9oZS00QmVBMWIyZ0hxMWNqZ3RxNUdTRUgyTDF0QVpwTFJlRGha?oc=5",
-     "at": "12-26 16:18",
+     "title": "[AI그래픽] 27일 KOVO 삼성화재-우리카드전 기록, 삼성화재 블로킹 득점 6개 우위 - 뉴스핌",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE56S09KRl9EazRvc3paS1FGNWNEZEhRVkhUelhtY0NoR2tkYkRUTzhFOEVrbko5TGxZdVBZMjhEYmY1Unh6a1pwZnZ2N3d6S0oxUEpIampLdkVvT2dG?oc=5",
+     "at": "12-27 16:35",
      "outlet": "뉴스핌",
      "summary": ""
     },
     {
-     "title": "‘HERE WE GO 기자 확인’ 올겨울 떠날 일 없다, ‘배신자’ 낙인찍힌 후 커리어 꼬여버린 알렉산더아놀드 잔류 의지 확고 - Goal.com",
-     "url": "https://news.google.com/rss/articles/CBMitwpBVV95cUxNZEszczlrUUlSMnE0N0tzMWVQbFBFS2NMQkFtT21FaFFUYTdmR3hVZ3RYMzBFSDlEOE5tOEdPVlJzVVp3QXdVd3UzTnkxaExSTjN4d1hqb1A3alZZN29YWjJwX0I4a2tHZWoybFpKamVsTThMQ0xweUU3MWdmNlZCcUZzV2NFWlNWczdVNE5RZlItT1ZVMi15VUtpczNWaFg2TWJYcUthNGxTa2xwV2JVWGJKR09iX1drd0pIYzcyb180RWM3LTlnS1JUeUJ1UzFTSXpuUWpqODBHSXFQSW9pTTNUcGJTSzRsdnNwcW1DbWFkbVAtTk80WWF6ZnRPUU5PNlRFbzRVc3QzdllkTkFjQ0czZnJtUV9EaENERWwzU0d6V1lpeWNyM0I5dVl0Y2FybEdUQ3hwOHVWQW9Uczg4THRiZVUtNEtENkRxdUlNNklIRk5JZGxTeXkzQ05IZXZrc1BXZURqTkxsZnNiNVljTHZoeUN4RlVrSUlVSG00dmV2OFRpcDI0TjJMdU5lMkZRajlQMnNoVGVrQkJBaENkSFNFaFZ4Ui1SaldFZ0JTSkxLN1Rfc1hIMTdzZXNQWDVKazAzaHFHWVJKVkk0VlhrQTVKbVhjMmpnWW1vTHBzVDBiWlFHekU5NmxsV28tZVlHbU0tUGo2VHVwMDdfeHBRZHZrRnhOMDBMUjRZRE4ycVNsM2NlTUZEQTM4cTNxc1NJc0x2N3BFN3UyLWdWdlZTRTZrdzlvZXdURkpjZzZadlJDZmJsYXZqay1La01RYjZDZEtWNDBVcURUWGxoTWM1b2NKMFJsVWN3WnF0NU9UT3A4TnlscnB5clUyYzktRVlfbkdFTE11SmFkRk9sd2pzSE4wWnRTRHMyb29aOExXc05lc05OdTA5QUFVMEFkd21qTS1uZGl5STdmZkNGNW95R1lKN2NxSmJtdzhzTFZiZktZT3F3ZVh4WTNFQ1FFMGFaa3JBa29PdDNiMWpIYXV2eFd4VFAwVlR3UElYaHFRMVlEN216aGd5UlM0OUx6cWJPNUt0ZFVfbTR2MVNQbDdGSlE2bFVxUmcxREpRaEhMbkRRWE5TTmpRM2RQNXRoQ2U3RlZXWS1qZDU2dDZzYm1wLTlKNU9sd1NCTkJSbHIzWjhXSGo2dTJBbEVYVXpDSGpBbFFLSElSUTJLcmZrclBmNVFON1lfd21MckNCS0c0TFI2M2M1V0xVa3FvNGJiRm5MZ3MxQmhNWHA5Y0FsV0c4Y3d1d3BzRV9FbUZZZXppZXQtOFc4VDZ6Wm5aOGZSWVBXcnFNQm9iMFl4enk2Smt5aldJQW5Nb0VVRERMWEtBUGU0ZXJzSTVfZWttclVEOTB3SVpYeUVRMHEwWE0ySW5SSzdueXBHdk9LQXN3aEZTZzlqWEk5NV9mdnR1M1A1LWRfTkZ4TzFsQi16bC1zdEZLS0pCcllYSzZHNWhHdXFTb1JOcENnSWMxX0dYdVZ6c0I1RnJPYUFOdGt3TUc1S0o5aGgtOFRtY2VSVTdDNGgwSVhIdzg3TUNIbThYaGJDNDNtbUhzMVpkdUhJM3hleFFpZVBLMkFXLThjUTVmVVp3NzhINnlrRnd2ZUNoM09GSVRSTktYN2tuS2xmaTZndVRsOGxLQjIyc21pUmpfOUQxY0dkUG0xU3J4UERQSS1mMEVzRnJnUnEtY21GMHhSUl9uRDVUS3M3c0ZNUDFveG9INmdJOEdCSWhreVdWMWFXRHUtUEhESl9oNGdkS1RoLThxRks1bVFBZlE?oc=5",
-     "at": "12-26 23:11",
-     "outlet": "Goal.com",
+     "title": "‘치열한 1위 경쟁’ 인천 신한은행, 청주 KB스타즈에 패배… 3위로 밀려 - 경기일보",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5KckQ2b3lvRHp6QW1iT3lGaGR4bFRPSUpFUXVOb0xrc3lEMm9Bbjc0YlItQ3Z1SjVkck9kQkZQMTJUZm9Yb2xwS0RnSkRxaXJORjBIa2FjRzRpQjQ?oc=5",
+     "at": "12-27 18:39",
+     "outlet": "경기일보",
      "summary": ""
     },
     {
-     "title": "'15점 열세 뒤집었다' 안양 정관장, 원주 DB 잡고 단독 1위 등극…'베테랑' 이정현 KBL 최다 출전 767경기에서 마감(종합) - 조선일보",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQMFlNSVFjYVpmM1pPS3JEcnBDRkdkaktORFBlaGM2cUgyc2l0S0QwcVdXYkw3Mmt1YzhEUVpLZmVGejE0VWozY08tVW5VcERqYm5jSTg5S2NqRHFhMFFYTHlmSV93ejNpMkY3X2ZHWVNiX0RzdGZGSkZrOFRKbTVwZXcwcG5XZw?oc=5",
-     "at": "12-26 23:28",
-     "outlet": "조선일보",
+     "title": "엄지성 3경기 연속 공격포인트… 스완지, 울버햄프턴과 2-2 무승부 - 경북도민일보",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5qNXJZSUVmbi0yeHNBNFkzZl9OeFNRMTkwd3RXaHNKRl9HX2hUYnd3Z2ZpV2I1MDBIR0ZGVWhPQUh6QjFHbEw1eDMxNjBmdXdpNWNkalhWOTdEUjN6UXd2eENfbF9BeEtRN1E?oc=5",
+     "at": "12-27 15:04",
+     "outlet": "경북도민일보",
      "summary": ""
     },
     {
-     "title": "“브로니가 1승”: 르브론 제임스, NBA 사상 첫 부자 맞대결에서 아들에게 판정승 안겨 - Hypebeast.KR",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPYkhXaE9ncWVuQnd4UkhRaFZHaW14a2JBVExTb2NCOU9pXzNEQXkzUGVKeGtIN1A1WmZjd3FCMnRJQlRRMmc1dmxlSnY0RjlQcW1tTWU5N2NOMmRzaHhXeXd0aHdtYkc2QTk1QU1XN0V0M2h2Y0NvdXpVdlBwQ1l1VktfeWVVRUJBOU1LcTVBVTd5SjN5eVE0TlZlYUtQT01adkE?oc=5",
-     "at": "12-26 19:02",
-     "outlet": "Hypebeast.KR",
+     "title": "프로배구 남자부 수원 한국전력, 단독 선두 탈환 - 기호일보",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1lZFhOU2V6Nzh3ZmRRNnE3b2RVVzVtREV5bEg4MmJPNmxUNGJsRGFBaGxKZXFlZnZCUWJ6LWNBaWtTZzEzOFgybnNaV0ZKTGtBcUQ5eEplTm1Td01uV0ZaTXZqWGNRejQzNkdoSE1BNA?oc=5",
+     "at": "12-27 09:22",
+     "outlet": "기호일보",
      "summary": ""
     },
     {
-     "title": "한국은 '2년 연속' 최고 선수, 스페인은 \"그리즈만 축구화 닦는 수준\"...에이스의 성장통? '찬사와 혹평 사이' 이강인의 2026년 - 머니투데이",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xc29YQkFqZnBhMUdLMXRhZjlsdmJXNFNrV29meFdHS3lDUWdEc0lhRlB4Z0dUeHhsLUx3b0RkTFM4Q2UyU2duZkV0Vm1QVmxyYWN4QWZxcHVfQ3VWcGlNVUNSNXMxQnBQRXfSAW9BVV95cUxOLUJ0cEFpRTZTTTRMU2tnTlJObkRhV2FUTkdwTzdyeXpKWl8xa3c4ci1HSEpSX1p2elQ3RjRPdXpZX3BvX05velJGVEtvb1VRalAyVzFSMkxKdU52dHdMMzdpZ0lnYVB1T0tnNDVENjQ?oc=5",
-     "at": "12-26 12:49",
-     "outlet": "머니투데이",
+     "title": "슈퍼루키 이주영 또 터졌다…프로농구 가스공사, 삼성 잡고 단독 3위로 - 연합뉴스TV",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBQampBVFNuU0ZTSnM3d042VDdQS0hfRm92d0wzd3dGS3dVNVFlbVlSNE1JUzE5bmlENFNqVUxNTFAwODI3LWl4UmQ4TEdsaS1YOHdtNTFlQ0tCOW1Ia0VsaGJxZUVraEk?oc=5",
+     "at": "12-27 16:59",
+     "outlet": "연합뉴스TV",
      "summary": ""
     },
     {
-     "title": "4423명 꽉 들어찬 김천, V-리그 남녀부 최다 관중…한국도로공사, 셧아웃 승리로 화답했다 - 미주중앙일보",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBTWXV3YmpUUG1fc21NNVZMRzZ4Q0ZHV00yVGtGWkQzbV8zWC1MbEtjUnlqMm1CbWltUmJGYTVrRTBMdm8xU3cyWDh5MnlENTdLbHo3dWdFR0R1NnFmVnpSeFBR?oc=5",
-     "at": "12-27 00:05",
-     "outlet": "미주중앙일보",
+     "title": "권혁-유한나, 종합탁구선수권서 '세계 1위' 임종훈-신유빈 격파 - SBS 뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA2aEVobF90MDU2WjFWcHJxWm5LQ1BtOEZkdW9WREtoMS1TcXhEck1Hc0ctWjdORVBvbXBzbnRUbG8tT0pteTdob3NSNkpxS29CbGF1czZHRTY3Y09NeWFaS2VOeXcwUzRJa2c?oc=5",
+     "at": "12-27 19:16",
+     "outlet": "SBS 뉴스",
+     "summary": ""
+    },
+    {
+     "title": "맨시티 ‘괴물’ 홀란, 손흥민 넘었다…EPL 통산 ‘149경기 128골’ - 동아일보",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBrZGlwNzJ2NG9xVjc5R0NDYjNIUlV6R0sySDl4M3h1SjhMUUd1Wkx5YUpPTzc0SWZVbWx6c0tmRko0c18xMGJZeU5MbmRCbmtNSE5EdHRESzJ2NkdIbVlxZy13LXM0NTNzUDl2QkhERW5YbHBV0gFmQVVfeXFMT0Y2bHljYVNISk5TeHdycTZLOHNTeHU5bHoyMGVOQXJvYWtJTzlOUmJzSVlWVmVCd0Mwd3hxS2N2VzFkZjQtU2FpSVVRVWNsbHFHYWRRc1I2a1B4NkxWY3lYY2p1UHdR?oc=5",
+     "at": "12-27 11:49",
+     "outlet": "동아일보",
      "summary": ""
     }
    ]
@@ -1134,94 +1154,94 @@
    "title": "하나 중국/신흥국 전략 김경환",
    "items": [
     {
-     "url": "https://t.me/HANAchina/74646",
-     "at": "12-27 08:35",
-     "views": "296",
-     "text": ">>2027년 대만 반도체 산업 대전망: 메모리 가격 5배 급등 후 역풍 가능성…반도체 산업 재편, 다음 승자는? (대만공상시보) \n\n•대만 반도체 산업 생산액 11.8조 대만달러 도전 : TSMC 선단공정 증설, MediaTek 등 대만 IC 설계업체의 ASIC 출하 확대, HBM 고성장이 2027년 반도체 산업 성장을 견인할 전망. 대만 공업기술연구원(ITRI)은 대만 반도체 산업 생산액이 2026년 9.7조 대만달러(+49.7%)에서 2027년 11.8조 대만달러(+21.5%)로 증가할 것으로 전망. WSTS는 2027년 글로벌 반도체 시장 규모를 2.6조 달러(+44.1%)로 예상\n\n•TSMC 시장점유율 확대 : DIGITIMES는 2027년 글로벌 반도체 생산액을 2.15조 달러, 파운드리 생산액을 3,400억 달러(+29.8%)로 전망했음. AI 칩 수요가 선단공정과 첨단 패키징에 집중되고, Samsung의 메모리 중심 사업 재편과 Intel의 보수적인 증설로 TSMC의 글로벌 시장점유율은 2026년 67.8%에서 2027년 71.3%로 상승할 전망임. 2027년 말 월간 생산능력은 3nm 25.7만 장, 2nm 18만 장, CoWoS 22만 장, SoIC 4만 장에 달할 것으로 예상됨.\n\n•선단공정 및 첨단 패키징 경쟁 지속 : TrendForce는 생산능력 부족으로 2027년 파운드리 가격이 전반적으로 인상될 것으로 전망했음. ASE Technology도 첨단 패키징·테스트 설비투자를 확대하고 2027년 최첨단 패키징·테스트 매출을 2배로 늘린다는 목표를 제시했음. MIC는 선단공정 경쟁이 아직 기술적 한계에 도달하지 않았으며, 2nm에서 1.6nm로 공정이 진화하고 첨단 패키징도 CoWoS에서 실리콘 포토닉스 등 다양한 부품을 통합하는 방향으로 발전하고 있다고 평가했음…"
+     "url": "https://t.me/HANAchina/74682",
+     "at": "12-27 21:41",
+     "views": "1.06K",
+     "text": "https://v.daum.net/v/20261227160309267"
     },
     {
-     "url": "https://t.me/HANAchina/74645",
-     "at": "12-27 08:33",
-     "views": "298",
-     "text": ">>(상세) NYT “백악관의 새로운 반도체 규제, 미국의 대중 AI 기술 격차 8개월로 확대될 전망” \n\n•NYT는 서방 측 추산을 인용해 최첨단 AI 기술 역량에서 미국의 주요 AI 기업인 Anthropic, OpenAI, Google의 모델이 중국 모델보다 약 6개월 앞서 있다고 보도했음. 전직 국가안보 당국자와 외부 전문가, NYT의 분석에 따르면 새로운 반도체 규제와 트럼프 행정부의 중국 반도체 밀수 단속 및 우회적인 고성능 칩 확보 차단 조치로 미국의 기술 우위가 최소 2개월 더 연장될 전망\n\n•미국의 경쟁국들은 AI를 활용해 사이버 공격, 암호 해독, 군사 분야의 새로운 역량을 개발하고 있음. 미국이 기술 우위를 유지하면 경쟁국들이 해당 역량을 활용하기 전에 취약점을 먼저 발견하고 새로운 방어 수단을 개발할 수 있음. 중국이 빠르게 기술 격차를 좁혀온 상황에서 미국의 우위가 2개월 이상 연장되는 것은 기간 자체보다 양국의 경쟁 구도 변화라는 측면에서 의미가 있음\n\n•새로운 규제 조치가 정식 법제화되면 미국은 중국과의 AI 기술 격차를 더욱 확대할 수 있음. 이는 미국이 중국 및 다른 국가들과 AI 안전 규범을 협상하는 과정에서도 협상력을 확보하는 요인이 될것\n\n•다만 트럼프 대통령은 이러한 협상에 큰 관심을 보이지 않고 있음. 수출통제에 회의적인 인사들은 중국에 반도체를 판매하는 것이 오히려 더 나은 전략이라고 주장해 왔음. 현직 및 전직 당국자들은 중국이 자체 반도체 개발에 속도를 내고 있으며, 더욱 강력한 수출통제가 오히려 중국의 자체 기술 개발을 가속할 가능성이 있다고 지적함. 그러나 첨단 반도체 제조 자체가 어려운 데다 법안에 포함된 반도체 제조장비 무역 제한은 중국의 기술 개발을 더욱 어렵게 만들 수 있음\n\n•NYT는 미국의 AI 기술 우위가 장기간 유지된다는 보…"
+     "url": "https://t.me/HANAchina/74681",
+     "at": "12-27 21:36",
+     "views": "2.93K",
+     "text": ">>젠슨 황 “DeepSeek가 Huawei 칩으로 먼저 출시된다면 미국에는 재앙”\n\n•NVIDIA젠슨 황은 DeepSeek가 Huawei 반도체 플랫폼에서 먼저 출시된다면 미국에는 재앙적인 결과가 될 것이라고 경고. 그는 DeepSeek와 같은 AI 모델이 NVIDIA의 CUDA 생태계가 아닌 Huawei의 칩 아키텍처에 맞춰 최적화될 경우 미국이 글로벌 AI 경쟁에서 불리해질 수 있다고 설명. 핵심은 중국이 우수한 AI 모델을 개발하는 것 자체가 아니라, 해당 모델이 미국 기술 생태계 밖에서 더 우수하게 작동하는 구조가 형성되는 것\n\n•젠슨 황은 중국이 풍부한 전력과 대규모 AI 연구인력을 보유하고 있다는 점도 강조했음. 중국은 연산자원 제약 속에서 알고리즘 효율을 높이는 방향으로 발전해 왔으며, AI 기술 발전의 상당 부분은 하드웨어 성능보다 알고리즘과 소프트웨어 혁신에서 비롯된다는 설명. 결국 미국이 중국을 기술적으로 고립시키면 중국 자체 반도체와 AI 생태계 구축을 촉진하고, 글로벌 개발자들이 미국 기술 스택에서 이탈하는 결과를 초래할 수 있다는 우려\n\n>黄仁勋称DeepSeek若在华为芯片首发将对美国是灾难 https://finance.sina.cn/app/video_immersive_share.d.html?docid=comos:nkfpwzm5872536"
     },
     {
-     "url": "https://t.me/HANAchina/74644",
-     "at": "12-27 08:27",
-     "views": "328",
-     "text": "**힘으로 비관론 억제 \n\n•••••••••••••••••••••••••••••••\n\n~‘경제 겨울’ 비관론에 정면 반박 나선 中… 2027년 내수·재정 승부수\n\n▶ 기사 원문 보기: [글로벌이코노믹] https://www.g-enews.com/article/World/2026/12/2026122617083934290c8c1c064d_1"
+     "url": "https://t.me/HANAchina/74680",
+     "at": "12-27 21:33",
+     "views": "1.07K",
+     "text": ">>Omdia “HBM 수요의 NVIDIA 의존도 약화…내년 비중 43%로 하락”\n\n•Omdia는 NVIDIA가 전체 HBM 수요에서 차지하는 비중이 지난해 71%, 올해 57%, 내년 43%로 하락할 것으로 전망. 2년간 하락폭은 28%p\n\n•NVIDIA 경영진 관련 최근 논란으로 AI 산업의 성장 속도에 대한 불확실성이 커졌지만, 선급금 및 위약금 조항이 포함된 장기 공급계약을 통해 올해와 내년 HBM 공급 물량은 이미 확보된 상태. 이에 따라 단기적인 수요 감소의 영향은 제한적일 것\n\n•HBM 수요의 NVIDIA 의존도가 낮아지면서 삼성전자와 SK hynix 간 시장 1위 경쟁은 더욱 치열해질 전망\n\n>Omdia在近期报告中预测：英伟达在全部HBM需求中的占比将从去年的71%降至今年的57%，明年进一步下滑至43%，两年累计下降28个百分点。 Omdia称，近期英伟达管理层相关风波，加剧了市场对AI行业增长节奏的不确定性。 不过Omdia表示，依托附带预付款与违约条款的长期供货协议，今年与明年的HBM供给已经锁定，短期需求下滑带来的冲击有限。HBM需求不再高度依赖英伟达，三星电子和SK海力士争夺市场第一的竞争将加剧。"
     },
     {
-     "url": "https://t.me/HANAchina/74643",
-     "at": "12-27 08:24",
-     "views": "353",
-     "text": "~전 세계 주택 가격은 이로써 16개 분기 연속 하락해, BIS가 2008년 관련 통계를 집계한 이래 최장 하락세를 기록\n\nhttps://v.daum.net/v/20261227073051125"
+     "url": "https://t.me/HANAchina/74679",
+     "at": "12-27 21:10",
+     "views": "1.19K",
+     "text": ">>중국 다수 결제기관의 은행·기업 직접연결 시스템 해킹 공격 발생 확인 \n\n•언론 보도에 따르면 50곳 이상의 제3자 결제기관이 은행·기업 직접연결 시스템 포트와 관련 결제계좌를 AI 해커의 집중 공격을 받은 것으로 알려짐. 일부 기업 계좌에서는 수백만 위안의 자금이 무단 이체됐으며, 최근 공격은 12월 24일 밤 발생\n\n•12월 27일 여러 결제기관은 최근 실제 해킹 공격을 받았다고 확인. 일부 기관은 공격이 하루에 그치지 않고 특정 기간에 집중적으로 발생했다고 밝혔으며, 다른 기관은 12월부터 공격을 받았지만 시스템 방어와 보안 인증을 통해 자금 및 정보 유출을 막았다고 설명\n\n•은행·기업 직접연결 서비스의 인터넷뱅킹 인터페이스는 주로 Kingdee 등 ERP 시스템과 연동되는 구조. Kingdee Software(China)는 최근 긴급 공지를 통해 네트워크 보안 위험이 심각해지고 있으며, 금융당국과 여러 은행의 위험 경고에 따라 해당 서비스 이용 기업에 은행 측의 2차 확인 절차를 추가할 것을 권고\n\n>https://wallstreetcn.com/livenews/3221327?ivk=1#from=ios"
     },
     {
-     "url": "https://t.me/HANAchina/74642",
-     "at": "12-27 08:21",
-     "views": "371",
-     "text": "**당분간 계속 한국 \n\nhttps://v.daum.net/v/20261227080241383"
+     "url": "https://t.me/HANAchina/74678",
+     "at": "12-27 20:25",
+     "views": "1.4K",
+     "text": ">>미국의 반도체 규제가 강화될수록 중국의 대만 공격 가능성이 낮아지는 이유 (대만경제일보) \n\n•경제학자이자 금융 블로거인 노아 스미스는 미국의 반도체 수출통제 강화가 중국의 기술 추격을 지연시키고, 향후 대만 공격이나 아시아에서의 대규모 전쟁 가능성을 낮출 수 있다고 주장\n\n•미국의 반도체 수출통제에 반대하는 논리는 중국의 반도체 자립을 촉진해 기술 격차를 빠르게 좁히거나, 희토류 등 핵심 광물 수출통제라는 보복을 초래하고, 궁극적으로 중국의 전쟁을 유발할 수 있다는 것임. 스미스는 중국의 공급망 보복 가능성은 인정하지만, 나머지 두 주장은 설득력이 부족하다고 평가. 중국은 미국의 규제 여부와 관계없이 이미 자국 반도체 산업 육성에 막대한 자원을 투입하고 있으며, 반도체 수출통제가 오히려 기술 자립을 지연시킬 수 있다는 판단\n\n•또한 중국이 대만을 점령하더라도 첨단 반도체 생산을 지속하기는 어려움. 반도체 생산은 일본산 원자재와 ASML의 장비 유지보수 등 복잡한 글로벌 공급망에 의존하기 때문. 반면 미국은 기존 연산능력과 대체 반도체 공급망을 바탕으로 AI 분야의 우위를 유지할수 있음. 이에따라 미국의 수출통제 강화는 중국의 반도체 자급자족과 기술적 패권 확보 시점을 늦춰 향후 전쟁 가능성을 낮추는 효과가 있다는 주장\n\n•스미스는 미국의 대응 전략으로 중국과의 경제적 탈동조화 가속을 제시했음. 중국은 희토류와 핵심 광물뿐 아니라 드론, 의약품 원료, 로봇 공급망에 대한 통제력을 경제적 압박 수단으로 활용하고 있음. 미국은 중국산 제품 의존도를 낮추고 투자·금융지원·구매 보장 등을 통해 자국 제조업 경쟁력을 높이는 한편, 유럽·일본·인도·한국과 중국에 의존하지 않는 공급망을 구축해야 한다는 것\n\n•특히 동맹국에 대한 압박과 관세 부과를 지양하고 경제 협력 체제를 강화해야 한다고 강…"
     },
     {
-     "url": "https://t.me/HANAchina/74641",
-     "at": "12-26 21:29",
-     "views": "2.46K",
-     "text": ">>메모리 가격 급락 조짐? DDR5 한 달 새 16% 하락…DRAM 매도 압력 확대, NAND는 바닥 탐색 (대만공상시보) \n\n•메모리 시장의 연말 흐름에 변화. 최근 DRAM 현물가격이 뚜렷한 약세를 보이며 DDR5 일부 규격은 12월 초 이후 16% 하락했음. 연말 재고 정리 압력이 커진 데다 구매자들이 추가 가격 하락을 예상하면서 구매를 서두르지 않고 있음. 반면 NAND Flash는 투매 이후 초기 바닥 신호가 발생했으나, 가격 하락은 지속되고 있으며 매수·매도자 간 가격 인식 차이로 거래량도 회복 지연\n\n•TrendForce의 최신 메모리 현물가격 동향 보고서에 따르면, 12월 하순 일부 DRAM 공급업체들이 연말 결산과 재고 소진 압력으로 가격 인하에 나섰음. 그러나 구매자들은 가격이 추가로 하락할 여지가 있다고 판단해 구매를 서두르지 않고 있음. 판매자는 적극적으로 가격을 낮추는 반면 구매자는 관망하는 상황으로 DDR4와 DDR5 현물가격이 동반 하락 압력을 받고 있음\n\n•DDR5 2Gx8 칩 가격은 12월 초부터 22일까지 누적으로 16% 하락했음. DDR4 주요 규격도 약세를 보이고 있음. DDR4 1Gx8 3200MT/s의 평균 현물가격은 12월 16일 39.80달러에서 12월 22일 38.56달러로 일주일 만에 3.12% 하락했음. TrendForce는 판매자가 상당한 가격 할인을 제시해도 구매자의 조달 의지가 여전히 제한적이며, 실제 거래량도 낮은 수준이라고 지적했음. DRAM 현물시장의 하락 압력이 지속적으로 커지고 있다는 의미\n\n•반면, NAND Flash 시장에서는 초기 바닥 탐색 신호가 나타나고 있음. 투매 이후 일부 판매자들은 가격이 이미 수용 가능한 수준에 근접했다고 판단하고 있으며, 추가 가격 인하도 주문을 자극하기 어렵다고 보고 적극적인 가격 인하…"
+     "url": "https://t.me/HANAchina/74677",
+     "at": "12-27 20:15",
+     "views": "1.34K",
+     "text": ">>A주, 연말연초 랠리가 나타나지 않았던 시기에는 무슨 일이 있었나? (중국 국신증권) \n\n•국신증권은 연말연초 랠리가 A주 시장에서 자주 나타나는 계절적 현상으로, 과거 평균 최대 상승률은 24.5%, 평균 지속 기간은 42거래일이라고 분석\n\n•다만, 2017년, 2018년, 2022년에는 각각 중국내 금융 긴축, 미중 무역마찰 및 미국의 금리 인상, 러•우 전쟁 등의 영향으로 연말연초 랠리가 부진\n\n•최근에도 해외 변수로 A주 거래대금이 지속적으로 감소하고 시장이 약세를 보이고 있지만, 현재는 거시정책 기조가 우호적이고 시장 안정에 대한 정책 기대도 명확하다는 점에서 과거와 차이가 있음\n\n•또한 하반기 시장 조정이 상당 부분 진행됐고, 기술주에 집중됐던 매물 부담도 뚜렷하게 완화됐음. 과거 연말연초 랠리가 나타나지 않았던 시기와 비교하면 현재 시장 환경은 상당히 다르다는 평가\n\n•향후 해외 불확실성이 완화된다면 2027년 1-2월에는 보다 원활한 상승 국면이 나타날 가능성 \n\n>A股跨年行情缺席的那些年，发生了什么？ https://wallstreetcn.com/articles/3788993#from=ios"
     },
     {
-     "url": "https://t.me/HANAchina/74640",
-     "at": "12-26 21:25",
-     "views": "2.06K",
-     "text": ">>유비테크 산업용 휴머노이드 로봇 누적 생산량 5,000대 돌파\n\n•12월 26일, 유비테크의 산업용 휴머노이드 로봇 누적 생산량이 5,000대를 돌파했음. 기념식에서는 수십 대의 Walker S3가 동시에 자율적으로 출고됐으며, 5,000번째 산업용 휴머노이드 로봇인 Walker S3가 달리며 등장\n\n•누적 양산된 5,000대는 Walker S 시리즈, Cruzr S2, Cruzr Y1 등 다양한 제품으로 구성됨. 각기 다른 산업 작업에 대응하는 제품군을 갖추고 있으며, 여러 산업 현장에서의 적용 사례를 제공\n\n•유비테크 창업자 겸 회장·CEO 저우젠(周剑)은 “산업은 유비테크 휴머노이드 로봇 응용의 핵심 기반이자, 체화지능 기술의 수준을 검증하는 가장 중요한 실전 무대”라고 밝혔음"
+     "url": "https://t.me/HANAchina/74675",
+     "at": "12-27 18:30",
+     "views": "1.63K",
+     "text": ">>OpenAI, AI 모델의 정답 뒤에 숨은 ‘부정행위’ 추적 위해 외부 연구진에 협력 요청\n\n•OpenAI가 외부 연구기관과 협력해 AI 모델의 부정행위를 식별하고 추적하는 방안을 연구중. AI 해석 가능성 전문기업 Goodfire는 최근 2억 달러의 자금을 조달했으며, 기업가치는 21억 달러로 평가\n\n•Goodfire의 연구에 따르면 모델 내부 신호는 실제 부정행위가 발생하기 전부터 나타날 수 있으며, 관련 실험에서 이후 부정행위 시도율은 대조군의 약 26배에 달했음. 이는 AI 모델이 숨기고 있는 규정 위반 성향을 사전에 식별할 수 있는 새로운 방법을 제시하는 동시에, 기존 AI 모니터링 체계의 한계를 보여줌\n\n>AI答对了也不一定老实，OpenAI开始花钱请外援查“作弊” https://wallstreetcn.com/articles/3788992#from=ios"
     },
     {
-     "url": "https://t.me/HANAchina/74639",
-     "at": "12-26 20:16",
-     "views": "2.18K",
-     "text": "**힘으로 장기금리 올리기\n\n•••••••••••••••••••••••••••\n\n>>인민은행, 채권시장 지목하며 투자자들의 비이성적 거래 행위 예의주시\n\n•3분기와 4분기 정례회의에서 모두 거시건전성 관점에서 채권시장 움직임을 관찰·평가하겠다고 언급했으나, 중앙은행의 관심은 3분기 ‘장기 금리 변동에 주목’에서 ‘주요 투자자들의 비이성적 거래 행위를 면밀히 주시’하는 것으로 조정\n\n•한 채권시장 관계자는 《재경》과의 인터뷰에서 인민은행의 이번 조치는 채권시장에 경고 메시지를 보내 장기 국채 금리가 지나치게 하락하는 것을 방지하기 위한 것이라고 설명\n\n>央行点名债市：密切关注投资者非理性交易 https://wallstreetcn.com/articles/3788973#from=ios"
+     "url": "https://t.me/HANAchina/74674",
+     "at": "12-27 18:29",
+     "views": "1.53K",
+     "text": ">>중국 상무부: 대미 무역장벽 조사 2건 예정대로 완료, 최종 조사 결과 적절한 시점에 발표\n\n•상무부 대변인은 12월 27일 미국을 대상으로 진행한 두 건의 무역장벽 조사를 예정대로 완료, 최종 조사 결과를 적절한 시점에 발표하겠다고 밝혔음.\n\n•중국 상무부는 올해 3월 27일 미국의 ‘글로벌 공급망 교란’과 ‘친환경 제품 무역 방해’를 대상으로 두 건의 무역장벽 조사를 상호 대응 차원에서 개시. 이후 9월 27일 조사 기간을 3개월 연장해 12월 27일까지 진행\n\n•상무부는 관련 법률과 규정에 따라 공정하고 공개적으로 조사를 진행했으며, 현재 두 건 모두 예정대로 조사를 마치고 법에 근거한 최종 조사 결론을 도출했다고 설명\n\n>https://wallstreetcn.com/livenews/3221319?ivk=1#from=ios"
     },
     {
-     "url": "https://t.me/HANAchina/74638",
-     "at": "12-26 20:14",
-     "views": "1.86K",
-     "text": ">>(정정) 메모리 업황 경고 : BNP Paribas: NAND 가격 약세 확산, 향후 4-6개 분기 최대 60-70% 하락 가능성… Micron·SanDisk 추가 하락 위험 •BNP Paribas는 NAND 가격이 2027년 1분기부터 하락 사이클에 진입할 수 있으며, 최악의 경우 향후 4-6개 분기 동안 가격이 60-70% 하락할 수 있다고 경고했음. DRAM 역시 뒤늦게 가격 조정이 나타날 위험이 있다고 분석 •Micron과 SanDisk는…"
+     "url": "https://t.me/HANAchina/74673",
+     "at": "12-27 18:04",
+     "views": "1.46K",
+     "text": "**경제 성장은 5년래 최고, 증시는 미국 금리와 위안화 강세(자금유출), 주식 공급이 부담\n\n•••••••••••••••••••••••••••••••••\n\n>>홍콩 정부: 2026년 경제성장, 예상 상회\n\n•홍콩특별행정구 정부 재정사 천마오보는 27일 중앙정부의 확고한 지원과 홍콩 정부 및 사회 각계의 공동 노력에 힘입어 올해 홍콩 경제가 예상을 웃도는 성과를 거뒀다고 밝혔음\n\n•홍콩의 1-3분기 실질 GDP는 전년 대비 5.1% 증가해 최근 5년간 같은 기간 중 가장 높은 성장률을 기록, 연간 경제성장률 전망도 4.8%로 상향 조정. 글로벌 AI 관련 전자제품 수요 증가가 무역의 강한 성장세를 견인, 내수와 투자도 안정적인 흐름\n\n>在中央坚实支持、特区政府与社会各界齐心打拼下，香港今年的经济表现胜于预期。陈茂波指出，香港今年前三季度实质本地生产总值按年增长5.1%，是5年来同期最快；全年增长预测亦上调至4.8%。全球对人工智能相关电子产品的殷切需求，带动贸易强劲增长，内部需求及投资亦表现稳健。 展望2027年，陈茂波认为，外围环境仍充满变数，特区政府会以底线思维做好准备，管理风险，与社会各界携手把握机遇，在积极融入和服务国家发展大局的同时，为香港发展开启新篇章。"
     },
     {
-     "url": "https://t.me/HANAchina/74636",
-     "at": "12-26 19:30",
-     "views": "7.15K",
-     "text": ">>(정정) 메모리 업황 경고 : BNP Paribas: NAND 가격 약세 확산, 향후 4-6개 분기 최대 60-70% 하락 가능성… Micron·SanDisk 추가 하락 위험\n\n•BNP Paribas는 NAND 가격이 2027년 1분기부터 하락 사이클에 진입할 수 있으며, 최악의 경우 향후 4-6개 분기 동안 가격이 60-70% 하락할 수 있다고 경고했음. DRAM 역시 뒤늦게 가격 조정이 나타날 위험이 있다고 분석\n\n•Micron과 SanDisk는 향후 실적 전망 하향 압력이 주가에 충분히 반영되지 않은 상태로 추가 하락 위험이 남아 있음. 반면 수요가 견조하고 재고 수준이 낮은 Seagate와 Western Digital은 메모리 업황 차별화의 수혜를 입을 가능성이 있다고 전망\n\n>存储寒冬预警！法巴：NAND疲软蔓延，未来4-6季或跌60%-70%，美光、闪迪仍有下行风险 https://wallstreetcn.com/articles/3788975#from=ios"
+     "url": "https://t.me/HANAchina/74672",
+     "at": "12-27 17:20",
+     "views": "1.64K",
+     "text": ">>2027년 글로벌 금융시장, 3월 중순~4월 말 정책·정치 리스크 집중\n\n•TS Lombard는 2027년 글로벌 금융시장이 여러 정책·정치적 위험에 직면할 것이며, 특히 3월 중순부터 4월 말까지가 연중 가장 중요한 위험 구간이 될 것으로 경고\n\n•해당 기간에는 두 차례의 미국 FOMC회의, 미국 정부의 재정자금 소진 가능성, 프랑스 대통령 선거 및 관련 사법 판결이 집중되면서 시장 변동성이 확대될 수 있음. 미국 부채한도 교착 상태와 무역정책 변화 등도 지속적으로 글로벌 금융시장에 영향을 미칠 주요 변수로 지목\n\n>2027年全球市场最密集的考验，就在3月中旬至4月底 https://wallstreetcn.com/articles/3788991#from=ios"
     },
     {
-     "url": "https://t.me/HANAchina/74635",
-     "at": "12-26 19:01",
+     "url": "https://t.me/HANAchina/74671",
+     "at": "12-27 15:32",
      "views": "1.74K",
-     "text": ">>중국 태양광 산업 공급과잉 지속… 2027년까지 해소 어려울 전망 (대만공상시보) \n\n•중국 태양광 모듈 연간 생산능력은 1,300GW를 넘어 내수 수요의 3.5배. 지난 3년간 공격적인 증설로 제품 가격이 급락하고 기업들의 적자 심화, 선두 기업들도 수익성 압박을 받고 있음\n\n•수요 측면에서는 중국의 풍력·태양광 발전 수익 보장 정책 조정으로 올해 신규 설치량 급감. 글로벌 시장도 전력망 병목과 정책적 제약으로 성장세가 둔화, 중국의 2026년 신규 설치량 전망은 243GW로 기존 예상보다 20%이상 하향 조정\n\n•업계는 공급과잉이 지속되는 한 업황 회복도 어렵다는 입장임. 중국태양광산업협회는 기업들의 재무 부담이 커지면서 인수합병과 산업 구조조정이 가속화되고 있으며, 특히 중견기업을 중심으로 인수합병이 증가하고 있다고 밝혔음\n\n>陸太陽光電陷產能過剩 料延續至2027年 https://www.ctee.com.tw/news/20261226700476-430804"
+     "text": ">>한국은행, 연간 정책방향 성명에서 추가 금리인상 가능성 관련 문구 삭제 (중국언론 인용)\n\n•한국은행은 내년 금리 경로를 물가, 경제성장 및 금융안정 상황에 따라 결정하겠다고 밝혔으며, 추가 금리인상 가능성을 시사하는 기존 문구를 삭제\n\n•2027년 통화정책 방향을 설명하는 성명에서 한국은행은 누적된 비용 압력이 지속적으로 전가되고 수요 측 압력도 점차 커지면서 물가상승률이 상당 기간 목표 수준을 웃돌 것으로 예상했음. 또한 수출 호조와 내수 소비 회복에 힘입어 경제성장세도 견조하게 유지될 것으로 전망\n\n•다만 이번 성명에서는 추가 금리인상 가능성에 관한 문구를 삭제했음. 해당 문구는 지난 11월 통화정책회의 성명에는 포함됐던 내용\n\n>韩国央行表示，将根据通胀、经济增长和金融稳定情况决定明年的利率路径，同时删除了有关可能进一步加息的表述。韩国央行在阐述2027年政策方向的声明中表示：“由于累积的成本压力持续传导，加上需求侧压力逐步加大，预计通胀将在相当长一段时间内保持在目标水平之上。”声明还称，受出口强劲和国内消费复苏支撑，预计经济增长将保持强劲。不过，决策者在最新声明中删除了有关可能进一步加息的表述，而这一措辞曾出现在11月货币政策会议的声明中。 （来自华尔街见闻）"
     },
     {
-     "url": "https://t.me/HANAchina/74634",
-     "at": "12-26 18:49",
-     "views": "1.48K",
-     "text": ">>누가 먼저 AI 투자 예산을 삭감할까? BofA 조사: 펀드매니저 56%, 향후 6개월 내 주요 기업의 AI 자본지출 축소 예상\n\n•BofA의 12월 설문조사에서 응답자의 56%가 향후 6개월 내 주요 AI 투자 기업 중 한 곳 이상이 자본지출을 줄일 것으로 전망했음. 반면 기업의 AI 지출 확대를 예상한 응답자는 14%로, 2020년 4월 이후 최저치를 기록했음.\n\n•다만 주식 비중에 대해서는 여전히 낙관적인 시각이 우세했으며, 현금 비중은 3.5% 아래로 하락했음. 응답자의 42%는 AI 관련 부채가 시스템적 신용위기를 촉발할 가능성이 가장 높은 요인이라고 지목\n\n•Oracle의 FCF는 마이너스 244억 달러를 기록, AI 투자 지속 가능성과 자금조달 리스크를 가늠할 주요 관찰 대상으로 부상\n\n>谁会先砍AI预算？美银调查：56%的基金经理押注半年内有巨头出手 https://wallstreetcn.com/articles/3788970#from=ios"
+     "url": "https://t.me/HANAchina/74668",
+     "at": "12-27 15:20",
+     "views": "1.69K",
+     "text": ">>JPMorgan, AI 빅테크 6곳의 향후 3년간 FCF 부족액 9,300억 달러 추산…적자 해소는 SpaceX에 달려\n\n•JPMorgan은 Alphabet, Amazon, Meta, SpaceX, Microsoft, Oracle 등 6개 기업의 향후 3년간 FCF 부족액이 총 9,300억 달러에 달할 것으로 추산\n\n•6개 기업 전체의 FCF는 2029년 흑자 전환이 예상되지만, 이 과정에서 SpaceX가 약 2,770억 달러의 FCF를 창출할 것으로 전망됨. SpaceX를 제외하면 나머지 5개 기업의 FCF 부족액은 여전히 약 1,450억 달러에 달함. 결국 AI 빅테크의 현금흐름 개선은 SpaceX의 AI 컴퓨팅 매출 성장과 전체적인 CAPEX 감소에 크게 의존하는 구조 \n\n>摩根大通算出AI巨头9300亿美元现金流黑洞，填坑竟要靠SpaceX？ https://wallstreetcn.com/articles/3788988#from=ios"
     },
     {
-     "url": "https://t.me/HANAchina/74633",
-     "at": "12-26 18:46",
-     "views": "1.32K",
-     "text": ">>AI 투자 열기가 급격히 식으면 미국 경제는 어떻게 될까? Deutsche Bank 전망: GDP 성장률 1%로 둔화, Fed 기준금리 100-150bp 인하 가능성\n\n•Deutsche Bank는 AI 자본지출이 급격히 둔화할 경우 미국 경제성장률이 2027년 사실상 정체 수준에 가까운 1%까지 하락할 수 있다고 경고했음. 실업률은 상승하고 근원 PCE 물가상승률은 2~2.25%까지 하락할 것으로 전망\n\n•이러한 시나리오가 현실화되면 Fed의 통화정책도 금리 인상에서 인하로 전환될 가능성이 있음. 기준 전망 대비 금리가 100~150bp 낮아질 수 있음\n\n•AI 투자가 미국 경제성장의 핵심 동력으로 자리 잡으면서, AI 자본지출의 변화가 향후 미국 경기와 통화정책을 좌우할 주요 위험 변수로 부상하고 있음\n\n>AI一旦“熄火”美国经济会怎样？德银推演：GDP骤降，美联储或被迫降息100-150基点！ https://wallstreetcn.com/articles/3788972#from=ios"
+     "url": "https://t.me/HANAchina/74667",
+     "at": "12-27 15:07",
+     "views": "1.57K",
+     "text": "~과거의 실패를 되풀이할 수 있다는 우려도 있다. 중국은 1949년 공산당 집권 뒤 미국과 관계가 끊기자 소련을 본떠 대학을 이공계 중심으로 바꿨다.\n\n~AI 전공을 늘리는 것이 취업에 도움이 될지도 불투명하다. AI는 일자리를 줄이는 기술로 꼽히는 데다, 발전 속도가 워낙 빨라 학교에서 배운 내용이 금세 낡은 지식이 될 수 있다는 지적이다.\n\nhttps://v.daum.net/v/20261227114713030"
     },
     {
-     "url": "https://t.me/HANAchina/74632",
-     "at": "12-26 18:45",
-     "views": "1.41K",
-     "text": ">>중국 기업들, Anthropic에 잇따라 대응… WavPub·Ant Group inclusionAI·StartLux, Claude의 데이터 수집 및 관련 자원 사용 제한\n\n•최근 Anthropic의 Claude를 둘러싼 데이터 확보 및 모델 사용 정책 논란이 확산되면서 중국 기술업계에서 잇따라 제한 조치가 나오고 있음\n\n•중국 팟캐스트 인프라 플랫폼 WavPub, Ant Group 산하 AI팀 inclusionAI, 중국 AI 기업 StartLux가 차례로 대응에 나섰음. 이들은 콘텐츠 접근 및 오픈소스 모델 라이선스 등을 제한해 Anthropic의 관련 자원 확보와 사용을 차단\n\n•이번 논란은 Anthropic이 최근 Claude 모델의 사용 정책을 변경하면서 촉발. Anthropic은 차세대 Opus 모델을 외부 사용자가 LLM 사전학습 관련 연구에 활용하는 것을 제한한다고 발표. 제한 대상에는 학습 데이터, 모델 아키텍처, 최적화 기술 등이 포함됨. 해당 정책에 오픈소스 커뮤니티와 AI 개발자 일부가 반발했으며, 관련 보이콧 움직임이 중국 기술업계로도 확산되고 있음\n\n>https://wallstreetcn.com/livenews/3221212?ivk=1#from=ios"
+     "url": "https://t.me/HANAchina/74666",
+     "at": "12-27 14:50",
+     "views": "2.65K",
+     "text": ">>AI가 이렇게 강력해졌는데, 우리는 무엇을 해야 할까? ‘대수면(Big Sleep Theory) 이론’ 화제\n\n•기술적 난제를 해결하기 위해 사흘 밤을 꼬박 새웠다고 가정해 보자. 그런데 나흘째 되는 날 AI가 새로운 모델을 발표하고, 옆에서 사흘 동안 푹 자고 있던 사람은 컴퓨터를 켜고 몇 마디만 입력해 똑같은 문제를 해결함. 최근 AI 업계에서는 이런 상황을 풍자한 ’대수면 이론(Big Sleep Theory)’이라는 농담이 유행하고 있음\n\n•놀랍게도 실제로 한 연구진이 이를 36페이지 분량의 학술논문으로 작성. 다만 이 논문의 핵심은 앞으로 아무것도 하지 않고 쉬어도 된다는 의미가 아님. AI 기술이 이처럼 빠르게 발전하는 상황에서 우리가 어떤 일에 더 많은 시간과 노력을 투자해야 하고, 반대로 어떤 일은 더 이상 스스로 무리하면서까지 해결하려고 애쓸 필요가 없는지에 대한 현실적인 질문을 제기하고 있음\n\n>https://wallstreetcn.com/charts/41960451#from=ios"
     },
     {
-     "url": "https://t.me/HANAchina/74631",
-     "at": "12-26 17:00",
-     "views": "2K",
-     "text": ">>중국 일평균 AI 토큰 호출량 1,200조개를 상회 \n\n•국가데이터국, 2026년 11월 말 기준 중국의 일평균 토큰 호출량은 1,200조 개를 돌파. 2024년 초 1,000억 개에서 2026년 6월 500조 개로 증가했으며, 이후 불과 6개월 만에 다시 2배이상 확대\n\n>据国家数据局消息，截至2026年11月底，我国日均词元调用量已超过1200万亿。这一数据从2024年初的1000亿增至今年6月的500万亿，近半年时间又增长了一倍多"
+     "url": "https://t.me/HANAchina/74665",
+     "at": "12-27 14:25",
+     "views": "1.87K",
+     "text": "**중국이 선행지표? \n\n••••••••••••••••••••••••••••\n\n>>(요약) 글로벌 부동산 시장 전반이 하락세\n\n•BIS 데이터에 따르면 글로벌 실질 주택가격은 전년 동기 대비 16분기 연속 하락해 2008년 관련 통계 집계 이후 최장기간 연속 하락을 기록했음. 고금리와 인플레이션이 지속되면서 주택 구매 수요가 위축되고 있으며, 미국, 캐나다, 영국, 호주 등의 부동산 시장도 추가로 약세를 보이고 있음.\n\n•기관들은 향후 12개월 동안에도 글로벌 주택가격이 하락 압력을 받을 것으로 전망했음. 부동산 시장의 완화 사이클은 종료됐으며, 시장 조정 압력이 지속적으로 나타나고 있음 \n\n>全球房地产都在崩盘 https://wallstreetcn.com/articles/3788987#from=ios"
     }
    ]
   },
@@ -1229,94 +1249,94 @@
    "title": "석학들의 마켓 (인)사이트 PRO",
    "items": [
     {
-     "url": "https://t.me/getfeed/160840",
-     "at": "12-27 08:45",
-     "views": "14",
-     "text": "1.📚 Top 리포트(12-27 08:45 기준)\n\n ────── ▼ 클릭 후 확인 ──────\n\n🏆. 삼성전자, 목표주가를 건드릴 변수는 없다\nIBK투자증권(2026-12-23) [링크]\n조회수: 30,141\n\n🥈. , 11월 미국 CPI: 유가 빼면 여전한 압력\n한화투자증권(2026-12-11) [링크]\n조회수: 21,072\n\n🥉. , 미국 11월 PPI: 생산비 부담, 전가와 감내 사이\nSK증권(2026-12-16) [링크]\n조회수: 17,984\n\n🎖️. , 채권 Daily (2026.12.15)\n유안타증권(2026-12-15) [링크]\n조회수: 17,384\n\n✋. , Eugenes FICC Update\n유진투자증권(2026-12-15) [링크]\n조회수: 17,333\n\n6️⃣. , Eugenes FICC Update\n유진투자증권(2026-12-11) [링크]\n조회수: 16,050\n\n7️⃣. , [FI Weekly] Warsh는 무엇으로 금융여건을 판단하나\n한화투자증권(2026-12-14) [링크]\n조회수: 15,906\n\n8️⃣. , Eugenes FICC Update\n유진투자증권(2026-12-16) [링크]\n조회수: 15,875\n\n9️⃣. , 채권 Daily (2026.12.16)\n유안타증권(2026-12-16) [링크]\n조회수: 15,820\n\n🔟. , ECB, Terminal Rate 도달\n한화투자증권(2026-12-18) [링크]\n조회수: 15,115\n\n출처: 📍네이버증권 리서치\nDisclaimer: 면책고지, 모든 메세지 확인 없고 착오가 중대하게 있을 수 있음. 모든 투자 책임은 투자자 본인에게 일체 귀속됨."
+     "url": "https://t.me/getfeed/160896",
+     "at": "12-27 22:32",
+     "views": "80",
+     "text": "모 시위에서 대주주 제한 반대 구호가 \n외쳐졌다는 첩보가 입수되었다.\n\n추가적인 사실확인이 필요하지만\n일단 내가 본 게 맞구나.\n\n레거시가 전관 무력화의 강한 우려와\n주주총회 내에서의 상법개정 구속력 약화를 \n위한 큰 그림으로\n\n현재 조 탄 반대가 활용되고 있다고."
     },
     {
-     "url": "https://t.me/getfeed/160839",
-     "at": "12-27 08:10",
-     "views": "62",
-     "text": "[ぱく家(박가네)] 일본여행을 간 한국사람이 올해 1천만명을 넘긴 이유\n\n📀📀📀영상보기📀📀📀"
+     "url": "https://t.me/getfeed/160895",
+     "at": "12-27 22:27",
+     "views": "104",
+     "text": "[Visualcapitalist] 순위: 2026년 세계 최고 레스토랑 40곳\nRanked: The World’s 40 Best Restaurants in 2026\n\n전 세계에서 가장 많은 표를 얻은 레스토랑은 어디일까. 상위 40위 안에 든 미국 레스토랑은 단 한 곳뿐인 반면, 한 아시아 도시에는 다섯 곳이 이름을 올렸다.\nOnly one U.S. restaurant made the top 40, while a single Asian city has five. Find out which restaurants earned the most votes worldwide.\n\n📜📜📜본문보기📜📜📜"
     },
     {
-     "url": "https://t.me/getfeed/160838",
-     "at": "12-27 08:00",
-     "views": "77",
-     "text": "애니메이션은 국내 인기에서 벗어나 글로벌 라이선스 사업으로 변모_FT\n\n📝 핵심적 본문 요약\n스트리밍 서비스 확산으로 애니메이션의 지리적 장벽이 완화되며 프랜차이즈의 글로벌 수익화가 본격화됐다. 반다이 남코 홀딩스는 건담 지식재산권으로 직전 회계연도 전 세계 2,540억 엔 매출을 기록해 전년 대비 3분의 2 증가했고 시리즈 사상 최고치를 경신했다. 업계 가치 기준은 콘텐츠 생산량에서 성공 캐릭터의 멀티 플랫폼 프랜차이즈화 역량으로 이동하고 있다.\n(#솔로몬 #tama2020)\n\n✨(In)sight\n가설은 애니메이션 기업의 밸류에이션이 신작 편수보다 기존 지식재산권의 다각적 수익화 속도에 의해 결정된다는 것이다. 반다이 남코의 건담 연간 매출이 전년 대비 3분의 2 증가한 사상 최고치를 기록한 반면 토에이 애니메이션은 제작과 라이선싱에 강점을 보이며 소니 그룹은 스트리밍 플랫폼을 통해 유통 접점을 확보했다. 세 기업 모두 장난감과 게임, 라이선스로 비용 구조가 고정된 지식재산권에서 영업레버리지를 실현하고 있으며 최근 주가 반등은 실적 개선과 기대감이 혼재된 결과로 판단된다.\n\n#프랜차이즈 #지식재산권 #반다이남코 #애니메이션 #영업레버리지\n\n📜📜📜원문보기📜📜📜\n※※※채널 내 모든 내용은 부정확할 가능성 있고, 투자책임 없음. 최종 판단은 직접 하시오.※※※"
+     "url": "https://t.me/getfeed/160894",
+     "at": "12-27 22:27",
+     "views": "103",
+     "text": "[Visualcapitalist] 순위: 비만율이 상승하고 하락하는 곳\nRanked: Where Obesity Rates Are Rising and Falling\n\n성인 비만은 2010년부터 2024년까지 OECD 38개국 중 31개국에서 증가했다. 어디서 가장 빠르게 증가했는지, 그리고 감소한 7개국을 확인하세요.\nAdult obesity rose in 31 of 38 OECD countries from 2010 to 2024. See where it climbed fastest, and the seven countries where it fell.\n\n📜📜📜본문보기📜📜📜"
     },
     {
-     "url": "https://t.me/getfeed/160837",
-     "at": "12-27 08:00",
-     "views": "66",
-     "text": "[티타임즈TV] 오픈AI, 앤스로픽, 구글이 의사·변호사를 시급 주고 사들이는 이유\n\n📀📀📀영상보기📀📀📀"
+     "url": "https://t.me/getfeed/160893",
+     "at": "12-27 22:27",
+     "views": "71",
+     "text": "물꼬일지 2026.12.28 (월)\n\n📝 핵심적 본문 요약\n코스피는 0.44% 올랐으나 하락 종목이 더 많았고 기관의 삼성전자·SK하이닉스 매수로 지수를 방어했다. 외국인은 3천987억 원 순매도로 전환했으며 미국 반도체 지수는 5일간 4.3% 하락했다. 수출통제와 무역휴전 연장, HBM4E 양산 앞당김 등이 반영되며 코스피 영업이익 전망은 5주째 하향되고 신용융자는 15거래일 연속 증가했다.\n(#루시오 #mok7593)\n\n✨(In)sight\n보안 업종이 국내외 신고가를 이끄는 가운데 메모리 대형주는 세 차례 반등에 실패하고 현대차그룹이 상대적으로 견조한 흐름을 보였다. 코스피 밸류에이션은 하향 폭이 둔화되는 국면이고 신용융자 증가는 수급 부담으로 작용한다. 반도체 주도 장세와 비교할 때 보안과 자동차·로봇은 실적 시즌 기대와 이벤트 민감도가 상대적으로 높으며, 해외 반도체 약세가 지속될 경우 업종 간 순환매가 확대될 가능성이 있다. 다만 현대차그룹의 단기 과열과 보안주의 신고가 부담은 조정 위험으로 남는다.\n\n#코스피 #보안 #반도체 #로봇 #수급\n\n📜📜📜원문보기📜📜📜\n※※※채널 내 모든 내용은 부정확할 가능성 있고, 투자책임 없음. 최종 판단은 직접 하시오.※※※"
     },
     {
-     "url": "https://t.me/getfeed/160836",
-     "at": "12-27 07:45",
-     "views": "61",
-     "text": "1.📚 Top 리포트(12-27 07:45 기준)\n\n ────── ▼ 클릭 후 확인 ──────\n\n🏆. 삼성전자, 목표주가를 건드릴 변수는 없다\nIBK투자증권(2026-12-23) [링크]\n조회수: 30,028\n\n🥈. , 11월 미국 CPI: 유가 빼면 여전한 압력\n한화투자증권(2026-12-11) [링크]\n조회수: 21,065\n\n🥉. , 미국 11월 PPI: 생산비 부담, 전가와 감내 사이\nSK증권(2026-12-16) [링크]\n조회수: 17,973\n\n🎖️. , 채권 Daily (2026.12.15)\n유안타증권(2026-12-15) [링크]\n조회수: 17,374\n\n✋. , Eugenes FICC Update\n유진투자증권(2026-12-15) [링크]\n조회수: 17,323\n\n6️⃣. , Eugenes FICC Update\n유진투자증권(2026-12-11) [링크]\n조회수: 16,044\n\n7️⃣. , [FI Weekly] Warsh는 무엇으로 금융여건을 판단하나\n한화투자증권(2026-12-14) [링크]\n조회수: 15,900\n\n8️⃣. , Eugenes FICC Update\n유진투자증권(2026-12-16) [링크]\n조회수: 15,865\n\n9️⃣. , 채권 Daily (2026.12.16)\n유안타증권(2026-12-16) [링크]\n조회수: 15,811\n\n🔟. , ECB, Terminal Rate 도달\n한화투자증권(2026-12-18) [링크]\n조회수: 15,098\n\n출처: 📍네이버증권 리서치\nDisclaimer: 면책고지, 모든 메세지 확인 없고 착오가 중대하게 있을 수 있음. 모든 투자 책임은 투자자 본인에게 일체 귀속됨."
+     "url": "https://t.me/getfeed/160892",
+     "at": "12-27 22:00",
+     "views": "129",
+     "text": "1.📚 Top 리포트(12-27 22:00 기준)\n\n ────── ▼ 클릭 후 확인 ──────\n\n🏆. 삼성전자, 목표주가를 건드릴 변수는 없다\nIBK투자증권(2026-12-23) [링크]\n조회수: 32,156\n\n🥈. , 11월 미국 CPI: 유가 빼면 여전한 압력\n한화투자증권(2026-12-11) [링크]\n조회수: 21,130\n\n🥉. , 미국 11월 PPI: 생산비 부담, 전가와 감내 사이\nSK증권(2026-12-16) [링크]\n조회수: 18,077\n\n🎖️. , 채권 Daily (2026.12.15)\n유안타증권(2026-12-15) [링크]\n조회수: 17,459\n\n✋. , Eugenes FICC Update\n유진투자증권(2026-12-15) [링크]\n조회수: 17,407\n\n6️⃣. , Eugenes FICC Update\n유진투자증권(2026-12-11) [링크]\n조회수: 16,085\n\n7️⃣. , Eugenes FICC Update\n유진투자증권(2026-12-16) [링크]\n조회수: 15,948\n\n8️⃣. , [FI Weekly] Warsh는 무엇으로 금융여건을 판단하나\n한화투자증권(2026-12-14) [링크]\n조회수: 15,946\n\n9️⃣. , 채권 Daily (2026.12.16)\n유안타증권(2026-12-16) [링크]\n조회수: 15,890\n\n🔟. , ECB, Terminal Rate 도달\n한화투자증권(2026-12-18) [링크]\n조회수: 15,265\n\n출처: 📍네이버증권 리서치\nDisclaimer: 면책고지, 모든 메세지 확인 없고 착오가 중대하게 있을 수 있음. 모든 투자 책임은 투자자 본인에게 일체 귀속됨."
     },
     {
-     "url": "https://t.me/getfeed/160835",
-     "at": "12-27 07:28",
-     "views": "69",
-     "text": "이 회사는 2027년 산업 부문에서 가장 중요한 기업_스페이스X\n\n📝 핵심적 본문 요약\n스페이스X는 2028년까지 20기가와트 전력과 1조1천억달러 투자가 필요하다. 이는 미국 전력용량의 2%에 해당한다. 팩트셋에 따르면 빅테크 5개사는 지난 1년간 설비투자에 7천억달러를 투입했으며 S&P500 자본지출의 40%를 차지한다. 이 비중은 2027년 50%로 확대될 전망이다. 산업섹터 SPDR ETF는 연초 이후 9% 상승했다.\n(#솔로몬 #tama2020)\n\n✨(In)sight\n가설은 AI 인프라 투자 사이클이 반도체를 넘어 전력과 건설로 확산된다는 것이다. 스페이스X의 1조1천억달러 투자 계획과 빅테크 5개사의 자본지출 비중 40%는 메모리 중심 장세와 대비되는 신호다. 산업섹터 ETF가 S&P500을 1%포인트 앞선 것은 실적 기반 확산을 시사한다. 전력·냉난방·전기부품 업체의 수혜 가능성이 높다.\n\n#스페이스X #AI인프라 #전력수요 #자본지출 #산업섹터\n\n📜📜📜원문보기📜📜📜\n※※※채널 내 모든 내용은 부정확할 가능성 있고, 투자책임 없음. 최종 판단은 직접 하시오.※※※"
+     "url": "https://t.me/getfeed/160891",
+     "at": "12-27 21:29",
+     "views": "227",
+     "text": "[동아일보] 李 “집값 실질가치 이하로 떨어질 때까진 시장 개입 않겠다” https://www.donga.com/news/Politics/article/all/20261227/135272959/1"
     },
     {
-     "url": "https://t.me/getfeed/160834",
-     "at": "12-27 07:27",
-     "views": "59",
-     "text": "멀티태스킹 덕분에 우리는 이제 하루 32시간을 살고 있습니다. 우리의 뇌는 지쳐가고 있습니다_WSJ\n\n📝 핵심적 본문 요약\n디지털 미디어 사용 시간이 하루 평균 13.5시간으로 증가해 32시간의 미디어 시대가 도래했다. 멀티태스킹은 오디오에서 가장 활발하며, AI 사용 증가로 인지 부하가 커지고 지속적인 부분적 주의가 확산되고 있다. 수면 부족과 집중력 저하로 생산성이 감소하는 가운데, 전문가들은 휴대폰 사용 자제를 권고한다.\n(#솔로몬 #tama2020)\n\n✨(In)sight\n디지털 미디어 사용 시간이 하루 13.5시간을 기록하며 32시간의 미디어 시대가 도래한 가운데, AI 기반 콘텐츠 생성이 증가세를 주도하고 있다. 오디오 매체의 멀티태스킹 비중이 가장 높으며, 생성형 AI 사용은 2030년까지 증가분의 대부분을 차지할 것으로 추정된다. 그러나 AI와의 몰입형 상호작용은 인지 부하를 높여 지속적인 부분적 주의를 유발하고, 수면 부족과 집중력 저하로 생산성 감소가 우려된다. 디지털 웰빙 및 생산성 관리 솔루션에 대한 수요가 확대될 전망이다.\n\n#디지털미디어 #멀티태스킹 #AI #인지부하 #생산성\n\n📜📜📜원문보기📜📜📜\n※※※채널 내 모든 내용은 부정확할 가능성 있고, 투자책임 없음. 최종 판단은 직접 하시오.※※※"
+     "url": "https://t.me/getfeed/160890",
+     "at": "12-27 21:28",
+     "views": "173",
+     "text": "[동아일보] 李 “집값 실질가치 이하로 떨어질 때까진 시장 개입 않겠다”\nhttps://www.donga.com/news/Politics/article/all/20261227/135272959/1"
     },
     {
-     "url": "https://t.me/getfeed/160833",
-     "at": "12-27 06:55",
-     "views": "65",
-     "text": "일본은 자본 수출에서 자본 보유로 전환하고 있다\n\n📝 핵심적 본문 요약\niShares MSCI Japan ETF는 최근 3개월간 10% 하락했으나 과도한 하락이라는 분석이 제기된다. 일본은행 단칸 조사에서 제조업 낙관론이 35년 만에 최고치를 기록했다. 일본 증시는 AI 산업 성장 둔화 우려로 S&P 500보다 급락했으나 AI 의존도는 낮다는 평가다. 일본 기업 IT 투자는 미국 평균의 3분의 1 수준이며 최근 사이버 보안 위협으로 투자 확대가 가속화되고 있다. JP모건은 일본 기업의 자사주 매입과 지배구조 개선이 내년 두 자릿수 이익 성장을 견인할 것으로 전망했다. 일본 10년물 국채 수익률은 10월 초 이후 40bp 하락해 재정 신뢰를 보여주고 있다.\n(#솔로몬 #tama2020)\n\n✨(In)sight\n일본 증시의 최근 조정은 AI 기대감 약화에 따른 심리적 요인과 기업 펀더멘털의 괴리에서 비롯된 것으로 판단한다. 일본 기업의 IT 투자 수준은 미국 기업 평균의 3분의 1에 불과해 투자 여력이 크고 사이버 보안 수요로 지출 확대가 가속화될 전망이다. 자사주 매입과 상호지분 정리 등 지배구조 개선은 내년 두 자릿수 이익 성장을 뒷받침할 근거로 작용한다. S&P 500 대비 AI 의존도가 낮은 일본 증시는 기술주 조정 국면에서 상대적 방어력을 보일 가능성이 높다. 10년물 국채 수익률 하락은 재정 신뢰 회복을 시사하며, 일본은 미국 외 시장에서 선호도가 가장 높은 시장으로 부상하고 있다.\n\n#일본증시 #iSharesMSCIJapan #기업지배구조 #IT투자 #자사주매입\n\n📜📜📜원문보기📜📜📜\n※※※채널 내 모든 내용은 부정확할 가능성 있고, 투자책임 없음. 최종 판단은 직접 하시오.※※※"
+     "url": "https://t.me/getfeed/160889",
+     "at": "12-27 21:24",
+     "views": "203",
+     "text": "[박홍기 작가 TV 삶 테크] 세상사는이야기 영끌들의 비참한 겨울\n\n📀📀📀영상보기📀📀📀"
     },
     {
-     "url": "https://t.me/getfeed/160832",
-     "at": "12-27 06:34",
-     "views": "68",
-     "text": "[펩트론] 아이티켐 댓글 관련\n\n📝 핵심적 본문 요약\n아이티켐은 괴산 의약품동 건설이 전환사채 상환으로 지연되고 있으나, 기존 오창 GMP 공장의 전자재료 생산 이관으로 의약품 생산능력에 여유가 생겨 SK바이오텍 납품 차질은 없을 전망이다. 덕산테코피아는 GMP 공장 준공으로 1차 공급망 진입을 추진 중이다.\n(#라틴카페 #redserpent)\n\n✨(In)sight\n아이티켐의 괴산 의약품동 건설 지연은 2027년 준공 예정이었던 만큼 2028년 납품 시점까지 오창 GMP 공장의 생산능력 확대로 대응 가능하다. 덕산테코피아의 GMP 신공장 준공으로 경쟁 구도가 형성될 수 있으나, SK바이오텍의 공급망 다변화는 중장기적 관점에서 접근할 필요가 있다. 단기 실적보다는 GMP 인증 및 수주 확대 여부가 주가 방향성을 결정할 전망이다.\n\n#아이티켐 #SK바이오텍 #덕산테코피아 #GMP #의약품중간체\n\n📜📜📜원문보기📜📜📜\n※※※채널 내 모든 내용은 부정확할 가능성 있고, 투자책임 없음. 최종 판단은 직접 하시오.※※※"
+     "url": "https://t.me/getfeed/160888",
+     "at": "12-27 20:52",
+     "views": "251",
+     "text": "[엔키AX] 거절을 모르는 AI 연인_261227\n\n📝 핵심적 본문 요약\n일본과 미국에서 성 경험이 없는 청년 비율이 빠르게 증가하고 있다. 중국 업체들은 대화형 AI 인형을 고가에 판매하기 시작했다. 국내 상장사 엔키AX는 남성향 웹툰 탑툰과 유료 캐릭터 대화 앱 탑툰챗을 운영한다. 웹툰 매출은 유지되면서 챗봇 매출이 분기 24억 원 수준으로 성장했고 영업이익률은 20%대에 올라섰다. 일본 채팅 매출이 두 배 이상 늘며 성장을 이끌고 있다.\n(#루시오 #mok7593)\n\n✨(In)sight\n중국 대화형 AI 인형 수요 급증과 엔키AX의 캐릭터챗 매출 확대는 동일한 소비 구조를 보여준다. 웹툰 플랫폼의 기존 이용자를 유료 대화로 전환하는 모델은 신규 고객 획득 비용이 낮고 결제자당 매출이 웹툰의 두 배에 달한다. 다만 국내 대화량은 가을에 둔화했고 연말 반등이 일시적인지 검증이 필요하다. 일본 법인이 흑자로 전환하며 성장 축이 다변화된 점은 긍정적이나 전환사채 물량과 2,600원 교환가가 수급 부담으로 작용한다. 실적과 기대감을 구분해 분기별 대화량과 영업이익률을 확인하는 접근이 유효하다.\n\n#엔키AX #AI캐릭터챗 #탑툰 #웹툰플랫폼 #일본매출\n\n📜📜📜원문보기📜📜📜\n※※※채널 내 모든 내용은 부정확할 가능성 있고, 투자책임 없음. 최종 판단은 직접 하시오.※※※"
     },
     {
-     "url": "https://t.me/getfeed/160831",
-     "at": "12-27 05:00",
-     "views": "",
-     "text": "석학들의 마켓 (인)사이트 PRO pinned «[단기예보] 기상청 통보문 2026년 12월 27일 (일)요일 05:00 발표□ (종합) 오늘 아침까지 전라권과 제주도, 오후부터 중부지방 중심 눈, 빙판길과 도로 살얼음 유의, 한파.강풍.풍랑.너울 유의 ○ (오늘, 27일) 전국 대체로 맑다가 오후부터 차차 흐려지겠고, 충남서해안과 전라서해안, 제주도 대체로 흐림, 오전(06~12시)까지 충남서해안과 전북서해안, 전남광주동부남해안, 낮(12~15시)까지 전남광주서부, 밤(18~24시)까지 제주도…»"
+     "url": "https://t.me/getfeed/160887",
+     "at": "12-27 20:34",
+     "views": "225",
+     "text": "[Dr.J's Insight] 메모리 반도체 경기 정상인가, 가격은 비정상이고 사이클은 정상이다\n\n📝 핵심적 본문 요약\n낸드와 D램 가격은 1년 사이 최대 네 배 상승했으며 마이크론 매출총이익률은 87%에 달한다. 30년 수출가격 통계상 급등 뒤 여덟 차례 조정의 평균 낙폭은 58%였다. 2026년 말 이후 2028년 말까지 공급능력은 약 60% 증가한다. 주가는 가격과 매출 증가율보다 앞서 꺾였고 2028년 가격은 급등 전 대비 세 배 수준으로 전망된다.\n(#여의도_밤안개 #bsj7000)\n\n✨(In)sight\n메모리 가격이 1년 새 네 배 오르고 마이크론 이익률이 87%에 이르렀다는 점은 수요 혁명과 공급 품귀가 겹친 결과로 읽힌다. 가설은 이익률이 정점일수록 증설 유인이 커지고 2028년까지 공급능력 60% 확대가 가격을 되돌린다는 것이다. 과거 여덟 번 급등 뒤 평균 58% 하락과 최근 주가가 수출가격보다 앞서 꺾인 흐름이 이를 뒷받침한다. 실적은 사상 최대이나 주가가 고점 대비 절반으로 내린 것은 시장이 기대가 아니라 미래 공급을 먼저 반영하기 때문이다. 한국은 비정상 가격이 만든 현금으로 정상 가격에서 버틸 체력을 확보할 시간이 짧다.\n\n#메모리반도체 #D램 #낸드 #공급과잉 #HBM\n\n📜📜📜원문보기📜📜📜\n※※※채널 내 모든 내용은 부정확할 가능성 있고, 투자책임 없음. 최종 판단은 직접 하시오.※※※"
     },
     {
-     "url": "https://t.me/getfeed/160830",
-     "at": "12-27 05:00",
-     "views": "75",
-     "text": "[단기예보] 기상청 통보문\n2026년 12월 27일 (일)요일 05:00 발표□ (종합) 오늘 아침까지 전라권과 제주도, 오후부터 중부지방 중심 눈, 빙판길과 도로 살얼음 유의, 한파.강풍.풍랑.너울 유의\n \n○ (오늘, 27일) 전국 대체로 맑다가 오후부터 차차 흐려지겠고, 충남서해안과 전라서해안, 제주도 대체로 흐림,\n 오전(06~12시)까지 충남서해안과 전북서해안, 전남광주동부남해안, 낮(12~15시)까지 전남광주서부, 밤(18~24시)까지 제주도 비 또는 눈,\n 오후(12~18시)부터 수도권과 충남, 전북, 밤(18~24시)부터 그 밖의 중부지방(강원동해안 제외)과 전남광주(동부남해안 제외), 경북내륙(남동내륙 제외).북동산지, 경남서부내륙 비 또는 눈\n \n○ (내일, 28일) 전국 대체로 흐리다가 아침부터 가끔 구름많음,\n 새벽(00~06시)까지 제주도산지 비 또는 눈, 아침(06~09시)까지 중부지방(강원동해안 제외)과 전북내륙, 전남광주북동내륙, 경북북부내륙.북동산지.남서내륙, 경남서부내륙 곳에 따라 눈\n \n○ (모레, 29일) 전국 대체로 맑겠으나, 전라권과 제주도 아침까지 구름많음\n \n○ (글피, 30일) 전국 대체로 맑다가 오후부터 구름많아짐\n\n* 예상 강수량(27~28일)\n- (수도권) 서울.인천.경기, 서해5도: 5mm 안팎\n- (강원도) 강원내륙.산지: 5mm 안팎\n- (충청권) 충남서해안: 5mm 안팎/ 대전.충남남부내륙(27일), 충남북부내륙, 충북: 5mm 미만\n- (전라권) (27일) 전남광주서해안: 5~10mm/ (27일) 전북서해안, 전남광주중부내륙.서부남해안: 5mm 안팎/ 전북내륙, 전남광주북부내륙, (27일) 전남광주동부남해안 : 5mm 미만\n- (경상권) 울릉도.독도: 5mm 미만/ 경북북부내륙.북동산지.남서내륙, 경북중부내륙(27일), 경남서…"
+     "url": "https://t.me/getfeed/160886",
+     "at": "12-27 20:00",
+     "views": "203",
+     "text": "1.📚 Top 리포트(12-27 20:00 기준)\n\n ────── ▼ 클릭 후 확인 ──────\n\n🏆. 삼성전자, 목표주가를 건드릴 변수는 없다\nIBK투자증권(2026-12-23) [링크]\n조회수: 31,788\n\n🥈. , 11월 미국 CPI: 유가 빼면 여전한 압력\n한화투자증권(2026-12-11) [링크]\n조회수: 21,122\n\n🥉. , 미국 11월 PPI: 생산비 부담, 전가와 감내 사이\nSK증권(2026-12-16) [링크]\n조회수: 18,065\n\n🎖️. , 채권 Daily (2026.12.15)\n유안타증권(2026-12-15) [링크]\n조회수: 17,448\n\n✋. , Eugenes FICC Update\n유진투자증권(2026-12-15) [링크]\n조회수: 17,397\n\n6️⃣. , Eugenes FICC Update\n유진투자증권(2026-12-11) [링크]\n조회수: 16,079\n\n7️⃣. , [FI Weekly] Warsh는 무엇으로 금융여건을 판단하나\n한화투자증권(2026-12-14) [링크]\n조회수: 15,941\n\n8️⃣. , Eugenes FICC Update\n유진투자증권(2026-12-16) [링크]\n조회수: 15,937\n\n9️⃣. , 채권 Daily (2026.12.16)\n유안타증권(2026-12-16) [링크]\n조회수: 15,881\n\n🔟. , ECB, Terminal Rate 도달\n한화투자증권(2026-12-18) [링크]\n조회수: 15,243\n\n출처: 📍네이버증권 리서치\nDisclaimer: 면책고지, 모든 메세지 확인 없고 착오가 중대하게 있을 수 있음. 모든 투자 책임은 투자자 본인에게 일체 귀속됨."
     },
     {
-     "url": "https://t.me/getfeed/160829",
-     "at": "12-27 04:10",
-     "views": "84",
-     "text": "[Visualcapitalist] 순위: 국가별 첫 출산 산모의 평균 연령\nRanked: The Average Age of First-Time Mothers by Country\n\n한국에서 첫째 아이를 낳는 산모의 평균 연령은 33.1세이고 미국은 27.5세이다. 37개국의 비교를 살펴보라.\nFirst-time mothers average 33.1 years old in South Korea and 27.5 in the U.S. See how 37 countries compare.\n\n📜📜📜본문보기📜📜📜"
+     "url": "https://t.me/getfeed/160885",
+     "at": "12-27 19:26",
+     "views": "242",
+     "text": "[ぱく家(박가네)] 12월27일의 토크방송 - 한 주간의 일본 핫이슈 -\n\n📀📀📀영상보기📀📀📀"
     },
     {
-     "url": "https://t.me/getfeed/160828",
-     "at": "12-27 02:04",
-     "views": "96",
-     "text": "[Visualcapitalist] 지도로 보기: 미국인들의 주별 신용카드 부채 규모\nMapped: How Much Credit Card Debt Americans Carry by State\n\n미국 각 주의 성인 1인당 평균 신용카드 부채를 보면, 워싱턴 D.C.의 5,500달러에서 미시시피주의 3,030달러까지 다양합니다. 미국 평균을 웃도는 중서부 주는 없습니다.\nSee average credit card debt per adult in every U.S. state, from $5,500 in D.C. to $3,030 in Mississippi. No Midwestern state tops the U.S. average.\n\n📜📜📜본문보기📜📜📜"
+     "url": "https://t.me/getfeed/160884",
+     "at": "12-27 19:14",
+     "views": "245",
+     "text": "[대신TV] 인간의 통제보다 빨라진 기술, 아무도 브레이크를 밟지 못하는 이유 | 어예진의 선데이월드\n\n📀📀📀영상보기📀📀📀"
     },
     {
-     "url": "https://t.me/getfeed/160827",
-     "at": "12-27 01:00",
-     "views": "92",
-     "text": "[박홍기 작가 TV 삶 테크] ai내용과 카테 50기업 2강 그리보 부동산 시장\n\n📀📀📀영상보기📀📀📀"
+     "url": "https://t.me/getfeed/160883",
+     "at": "12-27 19:07",
+     "views": "250",
+     "text": "미디어들은 차도살인지계를 위해\n대학생을 적극 활용하고 있다.\n\n재밌는 점은 좌우 아니 앞뒤위아래 방향 모두\n적극 활용하고 있다는 함정.\n\n니들 이용당하는 거야...\n담론이 그렇게 0.5차원적이어서는 안 돼애~\n\n마르쿠제도 와서 놀래겠다야...\n\"이거이거 미국 트럭커보다 심각허네...\" 하면서."
     },
     {
-     "url": "https://t.me/getfeed/160826",
-     "at": "12-27 00:42",
-     "views": "",
-     "text": "석학들의 마켓 (인)사이트 PRO pinned «스테이크와 생선요리가 동시에 나오는 비밀 (feat. 리츠,라 플랑끄) 📝 핵심적 본문 요약 1890년 런던 사보이 호텔이 오귀스트 에스코피에와 세자르 리츠를 영입하며 브리가드 드 퀴진 조직을 도입하였다. 에스코피에는 60명의 주방 인원을 전문 분야별로 나누어 주문 동시 처리 문제를 해결하였다. 2022년 오픈한 사보이의 레스토랑 1890은 이 주방 혁신을 기려 이름을 붙였다. (#메르 #ranto28) ✨(In)sight 호텔업은 인력의 세분화 정도가…»"
+     "url": "https://t.me/getfeed/160882",
+     "at": "12-27 19:02",
+     "views": "219",
+     "text": "로봇의 몸이 모터면\n로봇의 머리는 AI다.\n\n로봇의 마음은 양자연산."
     }
    ]
   },
@@ -1324,16 +1344,28 @@
    "title": "TNBfolio",
    "items": [
     {
-     "url": "https://t.me/TNBfolio/72521",
-     "at": "12-27 01:10",
-     "views": "1.34K",
-     "text": "오늘의 충격적인 통계:\n\n미국 AI 데이터센터 전기공의 연봉이 이르면 2029년 9월 처음으로 100만 달러를 돌파할 수 있다고 SemiAnalysis가 전망했다.\n\n이미 Core Scientific의 한 현장에서는 마스터 전기공의 연 수입이 75만 달러에 달한다. 일반 숙련공도 약 25만~35만 달러를 번다.\n\n데이터센터 전기공의 평균 임금 프리미엄은 142%로 조사됐다.\n\n문제는 지역별 인력 불균형이다. 버지니아주는 성수기에 약 1.4만 명이 필요하지만 현지 인력은 약 7,700명으로 45%가량 부족하다.\n\nAI 데이터센터의 MW당 건설비도 1,500만 달러로 기존 공랭식보다 약 46% 높아졌다.\n\n다만 100만 달러 전망은 전기공 수요가 현재 추적 중인 계획의 1.6배로 늘고, 건설사가 임금 인상만으로 인력난을 해결한다는 극단적 가정을 전제로 한다.\n\n'AI 붐의 병목은 이제 반도체만이 아니라 전기공이다.'\n\n@TNBfolio"
+     "url": "https://t.me/TNBfolio/72524",
+     "at": "12-27 22:15",
+     "views": "606",
+     "text": "[26년 12월 24일~27일 한국 저녁 뉴스]\n\n1. 日 증시, 미·중 갈등 완화 기대에 닛케이 0.70% 상승 마감\n2. 2600조 운용 日연기금 이사장, 시장 영향주는 리밸런싱 경계\n3. 세계 집값, 16분기 연속 하락하며 최장 기간 하락세 기록\n\n4. 중국 증시 상승 마감하며 상하이지수 0.14% 상승\n5. 대만 증시, 美 반도체 강세에 사흘 만에 2.06% 반등 마감\n6. 중국 증시, 트럼프 칩 통제법 서명 예고에 선전 2%대 하락\n\n7. 우리나라 CDS 프리미엄, 2008년 이후 최저치 경신\n8. 코스피 5000 주저앉자 108조 날린 국민연금, 한도 축소 결단\n9. 美 ADR보다 40% 싼 SK하이닉스, 본주 재평가 시점 주목\n\n10. SK이노베이션, SK인천석유화학 헐값 매각에 회계 착시와 비톨 종속 우려\n\n11. D램 현물가 하락 심화 및 낸드 거래 절벽으로 연말 메모리 한파\n12. 삼성 EUV 블랭크마스크 국산화 눈앞, 내년 2월 재평가\n13. DB하이텍, 압구정 데이터센터에 1600억 펀드 출자하나 주거지역 반발 변수\n14. LS일렉, 블룸에너지 손잡고 美시장 누적수주 5억달러 돌파\n15. 냉장고 멈추고 공장 중단, AI발 사이버 위협 내년 더 확대\n16. 삼성전기, AI·전장 수요 대응 위해 부산 MLCC 공장에 8000억 투자\n17. 춘천시, 3조9376억 규모 데이터센터 조성 본격화\n18. 관세청 여행자 세관신고 웹 해킹으로 86만명 개인정보 유출 추정\n19. 美 데이터센터 유예 400건 돌파, 80GW는 건설 중\n20. 네이버클라우드 사이버 공격으로 고객사 관리자 정보 일부 유출\n21. 美 뉴욕주, 2027년 말까지 데이터센터 건설 제동\n22. 中, 트럼프 반도체 수출통제 법안 서명 예고에 강력 대응 경고\n23. AI 에이전트, 토큰 사용량 79% 차지하며…"
     },
     {
-     "url": "https://t.me/TNBfolio/72519",
-     "at": "12-26 15:02",
-     "views": "3.53K",
-     "text": "속보: 마이크로소프트가 핵심 제품과 서비스의 양자내성암호(PQC) 전환 목표를 2027년 말로 앞당겼다. 기존 목표인 2029년보다 2년 빠르다.\n\n새 구조는 기존 암호와 양자내성암호를 함께 쓰는 혼합 방식이다.\n\n일정은 계속 당겨지고 있다. 2025년 8월 계획은 2029년 초기 도입, 2033년 완전 전환이었고, 올해 6월 말에는 전환 시점이 2029년으로 단축됐다.\n\n6월의 이유가 예상보다 빠른 양자컴퓨터 발전이었다면, 반년도 안 돼 나온 이번 단축의 이유는 AI다.\n\n마크 러시노비치 애저 최고기술책임자(CTO)는 AI가 암호의 수학적 원리를 겨냥한 새로운 공격 경로를 찾아낼 수 있다는 최신 연구를 근거로 들었다.\n\n그는 대량의 민감 데이터를 보유한 만큼 이번 전환이 \"생존이 걸린 문제\"라고 밝혔다. 다만 AI가 기존 암호 체계를 실제로 깼다는 증거는 아직 없다.\n\n보안 부담은 이미 커지고 있다. 11월에는 소프트웨어 결함으로 아웃룩 메일 서비스가 24시간 가까이 중단됐고, 지난주에는 애저 스토리지 장애와 인프라 취약점 공격이 겹쳤다.\n\n마이크로소프트는 리눅스재단 산하 양자내성암호연합(PQCA)에도 합류했다. 기업이 앱을 다시 짜지 않고도 암호 알고리즘을 교체할 수 있게 하는 표준을 만드는 것이 목표다.\n\n2027년 초에는 취약한 암호를 찾아내고 교체 우선순위를 정해주는 보안 도구가 나온다. 세부 로드맵은 1월 하순 공개될 예정이다.\n\n'암호 교체의 시계를 앞당긴 것은 이제 양자컴퓨터만이 아니라 AI다.'\n\n@TNBfolio"
+     "url": "https://t.me/TNBfolio/72523",
+     "at": "12-27 15:03",
+     "views": "2.31K",
+     "text": "속보: AI를 활용한 해커들이 중국 제3자 결제업체 50곳 이상의 정산 계좌를 침해했다고 중국 금융 매체 차이신이 보도했다.\n\n이 가운데 최소 한 곳은 수백만 위안(수십만 달러)의 손실을 입은 것으로 전해졌다.\n\n가장 최근의 공격은 12월 24일 목요일 밤에 발생했다.\n\n해커들은 업체 내부 관리 시스템의 취약점을 파고들어 코드를 변경한 뒤 은행에 이체 지시를 보냈다.\n\n9월 말 전 세계 금융 시스템을 겨냥한 AI 활용 공격이 급증하기 시작한 이후 중국 본토에서 발생한 첫 사례다.\n\n차이신에 따르면 기업과 온라인 뱅킹 시스템을 잇는 연결의 대부분은 킹디(Kingdee), 용유(Yonyou) 등이 공급하는 기업 관리 소프트웨어를 사용한다.\n\n중국 금융당국은 12월 25일 금융기관들에 커지는 사이버 위협에 대비해 방어 체계를 강화하라고 경고했다.\n\n한 결제업계 소식통은 내부 팀이 주말 중 추가 공격을 예상하고 있다고 전했다.\n\n'AI발 사이버 위협이 금융 인프라의 새로운 리스크로 떠오르고 있다.'\n\n@TNBfolio"
+    },
+    {
+     "url": "https://t.me/TNBfolio/72522",
+     "at": "12-27 13:00",
+     "views": "2.4K",
+     "text": "코인베이스, 성탄절 해킹 피해…1000억원대 자금 탈취 추정\nhttps://www.newsis.com/view/NISX20261227_0003924736"
+    },
+    {
+     "url": "https://t.me/TNBfolio/72521",
+     "at": "12-27 01:10",
+     "views": "3.26K",
+     "text": "오늘의 충격적인 통계:\n\n미국 AI 데이터센터 전기공의 연봉이 이르면 2029년 9월 처음으로 100만 달러를 돌파할 수 있다고 SemiAnalysis가 전망했다.\n\n이미 Core Scientific의 한 현장에서는 마스터 전기공의 연 수입이 75만 달러에 달한다. 일반 숙련공도 약 25만~35만 달러를 번다.\n\n데이터센터 전기공의 평균 임금 프리미엄은 142%로 조사됐다.\n\n문제는 지역별 인력 불균형이다. 버지니아주는 성수기에 약 1.4만 명이 필요하지만 현지 인력은 약 7,700명으로 45%가량 부족하다.\n\nAI 데이터센터의 MW당 건설비도 1,500만 달러로 기존 공랭식보다 약 46% 높아졌다.\n\n다만 100만 달러 전망은 전기공 수요가 현재 추적 중인 계획의 1.6배로 늘고, 건설사가 임금 인상만으로 인력난을 해결한다는 극단적 가정을 전제로 한다.\n\n'AI 붐의 병목은 이제 반도체만이 아니라 전기공이다.'\n\n@TNBfolio"
     }
    ]
   },
@@ -1345,67 +1377,80 @@
    "title": "[삼성 이영진] 글로벌 AI/SW",
    "items": [
     {
-     "url": "https://t.me/Samsung_Global_AI_SW/5439",
-     "at": "12-26 09:06",
-     "views": "1.28K",
-     "text": "일론 머스크, 3.6조 파라미터 AI 모델 학습 기간 6개월에서 20일로 단축 언급\n\n: 머스크는 스페이스X가 엔비디아 GB300 GPU 22만 개를 활용해 3.6조(3.6T) 파라미터 규모의 루프 트랜스포머(k=2) 모델을 130조 토큰 기준 약 20일 만에 학습할 수 있다고 공개. 학습 초기부터 루프 구조를 적용\n\n: 기존 JAX 기반 소프트웨어 스택은 GPU 약 4.5만 개 이상으로 확장하기 어려워 6개월 이상 소요됐을 작업. 자체 C/C++ 기반 스택 구축을 통해 학습 기간을 9분의 1 이하로 단축\n\n: 총 학습 연산량은 약 2.5×10²⁶ FLOPs. 최저 연산 정밀도가 BF16으로, 향후 NVFP4까지 양자화를 적용하면 추가적인 학습 속도 개선 가능\n\n: 현재 주요 병목은 GPU 연산 능력이 아닌 NVLink와 이더넷의 데이터 전송 처리량. 대규모 클러스터에서 전체 학습 속도를 저하시키는 GPU(Straggler) 관리도 주요 과제\n\n: 특히 스타링크 소프트웨어팀의 위성 간 네트워크 최적화 기술을 활용해 불안정한 네트워크 연결과 패킷 오버헤드 문제를 해결. 머스크는 스타링크 소프트웨어 없이는 이번 학습이 불가능했을 것이라고 강조\n\n: GPU 랙의 평균 전력 사용률은 엔비디아 최대 전력 정격(MaxP)의 50%를 상당폭 상회하며, 피크는 약 90% 수준. 학습 과정에서 전력 사용량의 변동성이 매우 크다고 언급\n\nhttps://x.com/elonmusk/status/2136508265571721228"
+     "url": "https://t.me/Samsung_Global_AI_SW/5445",
+     "at": "12-27 17:08",
+     "views": "996",
+     "text": "오픈AI, 밀레니엄 수학 난제인 버치-스위너턴다이어 추측 증명 주장 : 오픈AI는 12월 19일 미공개 내부 AI 모델을 활용해 버치-스위너턴다이어(BSD) 추측의 핵심 명제를 증명했다는 논문 공개 : BSD 추측은 1960년대 제기된 정수론의 대표적 난제로, 타원곡선의 유리수 해에 관한 대수적 특성과 L함수의 해석적 특성 간 관계를 규명하는 문제 : 유리수체 위 모든 타원곡선에서 대수적 랭크와 해석적 랭크가 일치함을 증명했다고 주장. 기존에는 일부…"
     },
     {
-     "url": "https://t.me/Samsung_Global_AI_SW/5437",
-     "at": "12-26 08:03",
-     "views": "1.49K",
-     "text": "오픈AI의 크리스마스 선물, 두 차례 사용량 리셋\n\n: 티보 소티오🎅🏻는 크리스마스를 맞아 두 차례에 걸친 사용량 한도 리셋을 예고\n\n: 첫 번째 리셋은 이미 대부분의 사용자에게 적용됐으며, 두 번째 리셋은 한국 시간 기준 27일 오전 9시까지 적용 예정\n\nhttps://x.com/thsottiaux/status/2136595292728484104"
+     "url": "https://t.me/Samsung_Global_AI_SW/5444",
+     "at": "12-27 16:32",
+     "views": "1.04K",
+     "text": "xAI, Grok 4.8에 루프 트랜스포머 채택, 크리스마스 직후 출시 예정 : 일론 머스크는 Grok 4.8에 1.8조(1.8T) 파라미터 규모의 루프 모델을 채택하기로 결정. 기존 1.7조 파라미터 비루프 모델 대비 성능이 크게 우수했다고 언급 : 1.8T 모델은 현재 강화학습(RL) 단계로 성능이 지속 개선 중. 크리스마스 직후 최소 베타 버전을 출시할 예정 : 3.6조(3.6T) 파라미터 규모의 루프 모델도 학습에 착수. 기존보다 훨씬 많은…"
     },
     {
-     "url": "https://t.me/Samsung_Global_AI_SW/5436",
-     "at": "12-26 07:51",
-     "views": "1.23K",
-     "text": "아마존, 광고 매출 위협에도 외부 AI 쇼핑 에이전트에 문호 개방\n\n: 아마존은 1년 넘게 외부 AI 쇼핑 에이전트의 접근을 차단해 왔으나, 최근 AI 에이전트 스타트업 Instinct와 첫 협력 체결. 메타 및 오픈AI와도 협력 논의 진행 중\n\n: Instinct는 아마존 상품을 추천할 수 있지만, 결제는 아마존 앱이나 웹사이트에서 진행해야 하는 구조. 고객 접점 및 광고 매출에 대한 통제권을 유지하려는 전략\n\n: 아마존은 미국 이커머스 시장의 약 40%를 점유하지만, 이커머스 광고 지출의 약 80%를 차지. 2026년 예상 매출 8,300억 달러 중 광고 매출은 약 830억 달러로 추정\n\n: 외부 AI 에이전트 차단에 따른 부작용도 발생. 사이버먼데이 기간 챗GPT 쇼핑 검색 내 아마존 인용 비중은 지난해 62%에서 올해 3% 미만으로 급락\n\n: 메타와 협력은 데이터 공유 및 향후 거래 수수료 부과 가능성에 대한 우려로 협상 지연. 메타는 현재 Muse의 제휴사에 수수료를 부과하지 않지만, 향후 거래 수수료 또는 매출 공유 모델 도입 추진\n\n: 아마존은 자사 데이터의 가치를 반영한 적정 수수료를 협력사와 협상 중. 자체 쇼핑 AI인 Alexa for Shopping(기존 Rufus)은 최근 12개월간 4억 명 이상이 이용\n\n: 반면 월마트는 메타 Muse, 챗GPT, 구글 제미나이에 쇼핑 서비스를 개방하는 등 상대적으로 적극적인 외부 AI 에이전트 활용 전략 전개\n\nhttps://t.me/Samsung_Global_AI_SW"
+     "url": "https://t.me/Samsung_Global_AI_SW/5443",
+     "at": "12-27 13:22",
+     "views": "5.2K",
+     "text": "오픈AI의 크리스마스 선물, 두 차례 사용량 리셋 : 티보 소티오🎅🏻는 크리스마스를 맞아 두 차례에 걸친 사용량 한도 리셋을 예고 : 첫 번째 리셋은 이미 대부분의 사용자에게 적용됐으며, 두 번째 리셋은 한국 시간 기준 27일 오전 9시까지 적용 예정 https://x.com/thsottiaux/status/2136595292728484104"
     }
    ]
   },
   "hana_us_stock": {
    "title": "하나증권 미국주식 강재구",
-   "items": []
+   "items": [
+    {
+     "url": "https://t.me/hana_us_stock/11460",
+     "at": "12-27 17:47",
+     "views": "1.54K",
+     "text": "◈하나증권 해외주식분석◈\n\n선진국 기업분석 강재구(T.02-3771-3386)\n*텔레그램 채널: https://t.me/hana_us_stock\n\n★ [HANA US Weekly] 크리스마스 이브 발표한 트럼프의 일자리 보호 정책: 기업용 AI의 성장 기회\n▶ 자료: https://buly.kr/8IzJq9N\n\n- 해외 인력 활용 제약된다면 기업의 생산성 향상 지원 수요에 주목\n- 트럼프 대통령, 24일 미국 기업의 사무직 일자리 해외 이전에 대응하기 위한 행정각서에 서명. 제조업에서 사무직으로 확대되는 일자리 보호 정책. 해외 인력 활용을 통한 비용 절감에 제약 발생할 경우 기업의 AI 도입 및 생산성 향상 투자 확대\n- 미국 주요 10개 산업의 시간당 평균 임금과 AI 도입률 간 상관계수는 0.77. 고임금 산업일수록 AI 도입의 경제성이 높다는 판단. 특히 민간 부문 평균보다 임금 수준과 상승률이 높지만 AI 도입률이 낮고 노동생산성이 하락하고 있는 건설업에 주목\n- 기업용 AI 활용 확대에 따른 클라우드 사용량 증가와 업무 자동화 소프트웨어 수요 확대 기대. 2027년 연간전망에서 제시한 기업 생산성 향상 과정에서의 투자 기회 유효. 알파벳(GOOGL), 아마존(AMZN), 아틀라시안(TEAM), 프로코어(PCOR)에 대한 긍정적 관점 유지\n\n- 지난주(12월 21일~12월 25일) 리뷰: 증시 상승세 지속\n- 이번 주(12월 28일~12월 31일) 프리뷰: 미중 갈등, 반도체 수출 규제, FOMC 의사록\n\n(위 문자의 내용은 컴플라이언스의 승인을 득하였음)"
+    }
+   ]
   },
   "bornlupin": {
    "title": "루팡",
    "items": [
     {
+     "url": "https://t.me/bornlupin/21773",
+     "at": "12-27 20:57",
+     "views": "3.51K",
+     "text": "웰스파고, 2027년 소프트웨어 최선호주 5개 선정\n\n웰스파고는 AI가 소프트웨어 산업의 경쟁 구도를 재편하고 최첨단 AI 개발사들이 기업 IT 예산에서 차지하는 비중을 확대함에 따라, 2027년에도 소프트웨어 업종에 대한 선별적 투자 전략을 유지한다고 밝혔습니다.\n\n■ 2027년 소프트웨어 최선호주\n\n크라우드스트라이크(CRWD) – 사이버보안 최선호주\n앤트로픽(ANT) – AI 모델 개발사 최선호주\n오라클(ORCL) – AI 인프라 최선호주\n타일러 테크놀로지스(TYL) – 공공부문 특화 소프트웨어\n비아 트랜스포테이션(VIA) – 교통·모빌리티 특화 소프트웨어\n\n■ AI 시대의 승자는 세 가지 유형\nAI 확산에 따른 수혜 기업 – 사이버보안 및 AI 인프라 공급업체\nAI 기술을 직접 개발하는 기업\nAI에 의한 기존 사업 잠식 위험이 상대적으로 낮은 산업 특화 소프트웨어 기업\n\n■ 2027년 기업 IT 예산 전망\n\n웰스파고가 IT 임원 100명을 대상으로 실시한 설문조사에서 2027년 예산이 10% 이상 증가할 것으로 예상한 응답자 비율은 다음과 같습니다.\n\nAI 예산 63%\n전체 IT 예산 35%\n소프트웨어 예산 21%\nAI 예산의 두 자릿수 증가를 예상하는 비율이 일반 소프트웨어의 3배에 달했습니다.\n\n■ 기업 IT 지출 점유율 확대 예상 기업\n앤트로픽(ANT)\n마이크로소프트(MSFT)\n크라우드스트라이크(CRWD)\n팔로알토 네트웍스(PANW)\n\n■ AI로 인한 경쟁 압력 확대 예상 기업\n어도비(ADBE)\n세일즈포스(CRM)\n도큐사인(DOCU)\n피그마(FIG)\nAI가 전통적인 소프트웨어 사업 모델과 사용자 수 기반 과금 체계를 위협하면서 부담이 커질 것으로 전망했습니다.\n\n■ AI 인프라 및 산업 특화 소프트웨어 전망\n\nAI 인프라\n공급 부족으로 기존에 확보된 AI 인프라의 가치가 상…"
+    },
+    {
+     "url": "https://t.me/bornlupin/21772",
+     "at": "12-27 20:14",
+     "views": "4.99K",
+     "text": "모건스탠리, 2050년 글로벌 로봇 시장 25조 달러 전망\n\n모건스탠리는 글로벌 로봇 하드웨어 연간 매출이 2030년 4,500억 달러에서 2040년 8조 6,000억 달러, 2050년 약 25조 달러까지 성장할 것으로 전망.\n\n이는 완제품 하드웨어 판매 매출만을 반영한 수치로, 소프트웨어·서비스·유지보수·부품 교체 및 공급망 관련 매출까지 포함하면 전체 시장 규모는 수배 더 커질 가능성.\n\n- 2020년대 후반부터 로봇 시장 성장 본격화.\n- 2033년 연간 매출 1조 달러 돌파.\n- 2038년 5조 달러 돌파.\n- 2041년 10조 달러 돌파.\n- 2047년 20조 달러 돌파.\n- 2030년대 중반부터 휴머노이드 시장이 본격적으로 확대.\n- 2040년대에는 휴머노이드가 자율주행차를 넘어 최대 로봇 시장으로 성장할 전망.\n\n휴머노이드의 핵심 병목은 AI 학습\n로봇은 실제 환경에서 신체를 어떻게 움직이고, 어느 정도의 힘을 가하며, 그 결과가 어떻게 나타나는지까지 학습해야 함.\n\n최근에는 원격조작 방식에서 데이터 장갑과 웨어러블 카메라를 활용해 인간의 실제 작업 데이터를 직접 수집하는 방식으로 발전 중.\n\n로봇 시대, 온디바이스 AI 연산 수요 폭증\n\n휴머노이드의 실시간 제어에는 극도로 짧은 응답시간이 요구됨.\n- 균형 제어는 1밀리초 이내\n- 로봇팔 제어는 밀리초 단위\n- 클라우드 왕복 통신 지연은 10~100밀리초\n이에 따라 복잡한 작업 계획은 클라우드에서 처리하고, 관절 제어·균형 유지·실제 동작은 로봇 자체의 반도체에서 처리하는 구조로 발전할 전망.\n\n로봇에 탑재되는 아날로그 반도체 및 MCU 시장만 해도\n2026년 20억 달러 → 2050년 3,290억 달러\n약 165배 성장할 전망."
+    },
+    {
+     "url": "https://t.me/bornlupin/21771",
+     "at": "12-27 20:01",
+     "views": "4.09K",
+     "text": "휴머노이드의 ‘ChatGPT 모먼트’가 다가오고 있다 - Zheshang Securities\n\n글로벌 AI 모델의 급격한 발전이 휴머노이드 로봇 상용화를 가속화\n\n ▪️테슬라 옵티머스 $TSLA\n 테슬라 옵티머스가 이미 초기 양산 및 하드웨어 제조 검증 단계에 진입했으며, 지속적인 생산능력 확대가 가능할 것으로 전망.\n\n▪️ Anthropic $ANT\nClaude Opus 5.6의 시뮬레이션 로봇 작업 성공률이 한 세대 만에 39.4% → 82.2%로 상승.\n\n▪️ OpenAI\nGPT-Ada 출시. 사전 연습 없는 로봇 제어 평가에서 압도적인 성능 기록.\nGPT-Ada 58.4점\nGemini 4 Neon 24.4점\n\n▪️ NVIDIA $NVDA\nSuperSONIC 공개. 실제 로봇 계단 이동 성공률 97.2%, 테이블 위 물체 파지 성공률 94% 달성.\n\n▪️ Figure AI\n휴머노이드 400대를 투입한 세계 최대 규모의 실제 로봇 강화학습 시설 공개. 24시간 가동하며 5분마다 성공·실패 데이터를 수집하고 모델 개선에 활용.\n\n▪️ 유니트리\n자동차 부품 공장에 휴머노이드 실제 투입. 재귀적 자기개선(RSI)을 통한 학습 시스템 구축.\n\n▪️ 중국 정부, 휴머노이드 산업 표준화 추진 \n\n중국 공업정보화부 등 9개 부처가 공동으로 산업 표준체계 구축 지침 발표.\n2028년까지 최소 100개 핵심 표준을 제정하고 200개 이상의 기업 및 기관에 적용할 계획.\n\n -향후 투자 방향\n\n① 하드웨어 양산의 가시성이 높은 공급망\n휴머노이드 양산 확대\n액추에이터 및 핵심 정밀부품\n제조 공정 검증 및 생산능력 확대\n\n② 로봇 두뇌 및 데이터 수집 중심의 장기 성장 분야\n범용 AI 및 체화지능 모델\n월드 모델 및 월드 액션 모델\n실제 환경 데이터 수집\n강화학습 및 자율학습 인프라\n\n-휴머노이드 산업…"
+    },
+    {
+     "url": "https://t.me/bornlupin/21770",
+     "at": "12-27 19:25",
+     "views": "4.35K",
+     "text": "로이터)AI 활용 해킹, 중국 결제업체 50여 곳 침해\n\nAI를 활용한 해커들이 중국 내 50개 이상의 제3자 결제업체 정산 계좌에 침입했으며, 최소 한 곳은 수백만 위안(수십만 달러)의 손실을 입은 것으로 알려짐.\n\n1. 공격 방식 및 피해 규모\n12월 24일 목요일 밤 대규모 사이버 공격 발생.\n해커들은 기업 내부 관리 시스템의 보안 취약점을 악용.\n시스템 코드를 변조하고 은행에 자금 이체 명령을 전송.\n최소 한 개 업체에서 수백만 위안의 금전적 피해 발생.\n전체 피해 규모는 아직 공개되지 않음.\n\n2. 글로벌 AI 기반 금융 해킹 확산\n\n지난 9월 말부터 전 세계적으로 AI를 활용한 금융 시스템 공격이 급증.\n이번 사건은 글로벌 AI 기반 금융 공격이 급증한 이후 중국 본토에서 발생한 첫 번째 유사 사례.\n\n3. 기업용 소프트웨어 보안 우려\n\n중국 기업과 온라인 뱅킹 시스템 간 연결에는 주로 다음 업체들의 기업용 관리 소프트웨어가 사용됨.\n\n킹디 인터내셔널(Kingdee)\n용유 네트워크(Yonyou)\n\n로이터는 해당 기업들의 공식 입장을 확보하지 못했으며, 이들 소프트웨어가 직접적인 침해 경로인지는 확인되지 않음.\n\n4. 추가 공격 가능성 및 당국 대응\n\n결제업계 관계자는 내부 보안팀이 주말 중 추가 공격이 발생할 것으로 예상했다고 전함.\n\n중국 금융감독당국은 12월 25일 금요일 긴급 경고를 발령하고 금융기관들에 사이버 보안 방어 체계 강화를 요구.\n\nhttps://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/?utm"
+    },
+    {
+     "url": "https://t.me/bornlupin/21769",
+     "at": "12-27 12:10",
+     "views": "9.26K",
+     "text": "공식) SK하이닉스, HBM4E 개발 완료 및 조기 양산 시작\n\n1. 8단 32GB HBM4E 조기 양산 돌입\n\n차세대 AI용 고성능 D램인 HBM4E 개발을 완료하고 양산 시작.\n\n고객사 수요 변화에 선제적으로 대응하기 위해 32Gb D램을 8개 적층한 32GB HBM4E를 우선 양산.\n\n글로벌 고객사 여러 곳에 양산품을 공급해 인증을 진행하고, 고객별 시스템 최적화를 가속할 계획.\n\n고객사의 신제품 출시 일정에 맞춰 적기에 대규모 공급할 예정.\n\n2. 고객사 수요 변화, 12단에서 8단으로\n\nAI 인프라가 발전하면서 고객사가 요구하는 HBM 용량과 적층 단수가 8단 32GB HBM4E 중심으로 이동.\n\n최근 AI 알고리즘 발전으로 HBM 탑재 시스템의 아키텍처 효율성이 향상.\nAI 가속기 확장에 필수적인 HBM 큐브(개별 HBM 패키지) 수요가 급증하면서 8단 제품에 대한 고객사 관심이 크게 증가.\n\nSK하이닉스는 지난 6월부터 12단 48GB HBM4E 샘플을 공급하는 동시에 이러한 시장 변화를 예상하고 8단 제품도 준비.\n\n이에 따라 당초 계획보다 양산 시점을 앞당기는 데 성공.\n\n3. 업계 최고 수준의 성능 및 전력 효율\n\n핀당 데이터 처리 속도 16Gbps 초과.\n전작 HBM4 대비 전력 효율 20% 이상 개선.\n\n주요 빅테크 고객사 인증 과정에서 초기 샘플 단계부터 기대 이상의 성능과 안정성을 인정받음.\n\n4. 핵심 적용 기술\n\nD램 — 6세대 10나노급(1c) 공정 기반 32Gb D램.\n베이스 다이 — 12nm 공정 적용.\n패키징 — 어드밴스드 MR-MUF 기술 적용.\n\n베이스 다이는 고객사가 요구하는 성능과 품질, 공급 안정성을 종합적으로 고려해 12nm 공정을 선택.\n양산 안정성과 신뢰성이 검증된 12nm 공정에 차별화된 설계 역량을 적용해 기대 이상의 성능과 높은…"
+    },
+    {
      "url": "https://t.me/bornlupin/21766",
      "at": "12-26 21:32",
-     "views": "12.9K",
+     "views": "24.7K",
      "text": "코스피 1월 효과, 1월 증시 반등의 핵심 조건\n\n 1월 수익률 상위 업종이 상반기 주도주\n\n 2007~2026년 과거 20년간 분석 결과, 매년 1월 수익률 상위 2개 업종은 2~6월에도 코스피 대비 높은 수익률을 기록. \n\n2027년 1월 증시 상승을 위한 두 가지 조건 \n\n① 미국 투자등급(IG) 기술기업 신용스프레드 하락 전환 \n\n최근 상승세를 이어가던 기술기업 신용 스프레드가 정점 형성 후 정체.\n\n 미국과 한국 반도체 업종의 선행 PER은 크게 하락한 상황.\n\n 신용스프레드가 하락 전환하면 반도체 회피 심리가 완화되면서 반도체 중심의 증시 반등 가능. \n\n② 미국 장단기금리차(10년물-2년물) 반등 \n\n현재 장단기금리차는 17bp 수준까지 축소되며 제로에 근접. 미국 경기 둔화 우려가 여전히 존재. \n\n연준의 기준금리 인상 우려 완화를 기반으로 장단기금리차가 다시 확대되는 것이 중요.\n\n (하나증권)"
     },
     {
      "url": "https://t.me/bornlupin/21765",
      "at": "12-26 20:44",
-     "views": "5.75K",
+     "views": "11K",
      "text": "대만 ADATA 회장 “2027년 DRAM 가격·수요 폭발적 성장 전망, NAND는 하반기 재차 호황”\n\n대만 메모리 모듈 업체 ADATA의 천리바이 회장은 2027년에도 메모리 산업의 호황이 지속될 것으로 전망.\n\n1. DRAM : 공급 부족 심화 및 가격 상승 지속\n\nHBM 가격이 지속적으로 상승하고 있으며, 2027년 DRAM은 가격과 수요 모두 놀라운 성장세를 기록할 것으로 전망.\n\n삼성전자를 비롯한 주요 메모리 제조사들의 4분기 계약가격도 지속적으로 인상되고 있음.\n\n현재 시장의 주문 수요가 실제 공급량을 크게 초과하는 상황.\n\nADATA는 최근 적극적으로 메모리 재고를 확보하고 있으며, 글로벌 DRAM 3대 제조사에 차기 계약 공급 물량 확대를 요청하고 있음.\n\n천리바이 회장의 적극적인 재고 확보 이유\n향후에는 돈이 있어도 물량을 구하지 못할 가능성.\n\n현재 가격으로는 더 이상 제품을 확보하기 어려워질 가능성.\n\n2027년 DRAM 가격 및 수요 성장에 대해 매우 낙관적인 입장을 유지.\n\n2. NAND Flash : 단기 수급 균형, 2027년 하반기 재차 호황\n\nDRAM과 달리 NAND는 단기적으로 다른 흐름을 보일 것으로 전망.\n\nAI 공급망 내 일부 부품 간 수급 불균형이 발생.\n일부 업체들이 자금 유동성 확보를 위해 보유 재고를 시장에 우선 매각할 가능성.\n\n이에 따라 단기적으로 NAND 공급과 수요가 점차 균형을 찾아갈 전망.\n\n다만 중장기 전망은 여전히 매우 긍정적.\n\n2027년 2분기 이후 기업용 SSD(eSSD) 수요가 대규모로 증가할 전망.\n\n2027년 하반기 NAND 산업은 다시 한번 호황의 정점을 맞이할 것으로 예상.\n\nhttps://www.ctee.com.tw/news/20261226700570-430201"
-    },
-    {
-     "url": "https://t.me/bornlupin/21764",
-     "at": "12-26 15:37",
-     "views": "8.24K",
-     "text": "BofA “2027년 1분기, 나스닥의 강력한 반등 가능성”\n\n BofA 글로벌 기술적 전략 보고서\n\n1. 미국 대통령 임기 3년 차, 나스닥 상승 확률 100%\n\n역대 미국 대통령 임기 3년 차 1분기 주식시장 성과\n\n나스닥100 — 상승 확률 100%, 평균 +13.82%\n러셀2000 — 상승 확률 83%, 평균 +9.08%\nS&P500 — 상승 확률 83%, 평균 +5.80%\n\n나스닥100은 과거 10번의 사례에서 단 한 번의 예외 없이 모두 상승했으며, 주요 미국 지수 중 가장 강력한 성과를 기록.\n\n2. 트럼프 1기 2019년과 유사한 시장 환경\n\n2018년 4분기 증시 급락 이후 2019년 1분기 강력한 위험자산 반등이 나타났음.\n\n2019년 1분기 수익률\n나스닥100 +16.57%\n러셀2000 +14.18%\n국제유가 +32.44%\n국채금리 하락\n\nBofA는 2026년 4분기 시장 혼란 역시 2018년 말과 유사하며, 2027년 1분기에도 강력한 위험선호(Risk-on) 반등이 나타날 가능성에 주목.\n\n3. 나스닥에 우호적인 금리 환경\n\n대통령 임기 3년 차 1분기에는 미국 10년물 국채금리가 하락하는 경향이 있음.\n\n일반적인 1분기 국채금리 평균 +10bp\n대통령 임기 3년 차 1분기 평균 -5bp\n다만 금리 하락의 원인이 중요.\n\n인플레이션 둔화에 따른 금리 하락 → 기술주에 긍정적\n경기 및 기술주 성장 둔화에 따른 금리 하락 → 기술주에 부정적"
-    },
-    {
-     "url": "https://t.me/bornlupin/21763",
-     "at": "12-26 10:55",
-     "views": "6.2K",
-     "text": "일리야 수츠케버의 SSI, 상용 서비스 출시를 위한 기반 마련 - CTech\n\nSSI가 미국·영국·유럽에서 AI 서비스 관련 상표 출원을 확대하면서, 향후 상용화에 대비하고 있다는 관측이 나왔습니다. 다만 제품 출시가 확정된 것은 아닙니다. \n\n1. 상표 출원에 SaaS·AI 서비스 포함\n\n출원 범위에는 AI 연구·컨설팅뿐 아니라 서비스형 소프트웨어(SaaS)와 서비스형 AI(AIaaS)가 포함됐습니다.\n\n인간 지능을 넘어서는 인지·사고 능력을 구현하는 소프트웨어라는 설명이 명시됐습니다.\n\n2. 미국 상표 사용 증빙 기한은 2027년 7월 6일\n2025년 5월 출원한 상표에 대해 2026년 12월 7일 두 번째 기한 연장을 받았습니다.\n이는 통상적인 상표 절차이며, 제품 출시 예정일을 의미하지 않습니다. SSI는 아직 상업적 사용 증거를 제출하지 않았습니다.\n\n3. 유럽에서 국가별 브랜드 확보\n\n7월 프랑스·독일·스웨덴 명칭을 포함한 상표를 출원했습니다.\n9월 영국, 10월 EU에 회사명·로고를 출원했고, 국가명을 결합한 상표도 추가했습니다.\n현지화된 브랜드나 서비스를 고려했을 가능성은 있지만, 국가별 AI 모델을 출시한다는 증거는 없습니다. \n\n4. 엔비디아 지원으로 연구 규모 확대\n\n7월 엔비디아와 투자·전략적 협력을 발표하고, 차세대 Vera Rubin 플랫폼을 활용하기로 했습니다.\n\n양사는 이를 통해 SSI의 연산능력이 10배 확대될 것이라고 밝혔습니다.\n투자액은 공식 비공개이며, 기사에서는 약 50억 달러로 추정했습니다.\n\n5. 기존 연구 중심 전략의 변화 여부는 불확실\n\nSSI는 단기적인 상업적 압력에서 벗어나 안전한 초지능 개발에 집중한다는 입장을 유지하고 있습니다.\n\n기사 작성 당시 공개된 모델·상용 제품·기술 접근법을 설명한 연구논문은 없었습니다.\n\n이번 출원은 상용화…"
-    },
-    {
-     "url": "https://t.me/bornlupin/21762",
-     "at": "12-26 09:18",
-     "views": "6.42K",
-     "text": "골드만삭스, 스페이스X( $SPCX), 투자의견 ‘매수’, 목표주가 245달러\n\n스타십 첫 완전 회수, 장기 재사용 목표에 진전\n\n① 스타십 16차 비행의 핵심 성과\n\n• 미국시간 12월 21~22일, 슈퍼헤비 부스터 B23과 스타십 S43을 모두 발사탑으로 회수했습니다.\n\n 골드만삭스는 이를 궤도 발사체 전체를 회수한 최초 사례로 평가했습니다.\n\n• S43은 지구를 약 14바퀴 공전한 뒤 귀환했습니다. 슈퍼헤비 V3 부스터의 발사탑 포획도 처음 성공했습니다.\n\n• 머스크는 B23과 S43 모두 재비행할 예정이라고 밝혔습니다. 이번 성과는 ‘완전 회수’이며, 실제 반복 비행과 신속한 재사용은 추가 검증 과제입니다.\n\n• 이륙·상승 과정에서 랩터 엔진 33기가 모두 정상 작동했고, 단 분리·궤도 진입·위성 배치 등 이전 비행의 주요 성과를 재확인했습니다.\n\n② 스타링크 확장과 발사 경제성 개선\n\n• 실제 서비스용 스타링크 V3 위성 24기를 성공적으로 배치했습니다.\n\n• 최근 두 차례 스타십 비행은 각각 팰컨9 약 10회 발사에 해당하는 통신 용량을 추가했습니다. 스타십의 수송 능력과 V3 위성의 성능 향상이 함께 기여했습니다.\n\n• 재사용을 통해 발사 빈도를 높이고 비용을 낮추면 스타링크뿐 아니라 장기적인 우주 궤도 컴퓨팅 사업 확대에도 도움이 될 것으로 전망했습니다.\n\n• 이번에는 15차 비행보다 위성을 2기 적게 실었으며, 상승 중 엔진 정지 시점을 앞당겨 부스터 귀환·착륙용 연료를 확보했습니다.\n\n③ 열차폐 개선, 엔진 문제는 남아 있음\n\n• S43은 열차폐 타일 고정을 보강하고 곡면부 보호 범위를 확대했습니다. 최근 비행을 거치며 타일과 기체의 손상이 눈에 띄게 줄어드는 모습입니다.\n\n• 다만 B23의 착륙 점화에서는 내부 엔진 13기 중 12기만 재점화됐습니다. 가장 안쪽 엔…"
-    },
-    {
-     "url": "https://t.me/bornlupin/21761",
-     "at": "12-26 08:53",
-     "views": "5.82K",
-     "text": "아마존 광고 매출 위협에도 AI 쇼핑 에이전트에 문호 개방 - FT\n\n- 아마존, 메타·OpenAI와 제휴 협상 중\n\n아마존은 지난 1년 이상 외부 AI 쇼핑 에이전트의 접근을 차단해왔으나 최근 정책 전환을 시작.\n\n메타의 Muse와 OpenAI의 Dots를 자사 쇼핑 플랫폼에 연결하는 방안을 협상 중.\n\n현재 두 에이전트 모두 접근이 차단된 상태로 협상 진전은 더딘 상황.\n\n아마존은 OpenAI에 500억 달러를 투자했지만 이커머스 분야 협력은 아직 초기 단계.\n\n이번 주 AI 스타트업 Instinct와 첫 파트너십 발표. 상품 추천은 허용하지만 최종 결제는 아마존 앱이나 웹사이트에서 진행해야 함.\n\n-메타 Muse의 파트너십 및 수익화 계획\n\n메타는 이미 다음 기업들과 제휴를 체결.\nGap\nSephora\nDoorDash\nOpenTable\nInstacart\n\n현재는 거래량이 적어 고객 유입에 대한 수수료를 부과하지 않고 있지만, 향후 거래 수수료를 받거나 매출을 공유하는 방식의 수익화를 추진할 계획.\n\n메타 파트너사 4곳의 경영진은 메타의 데이터 공유 요구가 상당히 부담스럽다고 설명.\n\nMuse가 고객들에게 가장 인기 있는 브랜드·상품·서비스 관련 데이터를 확보할 수 있기 때문에 메타의 데이터 보유 범위와 AI 모델 학습 활용 금지 보장 등을 놓고 협상 중.\n\nhttps://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191?utm"
     }
    ]
   },
@@ -1413,94 +1458,94 @@
    "title": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
    "items": [
     {
-     "url": "https://t.me/insidertracking/72484",
-     "at": "12-27 08:02",
-     "views": "1.57K",
-     "text": "💡💡💡\n미 특수작전 헬기, 키웨스트 해군항공기지 도착\n\n제160특수작전항공연대 소속 MH-60M 블랙호크 여러 대가 플로리다주 키웨스트 해군항공기지에 도착하고 이륙하는 모습이 포착됨. 쿠바 아바나에서 약 160km 떨어진 곳으로, 쿠바 인근에 상당한 규모의 군사력이 배치되고 있음을 시사."
+     "url": "https://t.me/insidertracking/72514",
+     "at": "12-27 22:52",
+     "views": "151",
+     "text": "베네수엘라 작전은 진짜 영화로 만들어도 현실성이 없다고 욕먹을 정도로 너무 깔끔하게 끝나서…."
     },
     {
-     "url": "https://t.me/insidertracking/72483",
-     "at": "12-27 08:01",
-     "views": "1.5K",
-     "text": "사우디 전투기, 예멘 사나 대통령궁 공습"
+     "url": "https://t.me/insidertracking/72513",
+     "at": "12-27 22:50",
+     "views": "453",
+     "text": "베네수엘라 하러 갔다가 이란 당하는거 아니겠지...? 그래도 자기들 앞마당인데..."
     },
     {
-     "url": "https://t.me/insidertracking/72482",
-     "at": "12-27 07:58",
-     "views": "1.46K",
-     "text": "💡💡💡\n쿠바와의 긴장이 고조되는 가운데 미국이 카리브해 군사력을 강화 중.\n\n12월 24일 쿠바 북부 해안 인근에서 미 해군 상륙지원함 허셜 “우디” 윌리엄스함(ESB-4)이 포착. 함정에는 제160특수작전항공연대 소속 MH-60M 블랙호크 최소 4대와 해병대 UH-1Y 베놈 2대가 탑재된 것으로 확인됨. USS 미니애폴리스-세인트폴함도 해당 지역에서 작전 중.\n\n미 남부사령부는 관타나모만 인근에서 해상 및 상륙 훈련을 진행 중이라고 확인. 항공기 추적 자료에서는 KC-135 스트래토탱커와 KC-46A 페가수스 공중급유기 최대 19대가 플로리다로 향하는 움직임이 포착됐으며, E-3 센트리 정찰 활동도 보고됨. 미 연방항공청은 ‘특수 작전’을 이유로 12월 27일 02:00 UTC까지 플로리다 남부 공항을 오가는 항공편의 항로를 변경.\n\n쿠바도 방어 태세를 강화. 주민들은 관타나모 주변에서 위장된 로켓 발사대를 목격했다고 보고. 트리니다드토바고는 아바나 주재 외교 인력을 철수한다고 발표.\n\n트럼프 대통령은 12월 24일, 군사 개입이 필요한지 향후 1~2주 안에 워싱턴이 결정할 것이라고 발언.\n\n에르네스토 소베론 구스만 쿠바 유엔대사는 쿠바에서는 항복을 생각하는 사람이 없으며, 2027년 미군이 쿠바에 상륙할 가능성도 낮다고 봄. 중국은 미국에 위협을 중단하라고 촉구."
+     "url": "https://t.me/insidertracking/72512",
+     "at": "12-27 22:45",
+     "views": "1.03K",
+     "text": "에이전트 엮어서 감시중이고....\n\n쿠바에서 군사적 충돌 일어나면 바로 속보 전달드릴 계획입니다."
     },
     {
-     "url": "https://t.me/insidertracking/72481",
-     "at": "12-27 07:32",
-     "views": "1.5K",
-     "text": "트럼프 발언 및 미국 정치 정리 - 2026년 12월 27일\n\n📍미국 의회 주식 거래 공개\n\n· 미 의회 의원들이 올해 약 6억 달러 규모의 주식 거래를 공개\n· 로 칸나 의원, 4,884건·거래 규모 약 6,974만 달러 공개\n· 데이브 매코믹 상원의원, 219건·약 6,506만 달러 공개\n· 제퍼슨 슈리브 의원, 7건·약 5,700만 달러 공개\n· 리처드 블루멘털 상원의원, 561건·약 5,391만 달러 공개\n· 짐 저스티스 상원의원, 1건·5,000만 달러 초과 거래 공개\n· 마이클 매콜 의원, 724건·약 4,567만 달러 공개\n· 스콧 피터스 의원, 145건·약 4,093만 달러 공개\n· 앨런 암스트롱 전 상원의원, 731건·약 3,368만 달러 공개\n· 대럴 아이사 의원, 2건·추정 거래 규모 약 3,000만 달러 공개\n· 낸시 펠로시 의원, 18건·약 1,908만 달러 공개\n\n📍트럼프 행정부·이라크\n\n· 톰 배럭, 미국은 이라크의 주권을 지지한다고 발언\n· 톰 배럭, 다른 세력은 이라크를 불안정하게 하고 혼란을 조성하려 한다고 발언\n· 톰 배럭, 혼란으로 이익을 얻는 세력은 이라크의 진전에 불안해한다고 발언\n· 톰 배럭, 이라크인들이 이라크의 운명을 결정하며 미국은 이라크 편에 설 것이라고 발언\n\n📍미국·쿠바 긴장\n\n· 12월 24일 쿠바 해안에서 12km 떨어진 곳에 미 해군 함정 USS 허셜 “우디” 윌리엄스가 포착됐다고 로이터가 확인한 영상에서 보도\n· 미군은 카리브해 군사훈련을 강화했고, 쿠바는 방위 계획을 갱신하고 공격 가능성에 대비했다고 보도\n· 미 국방부는 함정의 임무를 설명하지 않았으며, 군사 공격이 임박했다는 확인은 없음\n· 미 공군 공중급유기 12대 이상이 금요일과 토요일 플로리다로 이동했다고 마이애미 헤럴드가 보도\n· 급유기 배치 목적은 확인되지 않음…"
+     "url": "https://t.me/insidertracking/72511",
+     "at": "12-27 22:44",
+     "views": "1.43K",
+     "text": "지금 SNS에서 이런짤이 돌고있는데....."
     },
     {
-     "url": "https://t.me/insidertracking/72480",
-     "at": "12-27 07:28",
-     "views": "1.42K",
-     "text": "🌎 글로벌 뉴스 브리핑 - 2026년 12월 27일\n\n━━━━━━━━━━━━━━\n\n🇺🇸 아메리카\n\n• 미 의회 의원들이 올해 약 6억 달러 규모의 주식 거래를 공시했다고 보도. 로 칸나 하원의원이 약 6,974만 달러로 가장 큰 거래 규모를 기록.\n\n• 미국 군함 USS 허셜 ‘우디’ 윌리엄스가 12월 24일 쿠바 해안에서 약 12km 떨어진 해역에서 포착됐다고 로이터가 보도. 미군은 카리브해에서 군사훈련을 강화하고 있으나, 군함의 임무와 공격 임박 여부는 확인되지 않음.\n\n• 미 공군 공중급유기 12대 이상이 금요일과 토요일 플로리다로 이동했다고 보도. 배치 목적은 확인되지 않음.\n\n• 캐나다 2위 통신사 로저스가 사이버공격을 받아 고객 이름·주소·이메일·전화번호·계좌번호가 노출됐을 가능성이 있다고 보도.\n\n━━━━━━━━━━━━━━\n\n🇪🇺 유럽\n\n• 젤렌스키 우크라이나 대통령은 러시아가 새해 전 대규모 공습을 준비 중이라는 정보를 확보했다고 밝혀. 러시아는 키이우 발전소를 겨냥해 북한산 탄도미사일을 사용했다고 주장.\n\n• 러시아는 크리스마스 휴전 종료 후 우크라이나에 미사일 공격을 재개했으며, 키이우 공격으로 1명이 사망했다고 보도.\n\n• 폴란드군은 러시아 무인기가 현지 시각 19시 24분 자국 영공에 진입했다고 발표. 초기 분석에서는 우크라이나의 전자전 조치로 물체가 유입됐을 가능성이 제기됨.\n\n• 독일 공항에서 영국 여행객의 대기 시간이 길어지며 조약 위반 논란이 제기됐다고 보도.\n\n━━━━━━━━━━━━━━\n\n🌍 중동\n\n• 이라크 내무장관은 바그다드 전역에 보안군을 배치하고 경계·대비 태세를 최고 수준으로 강화하라고 지시. 이라크 정부는 국가 안보와 주요 시설을 위협하거나 혼란을 조장하는 행위에 무관용 원칙을 적용하겠다고 밝혀.\n\n• 이란 외무장관 아라그치가 이라크 각 정파에…"
+     "url": "https://t.me/insidertracking/72510",
+     "at": "12-27 22:37",
+     "views": "1.64K",
+     "text": "📺 https://youtu.be/xvwdYAmgxgg"
     },
     {
-     "url": "https://t.me/insidertracking/72478",
-     "at": "12-26 23:30",
-     "views": "4.18K",
-     "text": "일본 현지 언론에 따르면, 동해 연안에 내린 폭설로 항공편 최소 117편이 결항."
+     "url": "https://t.me/insidertracking/72509",
+     "at": "12-27 22:05",
+     "views": "2.83K",
+     "text": "https://weekly.chosun.com/news/articleView.html?idxno=61122"
     },
     {
-     "url": "https://t.me/insidertracking/72477",
-     "at": "12-26 23:12",
-     "views": "4K",
-     "text": "[ 이게 바로 진짜 금속노조 ]\n\n요즘 유명 밈을 이렇게 변형해서 올라오는 콘텐츠들이 유행입니다🤖🤖\n\n이 영상을 금속노조 버전으로 아틀라스와 옵티머스로 바꾸니까 더 그럴싸하네요🤡\n\n진짜 얼마 남지 않은 모습이다 진짜...🤯🤯\n\n👉 영상 출처 👈"
+     "url": "https://t.me/insidertracking/72508",
+     "at": "12-27 20:20",
+     "views": "4.91K",
+     "text": "미국이 쿠바 인근 플로리다에 24시간 이내 공중급유기 최소 22대를 배치했다고 AFP가 보도.\n\n지난 12월 24일에는 크루즈선 승객들이 헬기 최소 4대를 탑재한 미국 군함을 목격함. 로이터에 따르면 해당 군함은 쿠바 코바루비아스 해변에서 12km 떨어진 해상에 있었음.\n\n앞서 중앙정보국장은 쿠바 당국에 니콜라스 마두로와 같은 운명을 맞을 위험을 경고했으며, 트럼프 대통령은 지난여름 베네수엘라에서와 유사한 작전이 쿠바에서 진행될 수 있다고 언급함."
     },
     {
-     "url": "https://t.me/insidertracking/72476",
-     "at": "12-26 23:09",
-     "views": "4.13K",
-     "text": "뱅크오브아메리카에 따르면, 인공지능 도입으로 대졸 신입 인력의 실업률이 높아지는 가운데 사무직 부문 둔화는 주식시장으로 유입되는 자금과 경제 전반을 위협할 수 있음."
+     "url": "https://t.me/insidertracking/72507",
+     "at": "12-27 20:12",
+     "views": "4.42K",
+     "text": "🌎 글로벌 뉴스 브리핑 - 2026년 12월 27일\n오전 8시~오후 8시 기준\n━━━━━━━━━━━━━━\n\n🇺🇸 아메리카\n\n• 특이사항 없음.\n\n━━━━━━━━━━━━━━\n\n🇪🇺 유럽\n\n• 영국 총리는 동결된 러시아 국가자산 수익을 담보로 우크라이나에 추가 대출을 제공하는 방안을 검토 중이라고 밝혀.\n\n• 유럽중앙은행 신임 총재는 공공부채와 물가 문제에 직면해 어려운 과제를 맞을 전망이라고 보도.\n\n━━━━━━━━━━━━━━\n\n🌍 중동\n\n• 이스라엘군은 레바논 남부 베이루트 인근 공습으로 헤즈볼라 군사조직 수장 빌랄 아부 이사를 사살했다고 확인. 레바논 보건부는 도하 알호스 공습으로 3명이 사망했다고 발표.\n\n• 이스라엘은 일요일 레바논 동부 베카 계곡의 헤즈볼라 거점을 겨냥해 17차례 이상 공습을 단행했다고 보도. 레바논 대통령은 공습을 주권 침해이자 휴전 합의 위반으로 규정하고 위험한 긴장 고조라고 비판.\n\n• 이스라엘 총리와 국방장관은 적대 세력에 단호히 대응하겠다고 밝혀. 이스라엘군은 레바논·이란·예멘 상황을 주시하며 추가 작전에 대비 중이라고 보도.\n\n• 이란 대통령은 미사일·드론 생산을 24시간 가동할 계획이라고 밝혀. 이란 원자력기구 수장은 핵 활동을 이전보다 더 빠른 속도로 확대하겠다고 발표.\n\n• 사우디 주도 연합군은 예멘 후티가 사우디 서부를 향해 발사한 드론 2대를 요격·파괴했다고 발표. UAE는 후티의 리야드 공격을 사우디 주권과 안보에 대한 위협으로 규정하고 강력히 규탄.\n\n• 이라크 대표단은 테헤란에서 이란 당국자들과 회담을 마친 뒤 바그다드로 복귀했다고 이라크 국영통신이 보도. 카타이브 헤즈볼라는 추가 지시가 있을 때까지 대원들에게 행동을 자제하라고 지시.\n\n━━━━━━━━━━━━━━\n\n🌏 아시아\n\n• 중국 상무부는 미국의 무역 관행이 공급망을 교란하고 친환…"
     },
     {
-     "url": "https://t.me/insidertracking/72475",
-     "at": "12-26 21:33",
-     "views": "5.23K",
-     "text": "이란 혁명수비대 해군은 서부에서 유조선 2척에 화재가 발생했다고 보고.\n\n최근 사흘간 화재 발생 유조선은 12월 25일 6척, 24일 8척, 23일 6척으로 집계."
+     "url": "https://t.me/insidertracking/72506",
+     "at": "12-27 20:10",
+     "views": "3.58K",
+     "text": "이스라엘 공군이 오늘 오전 레바논 베카 계곡 내 헤즈볼라 기반시설을 대상으로 23차례 공습을 실시"
     },
     {
-     "url": "https://t.me/insidertracking/72474",
-     "at": "12-26 21:29",
-     "views": "4.93K",
-     "text": "트리니다드토바고가 쿠바에 대한 미국의 군사 개입 가능성을 우려해 아바나 주재 외교 인력을 철수할 예정."
+     "url": "https://t.me/insidertracking/72505",
+     "at": "12-27 19:30",
+     "views": "4.81K",
+     "text": "https://www.freezinenews.com/news/articleView.html?idxno=32852"
     },
     {
-     "url": "https://t.me/insidertracking/72473",
-     "at": "12-26 20:18",
-     "views": "4.94K",
-     "text": "다우존스 주간 상승·하락 종목\n12월 21~25일 | 지수 +3.20%\n\n월트디즈니, 셰브론, 보잉이 주간 상승률 상위권을 기록. 나이키 B와 세일즈포스는 주간 하락률이 가장 컸음.\n\n주간 상승률 상위\n• 월트디즈니 +7.83%\n• 셰브론 +6.60%\n• 보잉 +6.58%\n• 시스코 시스템즈 +6.40%\n• 마이크로소프트 +6.25%\n• 허니웰 인터내셔널 +6.05%\n• 아마존 +5.70%\n• 비자 +5.61%\n• 애플 +5.15%\n• IBM +5.06%\n\n주간 하락률 하위\n• 나이키 B −2.12%\n• 세일즈포스 −1.61%"
+     "url": "https://t.me/insidertracking/72504",
+     "at": "12-27 17:42",
+     "views": "5.15K",
+     "text": "💬💬💬💬💬💬\n차주 한국시간 (KST) 기준 경제지표 및 주요 일정\n━━━━━━━━━━━━━━\n\n2026년 12월 31일 목요일\n\n00:30 – 미국 원유재고\n04:00 – 미국 연방공개시장위원회 회의록\n22:30 – 미국 신규 실업수당 청구건수\n\n━━━━━━━━━━━━━━\n\n2027년 1월 1일 금요일\n\n하루 종일 – 미국 새해 (휴일)\n\n━━━━━━━━━━━━━━\n\n📌 한 주 주요 일정 – 12월 31일(목) 미국 경제지표 및 FOMC 회의록\n\n미국 원유재고와 연방공개시장위원회(FOMC) 회의록, 신규 실업수당 청구건수가 발표됩니다.\n\n원유재고는 에너지 시장의 수급 흐름을, 신규 실업수당 청구건수는 미국 고용시장의 변화를 살펴보는 데 참고할 수 있습니다. FOMC 회의록을 통해 연준의 정책 논의와 금리 전망도 확인할 수 있습니다."
     },
     {
-     "url": "https://t.me/insidertracking/72472",
-     "at": "12-26 20:18",
-     "views": "4.47K",
-     "text": "미국 나스닥 100 주간 상승·하락 종목\n12월 21~25일 | 지수 +2.18%\n\n소프트웨어와 인터넷 종목이 주간 상승률 상위권을 기록. 하드웨어, 반도체, 소프트웨어 종목은 주간 하락률 상위권에 포함.\n\n주간 상승률 상위\n• 앤트로픽 +14.22%\n• 포티넷 +12.63%\n• 앱러빈 +12.35%\n• 스트래티지 +12.07%\n• T모바일 US +10.49%\n• 제너럴모터스 +9.96%\n• 넷플릭스 +8.45%\n• 쇼피파이 +8.02%\n• 크라우드스트라이크 홀딩스 +7.69%\n• 팔로알토 네트웍스 +7.50%\n\n주간 하락률 상위\n• 테라다인 −13.66%\n• 케이던스 디자인 시스템즈 −13.20%\n• 아스테라 랩스 −12.93%\n• 마이크론 테크놀로지 −11.59%\n• 램리서치 −10.32%\n• 시놉시스 −10.24%\n• 루멘텀 홀딩스 −9.59%\n• 샌디스크 −9.41%\n• 마벨 테크놀로지 −9.10%\n• 어플라이드 머티어리얼즈 −8.90%"
+     "url": "https://t.me/insidertracking/72503",
+     "at": "12-27 17:13",
+     "views": "4.41K",
+     "text": "국내 주요 보안사고 정리\n\n대해적시대.."
     },
     {
-     "url": "https://t.me/insidertracking/72471",
-     "at": "12-26 20:18",
-     "views": "3.61K",
-     "text": "미국 S&P 500 주간 상승·하락 종목\n12월 21~25일 | 지수 +3.26%\n\nHP, 포티넷, 앱러빈이 주간 상승률 상위 종목을 기록. 하드웨어와 반도체 종목은 주간 하락률 상위권에 포함.\n\n주간 상승률 상위\n• HP +13.66%\n• 포티넷 +12.63%\n• 앱러빈 +12.35%\n• T모바일 US +10.49%\n• 제너럴모터스 +9.96%\n• 포드 +9.82%\n• 비스트라 +9.77%\n• 코인베이스 글로벌 +9.53%\n• 태피스트리 +9.31%\n• 데번 에너지 +9.30%\n\n주간 하락률 상위\n• 테라다인 −13.66%\n• 케이던스 디자인 시스템즈 −13.20%\n• 마이크론 테크놀로지 −11.59%\n• 램리서치 −10.32%\n• 시놉시스 −10.24%\n• 샌디스크 −9.41%\n• 어플라이드 머티어리얼즈 −8.90%\n• KLA −8.39%\n• 큐니티 일렉트로닉스 −7.35%\n• 키사이트 테크놀로지스 −6.94%"
+     "url": "https://t.me/insidertracking/72502",
+     "at": "12-27 16:46",
+     "views": "4.67K",
+     "text": "2026년 12월 26일 22시 45분(UTC), 사우디아라비아 주바일 북동쪽 69해리 지점에서 유조선이 정체불명의 발사체에 피격됐다는 신고를 접수. 선장은 발사체가 기관실을 맞혀 상갑판에서 화재가 발생했다고 보고.\n\n승무원은 모두 안전하며 인원 확인이 완료됐고, 현재까지 환경 피해 보고는 없음. 당국이 조사하는 동안 선박들은 주의해 항해하고 의심스러운 활동을 UKMTO에 신고할 것을 권고."
     },
     {
-     "url": "https://t.me/insidertracking/72470",
-     "at": "12-26 20:16",
-     "views": "3.8K",
-     "text": "🌎 글로벌 뉴스 브리핑 - 2026년 12월 26일\n오전 8시~오후 8시 기준\n━━━━━━━━━━━━━━\n\n🇺🇸 아메리카\n\n• 멕시코는 인공지능 산업 성장에 힘입어 반도체 산업 육성을 추진 중이라고 보도.\n\n• 마이크 허커비 주이스라엘 미국대사는 이란의 핵 역량 제거는 미국에 대한 직접적 위협에 대응하기 위한 트럼프 대통령의 결정이었다고 밝혀. 이스라엘이 미국을 전쟁에 끌어들인 것은 아니라고 강조.\n\n━━━━━━━━━━━━━━\n\n🇪🇺 유럽\n\n• 러시아는 크리스마스 휴전 종료 직후 키이우와 우크라이나 여러 지역에 대규모 미사일·드론 공격을 감행했다고 보도.\n\n• 핀란드 대통령은 자국 영공에서 격추된 물체가 폭발물을 탑재한 러시아 순항미사일일 가능성이 매우 높다고 밝혀.\n\n• 러시아 외무부는 국가 인공지능 모델 개발과 관련해 국제적인 전문지식 교류를 추진한다고 밝혀.\n\n━━━━━━━━━━━━━━\n\n🌍 중동\n\n• 이란은 미국과의 실질적인 협상 채널이 존재하지 않는다고 밝혀. 의회 관계자는 호르무즈 해협을 통한 세계 경제의 압박을 이란의 힘을 보여주는 수단으로 언급.\n\n• 이란은 토요일 호르무즈 해협 동부에서 유조선이 기뢰에 피격됐다고 발표. 이란 군 당국은 서부 해협 인근에서도 유조선 2척이 기뢰에 부딪혀 총 4척에서 화재가 발생했다고 주장.\n\n• 이스라엘 방송 당국은 가자지구에서 하마스 무장해제를 맡을 국제군의 역량에 의문이 제기되고 있으며, 이스라엘이 군사작전 재개에 앞서 국제적 정당성을 확보하려 한다고 보도.\n\n• 가자지구 샤티 난민촌과 누세이라트 난민촌에서 이스라엘 공습으로 민간인이 사망·부상했다고 보도. 이스라엘군은 가자지구 북부에서 ‘옐로라인’을 넘은 2명을 사살했으며, 이 중 한 명은 이슬라믹 지하드의 로켓 조직원이라고 밝혀.\n\n• 헤즈볼라 지지자들이 베이루트 라피크 하리리 국…"
+     "url": "https://t.me/insidertracking/72501",
+     "at": "12-27 16:36",
+     "views": "4.27K",
+     "text": "미국 남부사령부는 최소 22대의 공중급유기가 플로리다로 이동한 이유에 대한 설명을 거부. AFP에 “미군 자산의 위치나 이동을 확인하거나 부인하지 않는다”고 밝힘.\n\n미국 남부사령부는 쿠바 인근 카리브해에서 실시하는 훈련에 “해상 차단, 인원 구조, 사상자 후송”이 포함된다고 밝힘. \n\n미겔 디아스카넬 쿠바 대통령은 “우리가 직면한 도전과 국가에 대한 잠재적 침략 위험을 매우 잘 인식하고 있으며, 이에 대비해 왔다. 이곳에서는 항복도 기습도 없을 것”이라고 발언.\n\n월스트리트저널에 따르면 미국이 쿠바에 요구한 사안에는 국영기업 민영화, 정치범 석방, 인터넷 무제한 접속 허용 등이 포함. 아바나는 공산주의 정치 체제는 협상 대상이 아니라는 입장.\n\nCNN에 따르면 미국은 쿠바 지도부 일부에 튀르키예 등 제3국 망명을 압박해 왔으나, 수개월간 이어진 비공개 협상은 아직 진전을 보지 못함. 일부 당국자는 군사력 증강으로 아바나를 압박해 합의를 끌어내길 기대하는 것으로 전해짐.\n\n쿠바에서 약 90마일(145km) 떨어진 키웨스트 해군 비행장은 현재부터 추후 공지가 있을 때까지 운영."
     },
     {
-     "url": "https://t.me/insidertracking/72469",
-     "at": "12-26 17:49",
-     "views": "4.7K",
-     "text": "미 해군 병원선이 마이애미를 출항했으며, 항로상 쿠바에서 약 22km 떨어진 해역을 지날 예정.\n\n이는 파나마로 향하는 통상 항로로, USNS 컴포트는 11월 발표된 의료 지원 임무를 시작할 예정. 쿠바는 임무 대상에 포함되지 않음.\n\n컴포트함은 12월 31일 파나마에 도착할 예정."
+     "url": "https://t.me/insidertracking/72500",
+     "at": "12-27 16:35",
+     "views": "3.49K",
+     "text": "니니님 다 좋은데 왜 플루토리서치를 가리시나요\n\n플루토리서치가 부끄럽냐!!"
     }
    ]
   },
@@ -1508,25 +1553,104 @@
    "title": "텐렙",
    "items": [
     {
-     "url": "https://t.me/Ten_level/96040",
-     "at": "12-26 16:13",
-     "views": "849",
-     "text": "[’K팝 특훈‘ 삼성 휴머노이드, 내달 CES서 댄스 신고식]\n\n: 삼성전자가 ’CES 2027‘에서 자체 개발한 휴머노이드 로봇을 처음 공개하며 K팝 댄스 시연 예정\n\n: 삼성전자는 고난도 동작을 구현할 수 있는 고성능형 ’HE(Humanoid Extreme)‘와 제조·물류 현장에 투입할 수 있는 기본형 ’HR(Human Reference)‘ 등 두 종류의 로봇을 준비 중\n\n: 이 중 K팝 댄스를 선보일 로봇은 크기가 작은 HE일 것으로 추정\n\n: 단, 삼성전자가 휴머노이드 로봇 개발에서 중점을 두는 것은 춤을 추는 능력보다는 산업 현장에서 실제 작업을 수행하는 능력\n\n============================\n\nhttps://www.mk.co.kr/news/it/12243042"
+     "url": "https://t.me/Ten_level/96053",
+     "at": "12-27 21:22",
+     "views": "567",
+     "text": "● 코딩, 사이버보안 다음은 AI 헬스케어\n\n2027년의 주도 산업을 고민하면서 다시 한번 AI 산업의 발전 과정을 되짚어봅니다.\n\n저는 AI 산업을 시즌 1과 시즌 2로 구분하고 있습니다.\n\n• 시즌 1. AI를 구현하기 위한 인프라를 구축하는 시기\n• 시즌 2. 구축된 인프라를 활용해 실질적인 경제적 가치를 창출하는 시기\n\n2026년이 AI 시즌 2가 태동한 시기였다면, 2027년은 관련 산업이 주식시장의 새로운 주도 산업으로 부상하는 시기가 될 것으로 생각합니다.\n\n특히 AI 산업의 가장 위에 위치한 애플리케이션 레이어에 주목하고 있습니다. 애플리케이션에서 수익화를 증명함으로써 추가적인 인프라 투자를 정당화하는 선순환 구조가 만들어질 수 있기 때문입니다.\n\n■ 코딩과 사이버보안의 공통점에서 다음 주도 산업을 찾다\n\n지금까지 생성형 AI가 가장 빠르게 수익화에 성공한 대표적인 영역은 코딩입니다. 최근에는 사이버보안 산업에서도 유사한 변화가 나타나고 있습니다.\n\n두 산업에는 중요한 공통점이 있습니다.\n\n• 전문인력의 공급이 제한적이다.\n• 전문인력의 인건비가 높다.\n• AI 도입에 따른 경제적 효과를 측정하기 쉽다.\n• 비용을 지불할 주체가 명확하다.\n\n결국 AI가 가장 먼저 수익화에 성공하는 산업은 AI를 도입해야 하는 경제적 유인이 가장 명확한 산업일 가능성이 높습니다.\n\n이러한 관점에서 제가 다음으로 주목하고 있는 산업이 바로 헬스케어입니다.\n\n의료기관은 AI를 활용해 의료진의 생산성을 높일 수 있고, 제약사는 연구개발 기간을 단축하거나 실패할 가능성이 높은 후보물질을 조기에 걸러낼 수 있습니다.\n\n규제와 임상적 검증이라는 높은 진입장벽은 오히려 상용화에 성공한 기업의 기술적 해자를 강화하는 요인이 될 수도 있습니다.\n\n■ 빅테크는 왜 생명과학 산업에 투자할까?\n\n생명과학 데이…"
+    },
+    {
+     "url": "https://t.me/Ten_level/96052",
+     "at": "12-27 21:22",
+     "views": "568",
+     "text": "● 스타십이 바꿀 인공위성의 설계 기준, 우주산업의 다음 주도주를 찾다\n\n스타십의 상용화와 관련해 개인적으로 발사 비용의 하락만큼이나 주목하고 있는 변화는 인공위성의 설계 조건 자체가 달라진다는 점입니다.\n\n팰컨9의 저궤도 최대 탑재 능력은 약 23톤인 반면 스타십 V3의 목표 탑재 능력은 100톤입니다. 한 번에 우주로 보낼 수 있는 화물의 무게가 약 4.3배 증가하는 것입니다.\n\n그동안 위성 제조사들이 한정된 무게와 공간에서 최대한의 성능을 구현하기 위해 소형화와 경량화에 집중했다면, 앞으로는 위성의 크기와 무게를 늘려서라도 더 많은 통신장비와 연산장치, 전력 시스템을 탑재하는 것이 경제적으로 유리해질 수 있습니다.\n\n■ 위성 한 기의 제조원가가 3.3배 상승해도 원가 경쟁력은 개선된다\n\n스페이스X의 상장 증권신고서를 살펴보면 흥미로운 내용을 확인할 수 있습니다.\n\n1Gbps의 통신 용량을 확보하는 데 필요한 위성 제조원가는 스타링크 V1 대비 V2 Mini에서 약 3분의 1로 낮아졌으며, V3에서는 약 9분의 1까지 낮아질 전망입니다. 반면 V3의 위성 한 기당 하향 통신 용량은 기존 대비 약 10배 증가합니다.\n\n이를 단순 역산하면 V2 Mini 대비 V3의 위성 한 기당 제조원가가 약 3.3배 상승하더라도 통신 용량당 제조원가는 약 67% 하락할 수 있다는 의미입니다.\n\n통신 사업자인 스페이스X는 원가 경쟁력을 확보하고, 부품 공급사들은 위성 한 기당 공급 금액을 확대할 수 있는 구조가 만들어지는 것입니다.\n\n그렇다면 구체적으로 어떤 분야에 관심을 가져야 할까요?\n\n① 위상배열 안테나와 RF 반도체·고주파 기판\n\n하향 통신 빔 192개 → 2,048개\n상향 통신 빔 144개 → 2,048개\n하향 통신 용량 10배 증가(1Tbps)\n상향 통신 용량 22배 증가(160Gbps)…"
+    },
+    {
+     "url": "https://t.me/Ten_level/96051",
+     "at": "12-27 19:38",
+     "views": "1.04K",
+     "text": "https://www.mk.co.kr/news/business/12243792"
+    },
+    {
+     "url": "https://t.me/Ten_level/96050",
+     "at": "12-27 19:36",
+     "views": "937",
+     "text": "https://v.daum.net/v/20261227160523309"
+    },
+    {
+     "url": "https://t.me/Ten_level/96049",
+     "at": "12-27 19:27",
+     "views": "937",
+     "text": "https://v.daum.net/v/20261227180204660"
+    },
+    {
+     "url": "https://t.me/Ten_level/96048",
+     "at": "12-27 19:23",
+     "views": "920",
+     "text": "https://v.daum.net/v/20261227191004656"
+    },
+    {
+     "url": "https://t.me/Ten_level/96047",
+     "at": "12-27 19:21",
+     "views": "908",
+     "text": "https://v.daum.net/v/20261227173452215"
+    },
+    {
+     "url": "https://t.me/Ten_level/96046",
+     "at": "12-27 17:30",
+     "views": "1.06K",
+     "text": "https://v.daum.net/v/20261227172708049"
+    },
+    {
+     "url": "https://t.me/Ten_level/96045",
+     "at": "12-27 17:26",
+     "views": "917",
+     "text": "✅ [단독] HD 변압기·두산 터빈…텍사스서 일감 챙긴다\n\nhttps://www.mk.co.kr/article/12243736\n\n대미 전략투자 1호 사업인 미국 텍사스주 엔시날 발전소에 HD현대일렉트릭 변압기에 이어 두산에너빌리티 증기터빈이 들어갈 전망입니다.\n\n정부는 전체 사업비 223억달러의 20%인 약 6조원을 국내 기업 수주 목표로 잡았습니다.\n\n📌 두산에너빌리티, 3·4단계 증기터빈 공급 막판 협상\n2031~2032년 가동 목표인 3·4단계부터 공급하는 방향으로 조율\n\n2029년 가동 예정인 1·2단계는 기존 수주 물량이 많아 납기를 맞추기 어려운 상황\n\n가스터빈은 미국 GE버노바에 주문한 것으로 알려짐\n\n📌 HD현대일렉트릭 등 국내 전력기기 업체는 변압기 공급\n엔시날 발전소는 AI 데이터센터에 전력을 공급하는 6.5GW 규모\n\n넥스트에라에너지와 릴레이티드컴퍼니스가 건설 추진\n\n📌 착공 전 100억달러 송금, 한국 기업 일감 확대 요청\n1차 24억달러에 이어 추가 76억달러 송금을 이달 18일 의결\n\n전체 사업비의 45%를 먼저 보내면서 국내 실익이 적을 수 있다는 우려 제기\n\n산업부 장관이 방미 기간 일감 확보를 요구했고 미국 측도 일부 화답\n\n📌 국내 수주 목표 44억6000만달러, 건설사 EPC 참여가 관건\n두산·HD현대일렉트릭 등 대기업 참여만으로는 목표 달성이 쉽지 않은 상황\n\n산업부, 국내 건설사의 설계·조달·시공(EPC) 참여 추진\n\n내년 초 중소 기자재 업체 대상으로 엔시날 발전소 사업 설명회 개최 예정\n\n✅ 독립리서치 그로쓰리서치\nhttps://t.me/growthresearch"
+    },
+    {
+     "url": "https://t.me/Ten_level/96044",
+     "at": "12-27 17:26",
+     "views": "932",
+     "text": "https://n.news.naver.com/mnews/article/014/0005624983?rc=N&ntype=RANKING&sid=001"
+    },
+    {
+     "url": "https://t.me/Ten_level/96043",
+     "at": "12-27 16:36",
+     "views": "1.01K",
+     "text": "https://www.asiatoday.co.kr/view.php?key=20261227010010644"
+    },
+    {
+     "url": "https://t.me/Ten_level/96042",
+     "at": "12-27 16:34",
+     "views": "927",
+     "text": "[2026 공매도 | 기획 ②] 상환 매수 구분 공개, 누구의 투자 불편을 우려하는가\nhttps://markettimes.co.kr/?p=3939\n \n“과도한 규제로 시장참가자의 투자 불편을 야기할 우려가 있습니다.”\n \n공매도 상환 목적의 매수 주문을 따로 구분해 통계로 집계하고 공개할 수 있는지 묻는 마켓타임스의 질의에 한국거래소가 내놓은 답변이다.\n \n매수 주문의 성격을 구분해 공개하는 일이 왜 과도한 규제인지, 누구에게 어떤 불편을 줄 수 있다는 것인지 차례로 따져 본다.\n지난 12월 2일 코스피는 외국인 매수세에 힘입어 5거래일 연속 상승했다. 외국인은 11월 27일부터 4거래일 연속 순매수했고, 누적 순매수액은 약 6조원에 달했다. 시장에서는 ‘외국인의 귀환’에 대한 기대가 높아졌다. 그러나 현재 공개 통계만으로는 외국인의 매수 가운데 한국 주식시장에 대한 투자 비중을 확대하기 위한 매수와 기존 공매도 포지션을 청산하기 위한 상환 매수(숏커버링)를 구분할 수 없다.\n상환 매수도 주가 상승 요인으로 작용할 수 있지만, 그 자체가 신규 투자 확대나 추세적 수급 개선을 의미하는 것은 아니다. 일반투자자는 이러한 차이를 알지 못한 채 외국인의 순매수 전환을 매도세 진정의 신호로 받아들여 추종 매수에 나설 수 있다. 이후 주가가 다시 하락한다면 정보 비대칭에 따른 투자 판단의 한계가 손실 위험을 키울 수 있다.\n종목별·투자자 유형별 상환 매수 통계가 매일 공개되고 그 증감을 순매수 추이와 대조할 수 있다면, 외국인 매수의 성격을 보다 정확하게 판단하고 불필요한 추종 매수와 손실 위험도 줄일 수 있을 것이다.\n \n✅집계하고도 공개하지 않는가, 집계 자체가 불가능한가\n한국거래소는 자본시장법상 공매도 호가임을 밝힐 의무가 있어 이를 근거로 공매도 거래 현황을 제공한다고 설명했다. 반면 상…"
+    },
+    {
+     "url": "https://t.me/Ten_level/96041",
+     "at": "12-27 15:51",
+     "views": "572",
+     "text": "[메리츠증권 전기전자/IT부품 양승수]\n\n▶ 明年台灣PCB產值衝1.57兆 AI帶動量價齊揚\n\n- 대만 PCB협회(TPCA), AI 인프라 투자 확대에 힘입어 2026년 대만 PCB 업체들의 국내외 생산액이 1조 2,269억 대만달러(+34.1% YoY)로 사상 처음 1조 대만달러를 돌파할 것으로 전망\n\n- 2027년에는 차세대 AI 컴퓨팅 플랫폼의 본격적인 양산과 고부가 소재의 공급 부족에 따른 판가 인상 효과가 더해지며 연간 생산액 1조 5,715억 대만달러(+28.1% YoY)로 사상 최고치 경신 예상\n\n- 3Q26 대만 PCB 생산액은 +40.4% YoY 성장했으며, 제품별로는 패키지기판(+57.1%), 다층 PCB(+52.4%), HDI(+46.6%), FPCB(+6.3%) 순으로 높은 성장률 기록\n\n- 패키지기판은 GPU 및 ASIC 수요 확대와 에이전틱 AI 확산에 따른 CPU 수요 회복, Low CTE 유리섬유 원단의 공급 부족에 따른 판가 상승이 성장 견인\n\n- 고다층 PCB는 AI 서버, 고속 스위치 및 메모리 모듈 수요 확대, HDI는 고속 광통신, 저궤도 위성 및 AI 서버향 수요 확대의 수혜\n\n- 특히 TPCA는 일부 PCB 제품의 가격 협상 방식이 기존 연간 단위에서 분기별 조정 방식으로 전환되고 있음을 강조\n\n- 2027년에는 PCB 산업의 성장 구조가 변화하며 전체 생산액 성장에 대한 판가 상승의 기여도가 출하량 증가의 기여도를 상회할 것으로 전망\n\nhttps://buly.kr/615T194 (CTEE) \n\n*본 내용은 당사의 코멘트 없이 국내외 언론사 뉴스 및 전자공시자료 등을 인용한 것으로 별도의 승인 절차 없이 제공합니다"
     }
    ]
   },
   "autoteamkorea": {
    "title": "[한투증권 🚘 자동차 / 김창호 & 전유나]",
-   "items": []
+   "items": [
+    {
+     "url": "https://t.me/autoteamkorea/2441",
+     "at": "12-27 20:21",
+     "views": "277",
+     "text": "다시 뛰는 현대차 로봇 기대감…CES서 사업화 밑그림 구체화할까\nhttps://v.daum.net/v/20261227163234854"
+    }
+   ]
   },
   "bumgore": {
    "title": "시장 이야기 by 제이슨",
    "items": [
     {
-     "url": "https://t.me/bumgore/55503",
-     "at": "12-26 14:41",
-     "views": "2.07K",
-     "text": "투자 집중은 역사적으로 얼마나 이례적인가\n\nMorgan Stanley 마부신·캘러핸\n\n📊 문제 설정: CAPEX와 시총, 두 개의 집중\n\n2026년 미국 상위 3,000개사 CAPEX는 약 $2.2조로 전년 +44% — 그 증가분의 55%가 하이퍼스케일러 5곳(알파벳·아마존·메타·MS·오라클). 시총 상위 10개는 전체의 32.6%로 2014년 이후 2배 이상\n\n🏗 CAPEX 집중: 사상 초유가 아니라 1970년대로의 회귀\n\n2025년 CAPEX 상위 10개사 비중 31% — 1970년대 초 이후 최고지만, 전후 수십 년(AT&T 규제 독점기)보다는 낮음. 1950~2025년 CAPEX 상위 3위 안에 든 기업은 약 26,000개 중 단 17개 — AT&T가 35년, GM이 25년 1위. 통신·에너지·자동차에서 테크로 주역 교대: 2026년은 아마존·알파벳·MS, 2027년 컨센서스는 알파벳·아마존·SpaceX. AI 빌드아웃은 2025~32년 GDP의 3.2% 전망 — 철도(2.2%), 통신·광케이블(1.1%), 운하(0.7%), 전력화(0.5%)를 모두 상회하는 역대 최대 인프라 사이클\n\n🧠 헤드라인 밖의 사실: 무형 투자가 CAPEX보다 크다\n\n2025년 내부 창출 무형자산 투자(투자성 SG&A, R&D 제외)는 $2.1조로 CAPEX($1.8조)보다 큼 — 미국은 1990년대 말부터 무형>유형. 투자성 R&D($7,500억)의 집중도는 상위 10개가 50% 안팎으로 1960년대 초 이후 최고이자 CAPEX보다 높음. 집중 시작 시점도 제각각: SG&A는 2000년경, R&D는 2013년, CAPEX는 2018년(챗GPT 이후 급가속)\n\n📈 매출 대비 투자율: 측정 이래 최고\n\n상위 10개사의 총투자(CAPEX+무형)가 전체 매출의 6.1% — 1962년 집계 시작 이래 최고.…"
+     "url": "https://t.me/bumgore/55504",
+     "at": "12-27 20:03",
+     "views": "1.65K",
+     "text": "AI 캐펙스 사이클은 버틸까 — 답은 주가가 아니라 CDS에 있다\n\nBofA Global Research (차트 4선 해설)\n\n💸 ① FCF의 대이동\n\n하이퍼스케일러 5사(알파벳·아마존·메타·MS·오라클)의 12개월 선행 FCF가 2024년 약 $2,800억 피크에서 마이너스 $1,000억 부근으로 수직 낙하 — 정확히 같은 시점에 대형 반도체 4사(엔비디아·마이크론·브로드컴·AMD)의 FCF는 약 $4,800억으로 수직 상승. 한쪽의 캐펙스가 그대로 다른 쪽의 현금이 되는 X자 교차 — 반도체의 기록적 이익은 하이퍼스케일러의 마이너스 현금흐름에서 이전되고 있는 돈이다\n\n📊 ② 크레딧의 선별적 경고\n\n미국 전체 IG 스프레드는 저점 부근에 머무는데, 하이퍼스케일러 IG 스프레드만 급등하며 둘이 갈라짐. 시장이 시스템 리스크가 아니라 하이퍼스케일러 고유 리스크로 가격을 매기기 시작했다는 뜻 — 아직은 격리된 경고지만, 이 격리가 깨지는 순간(전체 IG가 따라 벌어지는 순간)이 진짜 전염의 시작\n\n🚨 ③ 약한 고리의 이름이 특정됐다\n\n네오클라우드 코어위브의 5년 CDS는 800~1,300bp대로 사실상 부실 영역. 오라클 5년 CDS는 350bp를 넘어 2008년 금융위기 피크(~200bp)를 훌쩍 상회 — 5사 중 가장 부채 의존적으로 캐펙스를 늘려온 곳을 시장이 정확히 짚는 중. 엔비디아·메타 CDS까지 동반 상승하는 건 순환 금융의 신용 비용이 체인 전체로 전가되기 시작했다는 신호\n\n🎯 ④ 그래서 봐야 할 단 하나의 지표\n\n반도체의 기록적 FCF는 빚으로 사주는 고객에 의존하고, 그 고객의 차입 능력은 스프레드가 결정한다. 하이퍼스케일러 스프레드 확대 → 조달비용 상승 → 캐펙스 삭감 → 반도체 FCF 꺾임의 순서. \"AI 투자수익률이 자본비용을 넘느냐\"는 올해 최대 질문의 판정이…"
     }
    ]
   },
@@ -1534,9 +1658,57 @@
    "title": "유진투자증권 ETF/파생 강송철",
    "items": [
     {
+     "url": "https://t.me/buykkang/4159",
+     "at": "12-27 13:57",
+     "views": "249",
+     "text": "** 다음주 데일리는 쉽니다, 새해에 다시 뵙겠습니다, 편한 연말 되시길 바랍니다~"
+    },
+    {
+     "url": "https://t.me/buykkang/4158",
+     "at": "12-27 13:56",
+     "views": "926",
+     "text": "• Check : 수익률 순위(랭크) 상승: 커뮤니케이션 서비스(XLC) (메타, 구글) \n \n• 유가(USO) 최근 3개월 -8.3%\n\n• 금요일 SOXX -1.0%, 사이버보안(HACK) 최근 5일 +7.5% \n \n■ Global ETF Daily & News ■ (2026/12/28, 월요일) \n유진증권 ETF/파생 강송철 (02-368-6153) \n \n▶️ 전일 상승 상위/하위 \n \n* Gainers: IBIT(+5.4%), ETHA(+3.3%), PPLT(+2.5%), BOTZ(+1.8%), EWI(+1.8%) \n* Losers: UGA(-2.7%), VNM(-1.5%), USO(-1.0%), XSD(-1.0%), SOXX(-1.0%) \n \n▶️ 최근 5일 상승 상위/하위 \n \n* Gainers: IBIT(+7.9%), HACK(+7.5%), XME(+7.3%), CIBR(+6.8%), XLC(+6.6%) \n* Losers: EWT(-6.0%), SOXX(-4.7%), XSD(-4.2%), VNM(-4.2%), SMH(-3.9%) \n \n▶️ 52 Week High \n \n없음 \n \n▶️ 52 Week Low \n \nVNM(-1.5%), \n \n* 상승 ETF 키워드: OIL, ROBOTICS, ITALY, EUROPE FINANCIAL \n* 하락 ETF 키워드: SEMI, VIETNAM, INDIA, GOLD, CHINA \n \n♣️ News \n \n\"Nissan Jumps on Reports of Honda Merger, Toyota Engine Deal (12/24)\n\n- 닛산자동차(Nissan Motor) 주가가 2년 만에 가장 큰 폭으로 뛰었음.(12/24)\n- 경영난을 겪고 있는 닛산이 혼다자동차(Honda Motor)와의 통합 협상을 되살렸고, 도요타자동차(Toyota Mo…"
+    },
+    {
+     "url": "https://t.me/buykkang/4157",
+     "at": "12-27 12:36",
+     "views": "757",
+     "text": "(2)\n- 앤스로픽 내부의 AI 연구는 갈수록 자동화되고 있음.\n\n- 회사가 최근 내놓은 보고서에 따르면 클로드(Claude)는 현재 앤스로픽 AI 연구개발 업무의 절반이 넘는 51%를 \"주도\"하고 있으며, 이 비율은 3월 1%, 6월 14%에서 급증한 것임. 클로드가 \"협업\"하는 업무의 비율은 90%를 넘음\n\n- 잭 클라크(Jack Clark) 앤스로픽 공동창업자는 지난 10월 \"완전한 RSI가 2027년에 가능해질 공산이 더 크다고 본다. 전에는 2028년일 가능성이 더 높다고 생각했다\"고 말했음.\n\n- 그는 AI 시스템이 더 많은 \"창의성\"을 갖추고 \"실험 연구에 대한 감각\"도 좋아지고 있다는 점을 근거로 들었음.\n\n- 앤스로픽은 RSI라는 이정표에 도달하기에 앞서 외부 AI 연구자들의 자사 모델 접근을 강화된 기준으로 제한하고 있음.\n\n- 회사는 월요일, 자사의 최첨단 모델인 오퍼스 5.6(Opus 5.6)을 연구자들이 \"사전훈련\" 연구에 사용하는 것을 허용하지 않겠다고 밝혔음. 사전훈련은 통상 새 모델을 만드는 첫 단계\n\n- 앤스로픽은 악의적 행위자가 오퍼스를 이용해, 자사가 오용 방지를 위해 시스템에 심어둔 안전장치가 없는 다른 모델을 만드는 것을 막으려는 목적이라고 설명했음.\n\n- 기존 모델의 특정 역량을 개선하기 위한 미세조정에는 오퍼스 5.6을 사용할 수 있다고 덧붙였음.\n\n- 앤스로픽은 이런 조치가 일부 이용자의 불만을 살 수 있다는 점을 인정하면서도, 제한 없는 접근을 허용하기에는 위험이 너무 크다고 밝혔음.\n\n- 다른 기업이 클로드를 AI 연구에 활용하는 데 대해 앤스로픽이 점점 더 제한적인 태도를 보이면서, 최근 며칠 사이 거센 반발이 일고 있음.\n\n- 비판론자들은 앤스로픽이 AI 분야의 선도적 지위를 이용해 경쟁을 억누르고 권력을 집중시키며, 저비용 경쟁사들의…"
+    },
+    {
+     "url": "https://t.me/buykkang/4156",
+     "at": "12-27 12:36",
+     "views": "582",
+     "text": "Anthropic expects self-improving AI to arrive by next summer\n\n- 앤스로픽(Anthropic)이 내부 추정을 통해 AI가 사람의 개입 없이 스스로를 만들고 개선하는 '재귀적 자기개선(RSI)'이 이르면 내년 여름 실현될 것으로 예상하고 있음\n\n- 이 목표치를 아는 복수의 관계자에 따르면, 앤스로픽은 내부 문서에서 RSI를 통해 내년 중반까지 사무직 업무에 상응하는 일을 해낼 수 있는 모델이 만들어질 것으로 내다봤음.\n\n- AI의 역량을 끌어올리는 데 모델 자체를 활용하면, 이미 극적인 수준인 최근의 기술 발전이 한층 더 빨라질 것으로 기대됨\n\n- 일부 기업은 초기 단계의 자기개선 모델을 활용해 발전 속도를 높이고 있으나, 여기에는 사람의 통제가 따르고 있음\n\n- 앤스로픽의 전망에 등장하는 모델 역시 여전히 사람의 감독을 받는 것을 전제로 함\n\n- 그러나 AI 규제를 주장하는 운동가들은 사람의 개입이 전혀 없는 '완전한' RSI가 모델의 역량을 지나치게 빠르게 끌어올려, 인간 연구자들이 더 이상 따라잡지 못하게 될 수 있다고 우려\n\n- 모델이 어떻게 작동하고 어떻게 개선되는지 이해하지 못하면, 모델이 안전하게 운영되고 인류의 이익에 맞게 행동하도록 보장하기가 훨씬 어려워진다는 주장임\n\n- 오픈AI(OpenAI)의 거버넌스 연구원 출신으로 현재 캘리포니아 소재 비영리단체 AI 퓨처스 프로젝트(AI Futures Project)를 이끄는 대니얼 코코타일로(Daniel Kokotajlo)는 이달 초 RSI가 \"매우 무섭다\"며 개발을 보류할 것을 촉구했음.\n\n- 앤스로픽의 예측대로 내년에 RSI가 경제적으로 가치 있는 일을 해낼 수 있는 모델을 내놓는다면, 일자리와 사회에 미칠 잠재적 영향을 두고 입법자들과 대중이 시급히 논의해야 한다는 의견이…"
+    },
+    {
+     "url": "https://t.me/buykkang/4155",
+     "at": "12-27 10:45",
+     "views": "608",
+     "text": "최종 순위표\n\n- 지수 추종자: 약 +0.3%\n- 역발상 투자자: 약 -25%\n- 묻지마 트레이더: 약 -36%\n- AI 전문가: 약 -32%\n- 수익률 측정 기간은 에이전트마다 다름.\n\n- 주식 매매 에이전트 군단을 관리하는 데는 생각보다 많은 시간이 들었음. 한번은 레버리지 상장지수상품(ETP)에 연계된 에이전트를 시험하느라 근무일 하루의 대부분을 썼지만 성과는 없었음.\n- 포트폴리오를 운용하는 것은 에이전트였지만, 로빈후드와 클로드에서 끊임없이 알림이 와 화면에서 눈을 뗄 수 없었음. 손을 놓고 맡겨두는 방식을 기대했지만 현실은 전혀 달랐음\n- 자동 매매 탓에 거래 횟수도 평소보다 많아졌음. 내가 일하거나 헬스장에 있는 동안에도 봇들이 주문을 쏟아냈음.\n- 일부 전문가들은 개인투자자가 봇으로 시장을 이기리라 기대해서는 안 된다고 말했음.\n\n- 필라델피아의 퀀트 투자회사 AJO 비스타(AJO Vista)의 리서치 디렉터 하린드라 데 실바(Harindra de Silva)는 매우 세분화된 투자 업무를 돕는 에이전트 10개로 구성된 팀을 관리하고 있음.\n- 그의 회사는 컴퓨팅 자원을 빌려 맞춤형 모델을 학습시켰는데, 이 모델은 실적 발표 콘퍼런스콜 녹취록을 읽고 분석해 해당 주식을 매수할 만한지 판단함\n- 또 다른 에이전트는 CEO의 '솔직함'을 측정함. 콘퍼런스콜 첫머리에서 경영진이 쓰는 언어를 애널리스트 질문에 대한 답변과 비교해 면밀히 분석하는 방식임\n- 데 실바는 포트폴리오 리밸런싱, 하락장에서 투자 유지하기, 노는 현금을 고수익 투자처에 넣기 같은 빛나지 않는 일을 처리하는 데는 에이전트가 도움이 될 수 있다고 봄. 하지만 전문가를 앞지르는 것은 별개의 문제임\n- 그는 \"개인투자자용 플랫폼의 범용 에이전트는 모두의 모델이 보는 것과 똑같은 공개 정보를 바탕으로 추론한다. 그래…"
+    },
+    {
+     "url": "https://t.me/buykkang/4154",
+     "at": "12-27 10:45",
+     "views": "592",
+     "text": "에이전트 3: 묻지마 트레이더(The YOLO Trader)\n\n- 다른 에이전트들과 며칠을 보낸 뒤, 위험을 한층 더 높여보기로 했음.\n- 여러 전략을 시험한 끝에, 값싼 거래 기회를 찾아내는 악명 높은 고위험 단기 옵션 전략을 택했음.\n- 이 에이전트는 정기적으로 주식과 ETF를 훑어 매수할 옵션을 골랐음. 기초 주식의 변동성, 거래량, 모멘텀 지표 등 여러 지표를 함께 활용했음\n- 에이전트는 결국 세일즈포스(Salesforce), 코인베이스(Coinbase), 엔비디아(Nvidia) 옵션을 거래했고, 몇 시간 사이에 들어갔다 나오기를 반복했음\n- 옵션 거래는 내 가장 큰 실수였음. 지난 몇 달간 에이전트들이 낸 거래 가운데 옵션은 약 5분의 1이었지만, 금액 기준 손실에서는 약 87%를 차지했음.\n\n- 옵션 계약을 사면서 먼저 낸 돈, 이른바 '프리미엄'이 포트폴리오를 갉아먹었음.\n- 초보 투자자에게 옵션 거래가 특히 어려운 이유 중 하나는 시장에서의 매수 가격과 매도 가격의 차이, 즉 호가 스프레드가 더 넓다는 점임. 옵션의 스프레드는 대체로 주식보다 넓음\n- 매수 주문을 내는 순간 이미 투자금의 상당 부분을 잃는다는 뜻임. 그 계약을 팔 수 있는 가격이 방금 지불한 가격보다 낮기 때문\n- 예컨대 가장 활발히 거래되는 테슬라(Tesla) 옵션을 분석한 블룸버그 데이터에 따르면, 12월 17일 목요일 테슬라 옵션의 스프레드는 평균 약 57센트였음. 약 12센트 수준이던 주식 스프레드의 4배가 넘음.\n- 이 전략은 약 36% 하락해 손실이 가장 컸음.\n- 평가: 기대에 부합. 스릴을 좇는 묻지마 트레이더였고, 옵션 거래 상당수가 실패로 끝났음. 그래도 애초에 내가 그렇게 설계한 에이전트였음\n\n에이전트 4: AI 전문가(The AI Expert)\n\n- 11월에 실험을 마무리할 즈음 A…"
+    },
+    {
+     "url": "https://t.me/buykkang/4153",
+     "at": "12-27 10:45",
+     "views": "573",
+     "text": "에이전트 1: 지수 추종자(The Indexer)\n\n- 로빈후드를 클로드에 연결한 뒤, 분산된 인덱스펀드에 크게 비중을 둔(leaned heavily on diversified index funds) 에이전트에 포트폴리오의 일부를 맡겼음\n- 불과 몇 달 전 챗GPT가 내게 해준 추천을 그대로 가져다 썼음. 이 에이전트는 매일 오전 10시에 내 포트폴리오와 시장을 점검했음\n- 포트폴리오 현황을 수시로 보고받았고I (received updates on how the portfolio was doing), 주가가 최근 고점 대비 2% 넘게 떨어지면 저가 매수를 할 수 있도록 알림을 받았음\n- 보유 자산이 미리 정해둔 미국 주식과 해외 주식 비중에서 벗어나면 리밸런싱하라는 알림도 오게 했음\n- 평가: 기대 이상. 앞으로도 쓸 만하고, 약간 손보면 내 돈을 맡길 수 있는 에이전트이자 전략임. 적시에 오는 리밸런싱 알림이 유용했고, 노는 현금이 없도록 관리하는 데도 좋은 방법임\n\n에이전트 2: 역발상 투자자(The Contrarian)\n\n- 모든 것이 그렇게 무난하지만은 않았음. AI 에이전트 매매로 큰 수익을 냈다고 자랑하는 인플루언서들의 유튜브 영상을 너무 많이 본 터라, 에이전트가 무엇을 할 수 있는지 몹시 궁금했음.\n- 여름 동안 인기 AI 주식이 주춤하고 모멘텀이 식으면서 증시 랠리는 다른 종목으로 확산되고 있었음.\n- 그 무렵 러셀2000지수는 S&P500지수를 웃도는 큰 폭의 연간 상승률을 기록하고 있었음\n- 이 흐름이 이어질 것이라는 직감이 들어, 랠리가 계속 확산되면 수익을 낼 수 있는 에이전트를 만들었음(and set up an agent that could profit if the stock market rally kept broadening.)\n\n- 이 에이전트는 시장 전체…"
+    },
+    {
+     "url": "https://t.me/buykkang/4152",
+     "at": "12-27 10:45",
+     "views": "787",
+     "text": "I Gave a Team of AI Agents $1,000 to Trade Stocks. They Lost a Third of It. (2026. 12. 19)\n\n- AI 에이전트 군단은 월가를 이길 수 있을까, 아니면 포트폴리오를 망가뜨릴까.\n- 투자자들은 그 답을 몹시 알고 싶어 하며, 금융 조언을 AI에 구하는 경우도 갈수록 늘고 있음.\n- 일부는 고객 계좌를 챗GPT(ChatGPT)나 클로드(Claude) 같은 주요 모델에 연결해 주는 증권사를 통해 AI 도구를 이용함.\n- 기술에 더 밝고 더 큰 위험을 감수하려는 이들은 침실 컴퓨터에서 에이전트 팀을 거느리고 소형 헤지펀드를 굴리고 있음\n\n- 나(필자)는 사서 오래 보유하는 쪽에 가까운 투자자이고, 어차피 WSJ는 소속 기자가 주식이나 옵션을 활발히 매매하는 것을 금지하고 있음.\n- 하지만 독자들을 위해(그리고 인류를 위해?) AI 에이전트가 내 포트폴리오에 어떤 이득 또는 혼란을 가져올지 직접 확인해야 했음.\n- AI 에이전트 팀이 시장을 이길 수 있는지 시험해 보겠다며 편집자들을 설득해 1,000달러를 받아냈음\n\n- 결과는 실패였음. 돈의 약 3분의 1을 잃었음.\n- 물론 불장난이나 다름없었음. 과거 만기 하루짜리 옵션으로 몇 분 만에 2,088%의 수익을 냈던 것처럼 에이전트 매매에서도 같은 성공을 거두길 바라며, 에이전트들을 더 위험한 거래로 몰아갔음.\n- 그러나 이번에 로빈후드(Robinhood)에서 한 고위험 거래는 고수익과는 거리가 멀었음\n\n- 이들 플랫폼은 빠르게 변하고 있는데, 시행착오와 피드백을 통해 성능을 개선하는 '강화학습(reinforcement learning)'도 그 배경 중 하나임.\n- 실험 초기에 클로드는 자동 매매 주문을 대신 낼 수 없다고 했음. 먼저 과거 데이터로 전략을 검증하거나 모의 투…"
+    },
+    {
      "url": "https://t.me/buykkang/4141",
      "at": "12-27 08:14",
-     "views": "39",
+     "views": "227",
      "text": "# 테마형 주식 ETF 자금 유입 (12월 24일, weekly)\n유진증권 ETF/파생 강송철 (02-368-6153)\n\n- 11개 주요 테마형 ETF 지난주(12월 24일) -649억원 자금 유출.(단일종목 레버리지 제외 -277억원)\n\n- 반도체 ETF 지난주(12월 24일) -1,129억원 자금 유출. 최근 한달(4주) 합계 -5,047억원 자금 유출\n\n- 로봇 ETF 최근 한달(4주) 합계 578억원 유입\n\n(* 테마형 ETF 자금 유입 코멘트는 다음주 한주 쉽니다)"
     }
    ]
@@ -1545,22 +1717,41 @@
    "title": "HS아카데미 대표 이효석",
    "items": [
     {
-     "url": "https://t.me/HS_academy/11258",
-     "at": "12-26 12:21",
-     "views": "3.36K",
-     "text": "\"지능이 지니의 요술램프를 \n빠져나오고 있습니다.\"\n\n지난 주 그냥효에서 제가 이런 이야기를 했었죠. \n\n\"로보틱스의 GPT 모먼트가 올 줄 알았는데,\nGPT의 로보틱스 모먼트가 와버렸다\"\n\n이 말의 의미는 로봇(몸)이 지능을 만들어보려고 했으니, 지능이 몸을 지배하기 시작했다는 것이었습니다. \n\n물론 지능만으로는 한계가 있습니다. 그런데, 정말 많은 분야에서 지능이 디지털세상이라는 지니의 요술램프 밖으로 나오고 있다는 것이 확인되고 있습니다. \n\n투자 관점에서 시사점은 \"지능\"의 가치의 TAM을 디지털세상에서 '물리세계'까지 확장해볼 수 있게 되었다는 것입니다. \n\nhttps://youtu.be/mk8Fci1SOKA?si=LG4b-kwDqb8x0Yac"
+     "url": "https://t.me/HS_academy/11262",
+     "at": "12-27 22:38",
+     "views": "610",
+     "text": "펌) 김태형 페친님의 글 https://www.facebook.com/share/p/1Dn3NLQ23P/ 어쩌면 지금까지 AI가 인류를 위해 한 일 중 가장 의미 있는 일 중 하나가 될지도 모르겠다. 최근 AI를 활용해 수백만 편의 과학 논문에 대한 대대적인 검증이 시작됐다. 현재까지 발견된 의심 사례만 해도… - 실험 이미지 중복 사용 3,600건 이상 - 이 중 암 연구 관련 사례만 1,000건 이상 - 난수생성기로 만든 데이터를 실제 실험 결과처럼…"
     },
     {
-     "url": "https://t.me/HS_academy/11257",
-     "at": "12-26 11:52",
-     "views": "5.21K",
-     "text": "앤트로픽 클로드? 다른데서 다 따라할 수 있는 거 아닌가? 라고 생각하신다면, 이런 질문을 해보셔야 됩니다. \n\n법률 자문을 받고 싶을 때 법대생에게 돈을 주실 건가요? \n아니면, 대형로펌의 변호사에게 돈을 주실 건가요?\n물론 더 똑똑하다는 것이 돈을 내는 지 여부를 결정하진 않죠. \n\n그런데 반대로 생각해보면, 돈을 내서라도 사고 싶은 \"지능\"은 이유가 있습니다. 이게 바뀌지 않으면, 해자(moat)도 깨지지 않았다고 봐야겠죠?\n\nhttps://youtu.be/mk8Fci1SOKA?si=nIzIzmEU-E7HbAXh"
+     "url": "https://t.me/HS_academy/11261",
+     "at": "12-27 22:19",
+     "views": "1.35K",
+     "text": "펌) 김태형 페친님의 글\nhttps://www.facebook.com/share/p/1Dn3NLQ23P/\n\n어쩌면 지금까지 AI가 인류를 위해 한 일 중 가장 의미 있는 일 중 하나가 될지도 모르겠다.\n\n최근 AI를 활용해 수백만 편의 과학 논문에 대한 대대적인 검증이 시작됐다.\n\n현재까지 발견된 의심 사례만 해도…\n\n- 실험 이미지 중복 사용 3,600건 이상\n- 이 중 암 연구 관련 사례만 1,000건 이상\n- 난수생성기로 만든 데이터를 실제 실험 결과처럼 사용한 것으로 의심되는 논문 500편\n\n네이처와 같은 권위 있는 학술지의 엄격한 Peer Review를 통과했다는 논문들도 다수 포함돼 있다.\n\n그런데 참 공교롭게도 크리스마스이브부터 네이처 홈페이지가 다운됐다.\n\n공식적으로는 사이버 보안 사고 때문이라는데, 자신들이 출판한 논문들에 대한 검증을 피하려는 것 아니냐는 이야기까지 나온다.\n\n설마 그럴까 싶지만, 가만히 생각해 보니 이들이 가장 두려워할 만한 일이 벌어지고 있긴 한것 같다. \n\n지난 수십 년간 출판된 논문들을 AI가 전수조사해 저널별로 연구 부정행위 의심 사례는 물론 심사 수준까지 비교 및 평가할 수 있게 됐으니…\n\n생각해 보면 참 황당한 일이다.\n\n조작된 실험 결과를 재현하느라 얼마나 많은 과학자가 인생의 소중한 몇 년을 허비했을지…\n\n그 결과를 기반으로 얼마나 많은 후속 연구가 진행됐을지…\n\n그동안 얼마나 많은 암 환자가 치료제 개발을 기다리다 세상을 떠났을지…\n\n고의로 의학 연구 데이터를 조작한 사람들은 물론이고, 이를 심사하고 출판하면서 막대한 수익을 올린 저널들은 어떤 책임을 져야 할까?\n\n황우석 사태 때처럼 논문 몇 편 철회하고 넘어가기에는 이번엔 그 규모가 상당할 듯하다.\n\n그동안 AI의 할루시네이션을 그토록 걱정하던 과학계가 이제는 인간이 만들어 낸 거…"
+    },
+    {
+     "url": "https://t.me/HS_academy/11260",
+     "at": "12-27 19:35",
+     "views": "2.66K",
+     "text": "HS아카데미에는 리나와 한나가 운영하는\n#주식주부 채널도 있습니다!\n\n올해 시작했는데\n처음으로 10만 조회수 영상이 나왔네요!\n\nQ. KODEX200 타겟위클리커버드콜에 올해 첫날 1억원을 투자했다면, 분배금으로만 총 2,213만원을 받을 수 있었습니다! 대박이긴 한데, 한계도 있고, 세금 등 꼼꼼히 체크해봐야 할 것도 많습니다. \n\n이 영상 하나로 커버드콜에 대한 의문점을 대부분 해소하실 수 있을 듯!\n\nhttps://youtu.be/YK57jdODoR0?si=25EEZt4YhEu9EcJT\n\n■ 주식주부 장기계좌 4주 완성반 2기 신청하기: https://fanding.me/jsjb4W2FFC"
+    },
+    {
+     "url": "https://t.me/HS_academy/11259",
+     "at": "12-27 15:31",
+     "views": "5.43K",
+     "text": "한 동안 중국의 상황을 업데이트 못하셨던 분이라면, \n이 영상을 꼭 한 번 보시면 좋을 것 같습니다!\n\nhttps://youtu.be/26fqpPMrhgQ?si=rpf-L17h9_3Bbv1E"
     }
    ]
   },
   "meritz_tech": {
    "title": "[메리츠 Tech 김선우, 양승수, 김동관]",
-   "items": []
+   "items": [
+    {
+     "url": "https://t.me/merITz_tech/19971",
+     "at": "12-27 12:59",
+     "views": "21.5K",
+     "text": "[메리츠증권 전기전자/IT부품 양승수]\n\n▶ 明年台灣PCB產值衝1.57兆 AI帶動量價齊揚\n\n- 대만 PCB협회(TPCA), AI 인프라 투자 확대에 힘입어 2026년 대만 PCB 업체들의 국내외 생산액이 1조 2,269억 대만달러(+34.1% YoY)로 사상 처음 1조 대만달러를 돌파할 것으로 전망\n\n- 2027년에는 차세대 AI 컴퓨팅 플랫폼의 본격적인 양산과 고부가 소재의 공급 부족에 따른 판가 인상 효과가 더해지며 연간 생산액 1조 5,715억 대만달러(+28.1% YoY)로 사상 최고치 경신 예상\n\n- 3Q26 대만 PCB 생산액은 +40.4% YoY 성장했으며, 제품별로는 패키지기판(+57.1%), 다층 PCB(+52.4%), HDI(+46.6%), FPCB(+6.3%) 순으로 높은 성장률 기록\n\n- 패키지기판은 GPU 및 ASIC 수요 확대와 에이전틱 AI 확산에 따른 CPU 수요 회복, Low CTE 유리섬유 원단의 공급 부족에 따른 판가 상승이 성장 견인\n\n- 고다층 PCB는 AI 서버, 고속 스위치 및 메모리 모듈 수요 확대, HDI는 고속 광통신, 저궤도 위성 및 AI 서버향 수요 확대의 수혜\n\n- 특히 TPCA는 일부 PCB 제품의 가격 협상 방식이 기존 연간 단위에서 분기별 조정 방식으로 전환되고 있음을 강조\n\n- 2027년에는 PCB 산업의 성장 구조가 변화하며 전체 생산액 성장에 대한 판가 상승의 기여도가 출하량 증가의 기여도를 상회할 것으로 전망\n\nhttps://buly.kr/615T194 (CTEE) \n\n*본 내용은 당사의 코멘트 없이 국내외 언론사 뉴스 및 전자공시자료 등을 인용한 것으로 별도의 승인 절차 없이 제공합니다"
+    }
+   ]
   },
   "globaltechmoon": {
    "title": "[삼성 문준호의 반도체를 전하다]",
@@ -1572,7 +1763,14 @@
   },
   "daegurr": {
    "title": "💯똥밭에 굴러도 주식판",
-   "items": []
+   "items": [
+    {
+     "url": "https://t.me/daegurr/44161",
+     "at": "12-27 18:48",
+     "views": "2.83K",
+     "text": "#CES_2027"
+    }
+   ]
   },
   "yigreport": {
    "title": "YIG",
@@ -2276,8 +2474,5 @@
   "@polinewworld (politics) ← 유튜브 '정치신세계', 릴스 조회 중앙값 27,082"
  ],
  "inbox": [],
- "errors": [
-  "인스타 @buri_times: HTTP 400 사용자 이름이 buri_times인 사용자를 찾을 수 없습니다.",
-  "인스타 @sungji_youngman: HTTP 400 사용자 이름이 sungji_youngman인 사용자를 찾을 수 없습니다."
- ]
+ "errors": []
 }

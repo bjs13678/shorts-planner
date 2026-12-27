@@ -92,9 +92,10 @@
    "channel": "1분정리",
    "published": "2026-12-20",
    "duration_s": 15,
-   "views": 28558,
+   "views": 28636,
    "likes": 219,
    "comments": 12,
+   "state": "정상",
    "url": "https://www.youtube.com/watch?v=OtL7xtUI5Fs",
    "top_comments": [
     {
@@ -147,9 +148,10 @@
    "channel": "경제스타",
    "published": "2026-12-17",
    "duration_s": 58,
-   "views": 346380,
-   "likes": 26474,
-   "comments": 487,
+   "views": 347200,
+   "likes": 26504,
+   "comments": 488,
+   "state": "정상",
    "url": "https://www.youtube.com/watch?v=x5XdTscCiIQ",
    "top_comments": [
     {
@@ -160,7 +162,7 @@
     },
     {
      "text": "환상적 콤비네이션.",
-     "likes": 481,
+     "likes": 482,
      "at": "2026-12-17 16:04",
      "replies": 4
     },
@@ -177,9 +179,9 @@
      "replies": 0
     },
     {
-     "text": "든든합니다🎉🎉🎉",
-     "likes": 325,
-     "at": "2026-12-17 15:58",
+     "text": "두분 넘 수고많으시네요 응원합니다",
+     "likes": 312,
+     "at": "2026-12-17 19:21",
      "replies": 0
     },
     {
@@ -195,9 +197,9 @@
      "replies": 0
     },
     {
-     "text": "두분 넘 수고많으시네요 응원합니다",
-     "likes": 312,
-     "at": "2026-12-17 19:21",
+     "text": "든든합니다🎉🎉🎉",
+     "likes": 325,
+     "at": "2026-12-17 15:58",
      "replies": 0
     },
     {
@@ -207,9 +209,9 @@
      "replies": 0
     },
     {
-     "text": "응원 최고입니다 좋아요",
-     "likes": 118,
-     "at": "2026-12-17 21:57",
+     "text": "자 잘하시고 오세요",
+     "likes": 107,
+     "at": "2026-12-17 14:21",
      "replies": 0
     },
     {
@@ -219,27 +221,21 @@
      "replies": 0
     },
     {
+     "text": "응원 최고입니다 좋아요",
+     "likes": 118,
+     "at": "2026-12-17 21:57",
+     "replies": 0
+    },
+    {
      "text": "이재용 회장님 \n대한민국이십니다\n응원합니다 박수를보냅니다 \n훌륭하십니다 존경합니다 \n승승장구하시기를 간절히 기도드립니다!!\"🙏🙏🙏",
      "likes": 45,
      "at": "2026-12-18 10:20",
      "replies": 0
     },
     {
-     "text": "두분모두훌륭합니다~\n두분은애국자이십니다\n감사합니다\n고맙습니다",
-     "likes": 57,
-     "at": "2026-12-18 11:34",
-     "replies": 0
-    },
-    {
-     "text": "자 잘하시고 오세요",
-     "likes": 107,
-     "at": "2026-12-17 14:21",
-     "replies": 0
-    },
-    {
-     "text": "이재용회장님 힘내세요 든든합니다 항상응원합니다 구독팔로우 좋아요 화이팅하세요",
-     "likes": 40,
-     "at": "2026-12-18 20:32",
+     "text": "기업인들과 이재명 정부를 응원합니다 최고입니다 응원합니다",
+     "likes": 72,
+     "at": "2026-12-17 14:23",
      "replies": 0
     },
     {
@@ -249,27 +245,33 @@
      "replies": 0
     },
     {
-     "text": "함께 하면 됩니다 응원합니다",
-     "likes": 49,
-     "at": "2026-12-18 11:14",
-     "replies": 0
-    },
-    {
-     "text": "두분 격하게 응원합니다",
-     "likes": 31,
-     "at": "2026-12-18 23:07",
-     "replies": 0
-    },
-    {
-     "text": "이재용 회장님 대한민국 든든한 애국자 입니다  잔삼으로\n고맙고 감사합니다.",
-     "likes": 23,
-     "at": "2026-12-18 15:08",
+     "text": "두분모두훌륭합니다~\n두분은애국자이십니다\n감사합니다\n고맙습니다",
+     "likes": 57,
+     "at": "2026-12-18 11:34",
      "replies": 0
     },
     {
      "text": "원탑원팀!!",
      "likes": 108,
      "at": "2026-12-17 14:51",
+     "replies": 0
+    },
+    {
+     "text": "함께 하면 됩니다 응원합니다",
+     "likes": 49,
+     "at": "2026-12-18 11:14",
+     "replies": 0
+    },
+    {
+     "text": "삼성 이재용회장님이 대한민국의 기둥이시다.",
+     "likes": 31,
+     "at": "2026-12-17 15:13",
+     "replies": 0
+    },
+    {
+     "text": "우리나라 국민에 든든하신 이대통령님 이재용 회장님 두대들보님 진심으로 존경하고 사랑 합니다.\n❤❤❤",
+     "likes": 129,
+     "at": "2026-12-17 16:29",
      "replies": 0
     }
    ]
@@ -307,6 +309,69 @@
    },
    "vs_usual": {
     "yt": 4.0,
+    "ig": 0.5,
+    "base": {
+     "yt_views": {
+      "median": 1,
+      "n": 17
+     },
+     "ig_views": {
+      "median": 2,
+      "n": 17
+     }
+    }
+   }
+  },
+  "d3": {
+   "at": "2026-12-27 17:31",
+   "hours_after": 71.5,
+   "yt": {
+    "url": "https://youtube.com/shorts/kSnZtg7XtWA",
+    "views": 12,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 57,
+    "state": "정상",
+    "analytics": {
+     "views": 4,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 12,
+     "averageViewPercentage": 22.44,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)",
+    "traffic": {
+     "YT_SEARCH": 2,
+     "YT_OTHER_PAGE": 1,
+     "SHORTS": 1
+    },
+    "searches": {
+     "희토류관련주": 1
+    }
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhU1h_cB9tX/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 1,
+     "reach": 1,
+     "saved": 0,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 2133,
+     "ig_reels_video_view_total_time": 2133,
+     "reels_skip_rate": 100,
+     "avg_watch_s": 2.1
+    }
+   },
+   "vs_usual": {
+    "yt": 12.0,
     "ig": 0.5,
     "base": {
      "yt_views": {

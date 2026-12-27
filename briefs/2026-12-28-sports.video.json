@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-28",
+  "slug": "2026-12-28-sports",
+  "account": "sports",
+  "topic": "18살 권혁(한국거래소)이 입단 후 첫 대회에서 혼합복식 세계 1위 임종훈-신유빈 조를 3-1로 꺾음 (12월 27일 제80회 종합탁구선수권 4강, 제천): 상대 임종훈은 같은 팀 선배, 듀스로 2게임을 내주고도 3·4게임을 11-8로 연달아, 그런데 짝 유한나는 지난해 도하 세계선수권에서 신유빈과 여자복식 동메달을 합작한 사이",
+  "niche": "sports",
+  "label": "어제 경기",
+  "auto_publish": true,
+  "title_bar": "18살 신인이\n세계 1위를?",
+  "story": {
+    "clash": "혼합복식 세계 1위이자 지난 대회 우승 조가, 실업팀 입단 후 첫 대회에 나온 18살에게 졌다",
+    "gap": "어떻게 (18살이 세계 1위를 어떻게 이겼나)",
+    "answer": "듀스로 2게임을 내준 뒤에도 3·4게임을 똑같이 11-8로 연달아 땄다 (1게임은 11-6)",
+    "twist": "그런데 권혁의 짝 유한나는 지난해 세계선수권에서 신유빈과 동메달을 함께 딴 사람이다",
+    "ending": "catharsis"
+  },
+  "footnote": "2026.12.27 기준",
+  "scenes": [
+    {
+      "say": "세계 일 위 신유빈 조가, 열여덟 살 권혁에게 졌어요.",
+      "caption": "세계 1위 신유빈 조가, 18살 권혁에게 졌어요.",
+      "pop": "세계 1위",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:신유빈 선수.jpg"
+        },
+        "focus": [
+          0.45,
+          0.4
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.15,
+            0.22
+          ],
+          "size": 0.22
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "table tennis net",
+            "id": 88194
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "stamp"
+          },
+          "mark": {
+            "shape": "stamp",
+            "text": "이변",
+            "at": [
+              0.5,
+              0.55
+            ],
+            "size": 0.55,
+            "when": "졌어요"
+          },
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "stock": "table tennis net",
+              "id": 88194
+            }
+          },
+          "cue": "18살"
+        }
+      ]
+    },
+    {
+      "say": "그것도 실업팀에 들어가 처음 나간 대회에서요.",
+      "caption": "그것도 실업팀에 들어가 처음 나간 대회에서요.",
+      "pop": "처음",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "table tennis net",
+          "id": 88194
+        },
+        "lines": [
+          "입단 후",
+          "첫 대회"
+        ],
+        "highlight": "첫 대회",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "lock"
+          }
+        }
+      }
+    },
+    {
+      "say": "그런데 상대 임종훈은, 권혁과 같은 팀 선배였어요.",
+      "caption": "그런데 상대 임종훈은, 권혁과 같은 팀 선배였어요.",
+      "pop": "같은 팀",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:임종훈 선수.jpg"
+        },
+        "title": "같은 팀 선배",
+        "focus": [
+          0.5,
+          0.35
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "table tennis net",
+            "id": 88194
+          }
+        }
+      }
+    },
+    {
+      "say": "세계 일 위 조는, 지난 대회 우승 팀이기도 했어요.",
+      "caption": "세계 1위 조는, 지난 대회 우승 팀이기도 했어요.",
+      "pop": "우승 팀",
+      "visual": {
+        "type": "headline",
+        "kicker": "지난 대회 우승",
+        "lines": [
+          "2연패",
+          "도전 중"
+        ],
+        "highlight": "2연패",
+        "sub": "혼합복식 세계 1위 조",
+        "bg": {
+          "stock": "table tennis player",
+          "id": 199833,
+          "video": true
+        }
+      }
+    },
+    {
+      "say": "듀스로 한 게임 내주고도, 나머지를 십일 대 팔로 땄어요.",
+      "caption": "듀스로 한 게임 내주고도, 나머지를 11대 8로 땄어요.",
+      "beat": "answer",
+      "pop": "11대 8",
+      "visual": {
+        "type": "screen",
+        "kind": "score",
+        "title": "혼합복식 4강",
+        "score": {
+          "league": "종합탁구선수권 4강",
+          "home": "권혁 조",
+          "away": "신유빈 조",
+          "h": 3,
+          "a": 1,
+          "status": "경기 종료",
+          "events": [
+            {
+              "min": "1G",
+              "text": "11-6",
+              "side": "home"
+            },
+            {
+              "min": "2G",
+              "text": "10-12 듀스",
+              "side": "away"
+            },
+            {
+              "min": "3G",
+              "text": "11-8",
+              "side": "home"
+            },
+            {
+              "min": "4G",
+              "text": "11-8",
+              "side": "home"
+            }
+          ]
+        },
+        "source": "이투데이 보도"
+      }
+    },
+    {
+      "say": "그런데 권혁의 짝 유한나는, 작년 신유빈과 동메달을 함께 땄어요.",
+      "caption": "그런데 권혁의 짝 유한나는, 작년 신유빈과 동메달을 함께 땄어요.",
+      "beat": "twist",
+      "pop": "신유빈과",
+      "visual": {
+        "type": "map",
+        "title": "작년 세계선수권",
+        "countries": [
+          "QAT"
+        ],
+        "places": [
+          {
+            "name": "도하",
+            "at": [
+              51.53,
+              25.29
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "from": "KOR",
+            "to": "QAT",
+            "text": "여자복식 동메달",
+            "kind": "people"
+          }
+        ],
+        "note": "2025 도하 · 신유빈-유한나"
+      }
+    },
+    {
+      "say": "열여덟 살의 첫 대회, 결승행이에요.",
+      "caption": "18살의 첫 대회, 결승행이에요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "lock"
+        },
+        "lines": [
+          "18살의",
+          "결승행"
+        ],
+        "highlight": "결승행",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "table tennis player",
+            "id": 199833
+          }
+        }
+      }
+    }
+  ]
+}

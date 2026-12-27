@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-28",
+  "slug": "2026-12-28-econ",
+  "account": "econ",
+  "topic": "AI가 아니라 백신 회사 모더나가 올해 미국 대형주 1등(1년 새 8배 넘게)인 이유: 8월 19일 머크와 만든 맞춤형 mRNA 암 백신이 3상 임상에서 흑색종 재발 위험을 줄였다는 결과(하루 두 배 넘게), 그런데 그 백신은 아직 미국 승인 전 — FDA 결정 목표일 2027년 6월 28일",
+  "niche": "market",
+  "label": "이번 주 미국 기업",
+  "post_time": "07:00",
+  "auto_publish": true,
+  "title_bar": "AI 아닌 1등\n모더나, 왜?",
+  "story": {
+    "clash": "AI 주식의 해인데, 올해 미국 대형주 수익률 1등은 코로나 백신 회사 모더나다",
+    "gap": "왜 (무엇 때문에 8배가 됐나)",
+    "answer": "머크와 함께 만든 맞춤형 암 백신이 마지막 단계 임상에서 흑색종 재발 위험을 줄였다 (그날 모더나는 하루 두 배 넘게, 키트루다를 파는 머크도 11% 올랐다)",
+    "twist": "그런데 그 백신은 아직 미국에서 승인을 받지 못했다",
+    "ending": "cliffhanger"
+  },
+  "footnote": "2026.12.23 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "올해 미국 대형주 일등은, 에이아이가 아니라 모더나예요.",
+      "caption": "올해 미국 대형주 1등은, AI가 아니라 모더나예요.",
+      "pop": "모더나",
+      "visual": {
+        "type": "screen",
+        "kind": "ticker",
+        "title": "올해 S&P 500 1~3위",
+        "text": "올해 수익률",
+        "date": "12.21",
+        "rows": [
+          {
+            "name": "모더나",
+            "value": "",
+            "change": "+733%",
+            "note": "12월 21일 종가 기준"
+          },
+          {
+            "name": "샌디스크",
+            "value": "",
+            "change": "+210%"
+          },
+          {
+            "name": "델",
+            "value": "",
+            "change": "+183%"
+          }
+        ],
+        "source": "24/7 Wall St. 집계"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "stock": "vaccine vial syringe euro money",
+            "id": 111538
+          },
+          "cue": "아니라",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "vaccine"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "일 년 만에 주가가 팔 배 넘게 뛰었어요.",
+      "caption": "1년 만에 주가가 8배 넘게 뛰었어요.",
+      "pop": "8배",
+      "visual": {
+        "type": "scale",
+        "title": "모더나 주가(종가)",
+        "items": [
+          {
+            "label": "작년 말",
+            "value": 29.49,
+            "text": "$29.49",
+            "shape": "bar"
+          },
+          {
+            "label": "12월 21일",
+            "value": 245.66,
+            "text": "$245.66",
+            "shape": "bar"
+          }
+        ]
+      }
+    },
+    {
+      "say": "그런데 더 이상한 건, 하루 만에 두 배 넘게 뛴 날이 있었다는 거예요.",
+      "caption": "그런데 더 이상한 건, 하루 만에 두 배 넘게 뛴 날이 있었다는 거예요.",
+      "pop": "하루 만에",
+      "visual": {
+        "type": "place",
+        "place": "exchange",
+        "title": "8월 19일 수요일",
+        "board": [
+          "모더나 ▲ 두 배 넘게"
+        ]
+      },
+      "shots": [
+        {
+          "type": "screen",
+          "kind": "alerts",
+          "cue": "하루 만에",
+          "title": "8월 19일 미국 증시",
+          "date": "8월 19일 수요일",
+          "alerts": [
+            {
+              "app": "증권",
+              "title": "모더나 장중 급등",
+              "text": "하루 만에 두 배 넘게"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "say": "그날, 암 치료제 키트루다를 파는 머크 주가도 십일 퍼센트 올랐어요.",
+      "caption": "그날, 암 치료제 키트루다를 파는 머크 주가도 11% 올랐어요.",
+      "pop": "머크",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "pharmaceutical factory pills production",
+          "id": 45675
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "chip"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "stat",
+          "cue": "머크",
+          "label": "그날 머크 주가",
+          "value": "+11",
+          "unit": "%",
+          "trend": "up",
+          "note": "8월 19일 · 로이터 보도",
+          "bg": {
+            "stock": "pills medicine capsules",
+            "id": 377600,
+            "video": true
+          }
+        }
+      ]
+    },
+    {
+      "say": "둘이 함께 만든 맞춤형 암 백신이, 마지막 임상에서 흑색종 재발 위험을 줄였거든요.",
+      "caption": "둘이 함께 만든 맞춤형 암 백신이, 마지막 임상에서 흑색종 재발 위험을 줄였거든요.",
+      "beat": "answer",
+      "pop": "암 백신",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "vaccine"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "syringe drop injection vaccine",
+            "id": 72620
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "compare",
+          "title": "재발하거나 숨질 위험",
+          "cue": "마지막 임상에서",
+          "trend": "down",
+          "items": [
+            {
+              "label": "키트루다만",
+              "value": 100,
+              "text": "기준"
+            },
+            {
+              "label": "백신 함께",
+              "value": 58,
+              "text": "42%↓"
+            }
+          ],
+          "note": "3상 임상 · 머크·모더나 발표"
+        }
+      ]
+    },
+    {
+      "say": "그런데 이 백신, 아직 미국에서 승인을 못 받았어요.",
+      "caption": "그런데 이 백신, 아직 미국에서 승인을 못 받았어요.",
+      "beat": "twist",
+      "pop": "아직",
+      "visual": {
+        "type": "object",
+        "title": "판매 허가 신청",
+        "motion": "turntable",
+        "stage": "light",
+        "view": "top",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "판매 허가 신청",
+              "sub": "맞춤형 mRNA 암 백신",
+              "rows": [
+                [
+                  "우선 심사",
+                  "지정"
+                ],
+                [
+                  "판매 승인",
+                  "아직"
+                ]
+              ],
+              "stamp": "심사중"
+            }
+          }
+        ],
+        "note": "허가 서류를 다시 그린 것"
+      }
+    },
+    {
+      "say": "승인할지는 미국 식품의약국이, 내년 유월 이십팔 일까지 정해요.",
+      "caption": "승인할지는 미국 식품의약국이, 내년 6월 28일까지 정해요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:We Got Covid Booster Shots - Flickr - JFGryphon.jpg"
+        },
+        "focus": [
+          0.5,
+          0.35
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "syringe drop injection vaccine",
+            "id": 72620
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "cue": "내년",
+          "kicker": "다음에 볼 날",
+          "lines": [
+            "내년",
+            "6월 28일"
+          ],
+          "highlight": "6월 28일",
+          "sub": "FDA 승인 결정 목표일",
+          "bg": {
+            "stock": "syringe drop injection vaccine",
+            "id": 72620,
+            "video": true
+          }
+        }
+      ]
+    }
+  ]
+}

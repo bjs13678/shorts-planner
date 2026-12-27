@@ -1,0 +1,178 @@
+{
+ "slug": "2026-12-27-econ-pol",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 24.534,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.12,
+    "type": "clip",
+    "caption": "월급은 그대로인데, 다음 달부터 통장엔 덜 들어와요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "1월 급여명세서",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.12,
+    "end": 3.47,
+    "type": "clip",
+    "caption": "월급은 그대로인데, 다음 달부터 통장엔 덜 들어와요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 377143,
+     "title": "couple, finance, financial-stress, bill",
+     "tags": "couple, finance, financial-stress, bill, paperwork, budget, household-finance, calculator, laptop, document, expense, debt, money, home, worry, planning, paymen…",
+     "query": "bills calculator couple worried",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-377143/"
+    },
+    "pop": [
+     "덜"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 3.47,
+    "end": 5.3,
+    "type": "swarm",
+    "caption": "한 해로 치면, 9만 원이에요.",
+    "pop": [
+     "9만 원"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 5.3,
+    "end": 7.78,
+    "type": "photo",
+    "caption": "그런데 건강보험료는 내년에 안 올라요. 7.19% 그대로예요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:National Health Insurance Service-Bupyeong Branch.jpg",
+     "title": "국민건강보험공단 부평지사 청사",
+     "query": "File:National Health Insurance Service-Bupyeong Branch.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:National_Health_Insurance_Service-Bupyeong_Branch.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 7.78,
+    "end": 9.65,
+    "type": "screen",
+    "caption": "그런데 건강보험료는 내년에 안 올라요. 7.19% 그대로예요.",
+    "shot": 2,
+    "pop": [
+     "그대로"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 9.65,
+    "end": 10.9,
+    "type": "photo",
+    "caption": "이건 작년 3월, 국회가 미리 정해 둔 일정이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:국회의사당 20190219.jpg",
+     "title": "국회의사당 20190219",
+     "query": "File:국회의사당 20190219.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%82%AC%EB%8B%B9_20190219.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 10.9,
+    "end": 12.71,
+    "type": "photo",
+    "caption": "이건 작년 3월, 국회가 미리 정해 둔 일정이에요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Yeouido view 20240528.jpg",
+     "title": "Yeouido view",
+     "query": "File:Yeouido view 20240528.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Yeouido_view_20240528.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 12.71,
+    "end": 16.57,
+    "type": "clip",
+    "caption": "국민연금 보험료율이, 1월분부터 10%로 올라요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s8",
+     "title": "월급 300만 원이면",
+     "picked": "기획"
+    },
+    "pop": [
+     "국민연금"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 16.57,
+    "end": 19.18,
+    "type": "compare",
+    "caption": "그런데 지역가입자 프리랜서는 두 배예요. 회사 몫까지 혼자 내거든요.",
+    "beat": "twist",
+    "pop": [
+     "두 배"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 19.18,
+    "end": 20.84,
+    "type": "clip",
+    "caption": "그런데 지역가입자 프리랜서는 두 배예요. 회사 몫까지 혼자 내거든요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "pixabay",
+     "id": 10839,
+     "title": "hand, typing, laptop, keyboard",
+     "tags": "hand, typing, laptop, keyboard, computer, work, technology, workplace, data entry, internet, communication, wireless, office, close-up, finger, silver, safety v…",
+     "query": "laptop typing hands",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-10839/"
+    }
+   },
+   {
+    "n": 7,
+    "start": 20.84,
+    "end": 24.53,
+    "type": "clip",
+    "caption": "그리고 이 한 줄, 2033년까지 해마다 늘어요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "picked": "기획"
+    },
+    "pop": [
+     "해마다"
+    ]
+   }
+  ]
+ },
+ "story": {
+  "clash": "월급이 그대로면 통장에 들어오는 돈도 그대로일 것 같은데, 1월부터 덜 들어온다",
+  "gap": "무엇 때문에 덜 들어오나",
+  "answer": "국민연금 보험료율이 1월분부터 9.5%에서 10%로 오른다 (작년 3월 국회가 정한 일정)",
+  "twist": "그런데 지역가입자인 프리랜서는 두 배를 더 낸다 (회사 몫까지 혼자 냄)",
+  "ending": "mirror"
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "slug": "2026-12-27-sports",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 27.346,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.6,
+    "type": "place",
+    "caption": "이정현의 767경기 연속 출전이, 벤치에 앉은 채 끝났어요.",
+    "pop": [
+     "767경기"
+    ]
+   },
+   {
+    "n": 1,
+    "start": 2.6,
+    "end": 4.0,
+    "type": "act",
+    "caption": "이정현의 767경기 연속 출전이, 벤치에 앉은 채 끝났어요.",
+    "shot": 2
+   },
+   {
+    "n": 2,
+    "start": 4.0,
+    "end": 6.58,
+    "type": "screen",
+    "caption": "그날 DB는 한때 15점이나 앞서 있었어요.",
+    "pop": [
+     "15점"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.58,
+    "end": 9.37,
+    "type": "clip",
+    "caption": "그런데 마지막 쿼터에 앞서던 점수가, 2분 만에 동점이 됐어요.",
+    "asset": {
+     "from": "cine",
+     "id": "domino",
+     "title": "도미노가 멀리서부터 차례로 쓰러져 맨 앞의 빨간 조각까지 넘어감",
+     "query": "domino",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 3,
+    "start": 9.37,
+    "end": 10.28,
+    "type": "clip",
+    "caption": "그런데 마지막 쿼터에 앞서던 점수가, 2분 만에 동점이 됐어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "balance",
+     "title": "저울 한쪽에 쇳덩이가 떨어지며 기욺",
+     "query": "balance",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 4,
+    "start": 10.28,
+    "end": 14.08,
+    "type": "compare",
+    "caption": "16년 동안 한 번도 안 빠졌던 선수는, 끝까지 벤치에 있었어요."
+   },
+   {
+    "n": 5,
+    "start": 14.08,
+    "end": 15.42,
+    "type": "act",
+    "caption": "감독은 이렇게 말했어요. \"너무 타이트한 경기였고, 내가 여유가 없어서 대기록이 깨졌다.\"",
+    "beat": "answer"
+   },
+   {
+    "n": 5,
+    "start": 15.42,
+    "end": 19.15,
+    "type": "headline",
+    "caption": "감독은 이렇게 말했어요. \"너무 타이트한 경기였고, 내가 여유가 없어서 대기록이 깨졌다.\"",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "pixabay",
+     "id": 43594,
+     "title": "basketball, man, player, dribbling",
+     "tags": "basketball, man, player, dribbling, basketball-hoop, backboard, basketball-court, outdoor, running, shooting, ball, exercise, sport, recreation, fence, tree, su…",
+     "query": "basketball dribble legs court",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-43594/"
+    }
+   },
+   {
+    "n": 6,
+    "start": 19.15,
+    "end": 23.1,
+    "type": "screen",
+    "caption": "그런데 그렇게 버티고도, DB는 71대 76으로 졌어요.",
+    "beat": "twist",
+    "pop": [
+     "71대 76"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 23.1,
+    "end": 24.78,
+    "type": "place",
+    "caption": "28일 KT전에 나서면, 이정현의 연속 출전은 다시 1부터예요."
+   },
+   {
+    "n": 7,
+    "start": 24.78,
+    "end": 27.35,
+    "type": "clip",
+    "caption": "28일 KT전에 나서면, 이정현의 연속 출전은 다시 1부터예요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "stamp",
+     "title": "서류 위로 도장이 쾅 찍히고 빨간 자국이 남음 (자국 가운데에 mark 도장 글자를 얹기 좋다)",
+     "query": "stamp",
+     "picked": "기획"
+    },
+    "asset_failed": {
+     "query": "Wonju Gymnasium",
+     "why": "'Wonju Gymnasium': 이용 조건이 맞는 사진 없음"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "16년 동안 한 경기도 안 빠진 선수가, 명단에 있고도 벤치에서 기록이 끝났다",
+  "gap": "왜(누가 왜 안 넣었나)",
+  "answer": "감독이 '너무 타이트한 경기였고, 내가 여유가 없어서 대기록이 깨졌다'고 했다 (접전이라 넣을 여유가 없었다)",
+  "twist": "그렇게 버티고도 DB는 71대 76으로 졌다",
+  "ending": "cliffhanger"
+ }
+}

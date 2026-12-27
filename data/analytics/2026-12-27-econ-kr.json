@@ -1,0 +1,198 @@
+{
+ "slug": "2026-12-27-econ-kr",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 29.105,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.72,
+    "type": "photo",
+    "caption": "키움 히어로즈, 돈을 안 써서 돈을 낼 수도 있어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Gocheok Skydome Inside.JPG",
+     "title": "Inside of Gocheok Skydome",
+     "query": "File:Gocheok Skydome Inside.JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Gocheok_Skydome_Inside.JPG"
+    },
+    "pop": [
+     "안 써서"
+    ]
+   },
+   {
+    "n": 1,
+    "start": 1.72,
+    "end": 3.13,
+    "type": "clip",
+    "caption": "키움 히어로즈, 돈을 안 써서 돈을 낼 수도 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 138317,
+     "title": "piggy bank, coin, hammer, smash",
+     "tags": "piggy bank, coin, hammer, smash, break, savings, money, finance, inflation, economy, currency, euro, ceramic, shatter, hand, spending, cost of living, financial…",
+     "query": "piggy bank hammer smash coins",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-138317/"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.13,
+    "end": 6.68,
+    "type": "screen",
+    "caption": "올해 선수 연봉으로 쓴 돈이, 10개 구단 중 꼴찌였거든요.",
+    "pop": [
+     "꼴찌"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.68,
+    "end": 9.61,
+    "type": "swarm",
+    "caption": "가장 많이 쓴 LG의, 3분의 1 남짓이에요.",
+    "pop": [
+     "3분의 1"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 9.61,
+    "end": 12.52,
+    "type": "photo",
+    "caption": "그런데 지금까진, 너무 많이 써야 돈을 냈어요. 2024년 LG가 처음 냈죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Doosan Bears vs LG Twins (1).jpg",
+     "title": "Match between the Doosan Bears and the LG Twins at Jamsil Baseball Stadium in 2018.",
+     "query": "File:Doosan Bears vs LG Twins (1).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Doosan_Bears_vs_LG_Twins_(1).jpg"
+    },
+    "pop": [
+     "많이 써야"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 12.52,
+    "end": 14.61,
+    "type": "headline",
+    "caption": "그런데 지금까진, 너무 많이 써야 돈을 냈어요. 2024년 LG가 처음 냈죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Jamsil Baseball Stadium in 2018.jpg",
+     "title": "View of the Jamsil Baseball Stadium in Seoul.",
+     "query": "File:Jamsil Baseball Stadium in 2018.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Jamsil_Baseball_Stadium_in_2018.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 14.61,
+    "end": 16.57,
+    "type": "compare",
+    "caption": "내년부턴 덜 써도 내요. 하한선에 모자란 돈의 30%를요.",
+    "beat": "answer"
+   },
+   {
+    "n": 5,
+    "start": 16.57,
+    "end": 18.73,
+    "type": "clip",
+    "caption": "내년부턴 덜 써도 내요. 하한선에 모자란 돈의 30%를요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s8",
+     "title": "하한선 미달이면",
+     "picked": "기획"
+    },
+    "pop": [
+     "30%"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 18.73,
+    "end": 20.54,
+    "type": "clip",
+    "caption": "그런데 그 키움이, 이번 겨울 구단 최고액 외부 FA를 잡았어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "bat_hit",
+     "title": "배트에 야구공이 맞는 순간이 아주 느리게 멈춰 보임",
+     "query": "bat_hit",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 6,
+    "start": 20.54,
+    "end": 22.83,
+    "type": "photo",
+    "caption": "그런데 그 키움이, 이번 겨울 구단 최고액 외부 FA를 잡았어요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Gocheok Sky Dome inside WBSC Premier 12 2019.jpg",
+     "title": "프리미어 12 대회가 열린 고척돔의 내부 모습. 한국 선수들이 훈련 중.",
+     "query": "File:Gocheok Sky Dome inside WBSC Premier 12 2019.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Gocheok_Sky_Dome_inside_WBSC_Premier_12_2019.jpg"
+    },
+    "pop": [
+     "최고액"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 22.83,
+    "end": 25.83,
+    "type": "clip",
+    "caption": "외야수 김호령, 최대 55억 계약이에요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s11",
+     "title": "12월 20일 발표",
+     "picked": "기획"
+    },
+    "pop": [
+     "김호령"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 25.83,
+    "end": 29.11,
+    "type": "headline",
+    "caption": "하한선을 넘을지는, 내년 시즌이 끝나야 갈려요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Gocheok Sky Dome (36530170325).jpg",
+     "title": "2017 World Baseball Classic",
+     "query": "File:Gocheok Sky Dome (36530170325).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Gocheok_Sky_Dome_(36530170325).jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "구단이 돈을 내는 건 보통 너무 많이 써서인데, 키움은 너무 안 써서 낼 수도 있다",
+  "gap": "왜 안 쓴 구단이 돈을 내나",
+  "answer": "2027년부터 KBO 연봉 하한선이 생겨, 못 미치면 모자란 돈의 30%를 낸다",
+  "twist": "그런데 그 키움이 이번 겨울 구단 최고액 외부 FA(김호령 최대 55억)를 잡았다",
+  "ending": "cliffhanger"
+ }
+}

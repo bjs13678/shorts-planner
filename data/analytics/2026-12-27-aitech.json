@@ -1,0 +1,154 @@
+{
+ "slug": "2026-12-27-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 27.634,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.1,
+    "type": "photo",
+    "caption": "호날두가 골 세리머니까지 했는데, 그 골은 동료 것이 됐어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+     "title": "Cristiano Ronaldo during Croatia v Portugal on 2 July 2026 at the 2026 FIFA World Cup",
+     "query": "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.1,
+    "end": 3.89,
+    "type": "clip",
+    "caption": "호날두가 골 세리머니까지 했는데, 그 골은 동료 것이 됐어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "goal",
+     "title": "골대 뒤에서 본 장면, 공이 날아와 골망을 흔듦",
+     "query": "goal",
+     "picked": "기획"
+    },
+    "pop": [
+     "동료"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 3.89,
+    "end": 7.74,
+    "type": "stat",
+    "caption": "인정됐다면, 포르투갈 월드컵 최다 골과 같아질 골이었어요.",
+    "asset": {
+     "from": "cine",
+     "id": "soccer",
+     "title": "밤 경기장 잔디 위로 축구공이 굴러와 멈춤",
+     "query": "soccer",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 3,
+    "start": 7.74,
+    "end": 10.41,
+    "type": "photo",
+    "caption": "호날두는 머리에 살짝 닿았다고 했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+     "title": "Cristiano Ronaldo during Croatia v Portugal on 2 July 2026 at the 2026 FIFA World Cup",
+     "query": "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 10.41,
+    "end": 14.24,
+    "type": "photo",
+    "caption": "그런데 이 다툼을 끝낸 건, 심판이 아니라 공이었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Al-Rihla.jpg",
+     "title": "taken in a sports store with permission",
+     "query": "File:Al-Rihla.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Al-Rihla.jpg"
+    },
+    "pop": [
+     "공"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 14.24,
+    "end": 17.9,
+    "type": "clip",
+    "caption": "공 한가운데 센서가 1초에 500번 흔들림을 재는데, 그 순간 공에 닿은 힘이 없었다고 기록했거든요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s6",
+     "title": "공 속 센서",
+     "picked": "기획"
+    },
+    "pop": [
+     "500번"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 17.9,
+    "end": 21.16,
+    "type": "headline",
+    "caption": "공 한가운데 센서가 1초에 500번 흔들림을 재는데, 그 순간 공에 닿은 힘이 없었다고 기록했거든요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Al-Rihla.jpg",
+     "title": "taken in a sports store with permission",
+     "query": "File:Al-Rihla.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Al-Rihla.jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 21.16,
+    "end": 24.9,
+    "type": "quote",
+    "caption": "그런데 골을 넣은 브루노조차, 호날두가 닿은 줄 알았대요.",
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Bruno Fernandes USMNT v Portugal Mar 31 2026-27 (cropped).jpg",
+     "title": "Bruno Fernandes during USMNT v Portugal 31 March 2026",
+     "query": "File:Bruno Fernandes USMNT v Portugal Mar 31 2026-27 (cropped).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_(cropped).jpg"
+    }
+   },
+   {
+    "n": 7,
+    "start": 24.9,
+    "end": 27.63,
+    "type": "screen",
+    "caption": "결국 그 골은, 브루노에게 돌아갔어요."
+   }
+  ]
+ },
+ "story": {
+  "clash": "호날두가 골 세리머니까지 했는데, 골은 동료 것이 됐다",
+  "gap": "왜(누가 판정했나)",
+  "answer": "공 한가운데 1초에 500번 재는 센서가, 그 순간 공에 닿은 힘이 없었다고 기록했다",
+  "twist": "골을 넣은 브루노조차 호날두가 닿은 줄 알았다",
+  "ending": "catharsis"
+ }
+}

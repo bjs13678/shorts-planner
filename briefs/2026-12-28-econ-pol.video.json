@@ -1,0 +1,624 @@
+{
+  "date": "2026-12-28",
+  "slug": "2026-12-28-econ-pol",
+  "account": "econ",
+  "niche": "politics",
+  "label": "달라지는 제도",
+  "post_time": "18:00",
+  "auto_publish": true,
+  "topic": "외국에서 버린 튀김 기름(폐식용유) 22만3500톤, 내년 관세 0%: 국내 출발 국제선 항공유에 지속가능항공유(SAF) 1% 공급 의무(2027년), 정부 3개 부처 12월 28일 세부안 확정. 그런데 국내 폐식용유는 필요하면 수출을 막게 규정 정비, 2030년 3%로 상향·그 뒤 비율은 2029년 확정",
+  "title_bar": "튀김 기름에\n관세를 없앤 이유",
+  "story": {
+    "clash": "버린 튀김 기름은 쓰레기인데, 정부가 일부러 관세까지 없애 들여오게 한다",
+    "gap": "왜 (튀김 기름을 어디에 쓰려고)",
+    "answer": "국내에서 뜨는 국제선 비행기에 넣을 지속가능항공유(SAF)를 만들려고 (내년부터 항공유에 1% 섞게 하기로)",
+    "twist": "우리 튀김 기름은 필요하면 수출을 막을 수 있게 규정을 고친다",
+    "ending": "cliffhanger"
+  },
+  "footnote": "2026.12.28 정부 발표 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "버린 튀김 기름에, 정부가 관세까지 없애 줘요.",
+      "caption": "버린 튀김 기름에, 정부가 관세까지 없애 줘요.",
+      "pop": [],
+      "visual": {
+        "type": "object",
+        "title": "SAF 제조용 폐식용유",
+        "stage": "concrete",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              0.88
+            ],
+            "pos": [
+              -0.68,
+              0.44,
+              0
+            ],
+            "color": "#C08A2B",
+            "finish": "steel"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              0.88
+            ],
+            "pos": [
+              0,
+              0.44,
+              0
+            ],
+            "color": "#C08A2B",
+            "finish": "steel"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              0.88
+            ],
+            "pos": [
+              0.68,
+              0.44,
+              0
+            ],
+            "color": "#C08A2B",
+            "finish": "steel"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              0.88
+            ],
+            "pos": [
+              -0.34,
+              0.44,
+              -0.62
+            ],
+            "color": "#B07A22",
+            "finish": "steel"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              0.88
+            ],
+            "pos": [
+              0.34,
+              0.44,
+              -0.62
+            ],
+            "color": "#B07A22",
+            "finish": "steel"
+          },
+          {
+            "shape": "torus",
+            "size": [
+              0.3,
+              0.025
+            ],
+            "pos": [
+              -0.68,
+              0.3,
+              0
+            ],
+            "rot": [
+              90,
+              0,
+              0
+            ],
+            "color": "#8C6418",
+            "finish": "steel",
+            "repeat": {
+              "n": 3,
+              "step": [
+                0.68,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "torus",
+            "size": [
+              0.3,
+              0.025
+            ],
+            "pos": [
+              -0.68,
+              0.6,
+              0
+            ],
+            "rot": [
+              90,
+              0,
+              0
+            ],
+            "color": "#8C6418",
+            "finish": "steel",
+            "repeat": {
+              "n": 3,
+              "step": [
+                0.68,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "torus",
+            "size": [
+              0.3,
+              0.025
+            ],
+            "pos": [
+              -0.68,
+              0.88,
+              0
+            ],
+            "rot": [
+              90,
+              0,
+              0
+            ],
+            "color": "#8C6418",
+            "finish": "steel",
+            "repeat": {
+              "n": 3,
+              "step": [
+                0.68,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.045,
+              0.03
+            ],
+            "pos": [
+              -0.58,
+              0.9,
+              0.1
+            ],
+            "color": "#2B2F37",
+            "finish": "plastic",
+            "repeat": {
+              "n": 3,
+              "step": [
+                0.68,
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "callouts": [
+          {
+            "text": "SAF 제조용",
+            "at": [
+              0,
+              0.9,
+              0
+            ]
+          }
+        ],
+        "note": "2027년 1년간 관세 8%→0%",
+        "mark": {
+          "shape": "stamp",
+          "text": "관세 0%",
+          "at": [
+            0.5,
+            0.32
+          ],
+          "size": 0.55,
+          "when": "관세까지"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "containers"
+          }
+        }
+      }
+    },
+    {
+      "say": "외국에서 들여오는 이십이만 톤까지, 내년 한 해 동안이요.",
+      "caption": "외국에서 들여오는 22만 톤까지, 내년 한 해 동안이요.",
+      "pop": "22만 톤",
+      "visual": {
+        "type": "object",
+        "title": "SAF 제조용 폐식용유",
+        "stage": "light",
+        "view": "top",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "할당관세",
+              "sub": "SAF 제조용 폐식용유",
+              "rows": [
+                [
+                  "기본 관세",
+                  "8%"
+                ],
+                [
+                  "2027년 1년",
+                  "0%"
+                ],
+                [
+                  "물량",
+                  "22만3500톤"
+                ]
+              ],
+              "stamp": "0%"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "containers"
+          }
+        }
+      }
+    },
+    {
+      "say": "기후, 국토, 산업, 세 부처가 오늘 함께 내놓은 계획이에요.",
+      "caption": "기후·국토·산업, 세 부처가 오늘 함께 내놓은 계획이에요.",
+      "visual": {
+        "type": "screen",
+        "kind": "alerts",
+        "title": "정부 합동 발표",
+        "date": "12월 28일 월요일",
+        "alerts": [
+          {
+            "app": "뉴스",
+            "title": "3개 부처 합동 발표",
+            "text": "기후·국토·산업부 세부안 확정"
+          }
+        ]
+      }
+    },
+    {
+      "say": "그런데 더 이상한 건, 튀김 부스러기까지 모아 써 보려 한대요.",
+      "caption": "그런데 더 이상한 건, 튀김 부스러기까지 모아 써 보려 한대요.",
+      "pop": "튀김부스러기",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "donut bakery factory production line",
+          "id": 219804
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "containers"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "object",
+          "title": "튀김 부스러기",
+          "stage": "wood",
+          "motion": "turntable",
+          "parts": [
+            {
+              "shape": "lathe",
+              "size": [],
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.42,
+                  0
+                ],
+                [
+                  0.56,
+                  0.1
+                ],
+                [
+                  0.63,
+                  0.28
+                ],
+                [
+                  0.65,
+                  0.38
+                ]
+              ],
+              "color": "#D9DCE0",
+              "finish": "steel"
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.16,
+                0.07,
+                0.12
+              ],
+              "pos": [
+                0,
+                0.1,
+                0
+              ],
+              "color": "#D39A3A",
+              "finish": "matte"
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.13,
+                0.06,
+                0.1
+              ],
+              "pos": [
+                0,
+                0.09,
+                0
+              ],
+              "rot": [
+                0,
+                30,
+                10
+              ],
+              "color": "#C88A2E",
+              "finish": "matte",
+              "repeat": {
+                "n": 6,
+                "ring": 0.2,
+                "axis": "y"
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.1,
+                0.05,
+                0.09
+              ],
+              "pos": [
+                0,
+                0.13,
+                0
+              ],
+              "rot": [
+                10,
+                60,
+                0
+              ],
+              "color": "#E0AE52",
+              "finish": "matte",
+              "repeat": {
+                "n": 9,
+                "ring": 0.38,
+                "axis": "y"
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.08,
+                0.05,
+                0.07
+              ],
+              "pos": [
+                0,
+                0.16,
+                0
+              ],
+              "rot": [
+                20,
+                15,
+                0
+              ],
+              "color": "#B97C25",
+              "finish": "matte",
+              "repeat": {
+                "n": 5,
+                "ring": 0.1,
+                "axis": "y"
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.09,
+                0.05,
+                0.08
+              ],
+              "pos": [
+                0,
+                0.17,
+                0
+              ],
+              "rot": [
+                0,
+                40,
+                25
+              ],
+              "color": "#DDA548",
+              "finish": "matte",
+              "repeat": {
+                "n": 7,
+                "ring": 0.3,
+                "axis": "y"
+              }
+            }
+          ],
+          "callouts": [
+            {
+              "text": "규제특례 실증",
+              "at": [
+                0,
+                0.2,
+                0
+              ]
+            }
+          ],
+          "note": "규제특례 · 2026년 9월부터",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "containers"
+            }
+          },
+          "cue": "부스러기까지",
+          "view": "top"
+        }
+      ]
+    },
+    {
+      "say": "다 비행기 연료 때문이에요. 이 기름으로 만든 지속가능항공유를, 내년부터 국제선 항공유에 일 퍼센트 섞게 하기로 했거든요.",
+      "caption": "다 비행기 연료 때문이에요. 이 기름으로 만든 지속가능항공유를, 내년부터 국제선 항공유에 1% 섞게 하기로 했거든요.",
+      "beat": "answer",
+      "pop": "비행기연료",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:20260909 전광판.jpg"
+        },
+        "focus": [
+          0.5,
+          0.32
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.55,
+            0.3
+          ],
+          "size": 0.42,
+          "when": "비행기"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "containers"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "flow",
+          "cue": "이 기름으로",
+          "title": "튀김 기름의 길",
+          "steps": [
+            {
+              "text": "폐식용유",
+              "sub": "쓰고 버린 튀김 기름"
+            },
+            {
+              "text": "지속가능항공유",
+              "sub": "SAF"
+            },
+            {
+              "text": "국제선 항공유",
+              "sub": "섞어서 비행기에"
+            }
+          ]
+        },
+        {
+          "type": "swarm",
+          "mode": "fill",
+          "title": "항공유 100 중 1",
+          "total": 100,
+          "part": 1,
+          "icon": "dot",
+          "cue": "내년부터"
+        }
+      ]
+    },
+    {
+      "say": "그런데 우리 튀김 기름은, 필요하면 수출을 막게 규정을 고친대요.",
+      "caption": "그런데 우리 튀김 기름은, 필요하면 수출을 막게 규정을 고친대요.",
+      "beat": "twist",
+      "pop": "수출",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Port of Incheon Pier 3 Gate.jpg"
+        },
+        "focus": [
+          0.55,
+          0.4
+        ],
+        "mark": {
+          "shape": "stamp",
+          "text": "수출 막기",
+          "at": [
+            0.5,
+            0.66
+          ],
+          "size": 0.55,
+          "when": "수출을"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "containers"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "containers"
+          },
+          "cue": "규정을",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "earth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "섞는 비율은 이천삼십 년에 세 배로 오르고, 그 뒤는 아직 안 정해졌어요.",
+      "caption": "섞는 비율은 2030년에 세 배로 오르고, 그 뒤는 아직 안 정해졌어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "airplane takeoff runway sunset",
+          "id": 176930
+        },
+        "fallback": {
+          "type": "photo",
+          "src": {
+            "commons": "File:Incheon International Airport (49358119047).jpg"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "cue": "그 뒤는",
+          "kicker": "다음에 볼 날",
+          "lines": [
+            "2030년 3%",
+            "그다음은?"
+          ],
+          "highlight": "그다음은?",
+          "sub": "2031~35년 비율, 2029년 확정",
+          "bg": {
+            "commons": "File:Incheon International Airport (49358119047).jpg"
+          }
+        }
+      ]
+    }
+  ]
+}

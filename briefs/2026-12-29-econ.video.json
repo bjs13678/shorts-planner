@@ -1,0 +1,266 @@
+{
+ "date": "2026-12-29",
+ "slug": "2026-12-29-econ",
+ "account": "econ",
+ "topic": "트럼프가 '서명 안 한다'는 엔비디아 블랙웰 수출통제 법이 그래도 법이 되는 이유: 미국 헌법의 '일요일 빼고 10일' 규칙, 그런데 하원 표결은 331대 0",
+ "niche": "market",
+ "label": "밤사이 미국",
+ "post_time": "07:00",
+ "auto_publish": true,
+ "title_bar": "서명 안 한 법이\n왜 법이 될까",
+ "story": {
+  "clash": "대통령이 서명하지 않겠다는 법은 법이 안 된다고 생각하는데, 서명 없이 법이 된다",
+  "gap": "왜(어떻게) 서명 없이 법이 되나",
+  "answer": "미국 헌법은 대통령이 일요일 빼고 10일 안에 법안을 돌려보내지 않으면 서명한 것처럼 법이 된다고 정해 두었다",
+  "twist": "대통령이 나쁘고 위험하다고 한 이 법에 하원 반대표는 0표였다(331대 0)",
+  "ending": "mirror"
+ },
+ "footnote": "2026.12.29 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "트럼프가 서명 안 한 반도체 법, 그래도 법이 된대요.",
+   "caption": "트럼프가 서명 안 한 반도체 법, 그래도 법이 된대요.",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:President Donald J. Trump is presented with an 2026 NBA Championship Ring and jersey by New York Knicks CEO James Dolan in the Oval Office (55703347036) (cropped).jpg"
+    },
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "서명 안 함",
+     "at": [
+      0.5,
+      0.86
+     ],
+     "size": 0.55
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "stamp"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:United States Capitol Building 2024.jpg"
+     },
+     "cue": "반도체",
+     "focus": [
+      0.35,
+      0.45
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "assembly"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "엔비디아의 고급 칩 블랙웰을, 중국에 못 팔게 묶는 법이에요.",
+   "caption": "엔비디아의 고급 칩 블랙웰을, 중국에 못 팔게 묶는 법이에요.",
+   "pop": "블랙웰",
+   "visual": {
+    "type": "map",
+    "title": "블랙웰 칩",
+    "countries": [
+     "USA",
+     "CHN"
+    ],
+    "flows": [
+     {
+      "from": "USA",
+      "to": "CHN",
+      "text": "판매 금지",
+      "kind": "goods"
+     }
+    ],
+    "note": "수출통제 현대화법"
+   }
+  },
+  {
+   "say": "이 법이 하원을 통과한 다음 날, 코스피는 이 퍼센트 넘게 빠졌죠.",
+   "caption": "이 법이 하원을 통과한 다음 날, 코스피는 2% 넘게 빠졌죠.",
+   "pop": [],
+   "visual": {
+    "type": "screen",
+    "kind": "ticker",
+    "title": "12월 22일 마감",
+    "text": "한국 증시",
+    "date": "12.22",
+    "rows": [
+     {
+      "name": "코스피",
+      "value": "5,173.41",
+      "change": "-2.21%"
+     },
+     {
+      "name": "SK하이닉스",
+      "value": "",
+      "change": "-5.21%"
+     },
+     {
+      "name": "삼성전자",
+      "value": "",
+      "change": "-3.61%"
+     }
+    ],
+    "source": "서울신문·아시아경제 마감 보도"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Hangang Bus 63 Building 20250918 (03).jpg"
+     },
+     "cue": "코스피는",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "apartments"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "트럼프는 이 법이 나라 안보에 나쁘고 위험하다고까지 했어요.",
+   "caption": "트럼프는 이 법이 나라 안보에 나쁘고 위험하다고까지 했어요.",
+   "visual": {
+    "type": "quote",
+    "speaker": "도널드 트럼프",
+    "role": "미국 대통령",
+    "platform": "트루스 소셜",
+    "date": "12.27",
+    "text": "우리나라와 국가 안보에 나쁘고 위험하다",
+    "translated": true,
+    "photo": {
+     "commons": "File:P20261212DT-2742.jpg"
+    },
+    "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+   }
+  },
+  {
+   "say": "그런데도 거부권은 안 쓰겠대요. 왜일까요?",
+   "caption": "그런데도 거부권은 안 쓰겠대요. 왜일까요?",
+   "pop": "거부권",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:President Donald J. Trump boards Marine One on South Lawn of the White House (55708666669).jpg"
+    },
+    "focus": [
+     0.6,
+     0.55
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "assembly"
+     }
+    }
+   }
+  },
+  {
+   "say": "미국 헌법 때문이에요. 대통령이 일요일 빼고 십 일 안에 돌려보내지 않으면, 서명한 것처럼 법이 되거든요.",
+   "caption": "미국 헌법 때문이에요. 대통령이 일요일 빼고 10일 안에 돌려보내지 않으면, 서명한 것처럼 법이 되거든요.",
+   "beat": "answer",
+   "pop": "10일",
+   "visual": {
+    "type": "object",
+    "title": "서명 칸이 빈 법안",
+    "stage": "light",
+    "view": "top",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "수출통제 법안",
+       "sub": "의회 통과 12.21",
+       "rows": [
+        [
+         "대통령 서명",
+         "없음"
+        ],
+        [
+         "일요일 빼고",
+         "10일"
+        ]
+       ],
+       "stamp": "법"
+      }
+     }
+    ],
+    "note": "미국 헌법 1조 7항",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "stamp"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "flow",
+     "title": "미국 헌법 1조 7항",
+     "cue": "일요일",
+     "steps": [
+      {
+       "text": "의회 통과",
+       "sub": "상원·하원"
+      },
+      {
+       "text": "10일 서명 없음",
+       "sub": "일요일은 빼고 셈"
+      },
+      "법이 됨"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "그런데 대통령이 이렇게 반대한 이 법, 하원 반대표는 영 표였어요.",
+   "caption": "그런데 대통령이 이렇게 반대한 이 법, 하원 반대표는 0표였어요.",
+   "beat": "twist",
+   "pop": "0표",
+   "visual": {
+    "type": "place",
+    "place": "assembly",
+    "title": "12월 21일 하원",
+    "board": [
+     "찬성 331",
+     "반대 0"
+    ]
+   }
+  },
+  {
+   "say": "서명은 없어도, 법은 법이에요.",
+   "caption": "서명은 없어도, 법은 법이에요.",
+   "pop": [],
+   "visual": {
+    "type": "again",
+    "mark": {
+     "shape": "stamp",
+     "text": "법",
+     "at": [
+      0.5,
+      0.86
+     ],
+     "size": 0.5,
+     "when": "법은"
+    }
+   }
+  }
+ ]
+}

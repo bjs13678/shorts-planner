@@ -1,0 +1,166 @@
+{
+ "slug": "2026-12-29-econ",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 30.305,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.23,
+    "type": "photo",
+    "caption": "트럼프가 서명 안 한 반도체 법, 그래도 법이 된대요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:President Donald J. Trump is presented with an 2026 NBA Championship Ring and jersey by New York Knicks CEO James Dolan in the Oval Office (55703347036) (cropped).jpg",
+     "title": "President Donald J. Trump is presented with an 2026 NBA Championship Ring and jersey by New York Knicks CEO James Dolan …",
+     "query": "File:President Donald J. Trump is presented with an 2026 NBA Championship Ring and jersey by New York Knicks CEO James Dolan in the Oval Office (55703347036) (c",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:President_Donald_J._Trump_is_presented_with_an_2026_NBA_Championship_Ring_and_jersey_by_New_York_Knicks_CEO_James_Dolan_in_the_Oval_Office_(55703347036)_(cropped).jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.23,
+    "end": 3.23,
+    "type": "photo",
+    "caption": "트럼프가 서명 안 한 반도체 법, 그래도 법이 된대요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:United States Capitol Building 2024.jpg",
+     "title": "U.S. Capitol building western front",
+     "query": "File:United States Capitol Building 2024.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_Building_2024.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.23,
+    "end": 7.06,
+    "type": "map",
+    "caption": "엔비디아의 고급 칩 블랙웰을, 중국에 못 팔게 묶는 법이에요.",
+    "pop": [
+     "블랙웰"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 7.06,
+    "end": 8.92,
+    "type": "screen",
+    "caption": "이 법이 하원을 통과한 다음 날, 코스피는 2% 넘게 빠졌죠."
+   },
+   {
+    "n": 3,
+    "start": 8.92,
+    "end": 10.95,
+    "type": "photo",
+    "caption": "이 법이 하원을 통과한 다음 날, 코스피는 2% 넘게 빠졌죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Hangang Bus 63 Building 20250918 (03).jpg",
+     "title": "Hangang Bus September 18, 2025 Hangang River, Seoul Ministry of culture, sports and Tourism Official Photographer : Lee …",
+     "query": "File:Hangang Bus 63 Building 20250918 (03).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Hangang_Bus_63_Building_20250918_(03).jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 10.95,
+    "end": 14.44,
+    "type": "quote",
+    "caption": "트럼프는 이 법이 나라 안보에 나쁘고 위험하다고까지 했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:P20261212DT-2742.jpg",
+     "title": "President Donald J. Trump speaks with member of the media after disembarking Air Force One at Donald J. Trump Internatio…",
+     "query": "File:P20261212DT-2742.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:P20261212DT-2742.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 14.44,
+    "end": 17.08,
+    "type": "photo",
+    "caption": "그런데도 거부권은 안 쓰겠대요. 왜일까요?",
+    "asset": {
+     "from": "commons",
+     "id": "File:President Donald J. Trump boards Marine One on South Lawn of the White House (55708666669).jpg",
+     "title": "President Donald J. Trump boards Marine One on South Lawn of the White House, Thursday, December 10, 2026, en route the …",
+     "query": "File:President Donald J. Trump boards Marine One on South Lawn of the White House (55708666669).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:President_Donald_J._Trump_boards_Marine_One_on_South_Lawn_of_the_White_House_(55708666669).jpg"
+    },
+    "pop": [
+     "거부권"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 17.08,
+    "end": 18.87,
+    "type": "clip",
+    "caption": "미국 헌법 때문이에요. 대통령이 일요일 빼고 10일 안에 돌려보내지 않으면, 서명한 것처럼 법이 되거든요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s8",
+     "title": "서명 칸이 빈 법안",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 6,
+    "start": 18.87,
+    "end": 23.5,
+    "type": "flow",
+    "caption": "미국 헌법 때문이에요. 대통령이 일요일 빼고 10일 안에 돌려보내지 않으면, 서명한 것처럼 법이 되거든요.",
+    "shot": 2,
+    "beat": "answer",
+    "pop": [
+     "10일"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 23.5,
+    "end": 27.89,
+    "type": "place",
+    "caption": "그런데 대통령이 이렇게 반대한 이 법, 하원 반대표는 0표였어요.",
+    "beat": "twist",
+    "pop": [
+     "0표"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 27.89,
+    "end": 30.3,
+    "type": "photo",
+    "caption": "서명은 없어도, 법은 법이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:President Donald J. Trump is presented with an 2026 NBA Championship Ring and jersey by New York Knicks CEO James Dolan in the Oval Office (55703347036) (cropped).jpg",
+     "title": "President Donald J. Trump is presented with an 2026 NBA Championship Ring and jersey by New York Knicks CEO James Dolan …",
+     "query": "File:President Donald J. Trump is presented with an 2026 NBA Championship Ring and jersey by New York Knicks CEO James Dolan in the Oval Office (55703347036) (c",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:President_Donald_J._Trump_is_presented_with_an_2026_NBA_Championship_Ring_and_jersey_by_New_York_Knicks_CEO_James_Dolan_in_the_Oval_Office_(55703347036)_(cropped).jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "대통령이 서명하지 않겠다는 법은 법이 안 된다고 생각하는데, 서명 없이 법이 된다",
+  "gap": "왜(어떻게) 서명 없이 법이 되나",
+  "answer": "미국 헌법은 대통령이 일요일 빼고 10일 안에 법안을 돌려보내지 않으면 서명한 것처럼 법이 된다고 정해 두었다",
+  "twist": "대통령이 나쁘고 위험하다고 한 이 법에 하원 반대표는 0표였다(331대 0)",
+  "ending": "mirror"
+ }
+}

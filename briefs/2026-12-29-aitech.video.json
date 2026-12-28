@@ -1,0 +1,312 @@
+{
+ "date": "2026-12-29",
+ "slug": "2026-12-29-aitech",
+ "account": "aitech",
+ "topic": "통신사에서 오는 '더 싼 요금제' 문자가 스팸이 아닌 이유: 12월 3일부터 통신 3사 최적요금제 안내 의무(최근 6개월 사용량 기준, 위약금·할인 변동 함께), 그런데 혜택이 낫다면 더 비싼 요금제도 권할 수 있음, 6·12월 가입자는 1월에 안내",
+ "niche": "tech",
+ "label": "알아 두면 돈 되는 폰",
+ "auto_publish": true,
+ "title_bar": "통신사는 왜\n싼 걸 권할까",
+ "story": {
+  "clash": "통신사는 비싼 요금제를 팔고 싶어 할 텐데, 더 싼 요금제를 먼저 알려 준다",
+  "gap": "통신사가 왜 돈을 덜 받겠다고 알려 주나",
+  "answer": "12월 3일부터 시행령이 바뀌어 통신 3사는 최근 6개월 사용량을 보고 더 싼 요금제를 꼭 안내해야 한다",
+  "twist": "OTT 같은 혜택과 위약금을 따져 유리하면 더 비싼 요금제도 같이 권할 수 있다",
+  "ending": "cliffhanger"
+ },
+ "footnote": "2026.12.29 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "통신사가 보낸 더 싼 요금제 문자, 스팸 아니에요.",
+   "caption": "통신사가 보낸 '더 싼 요금제' 문자, 스팸 아니에요.",
+   "pop": [],
+   "visual": {
+    "type": "object",
+    "title": "통신사 안내 문자",
+    "stage": "light",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "ui": {
+       "title": "더 싼 요금제",
+       "sub": "최근 6개월 사용량 기준"
+      }
+     }
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "alerts",
+     "title": "문자 도착",
+     "cue": "요금제",
+     "alerts": [
+      {
+       "app": "메시지",
+       "title": "최적요금제 안내",
+       "text": "최근 6개월 사용량 기준",
+       "time": "10:00"
+      }
+     ],
+     "mark": {
+      "shape": "stamp",
+      "text": "스팸 아님",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "size": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "say": "내가 육 개월 동안 쓴 통화, 문자, 데이터를 보고, 더 싼 걸 골라 준 거예요.",
+   "caption": "내가 6개월 동안 쓴 통화·문자·데이터를 보고, 더 싼 걸 골라 준 거예요.",
+   "pop": "6개월",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "smartphone phone hand scrolling",
+     "id": 3180
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "stock": "phone hands coat street",
+      "id": 142641
+     },
+     "cue": "더 싼",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "servers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "받으면 위약금 칸부터 보세요. 바꿀 때 달라지는 할인도 같이 적혀 있어요.",
+   "caption": "받으면 위약금 칸부터 보세요. 바꿀 때 달라지는 할인도 같이 적혀 있어요.",
+   "pop": "위약금",
+   "visual": {
+    "type": "object",
+    "title": "안내에 같이 오는 것",
+    "stage": "light",
+    "view": "push",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "ui": {
+       "title": "최적요금제 안내",
+       "sub": "요금제를 바꾸면",
+       "rows": [
+        [
+         "예상 요금",
+         "더 낮게"
+        ],
+        [
+         "위약금",
+         "함께 안내"
+        ],
+        [
+         "할인 변동",
+         "함께 안내"
+        ]
+       ]
+      }
+     }
+    ],
+    "fallback": {
+     "type": "points",
+     "title": "안내에 같이 오는 것",
+     "items": [
+      "예상 요금",
+      "위약금",
+      "할인 변동"
+     ]
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "cine": "coin"
+     },
+     "cue": "할인도",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 통신사가 왜, 돈을 덜 받겠다고 알려 줄까요?",
+   "caption": "그런데 통신사가 왜, 돈을 덜 받겠다고 알려 줄까요?",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Vehicle-mounted mobile phone base station (SK Telecom).jpg"
+    },
+    "focus": [
+     0.4,
+     0.35
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "servers"
+     }
+    }
+   }
+  },
+  {
+   "say": "이달 삼 일부터 시행령이 바뀌어서, 통신 삼 사는 이 안내를 꼭 보내야 하거든요.",
+   "caption": "이달 3일부터 시행령이 바뀌어서, 통신 3사는 이 안내를 꼭 보내야 하거든요.",
+   "beat": "answer",
+   "pop": "꼭",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:정부세종청사 중앙동.jpg"
+    },
+    "focus": [
+     0.6,
+     0.45
+    ],
+    "title": "12월 3일 시행",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "assembly"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "flow",
+     "title": "최적요금제 안내",
+     "cue": "통신 3사는",
+     "steps": [
+      {
+       "text": "6개월 사용량",
+       "sub": "통화·문자·데이터"
+      },
+      {
+       "text": "더 싼 요금제",
+       "sub": "예상 요금이 낮은 것"
+      },
+      {
+       "text": "신청 없이 안내",
+       "sub": "문자·앱·청구서"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "그런데 오티티 같은 혜택이 낫다면, 더 비싼 요금제도 권할 수 있어요.",
+   "caption": "그런데 OTT 같은 혜택이 낫다면, 더 비싼 요금제도 권할 수 있어요.",
+   "beat": "twist",
+   "pop": "더 비싼",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "balance"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "coin"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "cine": "gold"
+     },
+     "cue": "더 비싼",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "coins_fall"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "유월이나 십이월에 가입했다면, 다음 달 이 문자가 와요.",
+   "caption": "6월이나 12월에 가입했다면, 다음 달 이 문자가 와요.",
+   "pop": "다음 달",
+   "visual": {
+    "type": "object",
+    "title": "가입한 달별 안내",
+    "stage": "light",
+    "view": "top",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "안내 받는 달",
+       "sub": "가입 연도와 관계없이",
+       "rows": [
+        [
+         "5·11월",
+         "12월"
+        ],
+        [
+         "6·12월",
+         "1월"
+        ],
+        [
+         "1·7월",
+         "2월"
+        ]
+       ]
+      }
+     }
+    ],
+    "fallback": {
+     "type": "screen",
+     "kind": "alerts",
+     "title": "다음 달",
+     "date": "1월",
+     "alerts": [
+      {
+       "app": "메시지",
+       "title": "최적요금제 안내",
+       "text": "6·12월 가입자",
+       "time": "10:00"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

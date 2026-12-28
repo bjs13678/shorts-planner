@@ -1,0 +1,285 @@
+{
+ "date": "2026-12-29",
+ "slug": "2026-12-29-sports",
+ "account": "sports",
+ "topic": "래시포드가 맨유 골을 넣기까지 756일 걸린 이유(애스턴 빌라·바르셀로나 임대), 돌아와 골을 넣은 날 1936년 이후 처음 크리스마스를 꼴찌로 보낸 맨유가 시즌 첫 무실점 2-0 승리로 강등권 탈출 (12/28 KST 노팅엄전)",
+ "niche": "sports",
+ "label": "해외 축구",
+ "auto_publish": true,
+ "title_bar": "래시포드는 왜\n맨유 골이 없었나",
+ "story": {
+  "clash": "맨유 간판 공격수가 2년 넘게 맨유 골이 없다",
+  "gap": "왜 756일 동안 맨유 골이 없었나",
+  "answer": "부진이 아니라 맨유에 없었다: 애스턴 빌라와 바르셀로나에서 임대로 뛰었다",
+  "twist": "돌아온 그가 골을 넣은 날, 크리스마스 꼴찌 맨유가 강등권을 벗어났다",
+  "ending": "mirror"
+ },
+ "footnote": "2026.12.29 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출",
+ "scenes": [
+  {
+   "say": "맨유 래시포드, 칠백오십육 일 동안 맨유 골이 없었어요.",
+   "caption": "맨유 래시포드, 756일 동안 맨유 골이 없었어요.",
+   "pop": "756일",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Sir Alex Ferguson Stand from the Bridgewater canal - geograph.org.uk - 5771899.jpg"
+    },
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "fallback": {
+     "type": "place",
+     "place": "stadium",
+     "sport": "soccer",
+     "title": "맨유 홈구장",
+     "board": []
+    }
+   },
+   "shots": [
+    {
+     "type": "act",
+     "do": "kick",
+     "mood": "serious",
+     "place": "pitch",
+     "reenact": true,
+     "title": "래시포드",
+     "cue": "756일",
+     "who": "soccer",
+     "name": "래시포드",
+     "look": {
+      "hairStyle": "buzz",
+      "hair": "#141010",
+      "skin": "#6A4630",
+      "beard": "#1A1210"
+     }
+    }
+   ]
+  },
+  {
+   "say": "마지막 맨유 골은 재작년 겨울 에버턴전, 그날 두 골을 넣었죠.",
+   "caption": "마지막 맨유 골은 재작년 겨울 에버턴전, 그날 두 골을 넣었죠.",
+   "pop": [],
+   "visual": {
+    "type": "screen",
+    "kind": "score",
+    "title": "마지막 맨유 골",
+    "score": {
+     "league": "EPL 2024.12.1",
+     "home": "맨유",
+     "away": "에버턴",
+     "h": 4,
+     "a": 0,
+     "status": "경기 종료",
+     "events": [
+      {
+       "min": "34'",
+       "text": "래시포드 골",
+       "side": "home"
+      },
+      {
+       "min": "46'",
+       "text": "래시포드 골",
+       "side": "home"
+      }
+     ]
+    },
+    "source": "프리미어리그"
+   },
+   "shots": [
+    {
+     "type": "place",
+     "place": "stadium",
+     "sport": "soccer",
+     "title": "2024년 12월 1일",
+     "board": [
+      "맨유 4 : 0 에버턴"
+     ],
+     "cue": "두 골을"
+    }
+   ]
+  },
+  {
+   "say": "그사이 맨유는 구십 년 만에, 크리스마스를 꼴찌로 보냈고요.",
+   "caption": "그사이 맨유는 90년 만에, 크리스마스를 꼴찌로 보냈고요.",
+   "pop": "꼴찌",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "market_down"
+    },
+    "lines": [
+     "크리스마스",
+     "20위"
+    ],
+    "highlight": "20위",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "soccer"
+     }
+    }
+   }
+  },
+  {
+   "say": "그럼 이 년 넘게 골을 못 넣을 만큼, 그동안 부진했던 걸까요?",
+   "caption": "그럼 2년 넘게 골을 못 넣을 만큼, 그동안 부진했던 걸까요?",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "soccer"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "trophy"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "stat",
+     "cue": "그동안",
+     "label": "756일 동안 맨유 골",
+     "value": "0",
+     "unit": "골",
+     "note": "2024.12.1 에버턴전 이후",
+     "bg": {
+      "commons": "File:Sir Alex Ferguson Stand from the Bridgewater canal - geograph.org.uk - 5771899.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "say": "아니요, 맨유에 없었어요. 애스턴 빌라와 바르셀로나에서 임대로 뛰었거든요.",
+   "caption": "아니요, 맨유에 없었어요. 애스턴 빌라와 바르셀로나에서 임대로 뛰었거든요.",
+   "beat": "answer",
+   "pop": "임대",
+   "visual": {
+    "type": "map",
+    "title": "래시포드 임대",
+    "countries": [
+     "GBR",
+     "ESP"
+    ],
+    "places": [
+     {
+      "name": "맨체스터",
+      "at": [
+       -2.24,
+       53.48
+      ]
+     },
+     {
+      "name": "버밍엄",
+      "at": [
+       -1.89,
+       52.48
+      ]
+     },
+     {
+      "name": "바르셀로나",
+      "at": [
+       2.17,
+       41.39
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "from": [
+       -2.24,
+       53.48
+      ],
+      "to": [
+       -1.89,
+       52.48
+      ],
+      "text": "애스턴 빌라",
+      "kind": "people"
+     },
+     {
+      "from": [
+       -2.24,
+       53.48
+      ],
+      "to": [
+       2.17,
+       41.39
+      ],
+      "text": "바르셀로나",
+      "kind": "people"
+     }
+    ],
+    "region": "europe",
+    "note": "임대를 마치고 맨유로"
+   }
+  },
+  {
+   "say": "그런데 돌아온 그가 골을 넣은 날, 꼴찌 맨유가 강등권을 벗어났어요.",
+   "caption": "그런데 돌아온 그가 골을 넣은 날, 꼴찌 맨유가 강등권을 벗어났어요.",
+   "beat": "twist",
+   "pop": "강등권",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "goal"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "soccer"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "score",
+     "title": "12월 28일 노팅엄전",
+     "cue": "꼴찌 맨유가",
+     "score": {
+      "league": "EPL 17라운드",
+      "home": "맨유",
+      "away": "노팅엄",
+      "h": 2,
+      "a": 0,
+      "status": "경기 종료",
+      "events": [
+       {
+        "min": "47'",
+        "text": "틸레만스 골",
+        "side": "home"
+       },
+       {
+        "min": "51'",
+        "text": "래시포드 골",
+        "side": "home"
+       }
+      ]
+     },
+     "source": "언론 보도 종합"
+    }
+   ]
+  },
+  {
+   "say": "칠백오십육 일 만의 골, 맨유는 이제 꼴찌가 아니에요.",
+   "caption": "756일 만의 골, 맨유는 이제 꼴찌가 아니에요.",
+   "pop": [],
+   "visual": {
+    "type": "again",
+    "mark": {
+     "shape": "stamp",
+     "text": "꼴찌 탈출",
+     "at": [
+      0.5,
+      0.62
+     ],
+     "size": 0.5,
+     "when": "꼴찌가"
+    }
+   }
+  }
+ ]
+}

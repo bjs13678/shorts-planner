@@ -1,0 +1,142 @@
+{
+ "slug": "2026-12-28-sports",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 22.775,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.6,
+    "type": "photo",
+    "caption": "세계 1위 신유빈 조가, 18살 권혁에게 졌어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:신유빈 선수.jpg",
+     "title": "Shin Yu-bin",
+     "query": "File:신유빈 선수.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%8B%A0%EC%9C%A0%EB%B9%88_%EC%84%A0%EC%88%98.jpg"
+    },
+    "pop": [
+     "세계 1위"
+    ]
+   },
+   {
+    "n": 1,
+    "start": 1.6,
+    "end": 3.32,
+    "type": "clip",
+    "caption": "세계 1위 신유빈 조가, 18살 권혁에게 졌어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "stamp",
+     "title": "서류 위로 도장이 쾅 찍히고 빨간 자국이 남음 (자국 가운데에 mark 도장 글자를 얹기 좋다)",
+     "query": "stamp",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.32,
+    "end": 6.01,
+    "type": "clip",
+    "caption": "그것도 실업팀에 들어가 처음 나간 대회에서요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 88194,
+     "title": "table-tennis, ping-pong, net, table",
+     "tags": "table-tennis, ping-pong, net, table, sport, game, outdoor, recreation, close-up, equipment, mesh, net-post, blue, neon-green, sunlight, leisure, shallow-depth-o…",
+     "query": "table tennis net",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-88194/"
+    },
+    "pop": [
+     "처음"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.01,
+    "end": 9.64,
+    "type": "photo",
+    "caption": "그런데 상대 임종훈은, 권혁과 같은 팀 선배였어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:임종훈 선수.jpg",
+     "title": "Lim Jong-hoon",
+     "query": "File:임종훈 선수.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%9E%84%EC%A2%85%ED%9B%88_%EC%84%A0%EC%88%98.jpg"
+    },
+    "pop": [
+     "같은 팀"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 9.64,
+    "end": 12.48,
+    "type": "headline",
+    "caption": "세계 1위 조는, 지난 대회 우승 팀이기도 했어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 199833,
+     "title": "table-tennis, ping-pong, sport, recreation",
+     "tags": "table-tennis, ping-pong, sport, recreation, game, playing, player, opponent, paddle, ball, table, rally, outdoor, garden, tree, sunlight, leisure, exercise, blu…",
+     "query": "table tennis player",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-199833/"
+    },
+    "pop": [
+     "우승 팀"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 12.48,
+    "end": 16.09,
+    "type": "screen",
+    "caption": "듀스로 한 게임 내주고도, 나머지를 11대 8로 땄어요.",
+    "beat": "answer",
+    "pop": [
+     "11대 8"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 16.09,
+    "end": 20.28,
+    "type": "map",
+    "caption": "그런데 권혁의 짝 유한나는, 작년 신유빈과 동메달을 함께 땄어요.",
+    "beat": "twist",
+    "pop": [
+     "신유빈과"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 20.28,
+    "end": 22.77,
+    "type": "clip",
+    "caption": "18살의 첫 대회, 결승행이에요.",
+    "asset": {
+     "from": "cine",
+     "id": "lock",
+     "title": "자물쇠가 부르르 떨다 불꽃을 튀기며 터져 열리고 불빛이 파랑에서 빨강으로",
+     "query": "lock",
+     "picked": "기획"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "혼합복식 세계 1위이자 지난 대회 우승 조가, 실업팀 입단 후 첫 대회에 나온 18살에게 졌다",
+  "gap": "어떻게 (18살이 세계 1위를 어떻게 이겼나)",
+  "answer": "듀스로 2게임을 내준 뒤에도 3·4게임을 똑같이 11-8로 연달아 땄다 (1게임은 11-6)",
+  "twist": "그런데 권혁의 짝 유한나는 지난해 세계선수권에서 신유빈과 동메달을 함께 딴 사람이다",
+  "ending": "catharsis"
+ }
+}

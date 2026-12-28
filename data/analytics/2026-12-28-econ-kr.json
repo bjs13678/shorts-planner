@@ -1,0 +1,188 @@
+{
+ "slug": "2026-12-28-econ-kr",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 32.105,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.03,
+    "type": "photo",
+    "caption": "삼성전자 배당, 금액도 모르고 오늘까지 사야 했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB - front view.jpg",
+     "title": "Front view of a Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB.",
+     "query": "File:Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB - front view.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_32GB_DDR4-2133_ECC_LRDIMM_M386A4G40DM0-CPB_-_front_view.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.03,
+    "end": 3.45,
+    "type": "photo",
+    "caption": "삼성전자 배당, 금액도 모르고 오늘까지 사야 했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea exchange.JPG",
+     "title": "부산광역시 동구에 있는 한국거래소",
+     "query": "File:Korea exchange.JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_exchange.JPG"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.45,
+    "end": 6.78,
+    "type": "clip",
+    "caption": "작년 연말 배당은, 한 주에 566원이었는데요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s3",
+     "title": "작년 연말 배당",
+     "picked": "기획"
+    },
+    "pop": [
+     "566원"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.78,
+    "end": 10.07,
+    "type": "swarm",
+    "caption": "올해 3분기엔, 한 주에 4,601원을 줬거든요.",
+    "pop": [
+     "4,601원"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.07,
+    "end": 12.76,
+    "type": "place",
+    "caption": "주식은 사고 이틀 뒤에야 주주명부에 오르니, 연말 배당은 오늘 산 것까지예요.",
+    "pop": [
+     "이틀 뒤"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 12.76,
+    "end": 14.65,
+    "type": "screen",
+    "caption": "주식은 사고 이틀 뒤에야 주주명부에 오르니, 연말 배당은 오늘 산 것까지예요.",
+    "shot": 2
+   },
+   {
+    "n": 5,
+    "start": 14.65,
+    "end": 17.74,
+    "type": "clip",
+    "caption": "정작 이번 배당이 얼마인지는, 아직 발표가 없어요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s7",
+     "title": "이번 연말 배당",
+     "picked": "기획"
+    },
+    "pop": [
+     "아직"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 17.74,
+    "end": 20.76,
+    "type": "clip",
+    "caption": "삼성전자는 받을 사람부터 연말 주주로 정하고, 금액은 그 뒤에 이사회가 정하거든요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s8",
+     "title": "12월 31일 주주명부",
+     "picked": "기획"
+    },
+    "pop": [
+     "받을사람부터"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 20.76,
+    "end": 23.33,
+    "type": "headline",
+    "caption": "삼성전자는 받을 사람부터 연말 주주로 정하고, 금액은 그 뒤에 이사회가 정하거든요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q - rear view.jpg",
+     "title": "Rear view of a Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q.",
+     "query": "File:Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q - rear view.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_8GB_DDR4-2400_ECC_Registered_RDIMM_M393A1G40EB1-CRC0Q_-_rear_view.jpg"
+    }
+   },
+   {
+    "n": 7,
+    "start": 23.33,
+    "end": 26.32,
+    "type": "photo",
+    "caption": "그런데 SK하이닉스는 오늘이 마감이 아니었어요, 기준일을 내년에 정하거든요.",
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:SK hynix 8 GB DDR5-4800 SO-DIMM HMCG66MEBSA092N.jpg",
+     "title": "SK hynix 8 GB DDR5-4800 SO-DIMM HMCG66MEBSA092N.",
+     "query": "File:SK hynix 8 GB DDR5-4800 SO-DIMM HMCG66MEBSA092N.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:SK_hynix_8_GB_DDR5-4800_SO-DIMM_HMCG66MEBSA092N.jpg"
+    },
+    "pop": [
+     "SK하이닉스"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 26.32,
+    "end": 28.24,
+    "type": "screen",
+    "caption": "그런데 SK하이닉스는 오늘이 마감이 아니었어요, 기준일을 내년에 정하거든요.",
+    "shot": 2,
+    "beat": "twist"
+   },
+   {
+    "n": 8,
+    "start": 28.24,
+    "end": 32.1,
+    "type": "photo",
+    "caption": "내일부터 산 주식은, 금액이 얼마든 이번 배당을 못 받아요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB - front view.jpg",
+     "title": "Front view of a Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB.",
+     "query": "File:Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB - front view.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_32GB_DDR4-2133_ECC_LRDIMM_M386A4G40DM0-CPB_-_front_view.jpg"
+    },
+    "pop": [
+     "내일부터"
+    ]
+   }
+  ]
+ },
+ "story": {
+  "clash": "배당은 얼마 받을지 알고 사는 것 같은데, 삼성전자 연말 배당은 금액도 모른 채 오늘까지 사야 했다",
+  "gap": "왜 (금액도 모르는데 오늘까지)",
+  "answer": "삼성전자는 받을 사람을 12월 31일 주주로 먼저 정하고, 금액은 그 뒤 이사회가 정한다 (작년엔 기준일 4주 뒤 1월 28일)",
+  "twist": "SK하이닉스는 배당기준일을 내년 이사회에서 따로 정해, 오늘이 마감이 아니었다",
+  "ending": "mirror"
+ }
+}

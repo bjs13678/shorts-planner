@@ -1,0 +1,190 @@
+{
+ "slug": "2026-12-28-econ-pol",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 30.389,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.9,
+    "type": "clip",
+    "caption": "버린 튀김 기름에, 정부가 관세까지 없애 줘요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "SAF 제조용 폐식용유",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 2.9,
+    "end": 6.3,
+    "type": "clip",
+    "caption": "외국에서 들여오는 22만 톤까지, 내년 한 해 동안이요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s2",
+     "title": "SAF 제조용 폐식용유",
+     "picked": "기획"
+    },
+    "pop": [
+     "22만 톤"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.3,
+    "end": 10.4,
+    "type": "screen",
+    "caption": "기후·국토·산업, 세 부처가 오늘 함께 내놓은 계획이에요."
+   },
+   {
+    "n": 4,
+    "start": 10.4,
+    "end": 11.94,
+    "type": "clip",
+    "caption": "그런데 더 이상한 건, 튀김 부스러기까지 모아 써 보려 한대요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 219804,
+     "title": "doughnut, donut, frying, fryer",
+     "tags": "doughnut, donut, frying, fryer, conveyor-belt, dough, oil, bakery, food-production, industrial, machine, automation, cooking, dessert, pastry, sweet, deep-fryin…",
+     "query": "donut bakery factory production line",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-219804/"
+    },
+    "pop": [
+     "튀김부스러기"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 11.94,
+    "end": 13.79,
+    "type": "clip",
+    "caption": "그런데 더 이상한 건, 튀김 부스러기까지 모아 써 보려 한대요.",
+    "shot": 2,
+    "asset": {
+     "from": "real3d",
+     "id": "s5",
+     "title": "튀김 부스러기",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 5,
+    "start": 13.79,
+    "end": 15.46,
+    "type": "photo",
+    "caption": "다 비행기 연료 때문이에요. 이 기름으로 만든 지속가능항공유를, 내년부터 국제선 항공유에 1% 섞게 하기로 했거든요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:20260909 전광판.jpg",
+     "title": "인천공항 2터미널 도착선/출발선 안내판 모습",
+     "query": "File:20260909 전광판.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:20260909_%EC%A0%84%EA%B4%91%ED%8C%90.jpg"
+    },
+    "pop": [
+     "비행기연료"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 15.46,
+    "end": 17.82,
+    "type": "flow",
+    "caption": "다 비행기 연료 때문이에요. 이 기름으로 만든 지속가능항공유를, 내년부터 국제선 항공유에 1% 섞게 하기로 했거든요.",
+    "shot": 2,
+    "beat": "answer"
+   },
+   {
+    "n": 5,
+    "start": 17.82,
+    "end": 21.56,
+    "type": "swarm",
+    "caption": "다 비행기 연료 때문이에요. 이 기름으로 만든 지속가능항공유를, 내년부터 국제선 항공유에 1% 섞게 하기로 했거든요.",
+    "shot": 3,
+    "beat": "answer"
+   },
+   {
+    "n": 6,
+    "start": 21.56,
+    "end": 24.57,
+    "type": "photo",
+    "caption": "그런데 우리 튀김 기름은, 필요하면 수출을 막게 규정을 고친대요.",
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Port of Incheon Pier 3 Gate.jpg",
+     "title": "Entrance to Incheon Port Pier 3, Filming while riding a bus passing in front of Inha University Hospital",
+     "query": "File:Port of Incheon Pier 3 Gate.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Port_of_Incheon_Pier_3_Gate.jpg"
+    },
+    "pop": [
+     "수출"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 24.57,
+    "end": 25.77,
+    "type": "clip",
+    "caption": "그런데 우리 튀김 기름은, 필요하면 수출을 막게 규정을 고친대요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "containers",
+     "title": "크레인이 컨테이너를 부두에 내려놓음",
+     "query": "containers",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 7,
+    "start": 25.77,
+    "end": 28.58,
+    "type": "clip",
+    "caption": "섞는 비율은 2030년에 세 배로 오르고, 그 뒤는 아직 안 정해졌어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 176930,
+     "title": "airplane, takeoff, airport, sunset",
+     "tags": "airplane, takeoff, airport, sunset, runway, aviation, aircraft, departure, passenger jet, runway light, climb, mountain, golden hour, silhouette, travel, transp…",
+     "query": "airplane takeoff runway sunset",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-176930/"
+    }
+   },
+   {
+    "n": 7,
+    "start": 28.58,
+    "end": 30.39,
+    "type": "headline",
+    "caption": "섞는 비율은 2030년에 세 배로 오르고, 그 뒤는 아직 안 정해졌어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Incheon International Airport (49358119047).jpg",
+     "title": "File:Incheon International Airport (49358119047).jpg",
+     "query": "File:Incheon International Airport (49358119047).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_(49358119047).jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "버린 튀김 기름은 쓰레기인데, 정부가 일부러 관세까지 없애 들여오게 한다",
+  "gap": "왜 (튀김 기름을 어디에 쓰려고)",
+  "answer": "국내에서 뜨는 국제선 비행기에 넣을 지속가능항공유(SAF)를 만들려고 (내년부터 항공유에 1% 섞게 하기로)",
+  "twist": "우리 튀김 기름은 필요하면 수출을 막을 수 있게 규정을 고친다",
+  "ending": "cliffhanger"
+ }
+}

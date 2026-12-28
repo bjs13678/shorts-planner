@@ -1,0 +1,137 @@
+{
+ "slug": "2026-12-28-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 24.338,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.28,
+    "type": "clip",
+    "caption": "갤럭시가 혼자 112에 걸었는데, 고장이 아니래요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "갑자기 이 화면이?",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.28,
+    "end": 3.37,
+    "type": "photo",
+    "caption": "갤럭시가 혼자 112에 걸었는데, 고장이 아니래요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Galaxy S26.jpg",
+     "title": "Samsung Galaxy S26。名古屋市内の家電量販店で撮影。",
+     "query": "File:Galaxy S26.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Galaxy_S26.jpg"
+    },
+    "pop": [
+     "고장"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 3.37,
+    "end": 6.95,
+    "type": "headline",
+    "caption": "숫자가 줄어들고 경고음이 울린 뒤, 그대로 걸리거든요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Galaxy S26 Ultra lavender.jpg",
+     "title": "Galaxy S26 Ultra With Lavender Color",
+     "query": "File:Galaxy S26 Ultra lavender.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Galaxy_S26_Ultra_lavender.jpg"
+    },
+    "pop": [
+     "경고음"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.95,
+    "end": 10.74,
+    "type": "photo",
+    "caption": "삼성 서비스센터는 이 증상만 따로 안내문을 올려 뒀어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung headquarters.jpg",
+     "title": "The Samsung headquarters",
+     "query": "File:Samsung headquarters.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_headquarters.jpg"
+    },
+    "pop": [
+     "안내문"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.74,
+    "end": 15.13,
+    "type": "clip",
+    "caption": "옆 버튼을 빠르게 5번 누르면, 긴급 SOS가 켜지거든요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s5",
+     "title": "측면 버튼 5번",
+     "picked": "기획"
+    },
+    "pop": [
+     "5번"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 15.13,
+    "end": 17.89,
+    "type": "source",
+    "caption": "그런데 이 기능은, 아예 끌 수가 없어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Galaxy S26 series.jpg",
+     "title": "Samsung Galaxy S26シリーズ。名古屋市内の家電量販店で撮影。",
+     "query": "File:Galaxy S26 series.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Galaxy_S26_series.jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 17.89,
+    "end": 21.08,
+    "type": "screen",
+    "caption": "대신 '통화 버튼을 밀어 전화 걸기'를 켜 두세요."
+   },
+   {
+    "n": 7,
+    "start": 21.08,
+    "end": 24.34,
+    "type": "clip",
+    "caption": "그러면 이 화면이 떠도, 내가 밀어야만 걸려요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "picked": "기획"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "저절로 112에 전화가 걸리면 고장이라고 생각하는데, 삼성은 고장이 아니라 기능 때문이라고 안내한다",
+  "gap": "무엇이 전화를 거나 (왜)",
+  "answer": "옆(측면) 버튼을 빠르게 5번 누르면 '긴급 SOS'가 켜져 112·119 같은 번호로 전화를 건다",
+  "twist": "그런데 이 기능은 아예 끌 수가 없다",
+  "ending": "mirror"
+ }
+}

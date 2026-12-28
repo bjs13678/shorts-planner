@@ -1904,5 +1904,39 @@
     "views": 138124,
     "ratio": 55.7,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-28",
+    "niche": "market",
+    "hook": "사토시로 지목된 남자, 비트코인 쓸어담고 있다",
+    "hook_type": "스토리형",
+    "source_title": "업비트 - Upbit Official · 사토시로 지목된 남자, 비트코인 쓸어담고 있다",
+    "url": "https://www.youtube.com/shorts/rf0Mf9XL5I0",
+    "views": 44594,
+    "ratio": 13.5,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-28",
+    "niche": "market",
+    "hook": "10년 전 미국 주식에 1억 넣었다면?",
+    "hook_type": "질문형",
+    "source_title": "마감픽 · 10년 전 미국 주식에 1억 넣었다면? 엔비디아부터 인텔까지",
+    "url": "https://www.youtube.com/shorts/Fp3F2HunSm4",
+    "views": 26177,
+    "ratio": 7.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-28",
+    "niche": "politics",
+    "hook": "구스다운 점퍼, 비싸다고 무조건 더 따뜻한 건 아니었다",
+    "hook_type": "통념깨기형",
+    "source_title": "@jtbcnews",
+    "url": "https://www.instagram.com/reel/DhcLlejiEYY/",
+    "views": 1115063,
+    "ratio": 16.1,
+    "verified": false,
+    "platform": "instagram"
   }
 ]

@@ -1,0 +1,403 @@
+{
+  "date": "2026-12-29",
+  "slug": "2026-12-29-econ-kr",
+  "account": "econ",
+  "niche": "market",
+  "label": "오늘 한국 증시",
+  "post_time": "18:00",
+  "auto_publish": true,
+  "topic": "한화솔루션이 하루 19.82% 뛴 계기는 경쟁자 중국: 세계 태양광 모듈 80%를 만들지만 주요 업체 90% 이상이 손실, 모듈 값 2년 새 55.6% 하락 → 12월 25~26일 공업정보화부가 태양광·리튬배터리 생산능력 조정을 내년 과제로, 미국 공장을 둔 한화솔루션 반사이익 전망. 그런데 감축 규모·일정은 미공개 — 1월 새 국가표준이 첫 시험대",
+  "title_bar": "한화솔루션을\n띄운 건 중국?",
+  "story": {
+    "clash": "한국 태양광 회사 주가를 끌어올린 계기가 가장 큰 경쟁자 중국에서 나왔다",
+    "gap": "중국이 무엇을 했길래 (무엇)",
+    "answer": "중국이 넘치는 태양광 생산능력을 손보겠다고 해서, 미국에 공장을 둔 한화솔루션이 반사이익을 볼 거란 전망이 나왔다",
+    "twist": "그런데 중국은 얼마나, 언제 줄일지 아직 밝히지 않았다",
+    "ending": "cliffhanger"
+  },
+  "footnote": "2026.12.29 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "한화솔루션이 하루 만에 뛴 계기, 경쟁자 중국이었어요.",
+      "caption": "한화솔루션이 하루 만에 뛴 계기, 경쟁자 중국이었어요.",
+      "pop": [],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Hanwha Q CELLS Dalton J 023.jpg"
+        },
+        "focus": [
+          0.4,
+          0.45
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.38,
+            0.3
+          ],
+          "size": 0.35
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "market_up"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "map",
+          "cue": "경쟁자",
+          "title": "경쟁자 중국",
+          "countries": [
+            "CHN"
+          ],
+          "flows": [
+            {
+              "from": "CHN",
+              "to": "USA",
+              "text": "태양광 패널",
+              "kind": "goods"
+            },
+            {
+              "from": "CHN",
+              "to": "DEU",
+              "text": "태양광 패널",
+              "kind": "goods"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "say": "그런데 중국은, 세계 태양광 패널의 팔십 퍼센트를 만드는 나라예요.",
+      "caption": "그런데 중국은, 세계 태양광 패널의 80%를 만드는 나라예요.",
+      "pop": "80%",
+      "visual": {
+        "type": "swarm",
+        "mode": "fill",
+        "title": "세계 모듈 중 중국산",
+        "total": 10,
+        "part": 8,
+        "icon": "dot"
+      }
+    },
+    {
+      "say": "그 주요 업체 열에 아홉이, 손실을 내고 있고요.",
+      "caption": "그 주요 업체 열에 아홉이, 손실을 내고 있고요.",
+      "pop": "열에아홉",
+      "visual": {
+        "type": "screen",
+        "kind": "alerts",
+        "title": "중국 태양광",
+        "date": "12월 27일 일요일",
+        "alerts": [
+          {
+            "app": "뉴스",
+            "title": "중국 태양광 업체 손실",
+            "text": "주요 업체 90% 이상 손실",
+            "time": "17:31"
+          }
+        ],
+        "source": "국제에너지기구 분석 (한국경제 보도)"
+      }
+    },
+    {
+      "say": "너무 많이 만들어서, 패널 값이 이 년 새 절반 넘게 떨어졌거든요.",
+      "caption": "너무 많이 만들어서, 패널 값이 2년 새 절반 넘게 떨어졌거든요.",
+      "visual": {
+        "type": "object",
+        "title": "쌓이는 패널",
+        "stage": "concrete",
+        "view": "orbit",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              1.04,
+              0.03,
+              1.7
+            ],
+            "pos": [
+              0,
+              0.03,
+              0
+            ],
+            "color": "#B9BEC6",
+            "finish": "brushed",
+            "repeat": {
+              "n": 34,
+              "step": [
+                0,
+                0.05,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.0,
+              0.032,
+              1.66
+            ],
+            "pos": [
+              0,
+              0.05,
+              0
+            ],
+            "color": "#1C2A4D",
+            "finish": "glass",
+            "repeat": {
+              "n": 34,
+              "step": [
+                0,
+                0.05,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.04,
+              0.03,
+              1.7
+            ],
+            "pos": [
+              1.3,
+              0.03,
+              0
+            ],
+            "color": "#B9BEC6",
+            "finish": "brushed",
+            "repeat": {
+              "n": 24,
+              "step": [
+                0,
+                0.05,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.0,
+              0.032,
+              1.66
+            ],
+            "pos": [
+              1.3,
+              0.05,
+              0
+            ],
+            "color": "#1C2A4D",
+            "finish": "glass",
+            "repeat": {
+              "n": 24,
+              "step": [
+                0,
+                0.05,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "box",
+            "size": [
+              2.5,
+              0.12,
+              1.9
+            ],
+            "pos": [
+              0.65,
+              -0.03,
+              0
+            ],
+            "color": "#8A6A44",
+            "finish": "wood"
+          }
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "factory interior production",
+            "id": 141581
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "compare",
+          "cue": "패널 값이",
+          "title": "모듈 값 (W당)",
+          "trend": "down",
+          "items": [
+            {
+              "label": "2023년",
+              "value": 1.53,
+              "text": "1.53위안"
+            },
+            {
+              "label": "2025년",
+              "value": 0.68,
+              "text": "0.68위안"
+            }
+          ],
+          "note": "중국태양광산업협회 · 55.6% 하락"
+        }
+      ]
+    },
+    {
+      "say": "그 중국이 지난주, 태양광 생산능력을 손보겠다고 했어요.",
+      "caption": "그 중국이 지난주, 태양광 생산능력을 손보겠다고 했어요.",
+      "pop": "생산능력",
+      "visual": {
+        "type": "place",
+        "place": "factory",
+        "title": "12월 25~26일 중국",
+        "board": [
+          "태양광·리튬배터리",
+          "생산능력 조정 과제"
+        ]
+      }
+    },
+    {
+      "say": "그래서 미국에 공장을 둔 한화솔루션이, 반사이익을 볼 거란 전망이 나온 거예요.",
+      "caption": "그래서 미국에 공장을 둔 한화솔루션이, 반사이익을 볼 거란 전망이 나온 거예요.",
+      "beat": "answer",
+      "pop": [
+        "반사이익"
+      ],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Hanwha Q CELLS Dalton J 015.jpg"
+        },
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "title": "미국 조지아 공장",
+        "mark": {
+          "shape": "arrow",
+          "at": [
+            0.45,
+            0.38
+          ],
+          "size": 0.3,
+          "when": "미국에"
+        },
+        "fallback": {
+          "type": "place",
+          "place": "factory",
+          "title": "미국 공장"
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "한화솔루션이",
+          "src": {
+            "commons": "File:Qcells solar module manufaturing plant in Dalton with new BI.png"
+          },
+          "focus": [
+            0.55,
+            0.5
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "stock": "solar panels farm energy",
+              "id": 259949
+            }
+          }
+        },
+        {
+          "type": "screen",
+          "kind": "ticker",
+          "cue": "반사이익을",
+          "title": "12월 29일 마감",
+          "text": "태양광주",
+          "date": "12.29",
+          "rows": [
+            {
+              "name": "한화솔루션",
+              "value": "27,200원",
+              "change": "+19.82%"
+            },
+            {
+              "name": "OCI홀딩스",
+              "value": "",
+              "change": "+17.82%"
+            }
+          ],
+          "source": "한국거래소 (서울경제 보도)"
+        }
+      ]
+    },
+    {
+      "say": "그런데 중국은 얼마나, 언제 줄일지 아직 안 밝혔어요.",
+      "caption": "그런데 중국은 얼마나, 언제 줄일지 아직 안 밝혔어요.",
+      "beat": "twist",
+      "pop": "아직",
+      "visual": {
+        "type": "object",
+        "title": "중국 발표 내용",
+        "stage": "light",
+        "view": "top",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "생산능력 조정",
+              "sub": "태양광·배터리 내년 과제",
+              "rows": [
+                [
+                  "감축 규모",
+                  "미공개"
+                ],
+                [
+                  "시행 일정",
+                  "미공개"
+                ]
+              ],
+              "stamp": "미정"
+            }
+          }
+        ],
+        "note": "12.26 공업정보화부 회의 결과",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "stamp"
+          }
+        }
+      }
+    },
+    {
+      "say": "첫 시험대는 일월, 중국의 태양광 효율 새 기준이에요.",
+      "caption": "첫 시험대는 1월, 중국의 태양광 효율 새 기준이에요.",
+      "pop": [],
+      "visual": {
+        "type": "headline",
+        "kicker": "다음에 볼 날짜",
+        "lines": [
+          "1월부터",
+          "효율 새 기준"
+        ],
+        "highlight": "1월부터",
+        "sub": "폴리실리콘·웨이퍼·모듈",
+        "bg": {
+          "stock": "solar panels farm energy",
+          "id": 259949,
+          "video": true
+        }
+      }
+    }
+  ]
+}

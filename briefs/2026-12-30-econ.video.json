@@ -1,0 +1,880 @@
+{
+  "date": "2026-12-30",
+  "slug": "2026-12-30-econ",
+  "account": "econ",
+  "topic": "미국 극장 AMC 크리스마스 사흘 연속 역대 최고 매출, 그런데 관객 수는 '2019년 이후 최고'일 뿐: 기록은 한 사람이 쓰는 돈(3분기 1인당 매출 사상 최고, 매점 1인당 8.85달러)이 만들었다, 그런데 갚을 빚은 아직 37억 달러 넘게",
+  "niche": "market",
+  "label": "밤사이 미국",
+  "post_time": "07:00",
+  "auto_publish": true,
+  "title_bar": "AMC 역대 최고\n관객 덕일까?",
+  "story": {
+    "clash": "극장은 끝났다고들 하는데, 미국 최대 극장 체인이 크리스마스에 역대 최고 매출을 냈다",
+    "gap": "무엇이 기록을 만들었나",
+    "answer": "관객 수는 2019년 이후 최고였을 뿐이고, 기록은 한 사람이 쓰는 돈(1인당 매출 사상 최고)이 만들었다",
+    "twist": "그런데 이 회사는 3분기에 남긴 이익(1억 930만 달러)의 서른 배가 넘는 빚(9월 말 회사 차입금 원금 37억 8,260만 달러)이 있다",
+    "ending": "mirror"
+  },
+  "footnote": "2026.12.30 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "극장은 끝났다더니, 에이엠씨 매출이 역대 최고래요.",
+      "caption": "극장은 끝났다더니, AMC 매출이 역대 최고래요.",
+      "pop": [],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:AMC Dine-In Yorktown 18 Theater 02.jpg"
+        },
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "mark": {
+          "shape": "stamp",
+          "text": "역대 최고",
+          "at": [
+            0.5,
+            0.82
+          ],
+          "size": 0.55
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "market_up"
+          }
+        }
+      }
+    },
+    {
+      "say": "크리스마스이브부터 사흘 내내, 날마다 회사 기록을 새로 썼죠.",
+      "caption": "크리스마스이브부터 사흘 내내, 날마다 회사 기록을 새로 썼죠.",
+      "pop": "사흘 내내",
+      "visual": {
+        "type": "screen",
+        "kind": "alerts",
+        "title": "AMC 발표",
+        "date": "12월 28일 월요일",
+        "alerts": [
+          {
+            "app": "뉴스",
+            "title": "24일 이브 매출 신기록",
+            "text": "회사 역사상 하루 최고"
+          },
+          {
+            "app": "뉴스",
+            "title": "25일 성탄절도 신기록",
+            "text": "미국·세계 매출 모두 최고"
+          },
+          {
+            "app": "뉴스",
+            "title": "26일까지 사흘 연속",
+            "text": "표·매점 매출 모두 최고"
+          }
+        ]
+      }
+    },
+    {
+      "say": "그런데 이상해요. 관객 수는 이천십구 년 이후 최고였을 뿐이에요.",
+      "caption": "그런데 이상해요. 관객 수는 '2019년 이후 최고'였을 뿐이에요.",
+      "pop": "2019년 이후",
+      "visual": {
+        "type": "object",
+        "title": "극장 객석",
+        "stage": "dark",
+        "motion": "turntable",
+        "view": "push",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              6.8,
+              0.2,
+              7.6
+            ],
+            "pos": [
+              0,
+              -0.1,
+              0.2
+            ],
+            "color": "#3A2326",
+            "finish": "fabric"
+          },
+          {
+            "shape": "screen",
+            "size": [
+              6.0,
+              3.2
+            ],
+            "pos": [
+              0,
+              3.3,
+              -3.6
+            ],
+            "text": ""
+          },
+          {
+            "shape": "box",
+            "size": [
+              6.6,
+              4.9,
+              0.1
+            ],
+            "pos": [
+              0,
+              2.45,
+              -3.7
+            ],
+            "color": "#15181E",
+            "finish": "matte"
+          },
+          {
+            "shape": "box",
+            "size": [
+              6.6,
+              0.35,
+              1.4
+            ],
+            "pos": [
+              0,
+              0.175,
+              0.3
+            ],
+            "color": "#3A2326",
+            "finish": "fabric"
+          },
+          {
+            "shape": "box",
+            "size": [
+              6.6,
+              0.7,
+              1.4
+            ],
+            "pos": [
+              0,
+              0.35,
+              1.7
+            ],
+            "color": "#3A2326",
+            "finish": "fabric"
+          },
+          {
+            "shape": "box",
+            "size": [
+              6.6,
+              1.05,
+              1.4
+            ],
+            "pos": [
+              0,
+              0.525,
+              3.1
+            ],
+            "color": "#3A2326",
+            "finish": "fabric"
+          },
+          {
+            "shape": "round",
+            "size": [
+              0.72,
+              0.5,
+              0.66
+            ],
+            "pos": [
+              -2.75,
+              0.25,
+              -1.1
+            ],
+            "color": "#8E1F2A",
+            "finish": "fabric",
+            "repeat": {
+              "n": 6,
+              "step": [
+                1.1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "round",
+            "size": [
+              0.72,
+              0.9,
+              0.16
+            ],
+            "pos": [
+              -2.75,
+              0.9,
+              -0.7400000000000001
+            ],
+            "color": "#8E1F2A",
+            "finish": "fabric",
+            "repeat": {
+              "n": 6,
+              "step": [
+                1.1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "round",
+            "size": [
+              0.72,
+              0.5,
+              0.66
+            ],
+            "pos": [
+              -2.75,
+              0.6,
+              0.3
+            ],
+            "color": "#8E1F2A",
+            "finish": "fabric",
+            "repeat": {
+              "n": 6,
+              "step": [
+                1.1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "round",
+            "size": [
+              0.72,
+              0.9,
+              0.16
+            ],
+            "pos": [
+              -2.75,
+              1.25,
+              0.6599999999999999
+            ],
+            "color": "#8E1F2A",
+            "finish": "fabric",
+            "repeat": {
+              "n": 6,
+              "step": [
+                1.1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "round",
+            "size": [
+              0.72,
+              0.5,
+              0.66
+            ],
+            "pos": [
+              -2.75,
+              0.95,
+              1.7
+            ],
+            "color": "#8E1F2A",
+            "finish": "fabric",
+            "repeat": {
+              "n": 6,
+              "step": [
+                1.1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "round",
+            "size": [
+              0.72,
+              0.9,
+              0.16
+            ],
+            "pos": [
+              -2.75,
+              1.6,
+              2.06
+            ],
+            "color": "#8E1F2A",
+            "finish": "fabric",
+            "repeat": {
+              "n": 6,
+              "step": [
+                1.1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "round",
+            "size": [
+              0.72,
+              0.5,
+              0.66
+            ],
+            "pos": [
+              -2.75,
+              1.3,
+              3.1
+            ],
+            "color": "#8E1F2A",
+            "finish": "fabric",
+            "repeat": {
+              "n": 6,
+              "step": [
+                1.1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "round",
+            "size": [
+              0.72,
+              0.9,
+              0.16
+            ],
+            "pos": [
+              -2.75,
+              1.9500000000000002,
+              3.46
+            ],
+            "color": "#8E1F2A",
+            "finish": "fabric",
+            "repeat": {
+              "n": 6,
+              "step": [
+                1.1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.06,
+              0.06,
+              0.3
+            ],
+            "pos": [
+              -3.25,
+              0.08,
+              -0.4
+            ],
+            "color": "#E9C46A",
+            "finish": "glow",
+            "repeat": {
+              "n": 4,
+              "step": [
+                0,
+                0.35,
+                1.4
+              ]
+            }
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.06,
+              0.06,
+              0.3
+            ],
+            "pos": [
+              3.25,
+              0.08,
+              -0.4
+            ],
+            "color": "#E9C46A",
+            "finish": "glow",
+            "repeat": {
+              "n": 4,
+              "step": [
+                0,
+                0.35,
+                1.4
+              ]
+            }
+          }
+        ]
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "AMC 발표 12.28",
+          "lines": [
+            "매출 역대 최고",
+            "관객은",
+            "2019년 이후"
+          ],
+          "highlight": "2019년 이후",
+          "sub": "사흘 모두 관객 기록은 아님",
+          "cue": "관객 수는",
+          "bg": {
+            "commons": "File:AMC Dine-In Yorktown 18 Theater 02.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "say": "지난 삼 분기, 미국 관객은 매점에서 한 명당 평균 팔 점 팔오 달러를 썼어요.",
+      "caption": "지난 3분기, 미국 관객은 매점에서 한 명당 평균 8.85달러를 썼어요.",
+      "pop": "8.85달러",
+      "visual": {
+        "type": "screen",
+        "kind": "ticker",
+        "title": "3분기 미국 관객",
+        "text": "1명당 평균",
+        "date": "3분기",
+        "rows": [
+          {
+            "name": "평균 표값",
+            "value": "13.55달러",
+            "change": ""
+          },
+          {
+            "name": "매점 지출",
+            "value": "8.85달러",
+            "change": ""
+          }
+        ],
+        "source": "AMC 3분기 실적(SEC 제출)"
+      },
+      "shots": [
+        {
+          "type": "object",
+          "title": "매점 1인 평균",
+          "stage": "light",
+          "view": "top",
+          "motion": "turntable",
+          "cue": "매점에서",
+          "parts": [
+            {
+              "shape": "paper",
+              "ui": {
+                "title": "매점 영수증",
+                "sub": "3분기 미국 1인 평균",
+                "rows": [
+                  [
+                    "음식·음료",
+                    "8.85달러"
+                  ]
+                ],
+                "code": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "say": "기록은 사람 수보다, 한 사람이 쓰는 돈이 만든 거예요.",
+      "caption": "기록은 사람 수보다, 한 사람이 쓰는 돈이 만든 거예요.",
+      "pop": "한 사람이 쓰는 돈",
+      "beat": "answer",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Freshly popped popcorn served in a red container ready for movie night at home with friends.jpg"
+        },
+        "focus": [
+          0.5,
+          0.55
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.5,
+            0.52
+          ],
+          "size": 0.45,
+          "when": "한 사람이"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "coin"
+          }
+        }
+      }
+    },
+    {
+      "say": "그런데 이 회사, 삼 분기에 남긴 이익의 서른 배 넘는 빚이 있어요.",
+      "caption": "그런데 이 회사, 3분기에 남긴 이익의 서른 배 넘는 빚이 있어요.",
+      "pop": "서른 배",
+      "beat": "twist",
+      "visual": {
+        "type": "swarm",
+        "mode": "stack",
+        "title": "9월 말 기준",
+        "items": [
+          {
+            "label": "3분기 이익",
+            "value": 1.093,
+            "text": "1.1억달러"
+          },
+          {
+            "label": "갚을 빚",
+            "value": 37.826,
+            "text": "37.8억달러"
+          }
+        ]
+      }
+    },
+    {
+      "say": "극장은 끝났다던 말, 매출로는 틀렸어요. 관객 수로는 아직 판정 전이고요.",
+      "caption": "극장은 끝났다던 말, 매출로는 틀렸어요. 관객 수로는 아직 판정 전이고요.",
+      "pop": [],
+      "visual": {
+        "type": "again",
+        "mark": {
+          "shape": "x",
+          "at": [
+            0.5,
+            0.3
+          ],
+          "size": 0.4,
+          "when": "매출로는"
+        }
+      },
+      "shots": [
+        {
+          "type": "object",
+          "title": "관객 기록은",
+          "stage": "light",
+          "motion": "turntable",
+          "view": "orbit",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                6.8,
+                0.2,
+                7.6
+              ],
+              "pos": [
+                0,
+                -0.1,
+                0.2
+              ],
+              "color": "#3A2326",
+              "finish": "fabric"
+            },
+            {
+              "shape": "screen",
+              "size": [
+                6.0,
+                3.2
+              ],
+              "pos": [
+                0,
+                3.3,
+                -3.6
+              ],
+              "text": "판정 전"
+            },
+            {
+              "shape": "box",
+              "size": [
+                6.6,
+                4.9,
+                0.1
+              ],
+              "pos": [
+                0,
+                2.45,
+                -3.7
+              ],
+              "color": "#15181E",
+              "finish": "matte"
+            },
+            {
+              "shape": "box",
+              "size": [
+                6.6,
+                0.35,
+                1.4
+              ],
+              "pos": [
+                0,
+                0.175,
+                0.3
+              ],
+              "color": "#3A2326",
+              "finish": "fabric"
+            },
+            {
+              "shape": "box",
+              "size": [
+                6.6,
+                0.7,
+                1.4
+              ],
+              "pos": [
+                0,
+                0.35,
+                1.7
+              ],
+              "color": "#3A2326",
+              "finish": "fabric"
+            },
+            {
+              "shape": "box",
+              "size": [
+                6.6,
+                1.05,
+                1.4
+              ],
+              "pos": [
+                0,
+                0.525,
+                3.1
+              ],
+              "color": "#3A2326",
+              "finish": "fabric"
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.72,
+                0.5,
+                0.66
+              ],
+              "pos": [
+                -2.75,
+                0.25,
+                -1.1
+              ],
+              "color": "#8E1F2A",
+              "finish": "fabric",
+              "repeat": {
+                "n": 6,
+                "step": [
+                  1.1,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.72,
+                0.9,
+                0.16
+              ],
+              "pos": [
+                -2.75,
+                0.9,
+                -0.7400000000000001
+              ],
+              "color": "#8E1F2A",
+              "finish": "fabric",
+              "repeat": {
+                "n": 6,
+                "step": [
+                  1.1,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.72,
+                0.5,
+                0.66
+              ],
+              "pos": [
+                -2.75,
+                0.6,
+                0.3
+              ],
+              "color": "#8E1F2A",
+              "finish": "fabric",
+              "repeat": {
+                "n": 6,
+                "step": [
+                  1.1,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.72,
+                0.9,
+                0.16
+              ],
+              "pos": [
+                -2.75,
+                1.25,
+                0.6599999999999999
+              ],
+              "color": "#8E1F2A",
+              "finish": "fabric",
+              "repeat": {
+                "n": 6,
+                "step": [
+                  1.1,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.72,
+                0.5,
+                0.66
+              ],
+              "pos": [
+                -2.75,
+                0.95,
+                1.7
+              ],
+              "color": "#8E1F2A",
+              "finish": "fabric",
+              "repeat": {
+                "n": 6,
+                "step": [
+                  1.1,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.72,
+                0.9,
+                0.16
+              ],
+              "pos": [
+                -2.75,
+                1.6,
+                2.06
+              ],
+              "color": "#8E1F2A",
+              "finish": "fabric",
+              "repeat": {
+                "n": 6,
+                "step": [
+                  1.1,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.72,
+                0.5,
+                0.66
+              ],
+              "pos": [
+                -2.75,
+                1.3,
+                3.1
+              ],
+              "color": "#8E1F2A",
+              "finish": "fabric",
+              "repeat": {
+                "n": 6,
+                "step": [
+                  1.1,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "round",
+              "size": [
+                0.72,
+                0.9,
+                0.16
+              ],
+              "pos": [
+                -2.75,
+                1.9500000000000002,
+                3.46
+              ],
+              "color": "#8E1F2A",
+              "finish": "fabric",
+              "repeat": {
+                "n": 6,
+                "step": [
+                  1.1,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.06,
+                0.06,
+                0.3
+              ],
+              "pos": [
+                -3.25,
+                0.08,
+                -0.4
+              ],
+              "color": "#E9C46A",
+              "finish": "glow",
+              "repeat": {
+                "n": 4,
+                "step": [
+                  0,
+                  0.35,
+                  1.4
+                ]
+              }
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.06,
+                0.06,
+                0.3
+              ],
+              "pos": [
+                3.25,
+                0.08,
+                -0.4
+              ],
+              "color": "#E9C46A",
+              "finish": "glow",
+              "repeat": {
+                "n": 4,
+                "step": [
+                  0,
+                  0.35,
+                  1.4
+                ]
+              }
+            }
+          ],
+          "cue": "관객 수로는"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-30",
+  "slug": "2026-12-30-aitech",
+  "account": "aitech",
+  "topic": "배터리가 남았는데 추운 데서 휴대폰이 꺼지는 이유: 아이폰·갤럭시 모두 0~35°C에서 쓰게 설계, 더 추우면 배터리 사용 시간이 잠깐 줄어 꺼질 수 있고 따뜻한 곳에선 돌아온다(애플·삼성 공식 안내). 그런데 삼성은 추운 곳에서 갑자기 꺼지는 것을 배터리 노후 신호로도 본다 → 삼성 멤버스 휴대전화 진단에서 배터리 상태 확인",
+  "niche": "tech",
+  "label": "새해 해돋이 전에",
+  "auto_publish": true,
+  "title_bar": "배터리 남았는데\n왜 꺼질까?",
+  "story": {
+    "clash": "배터리가 남아 있으면 휴대폰은 켜져 있어야 하는데, 추운 데서 꺼진다",
+    "gap": "왜 꺼지나",
+    "answer": "휴대폰은 0~35°C에서 쓰게 설계돼, 그보다 추운 곳에 오래 있으면 멀쩡한 배터리도 꺼질 수 있다(애플·삼성 안내)",
+    "twist": "그런데 삼성은 추운 곳에서 갑자기 꺼지는 것도 배터리 수명이 다해 간다는 신호로 본다",
+    "ending": "catharsis"
+  },
+  "footnote": "2026.12.30 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "배터리가 남았는데, 해돋이 앞에서 휴대폰이 꺼져요.",
+      "caption": "배터리가 남았는데, 해돋이 앞에서 휴대폰이 꺼져요.",
+      "pop": [],
+      "visual": {
+        "type": "object",
+        "title": "영하의 새벽",
+        "stage": "sky",
+        "motion": "float",
+        "view": "push",
+        "parts": [
+          {
+            "shape": "phone",
+            "color": "#2B2F37",
+            "ui": {
+              "title": "전원 꺼짐",
+              "dark": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "say": "고장일까요? 그런데 따뜻한 데 오면 멀쩡히 켜져요.",
+      "caption": "고장일까요? 그런데 따뜻한 데 오면 멀쩡히 켜져요.",
+      "pop": "멀쩡히",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Half open iPhone Duo and MacBook Pro.jpg"
+        },
+        "focus": [
+          0.55,
+          0.55
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.45,
+            0.5
+          ],
+          "size": 0.4,
+          "when": "멀쩡히"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "phone"
+          }
+        }
+      }
+    },
+    {
+      "say": "배터리가 늙은 걸까요? 갤럭시는 삼성 멤버스에서 도움받기, 휴대전화 진단, 배터리 상태로 봐요.",
+      "caption": "배터리가 늙은 걸까요? 갤럭시는 삼성 멤버스에서 도움받기, 휴대전화 진단, 배터리 상태로 봐요.",
+      "pop": [],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:IPhone 5, model A1429 - case opened-3119.jpg"
+        },
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.5,
+            0.55
+          ],
+          "size": 0.4
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "battery"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "screen",
+          "kind": "settings",
+          "title": "갤럭시에서",
+          "note": "삼성전자서비스 안내 기준",
+          "path": [
+            {
+              "title": "삼성 멤버스",
+              "items": [
+                "도움받기"
+              ],
+              "tap": "도움받기"
+            },
+            {
+              "title": "도움받기",
+              "items": [
+                "휴대전화 진단"
+              ],
+              "tap": "휴대전화 진단"
+            },
+            {
+              "title": "휴대전화 진단",
+              "items": [
+                "배터리 상태"
+              ],
+              "tap": "배터리 상태"
+            }
+          ],
+          "cue": "갤럭시는"
+        }
+      ]
+    },
+    {
+      "say": "아이폰도 갤럭시도, 영 도에서 삼십오 도 사이에서 쓰게 만들어졌어요.",
+      "caption": "아이폰도 갤럭시도, 0도에서 35도 사이에서 쓰게 만들어졌어요.",
+      "pop": [
+        "0도",
+        "35도"
+      ],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:IPhone Duo 05.jpg"
+        },
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "phone"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Galaxy S26 Ultra Privacy display On・OFF.jpg"
+          },
+          "cue": "0도에서",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "phone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "그보다 추운 곳에 오래 있으면, 멀쩡한 배터리도 꺼질 수 있대요.",
+      "caption": "그보다 추운 곳에 오래 있으면, 멀쩡한 배터리도 꺼질 수 있대요.",
+      "pop": "꺼질 수",
+      "beat": "answer",
+      "visual": {
+        "type": "object",
+        "title": "휴대폰 설계 온도",
+        "stage": "light",
+        "motion": "turntable",
+        "view": "orbit",
+        "callouts": [
+          {
+            "text": "0~35°C 설계",
+            "at": [
+              -0.55,
+              2.2,
+              0.3
+            ]
+          },
+          {
+            "text": "영하",
+            "at": [
+              -0.55,
+              0.55,
+              0.3
+            ]
+          }
+        ],
+        "parts": [
+          {
+            "shape": "round",
+            "size": [
+              2.9,
+              0.25,
+              1.1
+            ],
+            "pos": [
+              0.1,
+              0.12,
+              0
+            ],
+            "color": "#D9DCE0",
+            "finish": "plastic"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.16,
+              3.6
+            ],
+            "pos": [
+              -0.55,
+              2.15,
+              0
+            ],
+            "color": "#EDEFF2",
+            "finish": "glass"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3
+            ],
+            "pos": [
+              -0.55,
+              0.45,
+              0
+            ],
+            "color": "#2F6FDB",
+            "finish": "glow"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.08,
+              0.35
+            ],
+            "pos": [
+              -0.55,
+              0.75,
+              0
+            ],
+            "color": "#2F6FDB",
+            "finish": "glow"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.5,
+              1.5,
+              0.06
+            ],
+            "pos": [
+              -0.55,
+              2.0,
+              -0.2
+            ],
+            "color": "#3BB273",
+            "finish": "matte"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.32,
+              0.03,
+              0.04
+            ],
+            "pos": [
+              -0.3,
+              0.9,
+              0.12
+            ],
+            "color": "#15181E",
+            "finish": "matte",
+            "repeat": {
+              "n": 9,
+              "step": [
+                0,
+                0.36,
+                0
+              ]
+            }
+          },
+          {
+            "shape": "phone",
+            "pos": [
+              0.85,
+              1.0,
+              0
+            ],
+            "color": "#2B2F37",
+            "ui": {
+              "title": "전원 꺼짐",
+              "dark": true
+            }
+          }
+        ]
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "stock": "snow night street winter",
+            "id": 63970
+          },
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "phone"
+            }
+          },
+          "cue": "꺼질 수"
+        }
+      ]
+    },
+    {
+      "say": "그런데 삼성은, 추운 데서 꺼지는 것도 노후 신호로 봐요.",
+      "caption": "그런데 삼성은, 추운 데서 꺼지는 것도 노후 신호로 봐요.",
+      "pop": "노후 신호",
+      "beat": "twist",
+      "visual": {
+        "type": "screen",
+        "kind": "alerts",
+        "title": "교체 시기가 오면",
+        "alerts": [
+          {
+            "app": "알림",
+            "title": "배터리 성능 저하",
+            "text": "서비스센터 점검 권장"
+          }
+        ]
+      }
+    },
+    {
+      "say": "추위 탓이었다면, 따뜻한 곳에선 배터리가 돌아와요.",
+      "caption": "추위 탓이었다면, 따뜻한 곳에선 배터리가 돌아와요.",
+      "pop": "돌아와요",
+      "visual": {
+        "type": "object",
+        "title": "따뜻한 곳에서",
+        "stage": "wood",
+        "motion": "turntable",
+        "view": "push",
+        "parts": [
+          {
+            "shape": "phone",
+            "color": "#2B2F37",
+            "ui": {
+              "title": "다시 켜짐"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

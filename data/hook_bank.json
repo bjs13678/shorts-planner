@@ -2081,5 +2081,29 @@
     "views": 51766,
     "ratio": 5.9,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-30",
+    "niche": "ai",
+    "hook": "크롬보다 10배 빠르다는 AI 브라우저",
+    "hook_type": "비교형",
+    "source_title": "CurrentLayer | This AI Browser Is Nearly 10x Faster Than Chrome",
+    "url": "https://www.youtube.com/shorts/-gWKazFyhuM",
+    "views": 360737,
+    "ratio": 256.2,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-30",
+    "niche": "politics",
+    "hook": "인터넷 로또 1등, 당첨금은 인터넷으로 못 받아요",
+    "hook_type": "통념깨기형",
+    "source_title": "인터넷 로또 1등 당첨금, 1월 9일 추첨부터 받는 법이 바뀐다",
+    "url": "https://www.instagram.com/reel/DhZ_HS3hzp-/",
+    "views": 140,
+    "ratio": 56.0,
+    "verified": true,
+    "own": true,
+    "slug": "2026-12-26-econ-pol"
   }
 ]

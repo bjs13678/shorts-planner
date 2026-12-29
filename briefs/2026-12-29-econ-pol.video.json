@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-29",
+  "slug": "2026-12-29-econ-pol",
+  "account": "econ",
+  "niche": "politics",
+  "label": "달라지는 제도",
+  "post_time": "18:00",
+  "auto_publish": true,
+  "topic": "여야가 합의한 공공기관 청년 3% 채용 의무가 사라질 뻔한 이유: 12월 31일 기한, 다른 안건(대법원장 탄핵소추)을 둘러싼 대치로 국민의힘이 일몰 법안 8건 모두 필리버스터 예고(연내 표결 많아야 2건 계산). 그런데 오늘 국민의힘이 청년고용촉진법 등 3건은 필리버스터에서 빼 재석 232명 전원 찬성으로 2029년 말까지 3년 연장 (12-25 편의 뒷이야기)",
+  "title_bar": "청년 채용 의무\n사라질 뻔?",
+  "story": {
+    "clash": "여야가 합의한 법이라 당연히 이어질 줄 알았는데 사라질 뻔했다",
+    "gap": "왜 (합의했는데 왜 사라질 뻔했나)",
+    "answer": "다른 안건을 둘러싼 대치로 국민의힘이 일몰 법안 8건 모두에 필리버스터를 예고해, 연내 표결이 많아야 2건이었기 때문",
+    "twist": "그런데 오늘 국민의힘이 이 법을 포함한 3건은 필리버스터에서 뺐다",
+    "ending": "catharsis"
+  },
+  "footnote": "2026.12.29 보도 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "여야가 합의한 청년 채용법이, 사라질 뻔했어요.",
+      "caption": "여야가 합의한 청년 채용법이, 사라질 뻔했어요.",
+      "pop": [],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Republic of Korea capitol.jpg"
+        },
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "mark": {
+          "shape": "stamp",
+          "text": "사라질 뻔",
+          "at": [
+            0.5,
+            0.72
+          ],
+          "size": 0.55,
+          "when": "사라질"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "assembly"
+          }
+        }
+      }
+    },
+    {
+      "say": "공공기관이 해마다 정원의 삼 퍼센트 이상을, 청년으로 뽑게 하는 의무예요.",
+      "caption": "공공기관이 해마다 정원의 3% 이상을, 청년으로 뽑게 하는 의무예요.",
+      "pop": "3%",
+      "visual": {
+        "type": "swarm",
+        "mode": "fill",
+        "title": "정원 100명이면 3명 이상",
+        "total": 100,
+        "part": 3,
+        "icon": "person"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "cue": "청년으로",
+          "src": {
+            "stock": "office employees computers",
+            "id": 27091
+          },
+          "fallback": {
+            "type": "place",
+            "place": "assembly",
+            "title": "공공기관"
+          }
+        }
+      ]
+    },
+    {
+      "say": "이 의무의 기한이, 이달 삼십일 일이었어요.",
+      "caption": "이 의무의 기한이, 이달 31일이었어요.",
+      "pop": "31일",
+      "visual": {
+        "type": "object",
+        "title": "청년고용 의무",
+        "stage": "light",
+        "view": "top",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "청년고용 의무",
+              "sub": "청년고용촉진 특별법",
+              "rows": [
+                [
+                  "대상",
+                  "공공기관 등"
+                ],
+                [
+                  "의무",
+                  "정원 3% 이상"
+                ],
+                [
+                  "유효기간",
+                  "12월 31일"
+                ]
+              ],
+              "stamp": "만료?"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "stamp"
+          }
+        }
+      }
+    },
+    {
+      "say": "그런데 연내 표결은 많아야 두 건이란 계산이 나왔어요. 한 건 끝내는 데 하루씩 걸려서요.",
+      "caption": "그런데 연내 표결은 많아야 2건이란 계산이 나왔어요. 한 건 끝내는 데 하루씩 걸려서요.",
+      "pop": "2건",
+      "visual": {
+        "type": "place",
+        "place": "assembly",
+        "title": "남은 일몰 법안",
+        "board": [
+          "일몰 법안 8건",
+          "연내 표결 최대 2건"
+        ]
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "하루씩",
+          "src": {
+            "commons": "File:Olympic Boulevard Expressway Light Trails.jpg"
+          },
+          "focus": [
+            0.5,
+            0.3
+          ],
+          "title": "한 건에 하루",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "assembly"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "다른 안건을 둘러싼 대치로, 국민의힘이 일몰 법안 여덟 건 모두에 필리버스터를 예고했거든요.",
+      "caption": "다른 안건을 둘러싼 대치로, 국민의힘이 일몰 법안 8건 모두에 필리버스터를 예고했거든요.",
+      "beat": "answer",
+      "pop": [
+        "8건모두"
+      ],
+      "visual": {
+        "type": "act",
+        "who": "politician",
+        "name": "무제한 토론",
+        "do": "talk",
+        "mood": "serious",
+        "set": "podium",
+        "place": "assembly",
+        "reenact": true,
+        "colors": {
+          "tie": "#8A8F98"
+        },
+        "title": "필리버스터"
+      },
+      "shots": [
+        {
+          "type": "screen",
+          "kind": "alerts",
+          "cue": "일몰 법안",
+          "title": "국회 소식",
+          "date": "12월 24일 목요일",
+          "alerts": [
+            {
+              "app": "뉴스",
+              "title": "일몰법 8건 필리버스터 예고",
+              "text": "다음 본회의는 29일",
+              "time": "14:15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "say": "그런데 오늘, 국민의힘이 이 법을 포함한 세 건은 필리버스터에서 뺐어요.",
+      "caption": "그런데 오늘, 국민의힘이 이 법을 포함한 3건은 필리버스터에서 뺐어요.",
+      "beat": "twist",
+      "pop": "3건",
+      "visual": {
+        "type": "object",
+        "title": "12월 29일 본회의",
+        "stage": "light",
+        "view": "top",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "필리버스터 제외",
+              "sub": "12월 29일 본회의",
+              "rows": [
+                [
+                  "청년고용촉진법",
+                  "표결"
+                ],
+                [
+                  "예금자보호법",
+                  "표결"
+                ],
+                [
+                  "지방세특례법",
+                  "표결"
+                ]
+              ],
+              "stamp": "3건"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "gavel"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "place",
+          "cue": "필리버스터에서",
+          "place": "assembly",
+          "title": "12월 29일 오후",
+          "board": [
+            "토론 없이 표결로",
+            "청년고용촉진법 등 3건"
+          ]
+        }
+      ]
+    },
+    {
+      "say": "결과는 찬성 이백삼십이, 반대 영.",
+      "caption": "결과는 찬성 232, 반대 0.",
+      "pop": [],
+      "visual": {
+        "type": "stat",
+        "label": "찬성 (재석 232명)",
+        "value": "232",
+        "unit": "명",
+        "delta": "반대 0",
+        "trend": "up",
+        "note": "12.29 본회의 · 2029년 말까지 연장",
+        "bg": {
+          "commons": "File:Republic of Korea capitol.jpg"
+        }
+      }
+    }
+  ]
+}

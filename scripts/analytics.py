@@ -11,7 +11,8 @@
     checkpoints  d1·d3: 유튜브 조회·좋아요·댓글 수, 평균 시청·공유·구독, 이탈 곡선(장면별로 몇 % 나갔는지)
                         인스타 조회·도달·저장·공유·평균 시청 시간·3초 안에 넘긴 비율
                         계정 평소(이전 영상 중앙값) 대비 몇 배인지
-                        yt.state 게시 상태 ("정상" 또는 비공개·처리 중·연령 제한 같은 문제). 문제면 하루 소식의 '클로드에 맡길 일'에도 넣는다
+                        yt.state·ig.state 게시 상태 ("정상" 또는 비공개·처리 중·연령 제한·저작권·지워짐 같은 문제). 문제면 하루 소식의 '클로드에 맡길 일'에도 넣는다
+                        ig.shown 인스타가 모르는 사람에게 보여 줬나 ("보임" / "추천 못 받음"). 추천 못 받은 편은 '평소' 계산에서 뺀다
     comments     유튜브·인스타 댓글 (최신 수집 때 것)
     reference    기획안 '왜 이 주제인가'에 링크된 참고(인기) 영상의 숫자·길이·인기 댓글
     gemini       Gemini가 참고 영상과 우리 영상을 직접 보고 쓴 비교 (영상적 부분·내용적 부분)
@@ -49,6 +50,8 @@ DEFAULTS = {"enabled": True, "gemini": True, "gemini_models": ["gemini-flash-lat
 IG_CORE = ["views", "reach", "saved", "shares", "likes", "comments", "total_interactions",
            "ig_reels_avg_watch_time", "ig_reels_video_view_total_time"]
 IG_EXTRA = ["reels_skip_rate", "follows", "profile_visits"]   # 새로 생겼거나 릴스에 없을 수 있는 것: 따로 묻고 안 되면 넘어감
+IG_LOOK = ["media_product_type", "media_url", "is_shared_to_feed", "copyright_check_information", "boost_eligibility_info"]   # 게시 상태를 보는 항목
+IG_SEEN = 20   # 하루가 지나도 도달이 이보다 적으면 추천을 못 받은 것 (2026-12에 올린 55편: 0~9명 아니면 99명 이상이고 그 사이는 없었다)
 YT_ID = re.compile(r"(?:youtube\.com/(?:shorts/|watch\?v=|live/)|youtu\.be/)([A-Za-z0-9_-]{11})")
 
 
@@ -307,12 +310,63 @@ def no_permission(e):
     return "(#10)" in s or "permission" in s.lower() or "(#200)" in s
 
 
-def collect_ig(aid, prec, missing, pc):
+def ig_check(m):
+    """인스타가 알려 주는 상태 값만 추린다. 저작권 답은 {"status": {"status": "complete", "matches_found": false}}처럼 한 겹 더 싸여 온다."""
+    c = m.get("copyright_check_information") or {}
+    c = c["status"] if isinstance(c.get("status"), dict) else c
+    return {"kind": m.get("media_product_type"), "feed": m.get("is_shared_to_feed"), "file": bool(m.get("media_url")),
+            "copyright": c.get("status"), "copyright_hit": c.get("matches_found"),
+            "boost": (m.get("boost_eligibility_info") or {}).get("eligible_to_boost")}
+
+
+def ig_state(m):
+    """릴스가 사람들에게 보일 수 있는 상태인가. '추천에서 뺐는지'는 인스타가 알려 주지 않아 ig_shown이 도달로 가른다."""
+    k, bad = ig_check(m), []
+    if k["kind"] not in (None, "REELS"):
+        bad.append(f"릴스가 아니라 {k['kind']}로 올라감")
+    if k["feed"] is False:
+        bad.append("피드에 안 나가고 릴스 탭에만 있음")
+    if k["copyright_hit"]:
+        t = json.dumps(m.get("copyright_check_information"))
+        bad.append("저작권에 걸림" + (" (막힌 나라가 있음)" if "BLOCK" in t else " (소리가 꺼진 나라가 있음)" if "MUTE" in t else ""))
+    elif not k["file"]:   # 인스타는 저작권 표시가 붙은 영상의 주소를 빼고 준다
+        bad.append("영상 주소가 비어 있음 (저작권 표시가 붙었을 수 있음)")
+    return " · ".join(bad) or "정상"
+
+
+def ig_shown(ins, hours):
+    """인스타가 모르는 사람에게 보여 줬나. 하루가 안 지났거나 도달을 못 읽었으면 None.
+    추천 못 받은 편에도 시청 시간이 찍히는 것은 조회·도달로 안 세는 재생 한두 번 때문이라(올린 계정이 직접 본 것 등, 추정) 그 편의 3초 넘김·평균 시청은 쓸 수 없다."""
+    reach = (ins or {}).get("reach")
+    if not isinstance(reach, int) or hours is None or hours < 20:
+        return None
+    return "보임" if reach >= IG_SEEN else "추천 못 받음"
+
+
+def ig_media(aid, media, pc):
+    """좋아요·댓글 수와 상태 항목. 지워졌으면 None, 상태 항목을 안 받아 주는 접속이면 숫자만."""
+    url = f"{ig_base(pc, env(f'IG_TOKEN_{aid.upper()}'))}/{media}?fields=like_count,comments_count"
+    try:
+        return http("GET", ",".join([url, *IG_LOOK]), headers=ig_headers(aid))[1]
+    except PublishError as e:
+        if "does not exist" in str(e):
+            return None
+        if "field" not in str(e).lower():
+            raise
+    return {**http("GET", url, headers=ig_headers(aid))[1], "no_state": True}
+
+
+def collect_ig(aid, prec, missing, pc, hours=None):
     media = prec["ig"]["id"]
-    tok = env(f"IG_TOKEN_{aid.upper()}")
     out = {"url": prec["ig"].get("url")}
-    _, m = http("GET", f"{ig_base(pc, tok)}/{media}?fields=like_count,comments_count", headers=ig_headers(aid))
+    m = ig_media(aid, media, pc)
+    if m is None:
+        return {**out, "state": "인스타에서 찾을 수 없음 (지워졌거나 볼 권한이 없음)"}
     out.update({"likes": m.get("like_count"), "comments": m.get("comments_count")})
+    if m.get("no_state"):
+        missing.append("인스타 게시 상태: 이 접속 방식에서는 상태 항목을 주지 않음")
+    else:
+        out.update({"state": ig_state(m), "check": ig_check(m)})
     ins = {}
     try:
         ins = ig_insights(aid, media, IG_CORE, pc)
@@ -334,6 +388,8 @@ def collect_ig(aid, prec, missing, pc):
         if ins.get("ig_reels_avg_watch_time") is not None:   # 밀리초 → 초
             ins["avg_watch_s"] = round(ins["ig_reels_avg_watch_time"] / 1000, 1)
     out["insights"] = ins
+    if ig_shown(ins, hours):
+        out["shown"] = ig_shown(ins, hours)
     return out
 
 
@@ -459,7 +515,8 @@ def views_of(cp):
 
 
 def baseline(slug, aid, name):
-    """같은 계정의 다른 영상들이 같은 시점(d1/d3)에 낸 조회 중앙값. 3편 이상일 때만."""
+    """같은 계정의 다른 영상들이 같은 시점(d1/d3)에 낸 조회 중앙값. 3편 이상일 때만.
+    추천을 못 받은 릴스는 뺀다 (넣으면 평소가 2회가 되어, 보통으로 보인 편이 평소의 70배로 찍힌다)."""
     ys, gs = [], []
     for f in DIR.glob("*.json"):
         if f.stem == slug:
@@ -467,10 +524,11 @@ def baseline(slug, aid, name):
         r = load(f)
         if r.get("account") != aid or name not in r.get("checkpoints", {}):
             continue
-        y, g = views_of(r["checkpoints"][name])
+        cp = r["checkpoints"][name]
+        y, g = views_of(cp)
         if y is not None:
             ys.append(y)
-        if g is not None:
+        if g is not None and ig_shown((cp.get("ig") or {}).get("insights"), cp.get("hours_after", 24)) != "추천 못 받음":
             gs.append(g)
     out = {}
     for k, xs in (("yt_views", ys), ("ig_views", gs)):
@@ -520,7 +578,7 @@ def collect(slug, name, prec, c, gemini=True):
     if isinstance(prec.get("ig"), dict):
         if env(f"IG_TOKEN_{aid.upper()}"):
             try:
-                cp["ig"] = collect_ig(aid, prec, missing, pc)
+                cp["ig"] = collect_ig(aid, prec, missing, pc, cp.get("hours_after"))
             except PublishError as e:
                 missing.append(f"인스타 읽기 실패: {scrub(str(e))[:150]}")
             try:
@@ -584,12 +642,17 @@ def summary(rec, name):
     if ig:
         ins = ig.get("insights") or {}
         s = f"인스타 조회 {ins['views']:,}" if isinstance(ins.get("views"), int) else f"인스타 좋아요 {ig.get('likes', '?')}"
-        if vs.get("ig"):
-            s += f" (평소의 {vs['ig']}배)"
-        if ins.get("reels_skip_rate") is not None:
-            s += f" · 3초 안에 넘김 {ins['reels_skip_rate']}%"
-        if ins.get("avg_watch_s") is not None:
-            s += f" · 평균 {ins['avg_watch_s']}초 시청"
+        if ig.get("state", "정상") != "정상":
+            s += f" · 게시 상태: {ig['state']}"
+        if ig.get("shown") == "추천 못 받음":   # 한두 번 재생의 넘김·시청은 숫자로서 뜻이 없다
+            s += " · 추천을 못 받음"
+        else:
+            if vs.get("ig"):
+                s += f" (평소의 {vs['ig']}배)"
+            if ins.get("reels_skip_rate") is not None:
+                s += f" · 3초 안에 넘김 {ins['reels_skip_rate']}%"
+            if ins.get("avg_watch_s") is not None:
+                s += f" · 평균 {ins['avg_watch_s']}초 시청"
         lines.append(s)
     n_c = sum(len(v) for v in rec.get("comments", {}).values())
     refs = [r for r in rec.get("reference", []) if r.get("views") is not None]
@@ -658,10 +721,13 @@ def run_due(force=None, name="d3"):
         try:
             rec = collect(slug, cp_name, posts[slug], c)
             save(path_of(slug), rec)
-            state = (rec["checkpoints"][cp_name].get("yt") or {}).get("state", "정상")
-            print(f"{slug} {cp_name}: 모음 (못 읽은 것 {len(rec['missing'])}개, 유튜브 상태 {state})")
-            if state != "정상":   # 조회가 적은 까닭이 내용이 아니라 게시 문제인 경우: 사람이 알아야 한다
-                notify([f"유튜브에 올린 {slug} 영상이 제대로 보이지 않아요: {state}"])
+            cp = rec["checkpoints"][cp_name]
+            states = {n: (cp.get(k) or {}).get("state") for k, n in (("yt", "유튜브"), ("ig", "인스타"))}
+            print(f"{slug} {cp_name}: 모음 (못 읽은 것 {len(rec['missing'])}개, 유튜브 상태 {states['유튜브']}, 인스타 상태 {states['인스타']}"
+                  f"{', ' + cp['ig']['shown'] if (cp.get('ig') or {}).get('shown') else ''})")
+            for where, state in states.items():
+                if state and state != "정상":   # 조회가 적은 까닭이 내용이 아니라 게시 문제인 경우: 사람이 알아야 한다
+                    notify([f"{where}에 올린 {slug} 영상이 제대로 보이지 않아요: {state}"])
             if cp_name == "d3":
                 msgs.append(summary(rec, cp_name))
         except Exception as e:  # noqa: BLE001 — 한 영상이 실패해도 다른 영상은 계속

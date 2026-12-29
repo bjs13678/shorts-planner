@@ -1,0 +1,198 @@
+{
+ "slug": "2026-12-29-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 30.189,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.32,
+    "type": "clip",
+    "caption": "통신사가 보낸 '더 싼 요금제' 문자, 스팸 아니에요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "통신사 안내 문자",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.32,
+    "end": 3.49,
+    "type": "screen",
+    "caption": "통신사가 보낸 '더 싼 요금제' 문자, 스팸 아니에요.",
+    "shot": 2
+   },
+   {
+    "n": 2,
+    "start": 3.49,
+    "end": 6.76,
+    "type": "clip",
+    "caption": "내가 6개월 동안 쓴 통화·문자·데이터를 보고, 더 싼 걸 골라 준 거예요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 3180,
+     "title": "smartphone, scrolling, touchscreen, mobile phone",
+     "tags": "smartphone, scrolling, touchscreen, mobile phone, social media, hand, black nail polish, app, digital device, internet, communication, technology, top-down view…",
+     "query": "smartphone phone hand scrolling",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-3180/"
+    },
+    "pop": [
+     "6개월"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 6.76,
+    "end": 8.55,
+    "type": "clip",
+    "caption": "내가 6개월 동안 쓴 통화·문자·데이터를 보고, 더 싼 걸 골라 준 거예요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 142641,
+     "title": "man, smartphone, mobile-phone, texting",
+     "tags": "man, smartphone, mobile-phone, texting, typing, hand, touchscreen, communication, technology, coat, beige, wristwatch, close-up, outdoors, urban, glass-building…",
+     "query": "phone hands coat street",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-142641/"
+    }
+   },
+   {
+    "n": 3,
+    "start": 8.55,
+    "end": 11.5,
+    "type": "clip",
+    "caption": "받으면 위약금 칸부터 보세요. 바꿀 때 달라지는 할인도 같이 적혀 있어요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s5",
+     "title": "안내에 같이 오는 것",
+     "picked": "기획"
+    },
+    "pop": [
+     "위약금"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 11.5,
+    "end": 13.09,
+    "type": "clip",
+    "caption": "받으면 위약금 칸부터 보세요. 바꿀 때 달라지는 할인도 같이 적혀 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "coin",
+     "title": "금화가 천천히 돌고 뒤에 동전 더미",
+     "query": "coin",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 4,
+    "start": 13.09,
+    "end": 16.55,
+    "type": "photo",
+    "caption": "그런데 통신사가 왜, 돈을 덜 받겠다고 알려 줄까요?",
+    "asset": {
+     "from": "commons",
+     "id": "File:Vehicle-mounted mobile phone base station (SK Telecom).jpg",
+     "title": "SK텔레콤 이동기지국",
+     "query": "File:Vehicle-mounted mobile phone base station (SK Telecom).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Vehicle-mounted_mobile_phone_base_station_(SK_Telecom).jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 16.55,
+    "end": 18.76,
+    "type": "photo",
+    "caption": "이달 3일부터 시행령이 바뀌어서, 통신 3사는 이 안내를 꼭 보내야 하거든요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:정부세종청사 중앙동.jpg",
+     "title": "세종특별자치시 어진동에 있는 정부세종청사 중앙동",
+     "query": "File:정부세종청사 중앙동.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EB%B6%80%EC%84%B8%EC%A2%85%EC%B2%AD%EC%82%AC_%EC%A4%91%EC%95%99%EB%8F%99.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 18.76,
+    "end": 21.96,
+    "type": "flow",
+    "caption": "이달 3일부터 시행령이 바뀌어서, 통신 3사는 이 안내를 꼭 보내야 하거든요.",
+    "shot": 2,
+    "beat": "answer",
+    "pop": [
+     "꼭"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 21.96,
+    "end": 24.32,
+    "type": "clip",
+    "caption": "그런데 OTT 같은 혜택이 낫다면, 더 비싼 요금제도 권할 수 있어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "balance",
+     "title": "저울 한쪽에 쇳덩이가 떨어지며 기욺",
+     "query": "balance",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 6,
+    "start": 24.32,
+    "end": 26.32,
+    "type": "clip",
+    "caption": "그런데 OTT 같은 혜택이 낫다면, 더 비싼 요금제도 권할 수 있어요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "gold",
+     "title": "층층이 쌓인 금괴",
+     "query": "gold",
+     "picked": "기획"
+    },
+    "pop": [
+     "더 비싼"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 26.32,
+    "end": 30.19,
+    "type": "clip",
+    "caption": "6월이나 12월에 가입했다면, 다음 달 이 문자가 와요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s12",
+     "title": "가입한 달별 안내",
+     "picked": "기획"
+    },
+    "pop": [
+     "다음 달"
+    ]
+   }
+  ]
+ },
+ "story": {
+  "clash": "통신사는 비싼 요금제를 팔고 싶어 할 텐데, 더 싼 요금제를 먼저 알려 준다",
+  "gap": "통신사가 왜 돈을 덜 받겠다고 알려 주나",
+  "answer": "12월 3일부터 시행령이 바뀌어 통신 3사는 최근 6개월 사용량을 보고 더 싼 요금제를 꼭 안내해야 한다",
+  "twist": "OTT 같은 혜택과 위약금을 따져 유리하면 더 비싼 요금제도 같이 권할 수 있다",
+  "ending": "cliffhanger"
+ }
+}

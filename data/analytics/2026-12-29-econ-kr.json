@@ -1,0 +1,169 @@
+{
+ "slug": "2026-12-29-econ-kr",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 30.639,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.96,
+    "type": "photo",
+    "caption": "한화솔루션이 하루 만에 뛴 계기, 경쟁자 중국이었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Hanwha Q CELLS Dalton J 023.jpg",
+     "title": "Solar module manufacturing plant in Dalton, Georgia, USA",
+     "query": "File:Hanwha Q CELLS Dalton J 023.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Hanwha_Q_CELLS_Dalton_J_023.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.96,
+    "end": 3.58,
+    "type": "map",
+    "caption": "한화솔루션이 하루 만에 뛴 계기, 경쟁자 중국이었어요.",
+    "shot": 2
+   },
+   {
+    "n": 2,
+    "start": 3.58,
+    "end": 7.78,
+    "type": "swarm",
+    "caption": "그런데 중국은, 세계 태양광 패널의 80%를 만드는 나라예요.",
+    "pop": [
+     "80%"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 7.78,
+    "end": 10.67,
+    "type": "screen",
+    "caption": "그 주요 업체 열에 아홉이, 손실을 내고 있고요.",
+    "pop": [
+     "열에아홉"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.67,
+    "end": 11.94,
+    "type": "clip",
+    "caption": "너무 많이 만들어서, 패널 값이 2년 새 절반 넘게 떨어졌거든요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s5",
+     "title": "쌓이는 패널",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 4,
+    "start": 11.94,
+    "end": 14.76,
+    "type": "compare",
+    "caption": "너무 많이 만들어서, 패널 값이 2년 새 절반 넘게 떨어졌거든요.",
+    "shot": 2
+   },
+   {
+    "n": 5,
+    "start": 14.76,
+    "end": 18.3,
+    "type": "place",
+    "caption": "그 중국이 지난주, 태양광 생산능력을 손보겠다고 했어요.",
+    "pop": [
+     "생산능력"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 18.3,
+    "end": 19.76,
+    "type": "photo",
+    "caption": "그래서 미국에 공장을 둔 한화솔루션이, 반사이익을 볼 거란 전망이 나온 거예요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Hanwha Q CELLS Dalton J 015.jpg",
+     "title": "Solar module manufacturing plant in Dalton, Georgia, USA",
+     "query": "File:Hanwha Q CELLS Dalton J 015.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Hanwha_Q_CELLS_Dalton_J_015.jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 19.76,
+    "end": 20.88,
+    "type": "photo",
+    "caption": "그래서 미국에 공장을 둔 한화솔루션이, 반사이익을 볼 거란 전망이 나온 거예요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Qcells solar module manufaturing plant in Dalton with new BI.png",
+     "title": "Solar module manufacturing plant in Dalton, Georgia, USA",
+     "query": "File:Qcells solar module manufaturing plant in Dalton with new BI.png",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Qcells_solar_module_manufaturing_plant_in_Dalton_with_new_BI.png"
+    }
+   },
+   {
+    "n": 6,
+    "start": 20.88,
+    "end": 23.6,
+    "type": "screen",
+    "caption": "그래서 미국에 공장을 둔 한화솔루션이, 반사이익을 볼 거란 전망이 나온 거예요.",
+    "shot": 3,
+    "beat": "answer",
+    "pop": [
+     "반사이익"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 23.6,
+    "end": 27.1,
+    "type": "clip",
+    "caption": "그런데 중국은 얼마나, 언제 줄일지 아직 안 밝혔어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "real3d",
+     "id": "s11",
+     "title": "중국 발표 내용",
+     "picked": "기획"
+    },
+    "pop": [
+     "아직"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 27.1,
+    "end": 30.64,
+    "type": "headline",
+    "caption": "첫 시험대는 1월, 중국의 태양광 효율 새 기준이에요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 259949,
+     "title": "solar panel, solar farm, renewable energy, solar power",
+     "tags": "solar panel, solar farm, renewable energy, solar power, photovoltaic, clean energy, electricity, sustainability, technology, aerial view, sunset, mountain, land…",
+     "query": "solar panels farm energy",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-259949/"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "한국 태양광 회사 주가를 끌어올린 계기가 가장 큰 경쟁자 중국에서 나왔다",
+  "gap": "중국이 무엇을 했길래 (무엇)",
+  "answer": "중국이 넘치는 태양광 생산능력을 손보겠다고 해서, 미국에 공장을 둔 한화솔루션이 반사이익을 볼 거란 전망이 나왔다",
+  "twist": "그런데 중국은 얼마나, 언제 줄일지 아직 밝히지 않았다",
+  "ending": "cliffhanger"
+ }
+}

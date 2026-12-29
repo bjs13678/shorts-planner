@@ -1,0 +1,158 @@
+{
+ "slug": "2026-12-29-sports",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 26.851,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.02,
+    "type": "photo",
+    "caption": "맨유 래시포드, 756일 동안 맨유 골이 없었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Sir Alex Ferguson Stand from the Bridgewater canal - geograph.org.uk - 5771899.jpg",
+     "title": "Sir Alex Ferguson Stand from the Bridgewater canal",
+     "query": "File:Sir Alex Ferguson Stand from the Bridgewater canal - geograph.org.uk - 5771899.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Sir_Alex_Ferguson_Stand_from_the_Bridgewater_canal_-_geograph.org.uk_-_5771899.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.02,
+    "end": 3.5,
+    "type": "act",
+    "caption": "맨유 래시포드, 756일 동안 맨유 골이 없었어요.",
+    "shot": 2,
+    "pop": [
+     "756일"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 3.5,
+    "end": 6.3,
+    "type": "screen",
+    "caption": "마지막 맨유 골은 재작년 겨울 에버턴전, 그날 두 골을 넣었죠."
+   },
+   {
+    "n": 2,
+    "start": 6.3,
+    "end": 7.22,
+    "type": "place",
+    "caption": "마지막 맨유 골은 재작년 겨울 에버턴전, 그날 두 골을 넣었죠.",
+    "shot": 2
+   },
+   {
+    "n": 3,
+    "start": 7.22,
+    "end": 10.6,
+    "type": "clip",
+    "caption": "그사이 맨유는 90년 만에, 크리스마스를 꼴찌로 보냈고요.",
+    "asset": {
+     "from": "cine",
+     "id": "market_down",
+     "title": "전광판에 파란 봉이 차례로 내려감 (한국식 하락, 숫자 없음)",
+     "query": "market_down",
+     "picked": "기획"
+    },
+    "pop": [
+     "꼴찌"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.6,
+    "end": 12.92,
+    "type": "clip",
+    "caption": "그럼 2년 넘게 골을 못 넣을 만큼, 그동안 부진했던 걸까요?",
+    "asset": {
+     "from": "cine",
+     "id": "soccer",
+     "title": "밤 경기장 잔디 위로 축구공이 굴러와 멈춤",
+     "query": "soccer",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 4,
+    "start": 12.92,
+    "end": 14.4,
+    "type": "stat",
+    "caption": "그럼 2년 넘게 골을 못 넣을 만큼, 그동안 부진했던 걸까요?",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Sir Alex Ferguson Stand from the Bridgewater canal - geograph.org.uk - 5771899.jpg",
+     "title": "Sir Alex Ferguson Stand from the Bridgewater canal",
+     "query": "File:Sir Alex Ferguson Stand from the Bridgewater canal - geograph.org.uk - 5771899.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Sir_Alex_Ferguson_Stand_from_the_Bridgewater_canal_-_geograph.org.uk_-_5771899.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 14.4,
+    "end": 19.31,
+    "type": "map",
+    "caption": "아니요, 맨유에 없었어요. 애스턴 빌라와 바르셀로나에서 임대로 뛰었거든요.",
+    "beat": "answer",
+    "pop": [
+     "임대"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 19.31,
+    "end": 21.12,
+    "type": "clip",
+    "caption": "그런데 돌아온 그가 골을 넣은 날, 꼴찌 맨유가 강등권을 벗어났어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "goal",
+     "title": "골대 뒤에서 본 장면, 공이 날아와 골망을 흔듦",
+     "query": "goal",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 6,
+    "start": 21.12,
+    "end": 23.42,
+    "type": "screen",
+    "caption": "그런데 돌아온 그가 골을 넣은 날, 꼴찌 맨유가 강등권을 벗어났어요.",
+    "shot": 2,
+    "beat": "twist",
+    "pop": [
+     "강등권"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 23.42,
+    "end": 26.85,
+    "type": "photo",
+    "caption": "756일 만의 골, 맨유는 이제 꼴찌가 아니에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Sir Alex Ferguson Stand from the Bridgewater canal - geograph.org.uk - 5771899.jpg",
+     "title": "Sir Alex Ferguson Stand from the Bridgewater canal",
+     "query": "File:Sir Alex Ferguson Stand from the Bridgewater canal - geograph.org.uk - 5771899.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Sir_Alex_Ferguson_Stand_from_the_Bridgewater_canal_-_geograph.org.uk_-_5771899.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "맨유 간판 공격수가 2년 넘게 맨유 골이 없다",
+  "gap": "왜 756일 동안 맨유 골이 없었나",
+  "answer": "부진이 아니라 맨유에 없었다: 애스턴 빌라와 바르셀로나에서 임대로 뛰었다",
+  "twist": "돌아온 그가 골을 넣은 날, 크리스마스 꼴찌 맨유가 강등권을 벗어났다",
+  "ending": "mirror"
+ }
+}

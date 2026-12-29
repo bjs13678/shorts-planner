@@ -1,0 +1,162 @@
+{
+ "slug": "2026-12-29-econ-pol",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 28.888,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.88,
+    "type": "photo",
+    "caption": "여야가 합의한 청년 채용법이, 사라질 뻔했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Republic of Korea capitol.jpg",
+     "title": "국회의사당의 전경",
+     "query": "File:Republic of Korea capitol.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_capitol.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 2.88,
+    "end": 5.66,
+    "type": "swarm",
+    "caption": "공공기관이 해마다 정원의 3% 이상을, 청년으로 뽑게 하는 의무예요.",
+    "pop": [
+     "3%"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 5.66,
+    "end": 7.49,
+    "type": "clip",
+    "caption": "공공기관이 해마다 정원의 3% 이상을, 청년으로 뽑게 하는 의무예요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 27091,
+     "title": "office, workplace, employee, coworker",
+     "tags": "office, workplace, employee, coworker, computer, laptop, desk, teamwork, business, work, office worker, typing, monitor, keyboard, open-plan office, collaborati…",
+     "query": "office employees computers",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-27091/"
+    }
+   },
+   {
+    "n": 3,
+    "start": 7.49,
+    "end": 10.19,
+    "type": "clip",
+    "caption": "이 의무의 기한이, 이달 31일이었어요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s4",
+     "title": "청년고용 의무",
+     "picked": "기획"
+    },
+    "pop": [
+     "31일"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.19,
+    "end": 14.33,
+    "type": "place",
+    "caption": "그런데 연내 표결은 많아야 2건이란 계산이 나왔어요. 한 건 끝내는 데 하루씩 걸려서요.",
+    "pop": [
+     "2건"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 14.33,
+    "end": 15.46,
+    "type": "photo",
+    "caption": "그런데 연내 표결은 많아야 2건이란 계산이 나왔어요. 한 건 끝내는 데 하루씩 걸려서요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Olympic Boulevard Expressway Light Trails.jpg",
+     "title": "Olympic Boulevard Expressway is an automobile-only road in Seoul that is quite useful for moving between areas south of …",
+     "query": "File:Olympic Boulevard Expressway Light Trails.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Olympic_Boulevard_Expressway_Light_Trails.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 15.46,
+    "end": 17.87,
+    "type": "act",
+    "caption": "다른 안건을 둘러싼 대치로, 국민의힘이 일몰 법안 8건 모두에 필리버스터를 예고했거든요.",
+    "beat": "answer"
+   },
+   {
+    "n": 5,
+    "start": 17.87,
+    "end": 21.38,
+    "type": "screen",
+    "caption": "다른 안건을 둘러싼 대치로, 국민의힘이 일몰 법안 8건 모두에 필리버스터를 예고했거든요.",
+    "shot": 2,
+    "beat": "answer",
+    "pop": [
+     "8건모두"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 21.38,
+    "end": 24.18,
+    "type": "clip",
+    "caption": "그런데 오늘, 국민의힘이 이 법을 포함한 3건은 필리버스터에서 뺐어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "real3d",
+     "id": "s9",
+     "title": "12월 29일 본회의",
+     "picked": "기획"
+    },
+    "pop": [
+     "3건"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 24.18,
+    "end": 25.71,
+    "type": "place",
+    "caption": "그런데 오늘, 국민의힘이 이 법을 포함한 3건은 필리버스터에서 뺐어요.",
+    "shot": 2,
+    "beat": "twist"
+   },
+   {
+    "n": 7,
+    "start": 25.71,
+    "end": 28.89,
+    "type": "stat",
+    "caption": "결과는 찬성 232, 반대 0.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Republic of Korea capitol.jpg",
+     "title": "국회의사당의 전경",
+     "query": "File:Republic of Korea capitol.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_capitol.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "여야가 합의한 법이라 당연히 이어질 줄 알았는데 사라질 뻔했다",
+  "gap": "왜 (합의했는데 왜 사라질 뻔했나)",
+  "answer": "다른 안건을 둘러싼 대치로 국민의힘이 일몰 법안 8건 모두에 필리버스터를 예고해, 연내 표결이 많아야 2건이었기 때문",
+  "twist": "그런데 오늘 국민의힘이 이 법을 포함한 3건은 필리버스터에서 뺐다",
+  "ending": "catharsis"
+ }
+}

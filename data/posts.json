@@ -898,5 +898,20 @@
    "url": "https://youtube.com/shorts/MnJCBItuYTQ",
    "at": "2026-12-29 18:06"
   }
+ },
+ "2026-12-30-econ": {
+  "account": "econ",
+  "variant": "A",
+  "ig": {
+   "id": "17997665580083657",
+   "url": "https://www.instagram.com/reel/DhjGj5LBHZ-/",
+   "who": "sisa_onespoon",
+   "at": "2026-12-30 07:02"
+  },
+  "yt": {
+   "id": "IKk_zyLvP5M",
+   "url": "https://youtube.com/shorts/IKk_zyLvP5M",
+   "at": "2026-12-30 07:02"
+  }
  }
 }

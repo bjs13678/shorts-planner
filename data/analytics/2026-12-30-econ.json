@@ -1,0 +1,157 @@
+{
+ "slug": "2026-12-30-econ",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 28.689,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 3.35,
+    "type": "photo",
+    "caption": "극장은 끝났다더니, AMC 매출이 역대 최고래요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:AMC Dine-In Yorktown 18 Theater 02.jpg",
+     "title": "Exterior of AMC Dine-In Yorktown 18 movie theater in Lombard, Illinois, US.",
+     "query": "File:AMC Dine-In Yorktown 18 Theater 02.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:AMC_Dine-In_Yorktown_18_Theater_02.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.35,
+    "end": 7.08,
+    "type": "screen",
+    "caption": "크리스마스이브부터 사흘 내내, 날마다 회사 기록을 새로 썼죠.",
+    "pop": [
+     "사흘 내내"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 7.08,
+    "end": 8.2,
+    "type": "clip",
+    "caption": "그런데 이상해요. 관객 수는 '2019년 이후 최고'였을 뿐이에요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s3",
+     "title": "극장 객석",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 3,
+    "start": 8.2,
+    "end": 11.12,
+    "type": "headline",
+    "caption": "그런데 이상해요. 관객 수는 '2019년 이후 최고'였을 뿐이에요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:AMC Dine-In Yorktown 18 Theater 02.jpg",
+     "title": "Exterior of AMC Dine-In Yorktown 18 movie theater in Lombard, Illinois, US.",
+     "query": "File:AMC Dine-In Yorktown 18 Theater 02.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:AMC_Dine-In_Yorktown_18_Theater_02.jpg"
+    },
+    "pop": [
+     "2019년 이후"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 11.12,
+    "end": 12.94,
+    "type": "screen",
+    "caption": "지난 3분기, 미국 관객은 매점에서 한 명당 평균 8.85달러를 썼어요."
+   },
+   {
+    "n": 4,
+    "start": 12.94,
+    "end": 16.27,
+    "type": "clip",
+    "caption": "지난 3분기, 미국 관객은 매점에서 한 명당 평균 8.85달러를 썼어요.",
+    "shot": 2,
+    "asset": {
+     "from": "real3d",
+     "id": "s6",
+     "title": "매점 1인 평균",
+     "picked": "기획"
+    },
+    "pop": [
+     "8.85달러"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 16.27,
+    "end": 19.78,
+    "type": "photo",
+    "caption": "기록은 사람 수보다, 한 사람이 쓰는 돈이 만든 거예요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Freshly popped popcorn served in a red container ready for movie night at home with friends.jpg",
+     "title": "A red popcorn container filled to the brim with fluffy, freshly popped popcorn sits on a table. Friends are gathering fo…",
+     "query": "File:Freshly popped popcorn served in a red container ready for movie night at home with friends.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Freshly_popped_popcorn_served_in_a_red_container_ready_for_movie_night_at_home_with_friends.jpg"
+    },
+    "pop": [
+     "한 사람이 쓰는 돈"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 19.78,
+    "end": 23.83,
+    "type": "swarm",
+    "caption": "그런데 이 회사, 3분기에 남긴 이익의 서른 배 넘는 빚이 있어요.",
+    "beat": "twist",
+    "pop": [
+     "서른 배"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 23.83,
+    "end": 26.46,
+    "type": "photo",
+    "caption": "극장은 끝났다던 말, 매출로는 틀렸어요. 관객 수로는 아직 판정 전이고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:AMC Dine-In Yorktown 18 Theater 02.jpg",
+     "title": "Exterior of AMC Dine-In Yorktown 18 movie theater in Lombard, Illinois, US.",
+     "query": "File:AMC Dine-In Yorktown 18 Theater 02.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:AMC_Dine-In_Yorktown_18_Theater_02.jpg"
+    }
+   },
+   {
+    "n": 7,
+    "start": 26.46,
+    "end": 28.69,
+    "type": "clip",
+    "caption": "극장은 끝났다던 말, 매출로는 틀렸어요. 관객 수로는 아직 판정 전이고요.",
+    "shot": 2,
+    "asset": {
+     "from": "real3d",
+     "id": "s10",
+     "title": "관객 기록은",
+     "picked": "기획"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "극장은 끝났다고들 하는데, 미국 최대 극장 체인이 크리스마스에 역대 최고 매출을 냈다",
+  "gap": "무엇이 기록을 만들었나",
+  "answer": "관객 수는 2019년 이후 최고였을 뿐이고, 기록은 한 사람이 쓰는 돈(1인당 매출 사상 최고)이 만들었다",
+  "twist": "그런데 이 회사는 3분기에 남긴 이익(1억 930만 달러)의 서른 배가 넘는 빚(9월 말 회사 차입금 원금 37억 8,260만 달러)이 있다",
+  "ending": "mirror"
+ }
+}

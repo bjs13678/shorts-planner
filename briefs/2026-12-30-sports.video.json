@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-30",
+  "slug": "2026-12-30-sports",
+  "account": "sports",
+  "topic": "9개월 소속팀 골이 없던 황희찬의 골에 샬케 감독이 코치 품으로 뛰어든 이유: 샬케의 이번 시즌 첫 리그 홈 골(앞선 홈 6경기 0골, 6만 2,278명), 그런데 9일 전 이적 첫 골은 하필 옛 팀 함부르크전, 이날 추가 시간 헤더 결승골로 3년 7개월 만의 2연승",
+  "niche": "sports",
+  "label": "해외파 소식",
+  "auto_publish": true,
+  "title_bar": "황희찬 골에\n감독이 왜?",
+  "story": {
+    "clash": "골 하나에 프로 감독이 어린아이처럼 코치 품으로 뛰어들었다 (6만 관중의 침묵)",
+    "gap": "무슨 침묵을 깼나 (왜 그렇게까지 기뻐했나)",
+    "answer": "샬케가 이번 시즌 홈에서 넣은 첫 리그 골이었다 (앞선 홈 6경기 0골)",
+    "twist": "그런데 9일 전 황희찬의 샬케 첫 골은 하필 옛 팀 함부르크를 상대로 넣었다",
+    "ending": "catharsis"
+  },
+  "footnote": "2026.12.30 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출",
+  "scenes": [
+    {
+      "say": "황희찬이 골 하나로, 육만 관중의 침묵을 깼어요.",
+      "caption": "황희찬이 골 하나로, 6만 관중의 침묵을 깼어요.",
+      "pop": [],
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:240622 황희찬 풋볼 페스티벌.jpg"
+        },
+        "focus": [
+          0.5,
+          0.35
+        ],
+        "mark": {
+          "shape": "stamp",
+          "text": "침묵 깸",
+          "at": [
+            0.5,
+            0.85
+          ],
+          "size": 0.5
+        },
+        "fallback": {
+          "type": "act",
+          "who": "soccer",
+          "name": "황희찬",
+          "do": "kick",
+          "mood": "happy",
+          "reenact": true
+        }
+      }
+    },
+    {
+      "say": "그 골에, 감독은 어린아이처럼 코치 품에 뛰어들었어요.",
+      "caption": "그 골에, 감독은 어린아이처럼 코치 품에 뛰어들었어요.",
+      "pop": "어린아이처럼",
+      "visual": {
+        "type": "act",
+        "who": "coach",
+        "name": "샬케 감독",
+        "do": "cheer",
+        "mood": "happy",
+        "reenact": true,
+        "place": "pitch",
+        "title": "12월 21일 홈경기"
+      }
+    },
+    {
+      "say": "장내 아나운서의 골 함성은 오 초 동안 이어졌고요.",
+      "caption": "장내 아나운서의 골 함성은 5초 동안 이어졌고요.",
+      "pop": "5초",
+      "visual": {
+        "type": "place",
+        "place": "stadium",
+        "sport": "soccer",
+        "title": "분데스리가 14라운드",
+        "board": [
+          "샬케 1 : 0 글라트바흐",
+          "전반 30분 황희찬"
+        ]
+      }
+    },
+    {
+      "say": "더 이상한 건, 이 골이 결승골도 아니었다는 거예요.",
+      "caption": "더 이상한 건, 이 골이 결승골도 아니었다는 거예요.",
+      "pop": "결승골도 아니었다",
+      "visual": {
+        "type": "screen",
+        "kind": "score",
+        "title": "최종 점수",
+        "score": {
+          "league": "분데스리가 14라운드",
+          "home": "샬케",
+          "away": "글라트바흐",
+          "h": 2,
+          "a": 1,
+          "status": "경기 종료",
+          "events": [
+            {
+              "min": "30'",
+              "text": "황희찬 선제골",
+              "side": "home"
+            },
+            {
+              "min": "50'",
+              "text": "클라인딘스트 동점골",
+              "side": "away"
+            },
+            {
+              "min": "90+4'",
+              "text": "아이한 헤더 결승골",
+              "side": "home"
+            }
+          ]
+        },
+        "source": "보도 종합(스포츠경향·더팩트)"
+      }
+    },
+    {
+      "say": "샬케가 이번 시즌 홈에서 넣은, 첫 리그 골이었거든요.",
+      "caption": "샬케가 이번 시즌 홈에서 넣은, 첫 리그 골이었거든요.",
+      "pop": "첫 리그 골",
+      "beat": "answer",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Veltins Arena by Arne Mueseler.jpg"
+        },
+        "title": "샬케 홈구장",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "mark": {
+          "shape": "stamp",
+          "text": "6경기 0골",
+          "at": [
+            0.5,
+            0.8
+          ],
+          "size": 0.55,
+          "when": "홈에서"
+        },
+        "fallback": {
+          "type": "place",
+          "place": "stadium",
+          "sport": "soccer",
+          "board": [
+            "앞선 홈 6경기 0골"
+          ]
+        }
+      }
+    },
+    {
+      "say": "그런데 구 일 전 샬케 첫 골은, 하필 옛 팀 함부르크를 상대로 넣었어요.",
+      "caption": "그런데 9일 전 샬케 첫 골은, 하필 옛 팀 함부르크를 상대로 넣었어요.",
+      "pop": "옛 팀",
+      "beat": "twist",
+      "visual": {
+        "type": "act",
+        "who": "soccer",
+        "name": "황희찬",
+        "do": "kick",
+        "mood": "happy",
+        "reenact": true,
+        "place": "pitch",
+        "title": "12월 12일 함부르크전"
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:RK 1009 9831 Volksparkstadion.jpg"
+          },
+          "title": "함부르크 홈구장",
+          "cue": "옛 팀",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "mark": {
+            "shape": "circle",
+            "at": [
+              0.5,
+              0.5
+            ],
+            "size": 0.45
+          },
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "soccer"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "추가 시간 결승골, 삼 년 칠 개월 만의 연승이었어요.",
+      "caption": "추가 시간 결승골, 3년 7개월 만의 연승이었어요.",
+      "pop": "3년 7개월",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Exterior of Veltins-Arena.jpg"
+        },
+        "focus": [
+          0.45,
+          0.45
+        ],
+        "mark": {
+          "shape": "stamp",
+          "text": "연승",
+          "at": [
+            0.5,
+            0.75
+          ],
+          "size": 0.5,
+          "when": "연승이었어요"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "trophy"
+          }
+        }
+      }
+    }
+  ]
+}

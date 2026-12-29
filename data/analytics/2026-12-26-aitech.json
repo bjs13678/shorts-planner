@@ -166,23 +166,23 @@
    "channel": "나즐TV",
    "published": "2026-12-23",
    "duration_s": 39,
-   "views": 78301,
-   "likes": 847,
-   "comments": 206,
+   "views": 79420,
+   "likes": 855,
+   "comments": 209,
    "state": "정상",
    "url": "https://www.youtube.com/watch?v=tSh_ErjddhQ",
    "top_comments": [
     {
      "text": "그냥 쓰지말라는걸 길게 말한것",
-     "likes": 175,
+     "likes": 177,
      "at": "2026-12-23 08:57",
      "replies": 3
     },
     {
      "text": "많이 써놓은건 문제발생시 니잘못입니다를 위한 큰그림 입니다.",
-     "likes": 119,
+     "likes": 120,
      "at": "2026-12-23 13:41",
-     "replies": 4
+     "replies": 5
     },
     {
      "text": "저래도 산다는게 진짜... 종교 맞는듯",
@@ -204,26 +204,20 @@
     },
     {
      "text": "핸드폰으로 사용 못쓰면 냄비 받침 으로 써야지 어쩌냐 다른 용도로 쓸수 있는 아이디어 공유 합시다",
-     "likes": 7,
+     "likes": 8,
      "at": "2026-12-23 16:22",
      "replies": 2
-    },
-    {
-     "text": "신주단지 모시듯 모셔야하네..",
-     "likes": 24,
-     "at": "2026-12-23 14:09",
-     "replies": 1
-    },
-    {
-     "text": "대가리가 나빠서 듀오를 쓰는데 외워야 할 게 너무 많음. ㅋㅋ",
-     "likes": 12,
-     "at": "2026-12-23 13:30",
-     "replies": 0
     },
     {
      "text": "갤럭시: 걍 편히 써~",
      "likes": 3,
      "at": "2026-12-24 11:31",
+     "replies": 0
+    },
+    {
+     "text": "대가리가 나빠서 듀오를 쓰는데 외워야 할 게 너무 많음. ㅋㅋ",
+     "likes": 12,
+     "at": "2026-12-23 13:30",
      "replies": 0
     },
     {
@@ -239,15 +233,15 @@
      "replies": 0
     },
     {
+     "text": "신주단지 모시듯 모셔야하네..",
+     "likes": 24,
+     "at": "2026-12-23 14:09",
+     "replies": 1
+    },
+    {
      "text": "역시 아무나 쓸 수 없는 갬성~",
      "likes": 0,
      "at": "2026-12-24 13:58",
-     "replies": 0
-    },
-    {
-     "text": "연식님 그렇다네요.",
-     "likes": 2,
-     "at": "2026-12-24 07:48",
      "replies": 0
     },
     {
@@ -257,15 +251,15 @@
      "replies": 0
     },
     {
-     "text": "어느폰이나 바닷물이나 수영장물은 조심해야하긴하죠",
-     "likes": 1,
-     "at": "2026-12-23 14:31",
-     "replies": 0
-    },
-    {
      "text": "내 주변에 아이폰 듀오 사용자 꽤 많은데, 고장난 사람 한명도 없음.. 대신 전부 정말 조심스럽게 열고 닫으면서 쓰고 있긴 함. 대부분 저 조심하라는거 이미 지키면서 쓰고 있음. 근데 막상 나도 구경한다고 열고 닫을때 하도 이슈 많아서 자연스럽게 저렇게 조심하게 됨 ㅋㅋ",
      "likes": 0,
      "at": "2026-12-24 11:21",
+     "replies": 0
+    },
+    {
+     "text": "연식님 그렇다네요.",
+     "likes": 2,
+     "at": "2026-12-24 07:48",
      "replies": 0
     },
     {
@@ -275,21 +269,27 @@
      "replies": 0
     },
     {
+     "text": "어느폰이나 바닷물이나 수영장물은 조심해야하긴하죠",
+     "likes": 1,
+     "at": "2026-12-23 14:31",
+     "replies": 0
+    },
+    {
      "text": "이제 파손은 고객 책임 무상 수리 끝",
      "likes": 0,
      "at": "2026-12-24 05:09",
      "replies": 0
     },
     {
-     "text": "잘 모르시는 분들이 많은거같은데 폴드도 비슷한 내용으로 문서에 적혀 있습니다",
+     "text": "감상용으로 벽에 걸어놔라",
      "likes": 0,
-     "at": "2026-12-26 09:35",
+     "at": "2026-12-24 08:44",
      "replies": 0
     },
     {
-     "text": "고장나면 AS안해주겠다는 가이드라인 올린거지 뭘.",
-     "likes": 1,
-     "at": "2026-12-25 03:37",
+     "text": "애플 : 공지까지했는데 고장났어?수리안해줘",
+     "likes": 0,
+     "at": "2026-12-26 21:31",
      "replies": 0
     }
    ]
@@ -332,6 +332,65 @@
     "base": {
      "yt_views": {
       "median": 1,
+      "n": 9
+     },
+     "ig_views": {
+      "median": 0,
+      "n": 9
+     }
+    }
+   }
+  },
+  "d3": {
+   "at": "2026-12-29 17:03",
+   "hours_after": 71.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/vAUtI1ETr0Q",
+    "views": 3,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 30,
+    "state": "정상",
+    "analytics": {
+     "views": 2,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 11,
+     "averageViewPercentage": 39.67,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)",
+    "traffic": {
+     "YT_SEARCH": 2
+    },
+    "searches": {}
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhZ-7cjTOwz/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 103,
+     "reach": 99,
+     "saved": 1,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 3045,
+     "ig_reels_video_view_total_time": 307624,
+     "reels_skip_rate": 73,
+     "avg_watch_s": 3.0
+    }
+   },
+   "vs_usual": {
+    "yt": 0.75,
+    "ig": null,
+    "base": {
+     "yt_views": {
+      "median": 4,
       "n": 9
      },
      "ig_views": {

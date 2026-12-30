@@ -1,0 +1,754 @@
+{
+  "date": "2026-12-30",
+  "slug": "2026-12-30-econ-pol",
+  "account": "econ",
+  "niche": "politics",
+  "label": "달라지는 제도",
+  "post_time": "18:00",
+  "auto_publish": true,
+  "topic": "월급이 물가만큼만 올라도 세금이 늘던 이유(과세표준 구간이 2023년 이후 그대로, 물가 7.3%·근로소득세수 31.5%)와 12월 29일 정부 '월급방위대' 1호 과제: 6%·15% 칸 상단을 1,400만→1,500만·5,000만→5,300만 원으로(약 7%), 식대 비과세 월 20만→25만 원, 연봉 5천만 원 약 19만 원 감세. 그런데 줄어드는 돈은 연봉이 높을수록 커서 최대 약 55만 원 → 1억 2천만 원 초과 공제 축소. 세금 안 내던 직장인은 변화 없음. '찔끔'(8,800만 원 위 칸 18년째 그대로) 대 재경부 '할 수 있는 최대', 대통령 '2조6000억원이 찔끔은 아닐 것'. 소득세법 개정 뒤 2027년 소득분부터, 이후 2년마다",
+  "title_bar": "월급 그대로인데\n세금은 왜?",
+  "story": {
+    "clash": "실제 살림은 그대로인데(월급이 물가만큼만 오름) 세금은 늘었다",
+    "gap": "왜 늘었나, 그리고 이제 얼마나 돌려받나",
+    "answer": "세율 칸의 경계가 2023년 이후 그대로라 월급 일부가 윗칸으로 밀렸고, 정부가 칸을 7% 올리고 식대 비과세를 늘리면 연봉 5천만 원 직장인은 한 해 약 19만 원이 준다",
+    "twist": "그런데 줄어드는 돈은 연봉이 높을수록 커서 많게는 약 55만 원이다",
+    "ending": "mirror"
+  },
+  "footnote": "2026.12.30 보도 기준 · 금액은 정부 추산, 개인별 공제에 따라 다름 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "sources": [
+    "매일경제 2026-12-30 https://www.mk.co.kr/news/economy/12246001 (구간별 세율·바뀌는 상한, 물가 7.3%, 근로소득세수 59.1조→77.7조, 연봉 5천만 원 약 19만 원, 2년마다, 1억 2천만 원 초과 공제 축소, 내년 소득분부터)",
+    "매일경제 2026-12-29 https://www.mk.co.kr/news/economy/12245380 ('찔끔 감세', 8800만 원 초과 구간 2008년 이후 18년째 그대로)",
+    "연합인포맥스 2026-12-29 https://news.einfomax.co.kr/news/articleView.html?idxno=4451730 (7% 상향, 세수 2.6조, 재경부 '할 수 있는 최대', 최대 55만 원, 면세자에 대한 청와대 설명)",
+    "스트레이트뉴스 2026-12-30 https://www.straightnews.co.kr/news/articleView.html?idxno=318935 (대통령 X 글)"
+  ],
+  "scenes": [
+    {
+      "say": "월급이 물가만큼만 올라도, 세금은 더 늘었어요.",
+      "caption": "월급이 물가만큼만 올라도, 세금은 더 늘었어요.",
+      "visual": {
+        "type": "object",
+        "title": "급여 명세서",
+        "stage": "light",
+        "view": "top",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "급여 명세서",
+              "sub": "직장인 예시",
+              "rows": [
+                [
+                  "식대 비과세",
+                  "월 20만 원"
+                ],
+                [
+                  "소득세",
+                  "○○○"
+                ],
+                [
+                  "실수령",
+                  "○○○"
+                ]
+              ],
+              "stamp": "세금↑"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "say": "이천이십삼 년 이후 물가는 칠 점 삼 퍼센트 올랐어요.",
+      "caption": "2023년 이후 물가는 7.3% 올랐어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Chuseok, Seoul, Korea September, 2013 (9800285474).jpg"
+        },
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "gold"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "stock": "supermarket cart aisle shopping",
+            "id": 47601
+          },
+          "cue": "물가는",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "gold"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "그사이 직장인이 낸 근로소득세는, 삼십일 점 오 퍼센트 늘었죠.",
+      "caption": "그사이 직장인이 낸 근로소득세는, 31.5% 늘었죠.",
+      "visual": {
+        "type": "compare",
+        "title": "2023년 → 올해",
+        "trend": "up",
+        "items": [
+          {
+            "label": "물가",
+            "value": 7.3,
+            "text": "+7.3%"
+          },
+          {
+            "label": "근로소득세",
+            "value": 31.5,
+            "text": "+31.5%"
+          }
+        ],
+        "note": "세수 59.1조→77.7조(재추계)"
+      }
+    },
+    {
+      "say": "소득세는 칸마다 세율이 달라요. 첫 칸은 육 퍼센트, 둘째 칸은 십오 퍼센트예요.",
+      "caption": "소득세는 칸마다 세율이 달라요. 첫 칸은 6%, 둘째 칸은 15%예요.",
+      "visual": {
+        "type": "object",
+        "title": "과세표준 구간",
+        "stage": "light",
+        "view": "orbit",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              1.0,
+              0.8,
+              1.0
+            ],
+            "pos": [
+              -1.1,
+              0.4,
+              0
+            ],
+            "color": "#9FC2FF",
+            "finish": "matte"
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.0,
+              1.6,
+              1.0
+            ],
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#5C8FF0",
+            "finish": "matte"
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.0,
+              2.4,
+              1.0
+            ],
+            "pos": [
+              1.1,
+              1.2,
+              0
+            ],
+            "color": "#2F5FB3",
+            "finish": "matte"
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.0,
+              0.06,
+              1.0
+            ],
+            "pos": [
+              -1.1,
+              0.83,
+              0
+            ],
+            "color": "#EDEFF2",
+            "finish": "glow"
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.0,
+              0.06,
+              1.0
+            ],
+            "pos": [
+              0,
+              1.63,
+              0
+            ],
+            "color": "#EDEFF2",
+            "finish": "glow"
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.0,
+              0.06,
+              1.0
+            ],
+            "pos": [
+              1.1,
+              2.43,
+              0
+            ],
+            "color": "#EDEFF2",
+            "finish": "glow"
+          },
+          {
+            "shape": "box",
+            "size": [
+              3.4,
+              0.08,
+              1.4
+            ],
+            "pos": [
+              0,
+              0.04,
+              0
+            ],
+            "color": "#D9DCE0",
+            "finish": "concrete"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "6% ~1,400만",
+            "at": [
+              -1.1,
+              0.86,
+              0
+            ]
+          },
+          {
+            "text": "15% ~5,000만",
+            "at": [
+              0,
+              1.66,
+              0
+            ]
+          },
+          {
+            "text": "24% ~8,800만",
+            "at": [
+              1.1,
+              2.46,
+              0
+            ]
+          }
+        ]
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "소득세 세율",
+          "lines": [
+            "첫 칸 6%",
+            "둘째 칸 15%"
+          ],
+          "highlight": "15%",
+          "bg": {
+            "commons": "File:정부세종청사 중앙동.jpg"
+          },
+          "cue": "첫 칸은"
+        }
+      ]
+    },
+    {
+      "say": "그런데 이 칸의 경계는, 이천이십삼 년 이후 그대로였어요.",
+      "caption": "그런데 이 칸의 경계는, 2023년 이후 그대로였어요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "과세표준 구간 경계",
+        "lines": [
+          "2023년부터",
+          "그대로"
+        ],
+        "highlight": "그대로",
+        "bg": {
+          "commons": "File:정부세종청사 중앙동.jpg"
+        }
+      }
+    },
+    {
+      "say": "그래서 월급이 물가만큼만 올라도, 일부가 윗칸으로 넘어가요. 이른바 스텔스 증세죠.",
+      "caption": "그래서 월급이 물가만큼만 올라도, 일부가 윗칸으로 넘어가요. 이른바 '스텔스 증세'죠.",
+      "pop": "스텔스증세",
+      "visual": {
+        "type": "flow",
+        "title": "스텔스 증세",
+        "steps": [
+          {
+            "text": "월급이 물가만큼 오름",
+            "sub": "실제 살림은 그대로"
+          },
+          {
+            "text": "일부가 윗칸으로"
+          },
+          {
+            "text": "더 높은 세율",
+            "sub": "세금만 늘어남"
+          }
+        ]
+      }
+    },
+    {
+      "say": "그러자 정부가 어제, 이 칸을 칠 퍼센트쯤 올리겠다고 했어요.",
+      "caption": "그러자 정부가 어제, 이 칸을 7%쯤 올리겠다고 했어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:청와대 정문.jpg"
+        },
+        "focus": [
+          0.4,
+          0.5
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "power"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "screen",
+          "kind": "alerts",
+          "title": "12월 29일",
+          "date": "12월 29일 화요일",
+          "alerts": [
+            {
+              "app": "뉴스",
+              "title": "소득세 과표구간 상향",
+              "text": "월급방위대 1호 과제 발표"
+            }
+          ],
+          "cue": "이 칸을"
+        }
+      ]
+    },
+    {
+      "say": "첫 칸 끝은 천오백만 원, 둘째 칸 끝은 오천삼백만 원으로요.",
+      "caption": "첫 칸 끝은 1,500만 원, 둘째 칸 끝은 5,300만 원으로요.",
+      "visual": {
+        "type": "points",
+        "title": "바뀌는 칸(과세표준)",
+        "items": [
+          "6%: 1,400만 → 1,500만",
+          "15%: 5,000만 → 5,300만",
+          "24%: 8,800만 그대로"
+        ]
+      }
+    },
+    {
+      "say": "회사에서 받는 식대도, 세금 안 매기는 몫이 월 이십만에서 이십오만 원으로 늘어요.",
+      "caption": "회사에서 받는 식대도, 세금 안 매기는 몫이 월 20만에서 25만 원으로 늘어요.",
+      "pop": "25만 원",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Dongdaemun Shopping Complex, Seoul 2.jpg"
+        },
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "restaurant kitchen wok fire",
+            "id": 102181
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "stock": "restaurant kitchen wok fire",
+            "id": 102181
+          },
+          "cue": "월 20만에서",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "gold"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "그래서 연봉 오천만 원 직장인이면, 한 해 약 십구만 원이 줄어요.",
+      "caption": "그래서 연봉 5천만 원 직장인이면, 한 해 약 19만 원이 줄어요.",
+      "beat": "answer",
+      "visual": {
+        "type": "object",
+        "title": "한 해 줄어드는 세금",
+        "stage": "light",
+        "view": "top",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "줄어드는 세금",
+              "sub": "연봉 5천만 원 예시",
+              "rows": [
+                [
+                  "세율 칸 조정",
+                  "약 9.9만 원"
+                ],
+                [
+                  "식대 비과세",
+                  "약 9만 원"
+                ],
+                [
+                  "합계",
+                  "약 19만 원"
+                ]
+              ],
+              "stamp": "-19만"
+            }
+          }
+        ]
+      },
+      "shots": [
+        {
+          "type": "stat",
+          "label": "한 해 줄어드는 세금",
+          "value": "19",
+          "unit": "만 원",
+          "note": "연봉 5천만 원·식대 25만 원 예시",
+          "bg": {
+            "commons": "File:Dongdaemun Shopping Complex, Seoul 2.jpg"
+          },
+          "cue": "한 해"
+        }
+      ]
+    },
+    {
+      "say": "그런데 줄어드는 돈은 연봉이 높을수록 커요. 많게는 오십오만 원까지요.",
+      "caption": "그런데 줄어드는 돈은 연봉이 높을수록 커요. 많게는 55만 원까지요.",
+      "beat": "twist",
+      "visual": {
+        "type": "scale",
+        "title": "한 해 줄어드는 세금",
+        "items": [
+          {
+            "label": "연봉 5천만",
+            "value": 19,
+            "text": "약 19만 원",
+            "shape": "coins"
+          },
+          {
+            "label": "많게는",
+            "value": 55,
+            "text": "약 55만 원",
+            "shape": "coins"
+          }
+        ]
+      }
+    },
+    {
+      "say": "정부도 이걸 알고, 연봉 일억 이천만 원이 넘으면 공제를 조금 줄이기로 했어요.",
+      "caption": "정부도 이걸 알고, 연봉 1억 2천만 원이 넘으면 공제를 조금 줄이기로 했어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:정부세종청사 중앙동.jpg"
+        },
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "power"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "연봉 1억 2천만 원 초과",
+          "lines": [
+            "근로소득",
+            "세액공제",
+            "축소"
+          ],
+          "highlight": "축소",
+          "bg": {
+            "commons": "File:정부세종청사 중앙동.jpg"
+          },
+          "cue": "공제를"
+        }
+      ]
+    },
+    {
+      "say": "아예 빠지는 사람도 있어요. 세금을 안 내던 직장인은, 줄어들 세금이 없죠.",
+      "caption": "아예 빠지는 사람도 있어요. 세금을 안 내던 직장인은, 줄어들 세금이 없죠.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Sejong Center and MOFA along Sejong-daero in 2020.jpg"
+        },
+        "focus": [
+          0.65,
+          0.4
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "power"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "근로소득세 0원이던 직장인",
+          "lines": [
+            "줄어들",
+            "세금 없음"
+          ],
+          "highlight": "세금 없음",
+          "bg": {
+            "commons": "File:Dongdaemun Shopping Complex, Seoul 2.jpg"
+          },
+          "cue": "세금을 안"
+        }
+      ]
+    },
+    {
+      "say": "청와대는 이분들은, 소득을 올려 돕겠다고 했고요.",
+      "caption": "청와대는 이분들은, 소득을 올려 돕겠다고 했고요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:청와대 정문.jpg"
+        },
+        "focus": [
+          0.62,
+          0.45
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "power"
+          }
+        }
+      }
+    },
+    {
+      "say": "걱정은 양쪽에서 나와요. 한쪽은 찔끔 감세래요. 팔천팔백만 원 위 칸은, 십팔 년째 그대로라고요.",
+      "caption": "걱정은 양쪽에서 나와요. 한쪽은 '찔끔 감세'래요. 8,800만 원 위 칸은, 18년째 그대로라고요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "걱정은 양쪽에서",
+        "lines": [
+          "너무 적다",
+          "더는 어렵다"
+        ],
+        "bg": {
+          "commons": "File:청와대 정문.jpg"
+        }
+      },
+      "shots": [
+        {
+          "type": "source",
+          "outlet": "매일경제",
+          "date": "12.29",
+          "headline": "스텔스 증세 막는다더니 ‘찔끔 감세’...연봉 5천만원, 연 19만원 절세",
+          "highlight": "‘찔끔 감세’",
+          "quote": "다만 2008년부터 18년째 변동이 없는 과표 8800만원 초과 구간은 이번에도 개편 대상에서 빠졌다.",
+          "url": "https://www.mk.co.kr/news/economy/12245380",
+          "bg": {
+            "commons": "File:Chuseok, Seoul, Korea September, 2013 (9800285474).jpg"
+          },
+          "cue": "한쪽은"
+        },
+        {
+          "type": "stat",
+          "label": "24% 칸이 끝나는 곳",
+          "value": "8,800",
+          "unit": "만 원",
+          "delta": "2008년 이후 그대로",
+          "note": "18년째 · 매일경제 12.29",
+          "bg": {
+            "commons": "File:청와대 정문.jpg"
+          },
+          "cue": "18년째"
+        }
+      ]
+    },
+    {
+      "say": "다른 쪽은 세금 낼 바탕을 걱정해요. 재정경제부는 이번이 할 수 있는 최대라고 했죠.",
+      "caption": "다른 쪽은 세금 낼 바탕을 걱정해요. 재정경제부는 이번이 할 수 있는 최대라고 했죠.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:정부세종청사 중앙동.jpg"
+        },
+        "focus": [
+          0.4,
+          0.5
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "power"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "quote",
+          "speaker": "재경부 관계자",
+          "role": "재정경제부",
+          "platform": "세종 백브리핑",
+          "date": "12.29",
+          "text": "이번 과표 조정은 할 수 있는 한 최대한으로 한 것",
+          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451730",
+          "bg": {
+            "commons": "File:정부세종청사 중앙동.jpg"
+          },
+          "cue": "재정경제부는"
+        }
+      ]
+    },
+    {
+      "say": "대통령은 찔끔이라는 글에, 줄어드는 세금이 한 해 이조 육천억 원이라고 답했어요.",
+      "caption": "대통령은 '찔끔'이라는 글에, 줄어드는 세금이 한 해 2조 6천억 원이라고 답했어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:청와대 정문.jpg"
+        },
+        "focus": [
+          0.3,
+          0.5
+        ],
+        "lines": [
+          "2조 6천억이",
+          "찔끔?"
+        ],
+        "highlight": "찔끔?",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "power"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "swarm",
+          "mode": "stack",
+          "title": "한 해 줄어드는 세금",
+          "items": [
+            {
+              "label": "칸 조정",
+              "value": 26000,
+              "text": "약 2.6조"
+            },
+            {
+              "label": "식대",
+              "value": 1400,
+              "text": "약 1,400억"
+            }
+          ],
+          "cue": "2조 6천억 원이라고"
+        }
+      ]
+    },
+    {
+      "say": "언제부터냐면, 국회가 소득세법을 고치면 내년 소득분부터예요.",
+      "caption": "언제부터냐면, 국회가 소득세법을 고치면 내년 소득분부터예요.",
+      "visual": {
+        "type": "place",
+        "place": "assembly",
+        "title": "소득세법 개정",
+        "board": [
+          "국회 통과가 먼저",
+          "2027년 소득분부터"
+        ]
+      }
+    },
+    {
+      "say": "그 뒤로는 이 년마다, 물가를 따라 칸을 다시 맞추겠다고 했어요.",
+      "caption": "그 뒤로는 2년마다, 물가를 따라 칸을 다시 맞추겠다고 했어요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "그 뒤로는",
+        "lines": [
+          "2년마다",
+          "물가 따라",
+          "칸 조정"
+        ],
+        "highlight": "2년마다",
+        "bg": {
+          "commons": "File:청와대 정문.jpg"
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Chuseok, Seoul, Korea September, 2013 (9800285474).jpg"
+          },
+          "focus": [
+            0.4,
+            0.5
+          ],
+          "cue": "칸을",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "gold"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "국회를 넘으면, 이번엔 세금 칸도 물가를 따라가요.",
+      "caption": "국회를 넘으면, 이번엔 세금 칸도 물가를 따라가요.",
+      "visual": {
+        "type": "again",
+        "mark": {
+          "shape": "stamp",
+          "text": "칸도 따라",
+          "at": [
+            0.5,
+            0.42
+          ],
+          "size": 0.55
+        }
+      }
+    }
+  ]
+}

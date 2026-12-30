@@ -652,6 +652,26 @@ def notify(lines):
     save(f, st)
 
 
+VOICE_NOTE = "영상이 원래 목소리 대신 무료 목소리로 올라간 까닭 확인하기 (ElevenLabs 이번 달 이용량이 바닥났을 수 있어요)"
+
+
+def voice_note(vid, src):
+    """원래 목소리로 녹음하지 못해 무료 목소리로 올린 영상이면 그날 소식에 알린다 (일주일에 한 번만). 실패해도 게시는 계속."""
+    try:
+        m = json.loads((src.parent / "manifest.json").read_text(encoding="utf-8"))
+        v = next((x for x in m.get("variants", []) if x.get("id") == vid), {})
+        if "기본 목소리" not in v.get("name", ""):
+            return
+        f, today = ROOT / "data" / "report_state.json", datetime.now(KST).date()
+        last = load(f).get("voice_note")
+        if last and (today - datetime.strptime(last, "%Y-%m-%d").date()).days < 7:
+            return
+        notify([VOICE_NOTE])
+        save(f, {**load(f), "voice_note": str(today)})
+    except Exception as e:  # noqa: BLE001
+        print(f"목소리 알림 건너뜀: {e}", file=sys.stderr)
+
+
 # ---------- 본체 ----------
 
 def texts(slug):
@@ -743,6 +763,7 @@ def run(force=None):
                     failed.append(f"{NAMES[p]} 실패 ({n}/{MAX_TRIES}번째): {scrub(str(e))[:200]}\n{more}")
                 save(POSTS, posts)
             if done:
+                voice_note(vid, src)
                 msgs.append(f"🚀 {tag} · {vid}안을 올렸어요\n" + "\n".join(done))
             if failed:
                 msgs.append(f"⚠️ {tag} · {vid}안\n" + "\n".join(failed))

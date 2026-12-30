@@ -436,7 +436,7 @@ def clip_pick(q, skip=()):
     return next((int(i) for _, i, c in clip_find(q) if key and int(i) not in skip and all(_clip_has(c, w) for w in key)), None)
 
 
-def _lately(days=7, what=r'"stock"[^{}]*?"id":\s*(\d+)'):
+def _lately(days=3, what=r'"stock"[^{}]*?"id":\s*(\d+)'):
     """최근 며칠 스펙에서 쓴 스톡 번호(what이 사진이면 파일 이름) → 그 영상 이름."""
     out, day = {}, None
     for f in sorted((ROOT / "briefs").glob("20*.video.json"), reverse=True):

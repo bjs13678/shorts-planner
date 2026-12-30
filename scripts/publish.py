@@ -170,8 +170,9 @@ def auto_check(slug, c=None):
         why.append("투자 권유처럼 들리는 표현: " + ", ".join(hit))
     if spec.get("niche") in ("market", None) and "투자 권유" not in (spec.get("footnote", "") + ig_cap + yt_desc):
         why.append("'투자 권유가 아닌 정보 제공 목적' 고지가 없음")
-    if len(said) > 420:
-        why.append(f"내레이션이 너무 김 ({len(said)}자, 60초 넘을 수 있음)")
+    most = int((c.get("script") or {}).get("max_chars", 1300)) + 50
+    if len(said) > most:
+        why.append(f"내레이션이 너무 김 ({len(said)}자, 3분을 넘어 유튜브 쇼츠가 아니게 될 수 있음)")
     if not ig_cap or not yt_title:
         why.append("기획안에서 인스타 캡션이나 유튜브 제목을 찾지 못함")
     brief = ROOT / "briefs" / f"{slug}.md"

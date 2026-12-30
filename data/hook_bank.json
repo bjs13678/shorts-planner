@@ -2196,5 +2196,27 @@
     "views": 35732,
     "ratio": 7.2,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-31",
+    "niche": "ai",
+    "hook": "Stop Saying Please to ChatGPT",
+    "hook_type": "통념깨기형",
+    "source_title": "Rahul Sharma",
+    "url": "https://www.youtube.com/shorts/ves_Ijo7Vp4",
+    "views": 328522,
+    "ratio": 209.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-31",
+    "niche": "tech",
+    "hook": "안 쓰는 폰, 버리지 말고 공짜 클라우드로 쓰세요",
+    "hook_type": "경고형",
+    "source_title": "AI 파베르",
+    "url": "https://www.youtube.com/shorts/6Rkk81Rhf5I",
+    "views": 38588,
+    "ratio": 7.3,
+    "verified": false
   }
 ]

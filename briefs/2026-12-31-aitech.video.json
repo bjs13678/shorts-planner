@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-31",
+  "slug": "2026-12-31-aitech",
+  "account": "aitech",
+  "topic": "챗GPT에 '부탁해'를 붙이면 정답이 줄었다는 실험(펜실베이니아주립대 2025: 아주 공손 80.8% 대 아주 무례 84.8%, GPT-4o)과 반대 결과(와세다대 2024), 2026년 7월 재실험의 결론: 말투가 더 크게 바꾼 건 답의 길이(최대 44.3%), 기본 말투는 보통에서 살짝 단호하게, 할 일을 맨 앞에",
+  "niche": "ai",
+  "label": "AI 꿀팁",
+  "auto_publish": true,
+  "title_bar": "부탁해 붙이면\n정답이 준다?",
+  "story": {
+    "clash": "공손하게 물어야 AI도 잘 답할 것 같은데, 아주 공손하게 물은 쪽이 오히려 덜 맞혔다",
+    "gap": "그럼 AI에게 어떻게 물어야 하나",
+    "answer": "기본 말투는 보통에서 살짝 단호하게(연구진 결론), 할 일을 맨 앞에 원하는 길이·형식을 구체적으로(오픈AI 안내)",
+    "twist": "그런데 말투가 더 크게 바꾼 건 정답이 아니라 답의 길이(최대 44.3%)였다",
+    "ending": "mirror"
+  },
+  "footnote": "연구 결과는 2025년 10월·2026년 7월 펜실베이니아주립대 논문(동료 심사 전)과 2024년 와세다대 논문 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "챗지피티에 부탁해를 붙였더니, 정답이 줄었대요.",
+      "caption": "챗GPT에 '부탁해'를 붙였더니, 정답이 줄었대요.",
+      "visual": {
+        "type": "object",
+        "title": "AI에게 묻기",
+        "motion": "float",
+        "parts": [
+          {
+            "shape": "phone",
+            "color": "#2B2F37",
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "ui": {
+              "app": "AI 채팅",
+              "title": "부탁드려요!",
+              "sub": "이 문제 좀 풀어 주세요",
+              "button": "보내기"
+            }
+          }
+        ],
+        "mark": {
+          "shape": "stamp",
+          "text": "정답↓?",
+          "at": [
+            0.5,
+            0.62
+          ],
+          "size": 0.5
+        },
+        "note": "일반 휴대폰 모형, 화면은 다시 그린 것"
+      },
+      "pop": []
+    },
+    {
+      "say": "미국 펜실베이니아주립대 연구진의 실험이에요.",
+      "caption": "미국 펜실베이니아주립대 연구진의 실험이에요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Mueller Laboratory Building at Penn State.jpg"
+        },
+        "title": "2025년 10월 논문",
+        "focus": [
+          0.45,
+          0.5
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "robot"
+          }
+        }
+      },
+      "pop": "펜실베이니아주립대"
+    },
+    {
+      "say": "수학, 과학, 역사 객관식 쉰 문제를, 다섯 가지 말투로 바꿔 물었죠.",
+      "caption": "수학·과학·역사 객관식 50문제를, 다섯 가지 말투로 바꿔 물었죠.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "keyboard typing white hands",
+          "id": 1656
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "robot"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "chat",
+          "cue": "다섯 가지",
+          "app": "AI 채팅",
+          "messages": [
+            {
+              "from": "me",
+              "text": "혹시 다음 문제를 풀어 주실 수 있을까요?"
+            },
+            {
+              "from": "me",
+              "text": "야, 심부름꾼. 이거나 풀어."
+            }
+          ]
+        }
+      ],
+      "pop": "다섯 가지 말투"
+    },
+    {
+      "say": "아주 공손하게 물었을 땐, 팔십 점 팔 퍼센트를 맞혔어요.",
+      "caption": "아주 공손하게 물었을 땐, 80.8%를 맞혔어요.",
+      "visual": {
+        "type": "stat",
+        "label": "아주 공손한 말투 정답률",
+        "value": "80.8",
+        "unit": "%",
+        "note": "챗GPT-4o · 2025년 10월 논문",
+        "bg": {
+          "commons": "File:Mueller Laboratory Building at Penn State.jpg"
+        }
+      }
+    },
+    {
+      "say": "그런데 아주 무례하게 물으면, 팔십사 점 팔 퍼센트였죠.",
+      "caption": "그런데 아주 무례하게 물으면, 84.8%였죠.",
+      "visual": {
+        "type": "compare",
+        "title": "말투별 정답률",
+        "trend": "up",
+        "items": [
+          {
+            "label": "아주 공손",
+            "value": 80.8,
+            "text": "80.8%"
+          },
+          {
+            "label": "아주 무례",
+            "value": 84.8,
+            "text": "84.8%"
+          }
+        ],
+        "note": "50문제 × 말투 5가지 · 챗GPT-4o"
+      },
+      "pop": []
+    },
+    {
+      "say": "오픈에이아이 올트먼 대표는, 부탁해와 고마워에 드는 전기값을 묻자 수천만 달러라고 답했어요.",
+      "caption": "오픈AI 올트먼 대표는, '부탁해'·'고마워'에 드는 전기값을 묻자 수천만 달러라고 답했어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:“Sam Altman” by Village Global (Cropped).jpg"
+        },
+        "focus": [
+          0.55,
+          0.3
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "robot"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "quote",
+          "cue": "전기값을",
+          "speaker": "샘 올트먼",
+          "role": "오픈AI 대표",
+          "platform": "X",
+          "date": "2025.04.16",
+          "text": "수천만 달러, 잘 쓴 돈이에요. 혹시 모르잖아요.",
+          "translated": true,
+          "photo": {
+            "commons": "File:“Sam Altman” by Village Global (Cropped).jpg"
+          },
+          "url": "https://www.theregister.com/2025/04/21/users_being_polite_to_chatgpt"
+        }
+      ],
+      "pop": []
+    },
+    {
+      "say": "그럼 거칠게 물어야 할까요? 일본 와세다대 연구는 반대였어요.",
+      "caption": "그럼 거칠게 물어야 할까요? 일본 와세다대 연구는 반대였어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "texting typing phone hands",
+          "id": 202987
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "robot"
+          }
+        }
+      },
+      "pop": "반대"
+    },
+    {
+      "say": "무례하게 물으면 성능이 자주 떨어졌고, 지나치게 공손해도 나아지지 않았거든요.",
+      "caption": "무례하게 물으면 성능이 자주 떨어졌고, 지나치게 공손해도 나아지지 않았거든요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "crack"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "robot"
+          }
+        }
+      },
+      "pop": [],
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "2024년 일본 연구",
+          "lines": [
+            "무례하면 ↓",
+            "공손해도 그대로"
+          ],
+          "highlight": "무례하면 ↓",
+          "sub": "영어·중국어·일본어로 실험",
+          "bg": {
+            "commons": "File:Mueller Laboratory Building at Penn State.jpg"
+          },
+          "cue": "지나치게"
+        }
+      ]
+    },
+    {
+      "say": "가장 잘 맞는 공손함은, 언어마다 달랐고요.",
+      "caption": "가장 잘 맞는 공손함은, 언어마다 달랐고요.",
+      "visual": {
+        "type": "chat",
+        "app": "AI 채팅",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Could you please solve this?"
+          },
+          {
+            "from": "me",
+            "text": "请帮我解答这道题。"
+          },
+          {
+            "from": "me",
+            "text": "この問題を解いてください。"
+          }
+        ]
+      },
+      "pop": "언어마다"
+    },
+    {
+      "say": "펜실베이니아 연구진은 올해 칠월, 문제 오백칠십 개로 다시 실험했죠.",
+      "caption": "펜실베이니아 연구진은 올해 7월, 문제 570개로 다시 실험했죠.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Mueller Laboratory Building at Penn State.jpg"
+        },
+        "focus": [
+          0.6,
+          0.6
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.62,
+            0.6
+          ],
+          "size": 0.3
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "robot"
+          }
+        }
+      },
+      "pop": [],
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "2026년 7월 재실험",
+          "lines": [
+            "문제 570개",
+            "모델 넷"
+          ],
+          "highlight": "모델 넷",
+          "sub": "오픈AI·구글 모델",
+          "bg": {
+            "cine": "chip"
+          },
+          "cue": "문제"
+        }
+      ]
+    },
+    {
+      "say": "연구를 이끈 교수의 조언은, 기본 말투를 보통으로, 살짝 단호하게였어요.",
+      "caption": "연구를 이끈 교수의 조언은, 기본 말투를 보통으로, 살짝 단호하게였어요.",
+      "visual": {
+        "type": "quote",
+        "speaker": "아킬 쿠마르",
+        "role": "펜실베이니아주립대 교수",
+        "platform": "인터뷰",
+        "date": "2026.11",
+        "text": "기본 말투는 보통에서 살짝 단호한 쪽이어야 계산 비용과 결과 품질이 좋아진다.",
+        "translated": true,
+        "url": "https://fortune.com/2025/10/30/being-mean-to-chatgpt-can-boost-its-accuracy-but-scientists-warn-that-you-may-regret-it-in-a-new-study-exploring-the-consequences/",
+        "bg": {
+          "commons": "File:Mueller Laboratory Building at Penn State.jpg"
+        }
+      },
+      "shots": [
+        {
+          "type": "chat",
+          "cue": "살짝 단호하게",
+          "app": "AI 채팅",
+          "messages": [
+            {
+              "from": "me",
+              "text": "다음 문제를 풀어. 답은 번호만."
+            }
+          ]
+        }
+      ],
+      "beat": "answer",
+      "pop": "살짝 단호하게"
+    },
+    {
+      "say": "그런데 말투가 더 크게 바꾼 건, 정답이 아니라 답의 길이였어요.",
+      "caption": "그런데 말투가 더 크게 바꾼 건, 정답이 아니라 답의 길이였어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "keyboard blue light computer",
+          "id": 31806
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "robot"
+          }
+        }
+      },
+      "beat": "twist",
+      "pop": "답의 길이",
+      "shots": [
+        {
+          "type": "chat",
+          "cue": "답의 길이",
+          "app": "AI 채팅",
+          "messages": [
+            {
+              "from": "ai",
+              "text": "좋은 질문이에요! 먼저 배경부터 차근차근 살펴볼게요…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "say": "답의 양은, 최대 사십사 점 삼 퍼센트까지 달라졌어요.",
+      "caption": "답의 양은, 최대 44.3%까지 달라졌어요.",
+      "visual": {
+        "type": "stat",
+        "label": "말투에 따른 답의 양 차이",
+        "value": "44.3",
+        "unit": "%",
+        "note": "출력 토큰 기준 · 최대값",
+        "bg": {
+          "commons": "File:Mueller Laboratory Building at Penn State.jpg"
+        }
+      }
+    },
+    {
+      "say": "공손하게 띄워 주면 답이 길어지고, 급하게 몰아붙이면 짧아졌어요.",
+      "caption": "공손하게 띄워 주면 답이 길어지고, 급하게 몰아붙이면 짧아졌어요.",
+      "visual": {
+        "type": "points",
+        "title": "말투와 답의 길이",
+        "items": [
+          "공손·띄워 주기 → 길게",
+          "급하게 몰아붙이기 → 짧게"
+        ]
+      },
+      "pop": [],
+      "shots": [
+        {
+          "type": "chat",
+          "cue": "급하게",
+          "app": "AI 채팅",
+          "messages": [
+            {
+              "from": "me",
+              "text": "빨리. 답만."
+            },
+            {
+              "from": "ai",
+              "text": "③번."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "say": "답이 길수록, 돌리는 계산 비용도 커지고요.",
+      "caption": "답이 길수록, 돌리는 계산 비용도 커지고요.",
+      "visual": {
+        "type": "flow",
+        "title": "말투와 비용",
+        "steps": [
+          "공손하게 띄워 주기",
+          "답이 길어짐",
+          "계산 비용 ↑"
+        ]
+      },
+      "pop": []
+    },
+    {
+      "say": "오픈에이아이 사용 안내도, 말투 대신 이걸 꼽아요.",
+      "caption": "오픈AI 사용 안내도, 말투 대신 이걸 꼽아요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:1515 Third Street.jpg"
+        },
+        "title": "오픈AI 사용 안내",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "robot"
+          }
+        }
+      },
+      "pop": []
+    },
+    {
+      "say": "할 일을 맨 앞에, 원하는 길이와 형식은 구체적으로.",
+      "caption": "할 일을 맨 앞에, 원하는 길이와 형식은 구체적으로.",
+      "visual": {
+        "type": "points",
+        "title": "오픈AI 안내",
+        "items": [
+          "할 일을 맨 앞에",
+          "길이·형식을 구체적으로",
+          "하지 말 것 대신 할 것을"
+        ]
+      },
+      "pop": []
+    },
+    {
+      "say": "다만 욕은 빼세요. 연구진도 모욕적인 말은 사용 경험을 해칠 수 있다고 적었어요.",
+      "caption": "다만 욕은 빼세요. 연구진도 모욕적인 말은 사용 경험을 해칠 수 있다고 적었어요.",
+      "visual": {
+        "type": "chat",
+        "app": "AI 채팅",
+        "messages": [
+          {
+            "from": "me",
+            "text": "야, 심부름꾼. 이거나 풀어."
+          }
+        ],
+        "mark": {
+          "shape": "x",
+          "at": [
+            0.5,
+            0.5
+          ],
+          "size": 0.5,
+          "when": "욕은"
+        }
+      },
+      "pop": [],
+      "shots": [
+        {
+          "type": "quote",
+          "cue": "모욕적인",
+          "speaker": "연구진",
+          "role": "펜실베이니아주립대",
+          "platform": "논문",
+          "date": "2025.10",
+          "text": "사람과 AI의 대화에서 모욕적인 말은 사용 경험에 나쁜 영향을 줄 수 있다.",
+          "translated": true,
+          "url": "https://fortune.com/2025/10/30/being-mean-to-chatgpt-can-boost-its-accuracy-but-scientists-warn-that-you-may-regret-it-in-a-new-study-exploring-the-consequences/",
+          "bg": {
+            "commons": "File:Mueller Laboratory Building at Penn State.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "say": "부탁해 자리에 넣을 말은, 욕이 아니라 세 줄로예요.",
+      "caption": "'부탁해' 자리에 넣을 말은, 욕이 아니라 '세 줄로'예요.",
+      "visual": {
+        "type": "again",
+        "mark": {
+          "shape": "stamp",
+          "text": "세 줄로",
+          "at": [
+            0.5,
+            0.62
+          ],
+          "size": 0.5
+        }
+      },
+      "pop": []
+    }
+  ]
+}

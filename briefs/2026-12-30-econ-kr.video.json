@@ -1,0 +1,955 @@
+{
+  "date": "2026-12-30",
+  "slug": "2026-12-30-econ-kr",
+  "account": "econ",
+  "niche": "market",
+  "label": "오늘 한국 증시",
+  "post_time": "18:00",
+  "auto_publish": true,
+  "topic": "업비트(두나무)와 네이버파이낸셜 합병을 공정위가 금지: 겹치는 장사가 없는 회사끼리 막힌 첫 사례(2000년 이후 10번째 금지). 이유는 1위 플랫폼 둘이 이용자(N페이 포인트 2,800만여 명·업비트 1,300만여 명)를 한데 모으면 경쟁사가 밀려나고, 아직 법도 없는 원화 스테이블코인까지 발행·유통·결제를 한 집안이 쥔다는 것. 그런데 공정위 실무진은 지난달 '조건부 승인' 보고서를 냈었다. 두나무 장외 -25.49%, 매수청구 약속가 43만 9,252원의 4분의 1쯤. 처분 통지 30일 안 이의신청·소송 갈림길",
+  "title_bar": "업비트·네이버\n합병 왜 막혔나",
+  "story": {
+    "clash": "겹치는 장사가 없으면 독점이 아니라고 생각하는데, 장사가 전혀 다른 두 회사의 합병이 처음으로 막혔다",
+    "gap": "왜 막혔나",
+    "answer": "1위 플랫폼 둘이 이용자를 한 울타리에 모으면(포인트 연계·검색 우대·원화 스테이블코인 발행부터 결제까지) 다른 회사가 끼어들기 어렵다고 공정위가 봤다",
+    "twist": "그런데 공정위 실무진은 지난달 '조건 붙여 허락하자'는 보고서를 냈었다",
+    "ending": "cliffhanger"
+  },
+  "footnote": "2026.12.30 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "sources": [
+    "연합뉴스 2026-12-30 https://www.yna.co.kr/view/AKR20261230081551002 (불허 이유, 점유율·이용자 수, 10번째·서로 다른 시장 처음, 심사관 조건부 승인 보고서, 이순미 상임위원 발언, 제휴 가능)",
+    "더팩트 2026-12-30 https://news.tf.co.kr/read/economy/2407236.htm (정오 발표, 두나무 장외 11만4000원 -25.49%, 네이버 15만5100원 -1.65%)",
+    "연합뉴스 2026-12-30 https://www.yna.co.kr/view/AKR20261230045351008 (삼성SDS 장중 +6.60%→+0.85%, 두나무 지분 1,500여억 원)",
+    "머니앤로 2026-12-30 https://www.moneynlaw.co.kr/news/articleView.html?idxno=4416 (1주당 2.54주, 포인트 연계 예, 정정공시 재협의·일정 삭제, 30일 이의신청·소송)",
+    "서울파이낸스 2026-12-30 https://www.seoulfn.com/news/articleView.html?idxno=647283 (교환가액 43만9252원, 3분기 영업손실 35억 원)",
+    "비즈워치 2026-12-22 https://news.bizwatch.co.kr/article/finance/2026/12/22/0026 (스테이블코인 뜻, 법안 정무위 미상정)"
+  ],
+  "scenes": [
+    {
+      "say": "업비트와 네이버페이, 장사가 다른데 합병이 막혔어요.",
+      "caption": "업비트와 네이버페이, 장사가 다른데 합병이 막혔어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Upbit Entrence.jpg"
+        },
+        "focus": [
+          0.5,
+          0.42
+        ],
+        "mark": {
+          "shape": "stamp",
+          "text": "합병 불허",
+          "at": [
+            0.5,
+            0.55
+          ],
+          "size": 0.6
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "gate"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Naver HQ.jpg"
+          },
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "cue": "합병이",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "servers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "오늘 정오, 공정거래위원회가 두 회사를 합치는 걸 금지했어요.",
+      "caption": "오늘 정오, 공정거래위원회가 두 회사를 합치는 걸 금지했어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Korea Fair Trade Commission(South Korea).JPG"
+        },
+        "focus": [
+          0.42,
+          0.45
+        ],
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.41,
+            0.13
+          ],
+          "size": 0.35,
+          "when": "공정거래위원회"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "gate"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "screen",
+          "kind": "alerts",
+          "title": "정오 속보",
+          "date": "12월 30일 수요일",
+          "alerts": [
+            {
+              "app": "뉴스",
+              "title": "네이버·두나무 결합 금지",
+              "text": "간편결제·거래소 경쟁 제한 우려",
+              "time": "12:00"
+            }
+          ],
+          "cue": "두 회사를"
+        }
+      ]
+    },
+    {
+      "say": "업비트를 운영하는 두나무를, 네이버파이낸셜이 통째로 품는 계획이었죠.",
+      "caption": "업비트를 운영하는 두나무를, 네이버파이낸셜이 통째로 품는 계획이었죠.",
+      "pop": "통째로",
+      "visual": {
+        "type": "object",
+        "title": "주식 교환 계약",
+        "stage": "light",
+        "view": "top",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "주식교환 계약",
+              "sub": "2025년 11월 발표",
+              "rows": [
+                [
+                  "두나무 1주",
+                  "2.54주로"
+                ],
+                [
+                  "넘길 지분",
+                  "100%"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Naver HQ.jpg"
+          },
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "cue": "네이버파이낸셜이",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "servers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "이천 년 이후 열 번째 합병 금지인데, 다른 장사끼리 막힌 건 처음이에요.",
+      "caption": "2000년 이후 열 번째 합병 금지인데, 다른 장사끼리 막힌 건 처음이에요.",
+      "pop": "처음",
+      "visual": {
+        "type": "headline",
+        "kicker": "2000년 이후 10번째",
+        "lines": [
+          "다른 장사끼리",
+          "막힌 건",
+          "처음"
+        ],
+        "highlight": "처음",
+        "bg": {
+          "commons": "File:Korea Fair Trade Commission(South Korea).JPG"
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Korea Fair Trade Commission(South Korea).JPG"
+          },
+          "focus": [
+            0.7,
+            0.5
+          ],
+          "cue": "다른 장사끼리",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "gate"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "렌터카 일 위와 이 위처럼, 대부분 같은 장사끼리였죠.",
+      "caption": "렌터카 1위와 2위처럼, 대부분 같은 장사끼리였죠.",
+      "visual": {
+        "type": "object",
+        "title": "렌터카 1위·2위",
+        "stage": "light",
+        "view": "orbit",
+        "motion": "turntable",
+        "parts": [
+          {
+            "shape": "car",
+            "style": "sedan",
+            "color": "#D9DCE0",
+            "pos": [
+              0,
+              0,
+              -1.2
+            ]
+          },
+          {
+            "shape": "car",
+            "style": "sedan",
+            "color": "#2F6BFF",
+            "pos": [
+              0,
+              0,
+              1.2
+            ]
+          }
+        ],
+        "callouts": [
+          {
+            "text": "올해 1월 결합 금지",
+            "at": [
+              0,
+              1.6,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "say": "그런데 네이버는 결제와 검색, 업비트는 코인 거래소예요.",
+      "caption": "그런데 네이버는 결제와 검색, 업비트는 코인 거래소예요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "smartphone phone app finger hand",
+          "id": 131161
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "plug"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Bitcoin 2026.jpg"
+          },
+          "cue": "업비트는",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "gold"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "공정위가 본 건 장사가 아니라 사람이었어요. 네이버페이 포인트 이천팔백만여 명, 업비트 이용자 천삼백만여 명.",
+      "caption": "공정위가 본 건 장사가 아니라 사람이었어요. 네이버페이 포인트 2,800만여 명, 업비트 이용자 1,300만여 명.",
+      "visual": {
+        "type": "swarm",
+        "mode": "stack",
+        "title": "두 회사 이용자",
+        "items": [
+          {
+            "label": "N페이",
+            "value": 2800,
+            "text": "2,800만"
+          },
+          {
+            "label": "업비트",
+            "value": 1300,
+            "text": "1,300만"
+          }
+        ]
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Upbit Entrence.jpg"
+          },
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "cue": "업비트 이용자",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "plug"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "둘 다 일 위예요. 업비트는 코인 거래의 칠십 퍼센트쯤을 차지하죠.",
+      "caption": "둘 다 1위예요. 업비트는 코인 거래의 70%쯤을 차지하죠.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Naver HQ.jpg"
+        },
+        "focus": [
+          0.5,
+          0.35
+        ],
+        "lines": [
+          "간편결제",
+          "1위"
+        ],
+        "highlight": "1위",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "stat",
+          "label": "업비트 거래소 점유율",
+          "value": "70",
+          "unit": "%",
+          "note": "국내 코인 거래소 · 공정위 약",
+          "bg": {
+            "commons": "File:Upbit Entrence.jpg"
+          },
+          "cue": "업비트는"
+        }
+      ]
+    },
+    {
+      "say": "공정위가 든 예로, 업비트에서 네이버페이 포인트를 쓰고 쌓게 할 수 있어요.",
+      "caption": "공정위가 든 예로, 업비트에서 네이버페이 포인트를 쓰고 쌓게 할 수 있어요.",
+      "visual": {
+        "type": "object",
+        "title": "포인트 연계",
+        "stage": "light",
+        "motion": "float",
+        "parts": [
+          {
+            "shape": "phone",
+            "color": "#2B2F37",
+            "ui": {
+              "app": "코인 거래소",
+              "title": "포인트로 사기",
+              "sub": "공정위가 든 연계 예",
+              "rows": [
+                [
+                  "결제 포인트",
+                  "쓰기"
+                ],
+                [
+                  "거래하면",
+                  "쌓기"
+                ]
+              ],
+              "button": "연결하기"
+            }
+          }
+        ]
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Bitcoin 2026.jpg"
+          },
+          "cue": "쌓게",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "plug"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "네이버 검색 시세 칸에서, 업비트만 더 보여 줄 수도 있고요.",
+      "caption": "네이버 검색 시세 칸에서, 업비트만 더 보여 줄 수도 있고요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "laptop typing hands",
+          "id": 3576
+        },
+        "lines": [
+          "검색 시세에",
+          "업비트만?"
+        ],
+        "highlight": "업비트만?",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        }
+      }
+    },
+    {
+      "say": "사람이 많은 곳에 사람이 더 몰리는 것, 이걸 네트워크 효과라고 해요.",
+      "caption": "사람이 많은 곳에 사람이 더 몰리는 것, 이걸 네트워크 효과라고 해요.",
+      "pop": "네트워크효과",
+      "visual": {
+        "type": "flow",
+        "title": "네트워크 효과",
+        "steps": [
+          {
+            "text": "이용자가 많다"
+          },
+          {
+            "text": "쓸모가 커진다"
+          },
+          {
+            "text": "더 많이 몰린다",
+            "sub": "뒤따르는 회사는 들어오기 어려움"
+          }
+        ]
+      }
+    },
+    {
+      "say": "그러면 카카오페이, 토스, 빗썸, 코인원 같은 회사가 밀려날 수 있다고 봤어요.",
+      "caption": "그러면 카카오페이, 토스, 빗썸, 코인원 같은 회사가 밀려날 수 있다고 봤어요.",
+      "visual": {
+        "type": "points",
+        "title": "밀려날 수 있는 곳",
+        "items": [
+          "카카오페이",
+          "토스",
+          "빗썸",
+          "코인원"
+        ]
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "domino"
+          },
+          "title": "경쟁사가 밀려날 우려",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "gate"
+            }
+          },
+          "cue": "밀려날"
+        }
+      ]
+    },
+    {
+      "say": "공정위가 본 게 하나 더 있어요. 아직 세상에 없는 돈이에요.",
+      "caption": "공정위가 본 게 하나 더 있어요. 아직 세상에 없는 돈이에요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Trezor Safe 7.jpg"
+        },
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "lines": [
+          "아직",
+          "없는 돈"
+        ],
+        "highlight": "없는 돈",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "lock"
+          }
+        }
+      }
+    },
+    {
+      "say": "원화 스테이블코인. 일 코인을 일 원에 묶어 둔 디지털 돈이죠.",
+      "caption": "원화 스테이블코인. 1코인을 1원에 묶어 둔 디지털 돈이죠.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "bitcoin crypto coin",
+          "id": 27453
+        },
+        "title": "원화 스테이블코인",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "lock"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "원화 스테이블코인",
+          "lines": [
+            "1코인을",
+            "1원에",
+            "묶은 돈"
+          ],
+          "highlight": "1원에",
+          "bg": {
+            "commons": "File:Bitcoin 2026.jpg"
+          },
+          "cue": "1코인을"
+        }
+      ]
+    },
+    {
+      "say": "그런데 이 돈을 만들 법은, 지난주까지도 국회 상임위에 오르지 않았어요.",
+      "caption": "그런데 이 돈을 만들 법은, 지난주까지도 국회 상임위에 오르지 않았어요.",
+      "visual": {
+        "type": "place",
+        "place": "assembly",
+        "title": "디지털자산기본법",
+        "board": [
+          "정무위 상정 전",
+          "12월 22일 보도 기준"
+        ]
+      }
+    },
+    {
+      "say": "그래도 둘이 합치면, 이 돈을 찍고 팔고 쓰는 길을 한 집안이 쥘 수 있어요.",
+      "caption": "그래도 둘이 합치면, 이 돈을 찍고 팔고 쓰는 길을 한 집안이 쥘 수 있어요.",
+      "visual": {
+        "type": "flow",
+        "title": "한 집안이 쥐는 길",
+        "steps": [
+          {
+            "text": "코인 발행",
+            "sub": "발행 컨소시엄 주요 주주로"
+          },
+          {
+            "text": "업비트에서 거래"
+          },
+          {
+            "text": "네이버페이로 결제",
+            "sub": "네이버쇼핑에서도 사용"
+          }
+        ]
+      }
+    },
+    {
+      "say": "일 위 둘이 사람을 한 울타리에 모으면, 다른 회사가 끼어들기 어렵다고 본 거예요.",
+      "caption": "1위 둘이 사람을 한 울타리에 모으면, 다른 회사가 끼어들기 어렵다고 본 거예요.",
+      "beat": "answer",
+      "pop": "한울타리",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "gate"
+        },
+        "title": "다른 회사는 진입 어려움",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "lock"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "headline",
+          "kicker": "공정위 판단",
+          "lines": [
+            "1위 둘이",
+            "한 울타리면",
+            "끼어들기 어렵다"
+          ],
+          "highlight": "끼어들기 어렵다",
+          "bg": {
+            "commons": "File:Korea Fair Trade Commission(South Korea).JPG"
+          },
+          "cue": "다른 회사가"
+        }
+      ]
+    },
+    {
+      "say": "그런데 공정위 실무진은 지난달, 조건 붙여 허락하자는 의견을 냈었어요.",
+      "caption": "그런데 공정위 실무진은 지난달, '조건 붙여 허락하자'는 의견을 냈었어요.",
+      "beat": "twist",
+      "visual": {
+        "type": "source",
+        "outlet": "연합뉴스",
+        "date": "12.30",
+        "headline": "공정위, 네이버·두나무 합병 불허…시장 독과점 우려(종합)",
+        "highlight": "합병 불허",
+        "quote": "시정조치 이행을 조건으로 기업결합을 승인하는 취지의 심사보고서(공소장 격)를 위원회에 제출했고",
+        "url": "https://www.yna.co.kr/view/AKR20261230081551002",
+        "bg": {
+          "commons": "File:Korea Fair Trade Commission(South Korea).JPG"
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Korea Fair Trade Commission(South Korea).JPG"
+          },
+          "focus": [
+            0.42,
+            0.45
+          ],
+          "mark": {
+            "shape": "stamp",
+            "text": "조건부 OK",
+            "at": [
+              0.42,
+              0.55
+            ],
+            "size": 0.55
+          },
+          "cue": "의견을",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "gate"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "위원들은 조건만으로는, 숨은 차별을 빨리 잡아내기 어렵다고 봤어요.",
+      "caption": "위원들은 조건만으로는, 숨은 차별을 빨리 잡아내기 어렵다고 봤어요.",
+      "visual": {
+        "type": "quote",
+        "speaker": "이순미",
+        "role": "공정위 상임위원",
+        "platform": "심사 결과 브리핑",
+        "date": "12.30",
+        "text": "경쟁제한 행위를 신속하고 실효적으로 감시·차단하기 어렵다",
+        "url": "https://www.yna.co.kr/view/AKR20261230081551002",
+        "bg": {
+          "commons": "File:Korea Fair Trade Commission(South Korea).JPG"
+        }
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "siren"
+          },
+          "title": "숨은 차별 감시",
+          "cue": "빨리",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "gate"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "그래서 발표 뒤 두나무 주식은, 장외에서 하루 만에 이십오 퍼센트 떨어졌어요.",
+      "caption": "그래서 발표 뒤 두나무 주식은, 장외에서 하루 만에 25% 떨어졌어요.",
+      "visual": {
+        "type": "screen",
+        "kind": "ticker",
+        "title": "12월 30일",
+        "text": "합병 불허 뒤",
+        "date": "12.30",
+        "rows": [
+          {
+            "name": "두나무",
+            "value": "114,000원",
+            "change": "-25.49%",
+            "note": "장외 · 오후 3시 43분"
+          },
+          {
+            "name": "네이버",
+            "value": "155,100원",
+            "change": "-1.65%"
+          },
+          {
+            "name": "삼성SDS",
+            "value": "298,000원",
+            "change": "+0.85%"
+          }
+        ],
+        "source": "네이버페이 비상장 · 한국거래소"
+      },
+      "shots": [
+        {
+          "type": "clip",
+          "src": {
+            "cine": "market_down"
+          },
+          "cue": "하루 만에",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "domino"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "천오백억 원 남짓 들여 두나무 지분을 산 삼성에스디에스도, 오르던 주가가 꺾였죠.",
+      "caption": "1,500억 원 남짓 들여 두나무 지분을 산 삼성SDS도, 오르던 주가가 꺾였죠.",
+      "visual": {
+        "type": "compare",
+        "title": "삼성SDS 12월 30일",
+        "trend": "up",
+        "items": [
+          {
+            "label": "오전 한때",
+            "value": 6.6,
+            "text": "+6.60%"
+          },
+          {
+            "label": "마감",
+            "value": 0.85,
+            "text": "+0.85%"
+          }
+        ],
+        "note": "한국거래소 · 연합뉴스"
+      }
+    },
+    {
+      "say": "허락받았어도 고비는 남아 있었어요.",
+      "caption": "허락받았어도 고비는 남아 있었어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "vote"
+        },
+        "title": "주총에서 반대하면",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "lock"
+          }
+        }
+      }
+    },
+    {
+      "say": "반대 주주 주식을, 한 주 약 사십삼만 구천 원에 사 줘야 했거든요.",
+      "caption": "반대 주주 주식을, 한 주 약 43만 9천 원에 사 줘야 했거든요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "주식매수청구 예정가격",
+        "lines": [
+          "반대 주주 주식",
+          "한 주에",
+          "43만 9천 원"
+        ],
+        "highlight": "43만 9천 원",
+        "bg": {
+          "commons": "File:Bitcoin 2026.jpg"
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Upbit Entrence.jpg"
+          },
+          "focus": [
+            0.5,
+            0.3
+          ],
+          "cue": "사 줘야",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "lock"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "그런데 오늘 장외 값은, 그 약속의 사분의 일쯤이에요.",
+      "caption": "그런데 오늘 장외 값은, 그 약속의 4분의 1쯤이에요.",
+      "pop": "4분의1쯤",
+      "visual": {
+        "type": "scale",
+        "title": "두나무 한 주 값",
+        "items": [
+          {
+            "label": "오늘 장외",
+            "value": 114000,
+            "text": "11만 4천 원",
+            "shape": "bar"
+          },
+          {
+            "label": "약속한 값",
+            "value": 439252,
+            "text": "43만 9천 원",
+            "shape": "bar"
+          }
+        ]
+      }
+    },
+    {
+      "say": "코인 거래가 줄면서, 두나무는 삼 분기에 적자를 냈거든요.",
+      "caption": "코인 거래가 줄면서, 두나무는 3분기에 적자를 냈거든요.",
+      "visual": {
+        "type": "stat",
+        "label": "두나무 3분기 영업손익",
+        "value": "-35",
+        "unit": "억 원",
+        "delta": "1년 전 +2,353억",
+        "trend": "down",
+        "note": "2026년 3분기 · 거래 위축",
+        "bg": {
+          "commons": "File:Trezor Safe 7.jpg"
+        }
+      }
+    },
+    {
+      "say": "그래도 업비트와 네이버페이는 따로 그대로예요. 공정위도 제휴는 해도 된다고 했고요.",
+      "caption": "그래도 업비트와 네이버페이는 따로 그대로예요. 공정위도 제휴는 해도 된다고 했고요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "payment terminal shop",
+          "id": 209456
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "plug"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Upbit Entrence.jpg"
+          },
+          "focus": [
+            0.5,
+            0.3
+          ],
+          "mark": {
+            "shape": "circle",
+            "at": [
+              0.5,
+              0.3
+            ],
+            "size": 0.45,
+            "when": "제휴는"
+          },
+          "cue": "공정위도",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "plug"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "두 회사는 깊은 유감을 밝히고, 계약을 다시 협의한다고 공시했어요. 삼월 삼십일일이던 교환 날짜도 지웠죠.",
+      "caption": "두 회사는 깊은 유감을 밝히고, 계약을 다시 협의한다고 공시했어요. 3월 31일이던 교환 날짜도 지웠죠.",
+      "visual": {
+        "type": "quote",
+        "speaker": "네이버·두나무",
+        "role": "3사 공동 입장문",
+        "platform": "입장문",
+        "date": "12.30",
+        "text": "공정거래위원회의 기업결합 불허 결정에 깊은 유감을 표한다",
+        "url": "https://www.moneynlaw.co.kr/news/articleView.html?idxno=4416",
+        "bg": {
+          "commons": "File:Naver HQ.jpg"
+        }
+      },
+      "shots": [
+        {
+          "type": "screen",
+          "kind": "alerts",
+          "title": "정정 공시",
+          "date": "12월 30일 수요일",
+          "alerts": [
+            {
+              "app": "증권",
+              "title": "주식교환 계약 재협의",
+              "text": "주총·교환 일정 공시에서 빠져"
+            }
+          ],
+          "cue": "계약을"
+        },
+        {
+          "type": "clip",
+          "src": {
+            "cine": "lock"
+          },
+          "title": "3월 31일 교환 일정 삭제",
+          "cue": "3월 31일이던",
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "gate"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "결정문을 받은 날부터 삼십 일, 다시 다툴지가 정해집니다.",
+      "caption": "결정문을 받은 날부터 30일, 다시 다툴지가 정해집니다.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "balance"
+        },
+        "title": "처분 통지 후 30일",
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "gate"
+          }
+        }
+      }
+    }
+  ]
+}

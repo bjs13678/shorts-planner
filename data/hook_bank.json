@@ -2105,5 +2105,63 @@
     "verified": true,
     "own": true,
     "slug": "2026-12-26-econ-pol"
+  },
+  {
+    "saved_at": "2026-12-30",
+    "niche": "politics",
+    "hook": "온 나라 떠들썩하게 하는 당사자",
+    "hook_type": "스토리형",
+    "source_title": "잘살아보세한국 | 박형수, 온 나라 떠들썩 하게 하는 당사자가 서영교 소추단",
+    "url": "https://www.youtube.com/shorts/AlgiduBkXxg",
+    "views": 351146,
+    "ratio": 331.0,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-30",
+    "niche": "politics",
+    "hook": "여기가 광화문입니다, 이번 토요일 오전 11시",
+    "hook_type": "경고형",
+    "source_title": "광화문에서 숭례문까지 | 여기가 광화문입니다, 이번 토요일 오전 11시",
+    "url": "https://www.youtube.com/shorts/IL8AloJG85s",
+    "views": 745857,
+    "ratio": 164.4,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-30",
+    "niche": "market",
+    "hook": "트럼프가 쿠바를 공습했습니다. 근데 오히려 주식이 오른다고요?",
+    "hook_type": "통념깨기형",
+    "source_title": "@bullstory1",
+    "url": "https://www.instagram.com/reel/DhftlMFTdx8/",
+    "views": 71702,
+    "ratio": 587.7,
+    "verified": false,
+    "platform": "instagram"
+  },
+  {
+    "saved_at": "2026-12-30",
+    "niche": "market",
+    "hook": "내 내신으로 어느 대학에 갈 수 있을까?",
+    "hook_type": "질문형",
+    "source_title": "@oneview_economy",
+    "url": "https://www.instagram.com/reel/DheCI8uN8R2/",
+    "views": 239929,
+    "ratio": 35.1,
+    "verified": false,
+    "platform": "instagram"
+  },
+  {
+    "saved_at": "2026-12-30",
+    "niche": "politics",
+    "hook": "눈길에 더 안전하다? 사륜구동의 반전",
+    "hook_type": "통념깨기형",
+    "source_title": "@sbsnews",
+    "url": "https://www.instagram.com/reel/DhiGU49yhVN/",
+    "views": 440337,
+    "ratio": 9.6,
+    "verified": false,
+    "platform": "instagram"
   }
 ]

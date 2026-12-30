@@ -1,0 +1,406 @@
+{
+ "slug": "2026-12-31-econ",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 68.091,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.36,
+    "type": "photo",
+    "caption": "AI 데이터센터가 물가를 올린다고, 연준이 적었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Datacenter cold aisle.jpg",
+     "title": "Datacenter cold aisle",
+     "query": "File:Datacenter cold aisle.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Datacenter_cold_aisle.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.36,
+    "end": 3.5,
+    "type": "photo",
+    "caption": "AI 데이터센터가 물가를 올린다고, 연준이 적었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:EA 091807 EC 1268 (8549535290).jpg",
+     "title": "The Marriner S. Eccles Building, completed in 1937 and dedicated to former Chairman Eccles in 1982 For more information,…",
+     "query": "File:EA 091807 EC 1268 (8549535290).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:EA_091807_EC_1268_(8549535290).jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.5,
+    "end": 4.9,
+    "type": "photo",
+    "caption": "미국 연준은 이번 달, 금리를 0.25%포인트 올렸어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Eccles Building 2026c.jpg",
+     "title": "Eccles Building under renovation in Washington, DC in 2026",
+     "query": "File:Eccles Building 2026c.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Eccles_Building_2026c.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 4.9,
+    "end": 7.43,
+    "type": "stat",
+    "caption": "미국 연준은 이번 달, 금리를 0.25%포인트 올렸어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Eccles Building 2026c.jpg",
+     "title": "Eccles Building under renovation in Washington, DC in 2026",
+     "query": "File:Eccles Building 2026c.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Eccles_Building_2026c.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 7.43,
+    "end": 10.7,
+    "type": "screen",
+    "caption": "밤사이 공개한 회의록에, 왜 올렸는지가 적혀 있었죠."
+   },
+   {
+    "n": 4,
+    "start": 10.7,
+    "end": 12.8,
+    "type": "stat",
+    "caption": "물가 상승률은 3.8%, 연준 목표의 두 배 가까이예요.",
+    "asset": {
+     "from": "cine",
+     "id": "market_up",
+     "title": "전광판에 빨간 봉이 차례로 올라감 (한국식 상승, 숫자 없음)",
+     "query": "market_up",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 4,
+    "start": 12.8,
+    "end": 14.89,
+    "type": "compare",
+    "caption": "물가 상승률은 3.8%, 연준 목표의 두 배 가까이예요.",
+    "shot": 2
+   },
+   {
+    "n": 5,
+    "start": 14.89,
+    "end": 18.28,
+    "type": "headline",
+    "caption": "위원 대부분은, 물가가 내려가던 흐름이 멈췄다고 봤어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Eccles Building 2026c.jpg",
+     "title": "Eccles Building under renovation in Washington, DC in 2026",
+     "query": "File:Eccles Building 2026c.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Eccles_Building_2026c.jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 18.28,
+    "end": 22.11,
+    "type": "points",
+    "caption": "물가를 밀어 올린 걸로 꼽은 건 셋. 에너지, 관세, 그리고 데이터센터예요."
+   },
+   {
+    "n": 6,
+    "start": 22.11,
+    "end": 23.17,
+    "type": "photo",
+    "caption": "물가를 밀어 올린 걸로 꼽은 건 셋. 에너지, 관세, 그리고 데이터센터예요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Google data center.jpg",
+     "title": "Google data center in The Dalles, Oregon",
+     "query": "File:Google data center.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Google_data_center.jpg"
+    },
+    "pop": [
+     "데이터센터"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 23.17,
+    "end": 25.41,
+    "type": "clip",
+    "caption": "3분기엔 데이터센터에 넣을 컴퓨터와 부품 수입이 크게 늘었고요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 197208,
+     "title": "cable, ethernet, patch panel, network",
+     "tags": "cable, ethernet, patch panel, network, server rack, data center, hand, connection, wired internet, LAN, RJ45 connector, network port, cable management, indicato…",
+     "query": "network cables server",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-197208/"
+    }
+   },
+   {
+    "n": 7,
+    "start": 25.41,
+    "end": 27.11,
+    "type": "photo",
+    "caption": "3분기엔 데이터센터에 넣을 컴퓨터와 부품 수입이 크게 늘었고요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Google Mayes County P0004991a.jpg",
+     "title": "The Google Data Center outside Pryor, Oklahoma",
+     "query": "File:Google Mayes County P0004991a.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Google_Mayes_County_P0004991a.jpg"
+    }
+   },
+   {
+    "n": 8,
+    "start": 27.11,
+    "end": 29.24,
+    "type": "clip",
+    "caption": "소비자가 사는 기술 제품 값에도, 오름 압력이 생겼대요.",
+    "asset": {
+     "from": "cine",
+     "id": "phone",
+     "title": "상표 없는 휴대폰이 돌아 화면이 켜짐",
+     "query": "phone",
+     "picked": "기획"
+    },
+    "pop": [
+     "기술 제품 값"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 29.24,
+    "end": 30.59,
+    "type": "photo",
+    "caption": "소비자가 사는 기술 제품 값에도, 오름 압력이 생겼대요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Iphone duo in apple nanjing east store shanghai.jpg",
+     "title": "​在上海Apple南京东路店内展示的iPhone Duo。",
+     "query": "File:Iphone duo in apple nanjing east store shanghai.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Iphone_duo_in_apple_nanjing_east_store_shanghai.jpg"
+    }
+   },
+   {
+    "n": 9,
+    "start": 30.59,
+    "end": 32.12,
+    "type": "photo",
+    "caption": "짓는 데 드는 장비와 재료를 너도나도 사니, 그 값이 오른 거예요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg",
+     "title": "Google Data Center - The Dalles, Oregon",
+     "query": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Google_Datacenter_-_The_Dalles,_Oregon_(17832143871).jpg"
+    }
+   },
+   {
+    "n": 9,
+    "start": 32.12,
+    "end": 34.75,
+    "type": "flow",
+    "caption": "짓는 데 드는 장비와 재료를 너도나도 사니, 그 값이 오른 거예요.",
+    "shot": 2,
+    "beat": "answer"
+   },
+   {
+    "n": 10,
+    "start": 34.75,
+    "end": 38.29,
+    "type": "clip",
+    "caption": "그런데 같은 회의록은, AI 투자가 꺾일 위험도 적었어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "blackout",
+     "title": "서버실 불이 안쪽부터 차례로 꺼지고 빨간 비상등만 남음",
+     "query": "blackout",
+     "picked": "기획"
+    },
+    "pop": [
+     "꺾일 위험"
+    ]
+   },
+   {
+    "n": 11,
+    "start": 38.29,
+    "end": 41.0,
+    "type": "clip",
+    "caption": "10월 회의 뒤로 다른 대형주는 조금 올랐는데, 반도체와 데이터센터 회사 주가는 눈에 띄게 빠졌거든요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 377880,
+     "title": "server, server-rack, data-center, computer",
+     "tags": "server, server-rack, data-center, computer, hardware, technology, network, storage, indicator-light, LED, green-light, orange-light, dark, close-up, equipment, …",
+     "query": "server rack data center dark",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-377880/"
+    }
+   },
+   {
+    "n": 11,
+    "start": 41.0,
+    "end": 44.27,
+    "type": "photo",
+    "caption": "10월 회의 뒤로 다른 대형주는 조금 올랐는데, 반도체와 데이터센터 회사 주가는 눈에 띄게 빠졌거든요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:E5-2450v2 IvyBridge-EP, Package.jpg",
+     "title": "Processor package of a Xeon E5-2450v2 made by Intel, based on the Ivy Bridge-EN silicon, manufactured with 22nm FinFET p…",
+     "query": "File:E5-2450v2 IvyBridge-EP, Package.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:E5-2450v2_IvyBridge-EP,_Package.jpg"
+    }
+   },
+   {
+    "n": 12,
+    "start": 44.27,
+    "end": 48.33,
+    "type": "flow",
+    "caption": "투자가 꺾이면 주가가 내리고, 집집마다 쓰는 돈도 줄 수 있다는 거죠."
+   },
+   {
+    "n": 13,
+    "start": 48.33,
+    "end": 50.38,
+    "type": "photo",
+    "caption": "그래도 거의 모든 위원은, 금리를 더 올리는 게 맞을 거라고 봤어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:The Entrance to the FOMC Board Room.jpg",
+     "title": "The entrance to the Board room, in the Marriner S. Eccles building.",
+     "query": "File:The Entrance to the FOMC Board Room.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Entrance_to_the_FOMC_Board_Room.jpg"
+    },
+    "pop": [
+     "거의 모든 위원"
+    ]
+   },
+   {
+    "n": 13,
+    "start": 50.38,
+    "end": 52.03,
+    "type": "clip",
+    "caption": "그래도 거의 모든 위원은, 금리를 더 올리는 게 맞을 거라고 봤어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "stamp",
+     "title": "서류 위로 도장이 쾅 찍히고 빨간 자국이 남음 (자국 가운데에 mark 도장 글자를 얹기 좋다)",
+     "query": "stamp",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 14,
+    "start": 52.03,
+    "end": 55.57,
+    "type": "headline",
+    "caption": "두어 명은 0.5%포인트 인상도 일리 있다고 했고요.",
+    "asset": {
+     "from": "cine",
+     "id": "servers",
+     "title": "불빛 깜빡이는 서버실 복도를 걸어 들어감",
+     "query": "servers",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 15,
+    "start": 55.57,
+    "end": 57.44,
+    "type": "place",
+    "caption": "그럼 언제냐고요? 시장 조사에서 가장 많은 답은, 3월에 한 번 더였어요."
+   },
+   {
+    "n": 15,
+    "start": 57.44,
+    "end": 59.97,
+    "type": "screen",
+    "caption": "그럼 언제냐고요? 시장 조사에서 가장 많은 답은, 3월에 한 번 더였어요.",
+    "shot": 2
+   },
+   {
+    "n": 16,
+    "start": 59.97,
+    "end": 62.2,
+    "type": "clip",
+    "caption": "여러 나라 돈과 견준 달러 값은, 작년 4월 이후 가장 높아졌어요.",
+    "asset": {
+     "from": "cine",
+     "id": "coin",
+     "title": "금화가 천천히 돌고 뒤에 동전 더미",
+     "query": "coin",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 16,
+    "start": 62.2,
+    "end": 64.36,
+    "type": "photo",
+    "caption": "여러 나라 돈과 견준 달러 값은, 작년 4월 이후 가장 높아졌어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Shinhan Bank Currency exchange at the Incheon International Airport.jpg",
+     "title": "Shinhan Bank Currency exchange at the Incheon International Airport.",
+     "query": "File:Shinhan Bank Currency exchange at the Incheon International Airport.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Shinhan_Bank_Currency_exchange_at_the_Incheon_International_Airport.jpg"
+    },
+    "pop": [
+     "작년 4월 이후"
+    ]
+   },
+   {
+    "n": 17,
+    "start": 64.36,
+    "end": 68.09,
+    "type": "headline",
+    "caption": "다음 회의는 1월 27일. 또 올릴지는 그날 정해집니다.",
+    "asset": {
+     "from": "commons",
+     "id": "File:EA 091807 EC 1268 (8549535290).jpg",
+     "title": "The Marriner S. Eccles Building, completed in 1937 and dedicated to former Chairman Eccles in 1982 For more information,…",
+     "query": "File:EA 091807 EC 1268 (8549535290).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:EA_091807_EC_1268_(8549535290).jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "AI는 생산성을 높이는 기술로 알려져 있는데, 미국 중앙은행은 AI 데이터센터 짓기를 물가를 밀어 올린 셋 중 하나로 적었다",
+  "gap": "AI 데이터센터가 어떻게 물가를 올리나",
+  "answer": "데이터센터를 짓는 데 드는 장비·재료 수요가 몰려 관련 물건과 서비스 값이 올랐다",
+  "twist": "그런데 같은 회의록은 AI 투자가 꺾일 위험도 적었다",
+  "ending": "cliffhanger"
+ }
+}

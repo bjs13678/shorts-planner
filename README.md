@@ -1,6 +1,6 @@
 # 쇼츠 기획 비서
 
-인스타그램 릴스·유튜브 쇼츠 계정 3개에 올릴 영상의 기획안을 계정마다 하루 1편씩(경제·시사는 미국 주식 07:00 + 한국 주식 18:00 + 정치 18:00, 하루 3편) 매일 자동으로 만든다. 다섯 편 모두 자동 검사를 통과하면 **승인 없이** 게시 시각에 올라간다 (2026-12-24부터). 계정은 **AI·테크**(AI, 테크), **경제·시사**(미국·한국 주식, 정치), **스포츠**이고 `config.json`의 accounts에 있다. 여가 생활 분야는 쉬는 중이다(`enabled: false`). 기획안에는 주제, 이야기 설계(시작·답·반전·결말), 33초 대본(경제·시사는 37초), 팩트체크, 캡션이 들어간다.
+인스타그램 릴스·유튜브 쇼츠 계정 3개에 올릴 영상의 기획안을 계정마다 하루 1편씩(경제·시사는 미국 주식 07:00 + 한국 주식 18:00 + 정치 18:00, 하루 3편) 매일 자동으로 만든다. 다섯 편 모두 자동 검사를 통과하면 **승인 없이** 게시 시각에 올라간다 (2026-12-24부터). 계정은 **AI·테크**(AI, 테크), **경제·시사**(미국·한국 주식, 정치), **스포츠**이고 `config.json`의 accounts에 있다. 여가 생활 분야는 쉬는 중이다(`enabled: false`). 기획안에는 주제, 이야기 설계(시작·답·반전·결말), 되물을 질문과 답, 대본, 팩트체크, 캡션이 들어간다. **영상 길이는 정해 두지 않는다** (2026-12-30부터): 이야기를 들은 사람이 되물을 질문에 다 답하면 끝내고, 유튜브 쇼츠 한도인 3분만 넘지 않는다.
 
 **영상 방식 (2026-12-24부터):** 사실을 차례로 읽지 않고 이야기 한 편으로 만든다. 시작은 인지충돌·비주얼 훅·호기심갭을 한꺼번에, 반전은 답이 나온 바로 그 자리에 하나, 결말은 카타르시스·클리프행어·미러링 중 하나. 규칙은 `PLANNER.md` 맨 앞 절과 5절, 본보기는 `examples/story-fold.video.json`(화면의 기준)·`story-glasses.video.json`(경제·시사)·`story-sports.video.json`·`story-tech.video.json`, 검사는 `scripts/video/story_check.py`.
 
@@ -29,7 +29,7 @@
 | `board/index.html` | 실행 보드 페이지 원본 |
 | `scripts/video/tts.py` | 장면별 내레이션 (VoiceStudio 기본 엔진 OmniVoice). `assets/voices/`의 기준 목소리를 복제해 매일 같은 목소리를 낸다. 녹음 뒤 `--tempo`로 말을 당기고, 반전 장면 앞에는 한 박자 쉼을 넣는다 |
 | `scripts/video/shots.py` | 말 하나가 이어지는 동안 바뀌는 그림(`shots`)을 그림마다 한 장면으로 풀고, 자막 속 말에 맞춰 바뀌는 시각을 정한다. 첫 장면 되감기(`again`)도 여기서 푼다 |
-| `scripts/video/story_check.py` | **이야기 검사**: 길이, 첫 문장·첫 그림, 답·반전·결말 자리, 그림 바뀌는 빠르기, 진짜 사진 수, 7일 안 겹친 자료를 보고 '고칠 것'과 '살펴볼 것'을 알려 준다: `python3 scripts/video/story_check.py <slug>`. 게시를 막지는 않는다 |
+| `scripts/video/story_check.py` | **이야기 검사**: 길이, 첫 문장·첫 그림, 답·반전·결말 자리, 그림 바뀌는 빠르기, 진짜 사진 수, 3일 안 겹친 자료를 보고 '고칠 것'과 '살펴볼 것'을 알려 준다: `python3 scripts/video/story_check.py <slug>`. 게시를 막지는 않는다 |
 | `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하고, 블록 캐릭터가 실제 있었던 행동을 재연하는(`act` 장면: 단상 인사·악수·서명 등, 동작은 `video/src/three/acting.ts`) 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |
 | `scripts/video/assets.py` | **실제 자료** 내려받기. 영상 만들기 전에 장면의 사진·영상을 이용 조건(위키미디어 공용 PD·CC0·CC BY·CC BY-SA, Pixabay·Pexels, 공공누리 제1유형)을 다시 확인하고 받는다. 못 쓰면 그 장면은 3D로 바뀐다. 기획 때 사진 후보 찾기: `python3 scripts/video/assets.py find "검색어"` |
 | `scripts/video/clips.json` | 실제 화면을 눈으로 보고 고른 무료 스톡 영상 260여 개 (번호·보이는 것·찾는 말·시작 시각·가운데 둘 곳). 기획은 `python3 scripts/video/assets.py clips [낱말]`로 고른다 |
@@ -46,7 +46,7 @@
 | `scripts/video/make_variants.py` | config의 예시안을 한 번에 만든다 → `output/<slug>/` |
 | `scripts/daily_report.py` | 하루 한 번 보내는 소식: 올린 영상 · 배운 점 · 클로드에 맡길 일. `show [날짜]`로 보내지 않고 볼 수 있다 |
 | `scripts/telegram_bot.py` | 예시안 보내기(`send`), 승인·의견 기록과 올리기 꾸러미(`poll`), 계속 들으며 바로 답하기(`listen`), 아직 안 정한 오늘 영상(`waiting`), 꾸러미만 다시 보내기(`kit <slug> <안> [--video 파일]`), 채팅 ID 찾기(`chat-id`). 봇에게 **채널 글을 전달**하면 리서치 자료(`data/sources/inbox.json`)로 저장하고 그 공개 채널을 매일 읽는 목록(`telegram_channels.json`)에 넣는다. **인스타 프로필 주소나 @아이디**를 보내면 릴스 비교 계정(`instagram_accounts.json`)에 넣는다. 답장이 아닌 메시지에 링크가 있으면 자료로 저장한다 |
-| `examples/*.video.json` | 영상 스펙 예시. **새 방식 본보기는 `story-fold.video.json`(미러링, 진짜 제품 영상과 모형 두 개)·`story-glasses.video.json`(미러링, 경제·시사. 숫자를 물건으로)·`story-sports.video.json`(클리프행어)·`story-tech.video.json`(미러링)** 이고, 나머지는 장면 종류를 보는 예시다 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`, 실사풍 3D `real3d.video.json`) |
+| `examples/*.video.json` | 영상 스펙 예시. **깊이와 길이의 기준은 `story-long.video.json`(경제·시사, 약 1분 40초), 화면 쓰는 법의 본보기는 `story-fold.video.json`(미러링, 진짜 제품 영상과 모형 두 개)·`story-glasses.video.json`(미러링, 경제·시사. 숫자를 물건으로)·`story-sports.video.json`(클리프행어)·`story-tech.video.json`(미러링)** 이고, 나머지는 장면 종류를 보는 예시다 (시황, AI 꿀팁, 정치 제도 설명, 스포츠 규칙 설명, 실제 자료 섞기 `real.video.json`, 전술판·설정 화면·큰 글자·효과음 `new-scenes.video.json`, 실사풍 3D `real3d.video.json`) |
 
 ## 비밀값
 

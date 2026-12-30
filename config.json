@@ -511,14 +511,9 @@
     }
   ],
   "script": {
-    "target_seconds": 33,
-    "max_chars": 270,
-    "by_account": {
-      "econ": {
-        "target_seconds": 37,
-        "max_chars": 300
-      }
-    }
+    "max_chars": 1300,
+    "short_chars": 400,
+    "note": "길이는 정해 두지 않는다 (2026-12-30 사용자 결정). max_chars는 유튜브 쇼츠 한도 3분을 넘지 않으려는 선(약 2분 40초), short_chars보다 짧으면 덜 푼 질문이 없는지 다시 본다."
   },
   "balance": {
     "max_same_niche_in_7_days": 5

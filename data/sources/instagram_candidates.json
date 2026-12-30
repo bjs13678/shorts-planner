@@ -957,5 +957,33 @@
   "handle": "둠치둠치-h1q",
   "niche": "sports",
   "result": "인스타 아이디로 쓸 수 없는 핸들"
+ },
+ "UCr7XsrSrvAn_WcU4kF99bbQ": {
+  "checked": "2026-12-30",
+  "youtube": "박곰희TV",
+  "handle": "gomhee",
+  "niche": "market",
+  "result": "같은 아이디의 비즈니스·크리에이터 계정 없음 (HTTP 400 사용자 이름이 gomhee인 사용자를 찾을 수 없습니다.)"
+ },
+ "UCDtJ_FCopxkcilhCNBd9wAg": {
+  "checked": "2026-12-30",
+  "youtube": "정치나침반",
+  "handle": "policompass_kr",
+  "niche": "politics",
+  "result": "같은 아이디의 비즈니스·크리에이터 계정 없음 (HTTP 400 사용자 이름이 policompass_kr인 사용자를 찾을 수 없습니다.)"
+ },
+ "UCZwMehMlYitnRIwrOtmHIvQ": {
+  "checked": "2026-12-30",
+  "youtube": "CurrentLayer",
+  "handle": "currentlayer",
+  "niche": "ai",
+  "result": "릴스가 적거나 조회가 낮음 (릴스 0개, 중앙값 0)"
+ },
+ "UCHY1GO5vHu8ijMJ08psCefQ": {
+  "checked": "2026-12-30",
+  "youtube": "머니머니해도돈이",
+  "handle": "머니머니해도돈2",
+  "niche": "market",
+  "result": "인스타 아이디로 쓸 수 없는 핸들"
  }
 }

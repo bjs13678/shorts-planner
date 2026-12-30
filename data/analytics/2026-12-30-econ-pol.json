@@ -1,0 +1,485 @@
+{
+ "slug": "2026-12-30-econ-pol",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 87.664,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 3.17,
+    "type": "clip",
+    "caption": "월급이 물가만큼만 올라도, 세금은 더 늘었어요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "급여 명세서",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.17,
+    "end": 4.42,
+    "type": "photo",
+    "caption": "2023년 이후 물가는 7.3% 올랐어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Chuseok, Seoul, Korea September, 2013 (9800285474).jpg",
+     "title": "Chuseok, Seoul, Korea: September, 2013",
+     "query": "File:Chuseok, Seoul, Korea September, 2013 (9800285474).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Chuseok,_Seoul,_Korea_September,_2013_(9800285474).jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 4.42,
+    "end": 6.55,
+    "type": "clip",
+    "caption": "2023년 이후 물가는 7.3% 올랐어요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 47601,
+     "title": "shopping cart, supermarket, aisle, shopping",
+     "tags": "shopping cart, supermarket, aisle, shopping, cart point of view, movement, moving through, shelf, merchandise, grocery, packaged goods, price tag, retail, consu…",
+     "query": "supermarket cart aisle shopping",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-47601/"
+    },
+    "pop": [
+     "7.3%"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.55,
+    "end": 10.61,
+    "type": "compare",
+    "caption": "그사이 직장인이 낸 근로소득세는, 31.5% 늘었죠.",
+    "pop": [
+     "31.5%"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.61,
+    "end": 12.64,
+    "type": "clip",
+    "caption": "소득세는 칸마다 세율이 달라요. 첫 칸은 6%, 둘째 칸은 15%예요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s5",
+     "title": "과세표준 구간",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 4,
+    "start": 12.64,
+    "end": 15.79,
+    "type": "headline",
+    "caption": "소득세는 칸마다 세율이 달라요. 첫 칸은 6%, 둘째 칸은 15%예요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:정부세종청사 중앙동.jpg",
+     "title": "세종특별자치시 어진동에 있는 정부세종청사 중앙동",
+     "query": "File:정부세종청사 중앙동.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EB%B6%80%EC%84%B8%EC%A2%85%EC%B2%AD%EC%82%AC_%EC%A4%91%EC%95%99%EB%8F%99.jpg"
+    },
+    "pop": [
+     "15%"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 15.79,
+    "end": 19.42,
+    "type": "headline",
+    "caption": "그런데 이 칸의 경계는, 2023년 이후 그대로였어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:정부세종청사 중앙동.jpg",
+     "title": "세종특별자치시 어진동에 있는 정부세종청사 중앙동",
+     "query": "File:정부세종청사 중앙동.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EB%B6%80%EC%84%B8%EC%A2%85%EC%B2%AD%EC%82%AC_%EC%A4%91%EC%95%99%EB%8F%99.jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 19.42,
+    "end": 24.79,
+    "type": "flow",
+    "caption": "그래서 월급이 물가만큼만 올라도, 일부가 윗칸으로 넘어가요. 이른바 '스텔스 증세'죠.",
+    "pop": [
+     "스텔스증세"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 24.79,
+    "end": 26.06,
+    "type": "photo",
+    "caption": "그러자 정부가 어제, 이 칸을 7%쯤 올리겠다고 했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:청와대 정문.jpg",
+     "title": "청와대 정문",
+     "query": "File:청와대 정문.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%AD%EC%99%80%EB%8C%80_%EC%A0%95%EB%AC%B8.jpg"
+    }
+   },
+   {
+    "n": 7,
+    "start": 26.06,
+    "end": 28.38,
+    "type": "screen",
+    "caption": "그러자 정부가 어제, 이 칸을 7%쯤 올리겠다고 했어요.",
+    "shot": 2,
+    "pop": [
+     "7%"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 28.38,
+    "end": 32.5,
+    "type": "points",
+    "caption": "첫 칸 끝은 1,500만 원, 둘째 칸 끝은 5,300만 원으로요.",
+    "pop": [
+     "5,300만 원"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 32.5,
+    "end": 35.04,
+    "type": "photo",
+    "caption": "회사에서 받는 식대도, 세금 안 매기는 몫이 월 20만에서 25만 원으로 늘어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Dongdaemun Shopping Complex, Seoul 2.jpg",
+     "title": "Gwangjang Market vendors serving food for customers. Seoul, South Korea.",
+     "query": "File:Dongdaemun Shopping Complex, Seoul 2.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Shopping_Complex,_Seoul_2.jpg"
+    }
+   },
+   {
+    "n": 9,
+    "start": 35.04,
+    "end": 37.62,
+    "type": "clip",
+    "caption": "회사에서 받는 식대도, 세금 안 매기는 몫이 월 20만에서 25만 원으로 늘어요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 102181,
+     "title": "cooking, chef, wok, stir-fry",
+     "tags": "cooking, chef, wok, stir-fry, food, flame, fire, restaurant kitchen, commercial kitchen, ladle, sauce, seasoning, vegetable, pan, frying, saute, heat, gas burne…",
+     "query": "restaurant kitchen wok fire",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-102181/"
+    },
+    "pop": [
+     "25만 원"
+    ]
+   },
+   {
+    "n": 10,
+    "start": 37.62,
+    "end": 39.96,
+    "type": "clip",
+    "caption": "그래서 연봉 5천만 원 직장인이면, 한 해 약 19만 원이 줄어요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s14",
+     "title": "한 해 줄어드는 세금",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 10,
+    "start": 39.96,
+    "end": 42.21,
+    "type": "stat",
+    "caption": "그래서 연봉 5천만 원 직장인이면, 한 해 약 19만 원이 줄어요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Dongdaemun Shopping Complex, Seoul 2.jpg",
+     "title": "Gwangjang Market vendors serving food for customers. Seoul, South Korea.",
+     "query": "File:Dongdaemun Shopping Complex, Seoul 2.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Shopping_Complex,_Seoul_2.jpg"
+    },
+    "pop": [
+     "19만 원"
+    ]
+   },
+   {
+    "n": 11,
+    "start": 42.21,
+    "end": 46.66,
+    "type": "scale",
+    "caption": "그런데 줄어드는 돈은 연봉이 높을수록 커요. 많게는 55만 원까지요.",
+    "beat": "twist",
+    "pop": [
+     "55만 원"
+    ]
+   },
+   {
+    "n": 12,
+    "start": 46.66,
+    "end": 49.66,
+    "type": "photo",
+    "caption": "정부도 이걸 알고, 연봉 1억 2천만 원이 넘으면 공제를 조금 줄이기로 했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:정부세종청사 중앙동.jpg",
+     "title": "세종특별자치시 어진동에 있는 정부세종청사 중앙동",
+     "query": "File:정부세종청사 중앙동.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EB%B6%80%EC%84%B8%EC%A2%85%EC%B2%AD%EC%82%AC_%EC%A4%91%EC%95%99%EB%8F%99.jpg"
+    },
+    "pop": [
+     "1억 2천만 원"
+    ]
+   },
+   {
+    "n": 12,
+    "start": 49.66,
+    "end": 51.46,
+    "type": "headline",
+    "caption": "정부도 이걸 알고, 연봉 1억 2천만 원이 넘으면 공제를 조금 줄이기로 했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:정부세종청사 중앙동.jpg",
+     "title": "세종특별자치시 어진동에 있는 정부세종청사 중앙동",
+     "query": "File:정부세종청사 중앙동.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EB%B6%80%EC%84%B8%EC%A2%85%EC%B2%AD%EC%82%AC_%EC%A4%91%EC%95%99%EB%8F%99.jpg"
+    }
+   },
+   {
+    "n": 13,
+    "start": 51.46,
+    "end": 53.02,
+    "type": "photo",
+    "caption": "아예 빠지는 사람도 있어요. 세금을 안 내던 직장인은, 줄어들 세금이 없죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Sejong Center and MOFA along Sejong-daero in 2020.jpg",
+     "title": "In this picture, the Sejong Center (an art complex for theater, concert hall and exhibition) and the government building…",
+     "query": "File:Sejong Center and MOFA along Sejong-daero in 2020.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Sejong_Center_and_MOFA_along_Sejong-daero_in_2020.jpg"
+    }
+   },
+   {
+    "n": 13,
+    "start": 53.02,
+    "end": 55.78,
+    "type": "headline",
+    "caption": "아예 빠지는 사람도 있어요. 세금을 안 내던 직장인은, 줄어들 세금이 없죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Dongdaemun Shopping Complex, Seoul 2.jpg",
+     "title": "Gwangjang Market vendors serving food for customers. Seoul, South Korea.",
+     "query": "File:Dongdaemun Shopping Complex, Seoul 2.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Shopping_Complex,_Seoul_2.jpg"
+    }
+   },
+   {
+    "n": 14,
+    "start": 55.78,
+    "end": 58.85,
+    "type": "photo",
+    "caption": "청와대는 이분들은, 소득을 올려 돕겠다고 했고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:청와대 정문.jpg",
+     "title": "청와대 정문",
+     "query": "File:청와대 정문.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%AD%EC%99%80%EB%8C%80_%EC%A0%95%EB%AC%B8.jpg"
+    }
+   },
+   {
+    "n": 15,
+    "start": 58.85,
+    "end": 60.42,
+    "type": "headline",
+    "caption": "걱정은 양쪽에서 나와요. 한쪽은 '찔끔 감세'래요. 8,800만 원 위 칸은, 18년째 그대로라고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:청와대 정문.jpg",
+     "title": "청와대 정문",
+     "query": "File:청와대 정문.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%AD%EC%99%80%EB%8C%80_%EC%A0%95%EB%AC%B8.jpg"
+    }
+   },
+   {
+    "n": 15,
+    "start": 60.42,
+    "end": 63.82,
+    "type": "source",
+    "caption": "걱정은 양쪽에서 나와요. 한쪽은 '찔끔 감세'래요. 8,800만 원 위 칸은, 18년째 그대로라고요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Chuseok, Seoul, Korea September, 2013 (9800285474).jpg",
+     "title": "Chuseok, Seoul, Korea: September, 2013",
+     "query": "File:Chuseok, Seoul, Korea September, 2013 (9800285474).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Chuseok,_Seoul,_Korea_September,_2013_(9800285474).jpg"
+    },
+    "pop": [
+     "8,800만 원"
+    ]
+   },
+   {
+    "n": 15,
+    "start": 63.82,
+    "end": 65.68,
+    "type": "stat",
+    "caption": "걱정은 양쪽에서 나와요. 한쪽은 '찔끔 감세'래요. 8,800만 원 위 칸은, 18년째 그대로라고요.",
+    "shot": 3,
+    "asset": {
+     "from": "commons",
+     "id": "File:청와대 정문.jpg",
+     "title": "청와대 정문",
+     "query": "File:청와대 정문.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%AD%EC%99%80%EB%8C%80_%EC%A0%95%EB%AC%B8.jpg"
+    }
+   },
+   {
+    "n": 16,
+    "start": 65.68,
+    "end": 67.98,
+    "type": "photo",
+    "caption": "다른 쪽은 세금 낼 바탕을 걱정해요. 재정경제부는 이번이 할 수 있는 최대라고 했죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:정부세종청사 중앙동.jpg",
+     "title": "세종특별자치시 어진동에 있는 정부세종청사 중앙동",
+     "query": "File:정부세종청사 중앙동.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EB%B6%80%EC%84%B8%EC%A2%85%EC%B2%AD%EC%82%AC_%EC%A4%91%EC%95%99%EB%8F%99.jpg"
+    }
+   },
+   {
+    "n": 16,
+    "start": 67.98,
+    "end": 70.98,
+    "type": "quote",
+    "caption": "다른 쪽은 세금 낼 바탕을 걱정해요. 재정경제부는 이번이 할 수 있는 최대라고 했죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:정부세종청사 중앙동.jpg",
+     "title": "세종특별자치시 어진동에 있는 정부세종청사 중앙동",
+     "query": "File:정부세종청사 중앙동.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EB%B6%80%EC%84%B8%EC%A2%85%EC%B2%AD%EC%82%AC_%EC%A4%91%EC%95%99%EB%8F%99.jpg"
+    }
+   },
+   {
+    "n": 17,
+    "start": 70.98,
+    "end": 74.09,
+    "type": "photo",
+    "caption": "대통령은 '찔끔'이라는 글에, 줄어드는 세금이 한 해 2조 6천억 원이라고 답했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:청와대 정문.jpg",
+     "title": "청와대 정문",
+     "query": "File:청와대 정문.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%AD%EC%99%80%EB%8C%80_%EC%A0%95%EB%AC%B8.jpg"
+    }
+   },
+   {
+    "n": 17,
+    "start": 74.09,
+    "end": 76.28,
+    "type": "swarm",
+    "caption": "대통령은 '찔끔'이라는 글에, 줄어드는 세금이 한 해 2조 6천억 원이라고 답했어요.",
+    "shot": 2,
+    "pop": [
+     "2조 6천억 원"
+    ]
+   },
+   {
+    "n": 18,
+    "start": 76.28,
+    "end": 80.35,
+    "type": "place",
+    "caption": "언제부터냐면, 국회가 소득세법을 고치면 내년 소득분부터예요."
+   },
+   {
+    "n": 19,
+    "start": 80.35,
+    "end": 82.41,
+    "type": "headline",
+    "caption": "그 뒤로는 2년마다, 물가를 따라 칸을 다시 맞추겠다고 했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:청와대 정문.jpg",
+     "title": "청와대 정문",
+     "query": "File:청와대 정문.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%B2%AD%EC%99%80%EB%8C%80_%EC%A0%95%EB%AC%B8.jpg"
+    }
+   },
+   {
+    "n": 19,
+    "start": 82.41,
+    "end": 84.17,
+    "type": "photo",
+    "caption": "그 뒤로는 2년마다, 물가를 따라 칸을 다시 맞추겠다고 했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Chuseok, Seoul, Korea September, 2013 (9800285474).jpg",
+     "title": "Chuseok, Seoul, Korea: September, 2013",
+     "query": "File:Chuseok, Seoul, Korea September, 2013 (9800285474).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Chuseok,_Seoul,_Korea_September,_2013_(9800285474).jpg"
+    }
+   },
+   {
+    "n": 20,
+    "start": 84.17,
+    "end": 87.66,
+    "type": "clip",
+    "caption": "국회를 넘으면, 이번엔 세금 칸도 물가를 따라가요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "picked": "기획"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "실제 살림은 그대로인데(월급이 물가만큼만 오름) 세금은 늘었다",
+  "gap": "왜 늘었나, 그리고 이제 얼마나 돌려받나",
+  "answer": "세율 칸의 경계가 2023년 이후 그대로라 월급 일부가 윗칸으로 밀렸고, 정부가 칸을 7% 올리고 식대 비과세를 늘리면 연봉 5천만 원 직장인은 한 해 약 19만 원이 준다",
+  "twist": "그런데 줄어드는 돈은 연봉이 높을수록 커서 많게는 약 55만 원이다",
+  "ending": "mirror"
+ }
+}

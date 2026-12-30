@@ -1,0 +1,127 @@
+{
+ "slug": "2026-12-30-sports",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 23.308,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 3.15,
+    "type": "photo",
+    "caption": "황희찬이 골 하나로, 6만 관중의 침묵을 깼어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:240622 황희찬 풋볼 페스티벌.jpg",
+     "title": "Hwang Hee-chan at the Hwang Hee-chan Football Festival in Bucheon on June 22, 2024.",
+     "query": "File:240622 황희찬 풋볼 페스티벌.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:240622_%ED%99%A9%ED%9D%AC%EC%B0%AC_%ED%92%8B%EB%B3%BC_%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.15,
+    "end": 6.28,
+    "type": "act",
+    "caption": "그 골에, 감독은 어린아이처럼 코치 품에 뛰어들었어요.",
+    "pop": [
+     "어린아이처럼"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.28,
+    "end": 9.18,
+    "type": "place",
+    "caption": "장내 아나운서의 골 함성은 5초 동안 이어졌고요.",
+    "pop": [
+     "5초"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 9.18,
+    "end": 12.13,
+    "type": "screen",
+    "caption": "더 이상한 건, 이 골이 결승골도 아니었다는 거예요.",
+    "pop": [
+     "결승골도 아니었다"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 12.13,
+    "end": 15.59,
+    "type": "photo",
+    "caption": "샬케가 이번 시즌 홈에서 넣은, 첫 리그 골이었거든요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Veltins Arena by Arne Mueseler.jpg",
+     "title": "Aerial view of the Veltins-Arena in Gelsenkirchen, Germany",
+     "query": "File:Veltins Arena by Arne Mueseler.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Veltins_Arena_by_Arne_Mueseler.jpg"
+    },
+    "pop": [
+     "첫 리그 골"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 15.59,
+    "end": 17.92,
+    "type": "act",
+    "caption": "그런데 9일 전 샬케 첫 골은, 하필 옛 팀 함부르크를 상대로 넣었어요.",
+    "beat": "twist"
+   },
+   {
+    "n": 6,
+    "start": 17.92,
+    "end": 19.94,
+    "type": "photo",
+    "caption": "그런데 9일 전 샬케 첫 골은, 하필 옛 팀 함부르크를 상대로 넣었어요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:RK 1009 9831 Volksparkstadion.jpg",
+     "title": "Imtech Arena in Hamburg-Bahrenfeld",
+     "query": "File:RK 1009 9831 Volksparkstadion.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:RK_1009_9831_Volksparkstadion.jpg"
+    },
+    "pop": [
+     "옛 팀"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 19.94,
+    "end": 23.31,
+    "type": "photo",
+    "caption": "추가 시간 결승골, 3년 7개월 만의 연승이었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Exterior of Veltins-Arena.jpg",
+     "title": "Exterior of Veltins-Arena",
+     "query": "File:Exterior of Veltins-Arena.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Exterior_of_Veltins-Arena.jpg"
+    },
+    "pop": [
+     "3년 7개월"
+    ]
+   }
+  ]
+ },
+ "story": {
+  "clash": "골 하나에 프로 감독이 어린아이처럼 코치 품으로 뛰어들었다 (6만 관중의 침묵)",
+  "gap": "무슨 침묵을 깼나 (왜 그렇게까지 기뻐했나)",
+  "answer": "샬케가 이번 시즌 홈에서 넣은 첫 리그 골이었다 (앞선 홈 6경기 0골)",
+  "twist": "그런데 9일 전 황희찬의 샬케 첫 골은 하필 옛 팀 함부르크를 상대로 넣었다",
+  "ending": "catharsis"
+ }
+}

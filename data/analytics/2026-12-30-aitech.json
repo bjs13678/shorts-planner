@@ -1,0 +1,168 @@
+{
+ "slug": "2026-12-30-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 29.546,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 3.26,
+    "type": "clip",
+    "caption": "배터리가 남았는데, 해돋이 앞에서 휴대폰이 꺼져요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "영하의 새벽",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.26,
+    "end": 6.72,
+    "type": "photo",
+    "caption": "고장일까요? 그런데 따뜻한 데 오면 멀쩡히 켜져요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Half open iPhone Duo and MacBook Pro.jpg",
+     "title": "iPhone Duo and MacBook Pro",
+     "query": "File:Half open iPhone Duo and MacBook Pro.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Half_open_iPhone_Duo_and_MacBook_Pro.jpg"
+    },
+    "pop": [
+     "멀쩡히"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.72,
+    "end": 8.18,
+    "type": "photo",
+    "caption": "배터리가 늙은 걸까요? 갤럭시는 삼성 멤버스에서 도움받기, 휴대전화 진단, 배터리 상태로 봐요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone 5, model A1429 - case opened-3119.jpg",
+     "title": "iPhone 5, model A1429 - case ope ed",
+     "query": "File:IPhone 5, model A1429 - case opened-3119.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_5,_model_A1429_-_case_opened-3119.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 8.18,
+    "end": 13.51,
+    "type": "screen",
+    "caption": "배터리가 늙은 걸까요? 갤럭시는 삼성 멤버스에서 도움받기, 휴대전화 진단, 배터리 상태로 봐요.",
+    "shot": 2
+   },
+   {
+    "n": 4,
+    "start": 13.51,
+    "end": 15.04,
+    "type": "photo",
+    "caption": "아이폰도 갤럭시도, 0도에서 35도 사이에서 쓰게 만들어졌어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo 05.jpg",
+     "title": "iPhone Duo",
+     "query": "File:IPhone Duo 05.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_05.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 15.04,
+    "end": 17.95,
+    "type": "photo",
+    "caption": "아이폰도 갤럭시도, 0도에서 35도 사이에서 쓰게 만들어졌어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Galaxy S26 Ultra Privacy display On・OFF.jpg",
+     "title": "Samsung Galaxy S26 Ultraのプライバシーディスプレイモードのオンオフ。名古屋市内の家電量販店で撮影。",
+     "query": "File:Galaxy S26 Ultra Privacy display On・OFF.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Galaxy_S26_Ultra_Privacy_display_On%E3%83%BBOFF.jpg"
+    },
+    "pop": [
+     "0도",
+     "35도"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 17.95,
+    "end": 20.85,
+    "type": "clip",
+    "caption": "그보다 추운 곳에 오래 있으면, 멀쩡한 배터리도 꺼질 수 있대요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s7",
+     "title": "휴대폰 설계 온도",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 5,
+    "start": 20.85,
+    "end": 22.25,
+    "type": "clip",
+    "caption": "그보다 추운 곳에 오래 있으면, 멀쩡한 배터리도 꺼질 수 있대요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "pixabay",
+     "id": 63970,
+     "title": "snowfall, winter, night, city-street",
+     "tags": "snowfall, winter, night, city-street, pedestrian-street, shop, storefront, streetlight, decorative-light, tree, cobblestone, wet-pavement, reflection, pedestria…",
+     "query": "snow night street winter",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-63970/"
+    },
+    "pop": [
+     "꺼질 수"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 22.25,
+    "end": 25.91,
+    "type": "screen",
+    "caption": "그런데 삼성은, 추운 데서 꺼지는 것도 노후 신호로 봐요.",
+    "beat": "twist",
+    "pop": [
+     "노후 신호"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 25.91,
+    "end": 29.55,
+    "type": "clip",
+    "caption": "추위 탓이었다면, 따뜻한 곳에선 배터리가 돌아와요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s10",
+     "title": "따뜻한 곳에서",
+     "picked": "기획"
+    },
+    "pop": [
+     "돌아와요"
+    ]
+   }
+  ]
+ },
+ "story": {
+  "clash": "배터리가 남아 있으면 휴대폰은 켜져 있어야 하는데, 추운 데서 꺼진다",
+  "gap": "왜 꺼지나",
+  "answer": "휴대폰은 0~35°C에서 쓰게 설계돼, 그보다 추운 곳에 오래 있으면 멀쩡한 배터리도 꺼질 수 있다(애플·삼성 안내)",
+  "twist": "그런데 삼성은 추운 곳에서 갑자기 꺼지는 것도 배터리 수명이 다해 간다는 신호로 본다",
+  "ending": "catharsis"
+ }
+}

@@ -1,0 +1,670 @@
+{
+ "slug": "2026-12-30-econ-kr",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 120.123,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.26,
+    "type": "photo",
+    "caption": "업비트와 네이버페이, 장사가 다른데 합병이 막혔어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Upbit Entrence.jpg",
+     "title": "업비트 입구",
+     "query": "File:Upbit Entrence.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Upbit_Entrence.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.26,
+    "end": 3.5,
+    "type": "photo",
+    "caption": "업비트와 네이버페이, 장사가 다른데 합병이 막혔어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Naver HQ.jpg",
+     "title": "The Green Factory; Naver Headquarter in Seongnam.",
+     "query": "File:Naver HQ.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Naver_HQ.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.5,
+    "end": 5.58,
+    "type": "photo",
+    "caption": "오늘 정오, 공정거래위원회가 두 회사를 합치는 걸 금지했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "title": "Korea Fair Trade Commission @Government Complex Sejong #2",
+     "query": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_Fair_Trade_Commission(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 2,
+    "start": 5.58,
+    "end": 7.67,
+    "type": "screen",
+    "caption": "오늘 정오, 공정거래위원회가 두 회사를 합치는 걸 금지했어요.",
+    "shot": 2
+   },
+   {
+    "n": 3,
+    "start": 7.67,
+    "end": 9.36,
+    "type": "clip",
+    "caption": "업비트를 운영하는 두나무를, 네이버파이낸셜이 통째로 품는 계획이었죠.",
+    "asset": {
+     "from": "real3d",
+     "id": "s5",
+     "title": "주식 교환 계약",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 3,
+    "start": 9.36,
+    "end": 11.79,
+    "type": "photo",
+    "caption": "업비트를 운영하는 두나무를, 네이버파이낸셜이 통째로 품는 계획이었죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Naver HQ.jpg",
+     "title": "The Green Factory; Naver Headquarter in Seongnam.",
+     "query": "File:Naver HQ.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Naver_HQ.jpg"
+    },
+    "pop": [
+     "통째로"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 11.79,
+    "end": 14.22,
+    "type": "headline",
+    "caption": "2000년 이후 열 번째 합병 금지인데, 다른 장사끼리 막힌 건 처음이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "title": "Korea Fair Trade Commission @Government Complex Sejong #2",
+     "query": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_Fair_Trade_Commission(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 4,
+    "start": 14.22,
+    "end": 16.11,
+    "type": "photo",
+    "caption": "2000년 이후 열 번째 합병 금지인데, 다른 장사끼리 막힌 건 처음이에요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "title": "Korea Fair Trade Commission @Government Complex Sejong #2",
+     "query": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_Fair_Trade_Commission(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 5,
+    "start": 16.11,
+    "end": 19.57,
+    "type": "clip",
+    "caption": "렌터카 1위와 2위처럼, 대부분 같은 장사끼리였죠.",
+    "asset": {
+     "from": "real3d",
+     "id": "s9",
+     "title": "렌터카 1위·2위",
+     "picked": "기획"
+    },
+    "pop": [
+     "2위"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 19.57,
+    "end": 21.54,
+    "type": "clip",
+    "caption": "그런데 네이버는 결제와 검색, 업비트는 코인 거래소예요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 131161,
+     "title": "smartphone, mobile phone, touchscreen, hand",
+     "tags": "smartphone, mobile phone, touchscreen, hand, finger, scrolling, tapping, messaging, text message, chat, application, technology, communication, close-up, indoor…",
+     "query": "smartphone phone app finger hand",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-131161/"
+    }
+   },
+   {
+    "n": 6,
+    "start": 21.54,
+    "end": 23.23,
+    "type": "photo",
+    "caption": "그런데 네이버는 결제와 검색, 업비트는 코인 거래소예요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Bitcoin 2026.jpg",
+     "title": "Kupfer",
+     "query": "File:Bitcoin 2026.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Bitcoin_2026.jpg"
+    }
+   },
+   {
+    "n": 7,
+    "start": 23.23,
+    "end": 28.26,
+    "type": "swarm",
+    "caption": "공정위가 본 건 장사가 아니라 사람이었어요. 네이버페이 포인트 2,800만여 명, 업비트 이용자 1,300만여 명."
+   },
+   {
+    "n": 7,
+    "start": 28.26,
+    "end": 30.5,
+    "type": "photo",
+    "caption": "공정위가 본 건 장사가 아니라 사람이었어요. 네이버페이 포인트 2,800만여 명, 업비트 이용자 1,300만여 명.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Upbit Entrence.jpg",
+     "title": "업비트 입구",
+     "query": "File:Upbit Entrence.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Upbit_Entrence.jpg"
+    },
+    "pop": [
+     "1,300만"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 30.5,
+    "end": 31.62,
+    "type": "photo",
+    "caption": "둘 다 1위예요. 업비트는 코인 거래의 70%쯤을 차지하죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Naver HQ.jpg",
+     "title": "The Green Factory; Naver Headquarter in Seongnam.",
+     "query": "File:Naver HQ.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Naver_HQ.jpg"
+    }
+   },
+   {
+    "n": 8,
+    "start": 31.62,
+    "end": 34.5,
+    "type": "stat",
+    "caption": "둘 다 1위예요. 업비트는 코인 거래의 70%쯤을 차지하죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Upbit Entrence.jpg",
+     "title": "업비트 입구",
+     "query": "File:Upbit Entrence.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Upbit_Entrence.jpg"
+    },
+    "pop": [
+     "70%"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 34.5,
+    "end": 37.88,
+    "type": "clip",
+    "caption": "공정위가 든 예로, 업비트에서 네이버페이 포인트를 쓰고 쌓게 할 수 있어요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s16",
+     "title": "포인트 연계",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 9,
+    "start": 37.88,
+    "end": 39.01,
+    "type": "photo",
+    "caption": "공정위가 든 예로, 업비트에서 네이버페이 포인트를 쓰고 쌓게 할 수 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Bitcoin 2026.jpg",
+     "title": "Kupfer",
+     "query": "File:Bitcoin 2026.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Bitcoin_2026.jpg"
+    }
+   },
+   {
+    "n": 10,
+    "start": 39.01,
+    "end": 42.61,
+    "type": "clip",
+    "caption": "네이버 검색 시세 칸에서, 업비트만 더 보여 줄 수도 있고요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 3576,
+     "title": "laptop, typing, hand, keyboard",
+     "tags": "laptop, typing, hand, keyboard, touchpad, computer, work, office, internet, technology, communication, writing, productivity, business, close-up, desk, wooden-t…",
+     "query": "laptop typing hands",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-3576/"
+    }
+   },
+   {
+    "n": 11,
+    "start": 42.61,
+    "end": 46.98,
+    "type": "flow",
+    "caption": "사람이 많은 곳에 사람이 더 몰리는 것, 이걸 네트워크 효과라고 해요.",
+    "pop": [
+     "네트워크효과"
+    ]
+   },
+   {
+    "n": 12,
+    "start": 46.98,
+    "end": 50.71,
+    "type": "points",
+    "caption": "그러면 카카오페이, 토스, 빗썸, 코인원 같은 회사가 밀려날 수 있다고 봤어요."
+   },
+   {
+    "n": 12,
+    "start": 50.71,
+    "end": 52.13,
+    "type": "clip",
+    "caption": "그러면 카카오페이, 토스, 빗썸, 코인원 같은 회사가 밀려날 수 있다고 봤어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "domino",
+     "title": "도미노가 멀리서부터 차례로 쓰러져 맨 앞의 빨간 조각까지 넘어감",
+     "query": "domino",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 13,
+    "start": 52.13,
+    "end": 55.69,
+    "type": "photo",
+    "caption": "공정위가 본 게 하나 더 있어요. 아직 세상에 없는 돈이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Trezor Safe 7.jpg",
+     "title": "A Trezor Safe 7 cryptocurrency hardware wallet displaying this Bitcoin transaction. This device also has a USB wired con…",
+     "query": "File:Trezor Safe 7.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Trezor_Safe_7.jpg"
+    }
+   },
+   {
+    "n": 14,
+    "start": 55.69,
+    "end": 56.96,
+    "type": "clip",
+    "caption": "원화 스테이블코인. 1코인을 1원에 묶어 둔 디지털 돈이죠.",
+    "asset": {
+     "from": "pixabay",
+     "id": 27453,
+     "title": "bitcoin, coin, cryptocurrency, rotation",
+     "tags": "bitcoin, coin, cryptocurrency, rotation, spinning, finance, financial-chart, market, exchange-rate, price, investment, digital-currency, blockchain, cryptograph…",
+     "query": "bitcoin crypto coin",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-27453/"
+    }
+   },
+   {
+    "n": 14,
+    "start": 56.96,
+    "end": 59.53,
+    "type": "headline",
+    "caption": "원화 스테이블코인. 1코인을 1원에 묶어 둔 디지털 돈이죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Bitcoin 2026.jpg",
+     "title": "Kupfer",
+     "query": "File:Bitcoin 2026.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Bitcoin_2026.jpg"
+    },
+    "pop": [
+     "1원"
+    ]
+   },
+   {
+    "n": 15,
+    "start": 59.53,
+    "end": 63.83,
+    "type": "place",
+    "caption": "그런데 이 돈을 만들 법은, 지난주까지도 국회 상임위에 오르지 않았어요."
+   },
+   {
+    "n": 16,
+    "start": 63.83,
+    "end": 68.81,
+    "type": "flow",
+    "caption": "그래도 둘이 합치면, 이 돈을 찍고 팔고 쓰는 길을 한 집안이 쥘 수 있어요."
+   },
+   {
+    "n": 17,
+    "start": 68.81,
+    "end": 71.3,
+    "type": "clip",
+    "caption": "1위 둘이 사람을 한 울타리에 모으면, 다른 회사가 끼어들기 어렵다고 본 거예요.",
+    "beat": "answer",
+    "asset": {
+     "from": "cine",
+     "id": "gate",
+     "title": "진입 금지 표지가 달린 차단기가 내려와 막음",
+     "query": "gate",
+     "picked": "기획"
+    },
+    "pop": [
+     "한울타리"
+    ]
+   },
+   {
+    "n": 17,
+    "start": 71.3,
+    "end": 73.75,
+    "type": "headline",
+    "caption": "1위 둘이 사람을 한 울타리에 모으면, 다른 회사가 끼어들기 어렵다고 본 거예요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "title": "Korea Fair Trade Commission @Government Complex Sejong #2",
+     "query": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_Fair_Trade_Commission(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 18,
+    "start": 73.75,
+    "end": 77.25,
+    "type": "source",
+    "caption": "그런데 공정위 실무진은 지난달, '조건 붙여 허락하자'는 의견을 냈었어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "title": "Korea Fair Trade Commission @Government Complex Sejong #2",
+     "query": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_Fair_Trade_Commission(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 18,
+    "start": 77.25,
+    "end": 78.45,
+    "type": "photo",
+    "caption": "그런데 공정위 실무진은 지난달, '조건 붙여 허락하자'는 의견을 냈었어요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "title": "Korea Fair Trade Commission @Government Complex Sejong #2",
+     "query": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_Fair_Trade_Commission(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 19,
+    "start": 78.45,
+    "end": 80.47,
+    "type": "quote",
+    "caption": "위원들은 조건만으로는, 숨은 차별을 빨리 잡아내기 어렵다고 봤어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "title": "Korea Fair Trade Commission @Government Complex Sejong #2",
+     "query": "File:Korea Fair Trade Commission(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_Fair_Trade_Commission(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 19,
+    "start": 80.47,
+    "end": 82.46,
+    "type": "clip",
+    "caption": "위원들은 조건만으로는, 숨은 차별을 빨리 잡아내기 어렵다고 봤어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "siren",
+     "title": "빨간 경광등이 돌며 빛이 훑고 지나감",
+     "query": "siren",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 20,
+    "start": 82.46,
+    "end": 84.9,
+    "type": "screen",
+    "caption": "그래서 발표 뒤 두나무 주식은, 장외에서 하루 만에 25% 떨어졌어요."
+   },
+   {
+    "n": 20,
+    "start": 84.9,
+    "end": 87.01,
+    "type": "clip",
+    "caption": "그래서 발표 뒤 두나무 주식은, 장외에서 하루 만에 25% 떨어졌어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "market_down",
+     "title": "전광판에 파란 봉이 차례로 내려감 (한국식 하락, 숫자 없음)",
+     "query": "market_down",
+     "picked": "기획"
+    },
+    "pop": [
+     "25%"
+    ]
+   },
+   {
+    "n": 21,
+    "start": 87.01,
+    "end": 91.81,
+    "type": "compare",
+    "caption": "1,500억 원 남짓 들여 두나무 지분을 산 삼성SDS도, 오르던 주가가 꺾였죠.",
+    "pop": [
+     "1,500억 원"
+    ]
+   },
+   {
+    "n": 22,
+    "start": 91.81,
+    "end": 94.02,
+    "type": "clip",
+    "caption": "허락받았어도 고비는 남아 있었어요.",
+    "asset": {
+     "from": "cine",
+     "id": "vote",
+     "title": "표결판에 초록·빨강 불이 하나씩 켜짐 (특정 국회 아님)",
+     "query": "vote",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 23,
+    "start": 94.02,
+    "end": 96.87,
+    "type": "headline",
+    "caption": "반대 주주 주식을, 한 주 약 43만 9천 원에 사 줘야 했거든요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Bitcoin 2026.jpg",
+     "title": "Kupfer",
+     "query": "File:Bitcoin 2026.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Bitcoin_2026.jpg"
+    }
+   },
+   {
+    "n": 23,
+    "start": 96.87,
+    "end": 98.04,
+    "type": "photo",
+    "caption": "반대 주주 주식을, 한 주 약 43만 9천 원에 사 줘야 했거든요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Upbit Entrence.jpg",
+     "title": "업비트 입구",
+     "query": "File:Upbit Entrence.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Upbit_Entrence.jpg"
+    }
+   },
+   {
+    "n": 24,
+    "start": 98.04,
+    "end": 101.52,
+    "type": "scale",
+    "caption": "그런데 오늘 장외 값은, 그 약속의 4분의 1쯤이에요.",
+    "pop": [
+     "4분의1쯤"
+    ]
+   },
+   {
+    "n": 25,
+    "start": 101.52,
+    "end": 105.0,
+    "type": "stat",
+    "caption": "코인 거래가 줄면서, 두나무는 3분기에 적자를 냈거든요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Trezor Safe 7.jpg",
+     "title": "A Trezor Safe 7 cryptocurrency hardware wallet displaying this Bitcoin transaction. This device also has a USB wired con…",
+     "query": "File:Trezor Safe 7.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Trezor_Safe_7.jpg"
+    }
+   },
+   {
+    "n": 26,
+    "start": 105.0,
+    "end": 107.76,
+    "type": "clip",
+    "caption": "그래도 업비트와 네이버페이는 따로 그대로예요. 공정위도 제휴는 해도 된다고 했고요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 209456,
+     "title": "flower market, florist, bouquet, rose",
+     "tags": "flower market, florist, bouquet, rose, red rose, flower, payment terminal, card payment, contactless payment, cashless payment, customer, vendor, hand, purchase…",
+     "query": "payment terminal shop",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-209456/"
+    }
+   },
+   {
+    "n": 26,
+    "start": 107.76,
+    "end": 109.86,
+    "type": "photo",
+    "caption": "그래도 업비트와 네이버페이는 따로 그대로예요. 공정위도 제휴는 해도 된다고 했고요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Upbit Entrence.jpg",
+     "title": "업비트 입구",
+     "query": "File:Upbit Entrence.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Upbit_Entrence.jpg"
+    }
+   },
+   {
+    "n": 27,
+    "start": 109.86,
+    "end": 111.96,
+    "type": "quote",
+    "caption": "두 회사는 깊은 유감을 밝히고, 계약을 다시 협의한다고 공시했어요. 3월 31일이던 교환 날짜도 지웠죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Naver HQ.jpg",
+     "title": "The Green Factory; Naver Headquarter in Seongnam.",
+     "query": "File:Naver HQ.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Naver_HQ.jpg"
+    }
+   },
+   {
+    "n": 27,
+    "start": 111.96,
+    "end": 113.94,
+    "type": "screen",
+    "caption": "두 회사는 깊은 유감을 밝히고, 계약을 다시 협의한다고 공시했어요. 3월 31일이던 교환 날짜도 지웠죠.",
+    "shot": 2
+   },
+   {
+    "n": 27,
+    "start": 113.94,
+    "end": 116.39,
+    "type": "clip",
+    "caption": "두 회사는 깊은 유감을 밝히고, 계약을 다시 협의한다고 공시했어요. 3월 31일이던 교환 날짜도 지웠죠.",
+    "shot": 3,
+    "asset": {
+     "from": "cine",
+     "id": "lock",
+     "title": "자물쇠가 부르르 떨다 불꽃을 튀기며 터져 열리고 불빛이 파랑에서 빨강으로",
+     "query": "lock",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 28,
+    "start": 116.39,
+    "end": 120.12,
+    "type": "clip",
+    "caption": "결정문을 받은 날부터 30일, 다시 다툴지가 정해집니다.",
+    "asset": {
+     "from": "cine",
+     "id": "balance",
+     "title": "저울 한쪽에 쇳덩이가 떨어지며 기욺",
+     "query": "balance",
+     "picked": "기획"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "겹치는 장사가 없으면 독점이 아니라고 생각하는데, 장사가 전혀 다른 두 회사의 합병이 처음으로 막혔다",
+  "gap": "왜 막혔나",
+  "answer": "1위 플랫폼 둘이 이용자를 한 울타리에 모으면(포인트 연계·검색 우대·원화 스테이블코인 발행부터 결제까지) 다른 회사가 끼어들기 어렵다고 공정위가 봤다",
+  "twist": "그런데 공정위 실무진은 지난달 '조건 붙여 허락하자'는 보고서를 냈었다",
+  "ending": "cliffhanger"
+ }
+}

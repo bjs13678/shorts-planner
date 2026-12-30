@@ -1,0 +1,560 @@
+{
+  "date": "2026-12-31",
+  "slug": "2026-12-31-econ",
+  "account": "econ",
+  "topic": "미국 연준 12월 회의록: 금리 0.25%p 인상(4~4.25%), 물가를 밀어 올린 셋으로 에너지·관세와 함께 'AI 데이터센터 짓기'를 꼽음. 그런데 같은 회의록은 AI 투자가 꺾일 위험도 적었다. 다음 회의 1월 26~27일",
+  "niche": "market",
+  "label": "밤사이 미국",
+  "post_time": "07:00",
+  "auto_publish": true,
+  "title_bar": "AI가 물가를\n올렸다고?",
+  "story": {
+    "clash": "AI는 생산성을 높이는 기술로 알려져 있는데, 미국 중앙은행은 AI 데이터센터 짓기를 물가를 밀어 올린 셋 중 하나로 적었다",
+    "gap": "AI 데이터센터가 어떻게 물가를 올리나",
+    "answer": "데이터센터를 짓는 데 드는 장비·재료 수요가 몰려 관련 물건과 서비스 값이 올랐다",
+    "twist": "그런데 같은 회의록은 AI 투자가 꺾일 위험도 적었다",
+    "ending": "cliffhanger"
+  },
+  "footnote": "2026.12.31 기준 · 투자 권유가 아닌 정보 제공 목적",
+  "scenes": [
+    {
+      "say": "에이아이 데이터센터가 물가를 올린다고, 연준이 적었어요.",
+      "caption": "AI 데이터센터가 물가를 올린다고, 연준이 적었어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Datacenter cold aisle.jpg"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        },
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "mark": {
+          "shape": "stamp",
+          "text": "물가↑?",
+          "at": [
+            0.5,
+            0.78
+          ],
+          "size": 0.55
+        }
+      },
+      "pop": [],
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "연준이",
+          "src": {
+            "commons": "File:EA 091807 EC 1268 (8549535290).jpg"
+          },
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "servers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "미국 연준은 이번 달, 금리를 영 점 이오 퍼센트포인트 올렸어요.",
+      "caption": "미국 연준은 이번 달, 금리를 0.25%포인트 올렸어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Eccles Building 2026c.jpg"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        },
+        "title": "12월 9일 결정",
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "shots": [
+        {
+          "type": "stat",
+          "cue": "금리를",
+          "label": "미국 기준금리 상단",
+          "value": "4.25",
+          "unit": "%",
+          "delta": "+0.25%p",
+          "trend": "up",
+          "note": "12월 10일부터 4~4.25%",
+          "bg": {
+            "commons": "File:Eccles Building 2026c.jpg"
+          }
+        }
+      ],
+      "pop": []
+    },
+    {
+      "say": "밤사이 공개한 회의록에, 왜 올렸는지가 적혀 있었죠.",
+      "caption": "밤사이 공개한 회의록에, 왜 올렸는지가 적혀 있었죠.",
+      "visual": {
+        "type": "screen",
+        "kind": "alerts",
+        "title": "밤사이 공개",
+        "date": "12월 31일 목요일",
+        "alerts": [
+          {
+            "app": "뉴스",
+            "title": "연준 12월 회의록 공개",
+            "text": "금리 올린 이유 담겨",
+            "time": "04:00"
+          }
+        ]
+      },
+      "pop": []
+    },
+    {
+      "say": "물가 상승률은 삼 점 팔 퍼센트, 연준 목표의 두 배 가까이예요.",
+      "caption": "물가 상승률은 3.8%, 연준 목표의 두 배 가까이예요.",
+      "visual": {
+        "type": "stat",
+        "label": "10월 PCE 물가 상승률",
+        "value": "3.8",
+        "unit": "%",
+        "trend": "up",
+        "note": "1년 전 대비 · 연준 목표 2%",
+        "bg": {
+          "cine": "market_up"
+        }
+      },
+      "shots": [
+        {
+          "type": "compare",
+          "cue": "연준",
+          "title": "물가 대 목표",
+          "trend": "up",
+          "items": [
+            {
+              "label": "10월 물가",
+              "value": 3.8,
+              "text": "3.8%"
+            },
+            {
+              "label": "연준 목표",
+              "value": 2.0,
+              "text": "2%"
+            }
+          ],
+          "note": "PCE 물가 · 1년 전 대비"
+        }
+      ]
+    },
+    {
+      "say": "위원 대부분은, 물가가 내려가던 흐름이 멈췄다고 봤어요.",
+      "caption": "위원 대부분은, 물가가 내려가던 흐름이 멈췄다고 봤어요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "위원 대부분",
+        "lines": [
+          "물가 둔화",
+          "멈췄다"
+        ],
+        "highlight": "멈췄다",
+        "sub": "12월 8~9일 회의록",
+        "bg": {
+          "commons": "File:Eccles Building 2026c.jpg"
+        }
+      },
+      "pop": []
+    },
+    {
+      "say": "물가를 밀어 올린 걸로 꼽은 건 셋. 에너지, 관세, 그리고 데이터센터예요.",
+      "caption": "물가를 밀어 올린 걸로 꼽은 건 셋. 에너지, 관세, 그리고 데이터센터예요.",
+      "visual": {
+        "type": "points",
+        "title": "물가를 올린 것",
+        "items": [
+          "에너지 값",
+          "관세",
+          "데이터센터 짓기"
+        ]
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "src": {
+            "commons": "File:Google data center.jpg"
+          },
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "servers"
+            }
+          },
+          "cue": "데이터센터예요",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "mark": {
+            "shape": "circle",
+            "at": [
+              0.5,
+              0.5
+            ],
+            "size": 0.4
+          }
+        }
+      ],
+      "pop": "데이터센터"
+    },
+    {
+      "say": "삼 분기엔 데이터센터에 넣을 컴퓨터와 부품 수입이 크게 늘었고요.",
+      "caption": "3분기엔 데이터센터에 넣을 컴퓨터와 부품 수입이 크게 늘었고요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "network cables server",
+          "id": 197208
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        }
+      },
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "부품",
+          "src": {
+            "commons": "File:Google Mayes County P0004991a.jpg"
+          },
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "servers"
+            }
+          }
+        }
+      ],
+      "pop": []
+    },
+    {
+      "say": "소비자가 사는 기술 제품 값에도, 오름 압력이 생겼대요.",
+      "caption": "소비자가 사는 기술 제품 값에도, 오름 압력이 생겼대요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "phone"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        }
+      },
+      "pop": "기술 제품 값",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "오름",
+          "src": {
+            "commons": "File:Iphone duo in apple nanjing east store shanghai.jpg"
+          },
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "servers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "짓는 데 드는 장비와 재료를 너도나도 사니, 그 값이 오른 거예요.",
+      "caption": "짓는 데 드는 장비와 재료를 너도나도 사니, 그 값이 오른 거예요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:Google Datacenter - The Dalles, Oregon (17832143871).jpg"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        },
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "mark": {
+          "shape": "arrow",
+          "at": [
+            0.55,
+            0.5
+          ],
+          "size": 0.3,
+          "when": "장비와"
+        }
+      },
+      "shots": [
+        {
+          "type": "flow",
+          "cue": "너도나도",
+          "title": "데이터센터와 물가",
+          "steps": [
+            "데이터센터 짓기 붐",
+            {
+              "text": "장비·재료 수요 몰림",
+              "sub": "전력 설비·건설 포함"
+            },
+            "관련 값이 오름"
+          ]
+        }
+      ],
+      "beat": "answer",
+      "pop": []
+    },
+    {
+      "say": "그런데 같은 회의록은, 에이아이 투자가 꺾일 위험도 적었어요.",
+      "caption": "그런데 같은 회의록은, AI 투자가 꺾일 위험도 적었어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "blackout"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        }
+      },
+      "beat": "twist",
+      "pop": "꺾일 위험"
+    },
+    {
+      "say": "시월 회의 뒤로 다른 대형주는 조금 올랐는데, 반도체와 데이터센터 회사 주가는 눈에 띄게 빠졌거든요.",
+      "caption": "10월 회의 뒤로 다른 대형주는 조금 올랐는데, 반도체와 데이터센터 회사 주가는 눈에 띄게 빠졌거든요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "server rack data center dark",
+          "id": 377880
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        }
+      },
+      "pop": [],
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "반도체와",
+          "src": {
+            "commons": "File:E5-2450v2 IvyBridge-EP, Package.jpg"
+          },
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "mark": {
+            "shape": "arrow",
+            "at": [
+              0.5,
+              0.5
+            ],
+            "size": 0.3
+          },
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "chip"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "투자가 꺾이면 주가가 내리고, 집집마다 쓰는 돈도 줄 수 있다는 거죠.",
+      "caption": "투자가 꺾이면 주가가 내리고, 집집마다 쓰는 돈도 줄 수 있다는 거죠.",
+      "visual": {
+        "type": "flow",
+        "title": "AI 투자가 꺾이면",
+        "steps": [
+          "AI 관련 투자 감소",
+          "주가 하락",
+          "집집마다 쓰는 돈 감소"
+        ]
+      },
+      "pop": []
+    },
+    {
+      "say": "그래도 거의 모든 위원은, 금리를 더 올리는 게 맞을 거라고 봤어요.",
+      "caption": "그래도 거의 모든 위원은, 금리를 더 올리는 게 맞을 거라고 봤어요.",
+      "visual": {
+        "type": "photo",
+        "src": {
+          "commons": "File:The Entrance to the FOMC Board Room.jpg"
+        },
+        "focus": [
+          0.5,
+          0.55
+        ],
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        }
+      },
+      "pop": "거의 모든 위원",
+      "shots": [
+        {
+          "type": "clip",
+          "cue": "올리는",
+          "src": {
+            "cine": "stamp"
+          },
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "servers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "두어 명은 영 점 오 퍼센트포인트 인상도 일리 있다고 했고요.",
+      "caption": "두어 명은 0.5%포인트 인상도 일리 있다고 했고요.",
+      "visual": {
+        "type": "headline",
+        "kicker": "두어 명은",
+        "lines": [
+          "0.5%p도",
+          "일리 있다"
+        ],
+        "highlight": "0.5%p도",
+        "sub": "이번엔 0.25%p로 결정",
+        "bg": {
+          "cine": "servers"
+        }
+      },
+      "pop": []
+    },
+    {
+      "say": "그럼 언제냐고요? 시장 조사에서 가장 많은 답은, 삼월에 한 번 더였어요.",
+      "caption": "그럼 언제냐고요? 시장 조사에서 가장 많은 답은, 3월에 한 번 더였어요.",
+      "visual": {
+        "type": "place",
+        "place": "exchange",
+        "title": "시장 참가자 조사",
+        "board": []
+      },
+      "pop": [],
+      "shots": [
+        {
+          "type": "screen",
+          "kind": "ticker",
+          "title": "연준 시장 조사",
+          "text": "가장 많은 답",
+          "date": "12월",
+          "rows": [
+            {
+              "name": "12월",
+              "value": "",
+              "change": "+0.25%p"
+            },
+            {
+              "name": "2027년 3월",
+              "value": "",
+              "change": "+0.25%p",
+              "note": "한 번 더"
+            }
+          ],
+          "source": "연준 12월 회의록",
+          "cue": "가장 많은"
+        }
+      ]
+    },
+    {
+      "say": "여러 나라 돈과 견준 달러 값은, 작년 사월 이후 가장 높아졌어요.",
+      "caption": "여러 나라 돈과 견준 달러 값은, 작년 4월 이후 가장 높아졌어요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "coin"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "cine": "servers"
+          }
+        }
+      },
+      "pop": "작년 4월 이후",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "작년",
+          "src": {
+            "commons": "File:Shinhan Bank Currency exchange at the Incheon International Airport.jpg"
+          },
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "servers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "다음 회의는 일월 이십칠일. 또 올릴지는 그날 정해집니다.",
+      "caption": "다음 회의는 1월 27일. 또 올릴지는 그날 정해집니다.",
+      "visual": {
+        "type": "headline",
+        "kicker": "다음 회의",
+        "lines": [
+          "1월 26~27일",
+          "또 올릴까"
+        ],
+        "highlight": "또 올릴까",
+        "sub": "미국 시각 · 결정은 27일",
+        "bg": {
+          "commons": "File:EA 091807 EC 1268 (8549535290).jpg"
+        }
+      },
+      "pop": []
+    }
+  ]
+}

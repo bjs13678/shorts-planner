@@ -2163,5 +2163,38 @@
     "ratio": 9.6,
     "verified": false,
     "platform": "instagram"
+  },
+  {
+    "saved_at": "2026-12-31",
+    "niche": "market",
+    "hook": "이란에 이어 쿠바까지? 미국이 진짜 이러는 이유",
+    "hook_type": "질문형",
+    "source_title": "머니 가이드",
+    "url": "https://www.youtube.com/shorts/WCcDaBaoCGw",
+    "views": 21244,
+    "ratio": 30.8,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-31",
+    "niche": "market",
+    "hook": "10년 뒤 유망한 미국주식 TOP10, 미래 분야별로 뽑았습니다",
+    "hook_type": "숫자형",
+    "source_title": "경제렌즈",
+    "url": "https://www.youtube.com/shorts/8Z2Zk20jZ4o",
+    "views": 75633,
+    "ratio": 56.3,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-31",
+    "niche": "market",
+    "hook": "올해 한국인이 가장 많이 산 미국주식 10개, 산 사람은 벌었을까?",
+    "hook_type": "질문형",
+    "source_title": "마감픽",
+    "url": "https://www.youtube.com/shorts/WZ_41POXJgM",
+    "views": 35732,
+    "ratio": 7.2,
+    "verified": false
   }
 ]

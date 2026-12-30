@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-31",
+  "slug": "2026-12-31-sports",
+  "account": "sports",
+  "topic": "NC 박건우(36)가 기존 6년 100억 FA 계약(2027시즌까지)이 1년 남은 상태에서 2028~2031시즌 4년 60억(연봉 50억·옵션 10억) 비FA 다년계약을 12월 29일 체결: 2027년 뒤 다른 구단과 협상할 수 있기 전에 미리 묶음. 계약 끝나는 2031년 만 41살, 연평균 15억(첫 FA 약 16.7억), 김주원 10년 310억과 합쳐 370억",
+  "niche": "sports",
+  "label": "계약의 속사정",
+  "auto_publish": true,
+  "title_bar": "1년 남았는데\n또 계약?",
+  "story": {
+    "clash": "계약이 아직 1년 남은 서른여섯 살 선수가 4년짜리 새 계약을 또 맺었다",
+    "gap": "왜 1년이나 먼저 붙잡았나",
+    "answer": "2027년에 계약이 끝나면 다른 구단과도 협상할 수 있어서, NC가 시장에 나가기 전에 미리 묶어 둔 것",
+    "twist": "그런데 이 계약이 끝나는 2031년, 박건우는 만 41살이다",
+    "ending": "cliffhanger"
+  },
+  "footnote": "2026.12.30 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+  "scenes": [
+    {
+      "say": "박건우, 계약이 일 년 남았는데 새 계약을 맺었어요.",
+      "caption": "박건우, 계약이 1년 남았는데 새 계약을 맺었어요.",
+      "visual": {
+        "type": "object",
+        "title": "12월 29일 체결",
+        "motion": "float",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "비FA 다년계약",
+              "sub": "NC · 외야수 박건우",
+              "rows": [
+                [
+                  "기간",
+                  "2028~2031"
+                ],
+                [
+                  "총액",
+                  "60억 원"
+                ]
+              ],
+              "stamp": "체결"
+            }
+          }
+        ],
+        "note": "계약서 모양은 다시 그린 것",
+        "view": "top",
+        "stage": "light"
+      },
+      "pop": [],
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "새 계약을",
+          "src": {
+            "commons_search": "Changwon NC Park"
+          },
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "baseball"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "say": "지금 계약은 이천이십칠 년까지, 새 계약은 이천이십팔 년부터.",
+      "caption": "지금 계약은 2027년까지, 새 계약은 2028년부터.",
+      "visual": {
+        "type": "act",
+        "who": "athlete_cap",
+        "name": "박건우",
+        "do": "swing",
+        "mood": "happy",
+        "colors": {
+          "jacket": "#1D3E6E"
+        },
+        "title": "지금 계약 ~2027"
+      },
+      "pop": []
+    },
+    {
+      "say": "서른여섯 살인 올해도, 타율 3할 1리를 쳤죠.",
+      "caption": "서른여섯 살인 올해도, 타율 3할 1리를 쳤죠.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "stock": "baseball field empty stadium ballpark",
+          "id": 326686
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "baseball stadium aerial ballpark",
+            "id": 83054
+          }
+        }
+      },
+      "pop": "3할 1리"
+    },
+    {
+      "say": "홈런도 스무 개를 쳤고요.",
+      "caption": "홈런도 20개를 쳤고요.",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "bat_hit"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "baseball stadium aerial ballpark",
+            "id": 83054
+          }
+        }
+      },
+      "pop": "20개"
+    },
+    {
+      "say": "새 계약은 사 년 육십억이에요.",
+      "caption": "새 계약은 4년 60억이에요.",
+      "visual": {
+        "type": "swarm",
+        "mode": "stack",
+        "title": "4년 60억",
+        "items": [
+          {
+            "label": "연봉",
+            "value": 50,
+            "text": "50억"
+          },
+          {
+            "label": "옵션",
+            "value": 10,
+            "text": "10억"
+          }
+        ]
+      },
+      "pop": []
+    },
+    {
+      "say": "그런데 왜 일 년이나 먼저 붙잡았을까요?",
+      "caption": "그런데 왜 1년이나 먼저 붙잡았을까요?",
+      "visual": {
+        "type": "clip",
+        "src": {
+          "cine": "baseball"
+        },
+        "fallback": {
+          "type": "clip",
+          "src": {
+            "stock": "baseball stadium aerial ballpark",
+            "id": 83054
+          }
+        }
+      },
+      "pop": []
+    },
+    {
+      "say": "엔씨는 오 년 전, 두산에서 에프에이로 나온 박건우를 데려왔어요.",
+      "caption": "NC는 5년 전, 두산에서 FA로 나온 박건우를 데려왔어요.",
+      "visual": {
+        "type": "map",
+        "title": "2021년 겨울 FA 이적",
+        "countries": [],
+        "places": [
+          {
+            "name": "두산",
+            "at": [
+              127.07,
+              37.51
+            ]
+          },
+          {
+            "name": "NC",
+            "at": [
+              128.58,
+              35.22
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "from": [
+              127.07,
+              37.51
+            ],
+            "to": [
+              128.58,
+              35.22
+            ],
+            "text": "6년 100억",
+            "kind": "people"
+          }
+        ],
+        "region": "korea",
+        "note": "서울 잠실 → 창원"
+      },
+      "pop": "두산"
+    },
+    {
+      "say": "지금 계약이 끝나면, 박건우는 다시 다른 구단과도 협상할 수 있었거든요.",
+      "caption": "지금 계약이 끝나면, 박건우는 다시 다른 구단과도 협상할 수 있었거든요.",
+      "visual": {
+        "type": "place",
+        "place": "stadium",
+        "sport": "baseball",
+        "title": "2027시즌 뒤",
+        "board": []
+      },
+      "pop": "다른 구단"
+    },
+    {
+      "say": "그래서 시장에 나가기 전에, 미리 묶어 둔 거예요.",
+      "caption": "그래서 시장에 나가기 전에, 미리 묶어 둔 거예요.",
+      "visual": {
+        "type": "act",
+        "who": "athlete_cap",
+        "name": "박건우",
+        "do": "sign",
+        "set": "desk",
+        "mood": "happy",
+        "reenact": true,
+        "colors": {
+          "jacket": "#1D3E6E"
+        },
+        "title": "12월 29일 계약"
+      },
+      "beat": "answer",
+      "pop": "미리"
+    },
+    {
+      "say": "그런데 계약이 끝날 때, 박건우는 만 마흔한 살이에요.",
+      "caption": "그런데 계약이 끝날 때, 박건우는 만 41살이에요.",
+      "visual": {
+        "type": "scale",
+        "title": "계약 마지막 해 나이",
+        "items": [
+          {
+            "label": "올해",
+            "value": 36,
+            "text": "만 36살",
+            "shape": "bar"
+          },
+          {
+            "label": "2031년",
+            "value": 41,
+            "text": "만 41살",
+            "shape": "bar"
+          }
+        ]
+      },
+      "beat": "twist",
+      "pop": "만 41살"
+    },
+    {
+      "say": "이렇게 에프에이가 되기 전에 여러 해를 미리 맺는 걸, 비에프에이 다년계약이라고 해요.",
+      "caption": "이렇게 FA가 되기 전에 여러 해를 미리 맺는 걸, 비FA 다년계약이라고 해요.",
+      "visual": {
+        "type": "flow",
+        "title": "비FA 다년계약",
+        "steps": [
+          {
+            "text": "지금 계약",
+            "sub": "2027시즌까지"
+          },
+          {
+            "text": "FA 되기 전 미리 계약",
+            "sub": "12월 29일 체결"
+          },
+          {
+            "text": "새 계약",
+            "sub": "2028~2031시즌"
+          }
+        ]
+      },
+      "pop": "비FA 다년계약"
+    },
+    {
+      "say": "엔씨는 지난주, 김주원과도 십 년 삼백십억을 맺었어요.",
+      "caption": "NC는 지난주, 김주원과도 10년 310억을 맺었어요.",
+      "visual": {
+        "type": "object",
+        "title": "12월 23일 체결",
+        "motion": "float",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "비FA 다년계약",
+              "sub": "NC · 유격수 김주원",
+              "rows": [
+                [
+                  "기간",
+                  "10년"
+                ],
+                [
+                  "총액",
+                  "310억 원"
+                ]
+              ],
+              "stamp": "체결"
+            }
+          }
+        ],
+        "note": "계약서 모양은 다시 그린 것",
+        "view": "top",
+        "stage": "light"
+      },
+      "pop": []
+    },
+    {
+      "say": "두 선수에게만 삼백칠십억을 쓴 거예요.",
+      "caption": "두 선수에게만 370억을 쓴 거예요.",
+      "visual": {
+        "type": "swarm",
+        "mode": "stack",
+        "title": "이번 겨울 두 계약",
+        "items": [
+          {
+            "label": "김주원",
+            "value": 310,
+            "text": "310억"
+          },
+          {
+            "label": "박건우",
+            "value": 60,
+            "text": "60억"
+          }
+        ]
+      },
+      "pop": "370억"
+    },
+    {
+      "say": "마흔한 살까지 이어질 이 사 년은, 이천이십팔 년 봄에 시작됩니다.",
+      "caption": "마흔한 살까지 이어질 이 4년은, 2028년 봄에 시작됩니다.",
+      "visual": {
+        "type": "object",
+        "title": "2028년 봄 시작",
+        "motion": "float",
+        "parts": [
+          {
+            "shape": "paper",
+            "ui": {
+              "title": "비FA 다년계약",
+              "sub": "NC · 외야수 박건우",
+              "rows": [
+                [
+                  "기간",
+                  "2028~2031"
+                ],
+                [
+                  "총액",
+                  "60억 원"
+                ]
+              ],
+              "stamp": "체결"
+            }
+          }
+        ],
+        "note": "계약서 모양은 다시 그린 것",
+        "mark": {
+          "shape": "circle",
+          "at": [
+            0.5,
+            0.5
+          ],
+          "size": 0.4
+        },
+        "stage": "wood",
+        "view": "top"
+      },
+      "pop": [],
+      "shots": [
+        {
+          "type": "clip",
+          "cue": "2028년",
+          "src": {
+            "stock": "baseball stadium aerial ballpark",
+            "id": 83054
+          },
+          "fallback": {
+            "type": "clip",
+            "src": {
+              "cine": "baseball"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

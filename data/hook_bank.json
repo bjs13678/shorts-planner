@@ -2218,5 +2218,27 @@
     "views": 38588,
     "ratio": 7.3,
     "verified": false
+  },
+  {
+    "saved_at": "2026-12-31",
+    "niche": "sports",
+    "hook": "13승 무패로도 3위에 그칠 만큼 치열했던 1992년의 신인왕 레이스",
+    "hook_type": "숫자형",
+    "source_title": "야구그날",
+    "url": "https://www.youtube.com/shorts/dmXgYwqFMlw",
+    "views": 809608,
+    "ratio": 64.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2026-12-31",
+    "niche": "sports",
+    "hook": "방금 헛친 그 공이 이승엽에게 또 들어왔다",
+    "hook_type": "스토리형",
+    "source_title": "랜덤 스포츠",
+    "url": "https://www.youtube.com/shorts/w5rqyarw_EI",
+    "views": 1056993,
+    "ratio": 50.3,
+    "verified": false
   }
 ]

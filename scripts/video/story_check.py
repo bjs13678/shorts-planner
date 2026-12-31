@@ -49,6 +49,9 @@ ABOUT = {
     "baseball": "야구|투수|타자|홈런|승|이닝|타율|평균자책|구단|메이저|KBO|FA",
     "basketball": "농구|슛|리바운드|득점|NBA|KBL|가드|센터|코트",
 }
+# 농구 슛: 들어간 그림(swish)과 빗나간 그림(rim_out)을 거꾸로 쓰지 않게
+MISSED = re.compile(r"빗나|놓쳤|놓친|놓치|외면|튕겨|튕기|불발|실패|안들어|못넣|들어가지않|림을맞")
+MADE = re.compile(r"넣었|넣은|넣고|넣어|꽂|성공|들어갔|림을통과|득점")
 ENDINGS = {"catharsis": "카타르시스", "cliffhanger": "클리프행어", "mirror": "미러링"}
 MARKS = {"circle", "arrow", "x", "stamp", "box"}
 TURN = re.compile(r"그런데|근데|하지만|그래서|그럼|그러면|그러니까|알고 보니|문제는|정작|오히려|사실은|거꾸로|반대로")
@@ -107,6 +110,26 @@ def off_topic(spec):
             if name in ABOUT and not re.search(ABOUT[name], words):
                 out.append((i, name))
         prev = cap
+    return out
+
+
+def wrong_shot(spec):
+    """빗나간 슛 이야기에 들어간 그림, 들어간 슛 이야기에 빗나간 그림: [(장면, 쓴 이름, 바꿀 이름)]. 그림이 나오는 동안의 말만 본다."""
+    out = []
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        cap, pics = flat(sc.get("caption") or sc.get("say")), [sc.get("visual") or {}, *(sc.get("shots") or [])]
+        cues = [cap.find(flat(x["cue"])) if k and isinstance(x.get("cue"), str) else -1 for k, x in enumerate(pics)]
+        for k, x in enumerate(pics):
+            names = {s.get("cine") for s in src_of(x)}
+            if not names & {"swish", "rim_out"}:
+                continue
+            a, b = max(cues[k], 0), next((c for c in cues[k + 1:] if c > 0), len(cap))
+            said = cap[a:b] + flat(" ".join(str(x.get(q) or "") for q in ("label", "text", "headline", "title")))
+            miss, made = bool(MISSED.search(said)), bool(MADE.search(said))
+            if "swish" in names and miss and not made:
+                out.append((i, "swish", "rim_out"))
+            if "rim_out" in names and made and not miss:
+                out.append((i, "rim_out", "swish"))
     return out
 
 
@@ -451,6 +474,8 @@ def check(spec, slug, brief=""):
         bad.append(f"한 영상에서 같은 자료를 두 번 쓴다: {k} (장면 {', '.join(map(str, at))})")
     for i, name in off_topic(spec):
         bad.append(f"장면 {i}: 뒤에 깐 창고 영상 {name}이 그 말과 상관없다. 말에 나온 것의 사진·영상으로 바꾼다")
+    for i, had, want in wrong_shot(spec):
+        bad.append(f"장면 {i}: " + ("빗나간 슛을 말하는데 공이 들어가는 영상" if had == "swish" else "들어간 슛을 말하는데 공이 튕겨 나오는 영상") + f"({had})이 나온다. {want}로 바꾼다")
     names = json.loads((ROOT / "video/public/cine/cine.json").read_text(encoding="utf-8"))
     for x in raw:
         for s in src_of(x):

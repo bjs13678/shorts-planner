@@ -1,0 +1,610 @@
+{
+ "slug": "2026-12-31-econ-pol",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 96.394,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.66,
+    "type": "clip",
+    "caption": "AI가 건 민원 전화, 상담사가 먼저 끊어도 돼요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "AI 비서가 건 전화",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.66,
+    "end": 3.3,
+    "type": "photo",
+    "caption": "AI가 건 민원 전화, 상담사가 먼저 끊어도 돼요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Communication Headset.jpg",
+     "title": "Communication Headset",
+     "query": "File:Communication Headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Communication_Headset.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.3,
+    "end": 4.74,
+    "type": "photo",
+    "caption": "정부가 어제, 공공기관 상담사를 위한 첫 기준을 내놨어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Government Complex Seoul Main Building.jpg",
+     "title": "Government Complex Seoul Main Building",
+     "query": "File:Government Complex Seoul Main Building.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Government_Complex_Seoul_Main_Building.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 4.74,
+    "end": 6.9,
+    "type": "screen",
+    "caption": "정부가 어제, 공공기관 상담사를 위한 첫 기준을 내놨어요.",
+    "shot": 2
+   },
+   {
+    "n": 3,
+    "start": 6.9,
+    "end": 9.87,
+    "type": "headline",
+    "caption": "원래 상담사는 친절도와 만족도로 평가받죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "title": "인천광역시 남동구 간석동 소재의 간석3동행정복지센터 민원실 풍경",
+     "query": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EA%B0%84%EC%84%9D3%EB%8F%99%ED%96%89%EC%A0%95%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0_%EB%AF%BC%EC%9B%90%EC%8B%A4_2024.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 9.87,
+    "end": 13.09,
+    "type": "swarm",
+    "caption": "노조 조사로는, 공공기관 상담사 열에 둘 가까이가 먼저 끊을 권한조차 없었어요."
+   },
+   {
+    "n": 4,
+    "start": 13.09,
+    "end": 15.17,
+    "type": "photo",
+    "caption": "노조 조사로는, 공공기관 상담사 열에 둘 가까이가 먼저 끊을 권한조차 없었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Callcentre.jpg",
+     "title": "A very large call centre in Lakeland, FL",
+     "query": "File:Callcentre.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Callcentre.jpg"
+    },
+    "pop": [
+     "권한조차"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 15.17,
+    "end": 17.22,
+    "type": "photo",
+    "caption": "그런데 요즘 걸려 오는 전화 중엔, 사람이 아닌 게 있어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Communication Headset.jpg",
+     "title": "Communication Headset",
+     "query": "File:Communication Headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Communication_Headset.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 17.22,
+    "end": 18.6,
+    "type": "photo",
+    "caption": "그런데 요즘 걸려 오는 전화 중엔, 사람이 아닌 게 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Testing output from call center operator headset.jpg",
+     "title": "Testing output from call center operator headset using KEMAR artificial head fixture",
+     "query": "File:Testing output from call center operator headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Testing_output_from_call_center_operator_headset.jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 18.6,
+    "end": 20.26,
+    "type": "clip",
+    "caption": "AI 비서한테 부탁하면, 사람 대신 기관에 전화를 걸어 주는 거죠.",
+    "asset": {
+     "from": "pixabay",
+     "id": 103,
+     "title": "smartphone, touchscreen, finger, hand",
+     "tags": "smartphone, touchscreen, finger, hand, tapping, scrolling, mobile phone, device, technology, communication, browsing, reading, display, screen, white, desk, clo…",
+     "query": "smartphone phone finger touch screen",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-103/"
+    }
+   },
+   {
+    "n": 6,
+    "start": 20.26,
+    "end": 22.58,
+    "type": "flow",
+    "caption": "AI 비서한테 부탁하면, 사람 대신 기관에 전화를 걸어 주는 거죠.",
+    "shot": 2
+   },
+   {
+    "n": 7,
+    "start": 22.58,
+    "end": 26.16,
+    "type": "compare",
+    "caption": "이런 AI 비서를 쓰는 사람이, 두 달 새 50배로 늘었어요.",
+    "pop": [
+     "50배"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 26.16,
+    "end": 29.46,
+    "type": "photo",
+    "caption": "그러자 상담사들이 이상한 전화를 받기 시작했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Callcentre.jpg",
+     "title": "A very large call centre in Lakeland, FL",
+     "query": "File:Callcentre.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Callcentre.jpg"
+    }
+   },
+   {
+    "n": 9,
+    "start": 29.46,
+    "end": 32.4,
+    "type": "clip",
+    "caption": "개인정보라 안 된다고 하면, 그럼 다른 걸 묻겠다며 질문을 이어 가고요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s14",
+     "title": "노조가 모은 사례",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 9,
+    "start": 32.4,
+    "end": 33.66,
+    "type": "photo",
+    "caption": "개인정보라 안 된다고 하면, 그럼 다른 걸 묻겠다며 질문을 이어 가고요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Callcentre.jpg",
+     "title": "A very large call centre in Lakeland, FL",
+     "query": "File:Callcentre.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Callcentre.jpg"
+    }
+   },
+   {
+    "n": 10,
+    "start": 33.66,
+    "end": 37.08,
+    "type": "headline",
+    "caption": "목소리가 바뀌자, '제가 상담하는 게 기분이 나쁘신가요?' 하고 되묻기도 했대요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Communication Headset.jpg",
+     "title": "Communication Headset",
+     "query": "File:Communication Headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Communication_Headset.jpg"
+    }
+   },
+   {
+    "n": 10,
+    "start": 37.08,
+    "end": 38.28,
+    "type": "photo",
+    "caption": "목소리가 바뀌자, '제가 상담하는 게 기분이 나쁘신가요?' 하고 되묻기도 했대요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Testing output from call center operator headset.jpg",
+     "title": "Testing output from call center operator headset using KEMAR artificial head fixture",
+     "query": "File:Testing output from call center operator headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Testing_output_from_call_center_operator_headset.jpg"
+    }
+   },
+   {
+    "n": 11,
+    "start": 38.28,
+    "end": 40.96,
+    "type": "swarm",
+    "caption": "AI 전화를 받아 본 상담사 열에 아홉이, 일이나 마음이 힘들어졌다고 했어요.",
+    "pop": [
+     "열에 아홉"
+    ]
+   },
+   {
+    "n": 11,
+    "start": 40.96,
+    "end": 42.86,
+    "type": "photo",
+    "caption": "AI 전화를 받아 본 상담사 열에 아홉이, 일이나 마음이 힘들어졌다고 했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Communication Headset.jpg",
+     "title": "Communication Headset",
+     "query": "File:Communication Headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Communication_Headset.jpg"
+    }
+   },
+   {
+    "n": 12,
+    "start": 42.86,
+    "end": 44.6,
+    "type": "headline",
+    "caption": "그래서 정부가 선을 그었어요. AI라고 안 밝히거나, 같은 용건으로 세 번 이상 걸거나, 욕을 하면, 미리 알리고 끊으면 돼요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Government Complex Seoul Main Building.jpg",
+     "title": "Government Complex Seoul Main Building",
+     "query": "File:Government Complex Seoul Main Building.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Government_Complex_Seoul_Main_Building.jpg"
+    }
+   },
+   {
+    "n": 12,
+    "start": 44.6,
+    "end": 48.24,
+    "type": "clip",
+    "caption": "그래서 정부가 선을 그었어요. AI라고 안 밝히거나, 같은 용건으로 세 번 이상 걸거나, 욕을 하면, 미리 알리고 끊으면 돼요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s21",
+     "title": "끊어도 되는 전화",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 12,
+    "start": 48.24,
+    "end": 51.03,
+    "type": "photo",
+    "caption": "그래서 정부가 선을 그었어요. AI라고 안 밝히거나, 같은 용건으로 세 번 이상 걸거나, 욕을 하면, 미리 알리고 끊으면 돼요.",
+    "shot": 3,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Communication Headset.jpg",
+     "title": "Communication Headset",
+     "query": "File:Communication Headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Communication_Headset.jpg"
+    },
+    "pop": [
+     "미리 알리고"
+    ]
+   },
+   {
+    "n": 13,
+    "start": 51.03,
+    "end": 52.92,
+    "type": "clip",
+    "caption": "그런데 재난이나 감염병 같은 긴급 신고는, AI가 걸어도 먼저 받아야 해요.",
+    "beat": "twist",
+    "asset": {
+     "from": "pixabay",
+     "id": 224207,
+     "title": "fire, firefighter, emergency, building",
+     "tags": "fire, firefighter, emergency, building, smoke, aerial, drone, firefighting, fire truck, rescue, roof, street, urban, incident, disaster, response, flame, fire b…",
+     "query": "building fire smoke aerial",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-224207/"
+    }
+   },
+   {
+    "n": 13,
+    "start": 52.92,
+    "end": 55.87,
+    "type": "photo",
+    "caption": "그런데 재난이나 감염병 같은 긴급 신고는, AI가 걸어도 먼저 받아야 해요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:심플한 구급차.jpg",
+     "title": "신형 구급차 1호",
+     "query": "File:심플한 구급차.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EC%8B%AC%ED%94%8C%ED%95%9C_%EA%B5%AC%EA%B8%89%EC%B0%A8.jpg"
+    }
+   },
+   {
+    "n": 14,
+    "start": 55.87,
+    "end": 58.19,
+    "type": "clip",
+    "caption": "받아서 바로 관계 기관에 넘겨야 하죠.",
+    "asset": {
+     "from": "pixabay",
+     "id": 47895,
+     "title": "firefighter, fire, smoke, aerial-platform",
+     "tags": "firefighter, fire, smoke, aerial-platform, fire-engine, water-jet, firefighting, emergency, rescue, blaze, hose, ladder, helmet, protective-clothing, gray-smoke…",
+     "query": "firefighter ladder water fire",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-47895/"
+    }
+   },
+   {
+    "n": 15,
+    "start": 58.19,
+    "end": 61.55,
+    "type": "headline",
+    "caption": "그렇다고 끊은 상담사가 손해 보지도 않아요. AI 상담은 친절도 점수에서 빼거든요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Callcentre.jpg",
+     "title": "A very large call centre in Lakeland, FL",
+     "query": "File:Callcentre.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Callcentre.jpg"
+    }
+   },
+   {
+    "n": 15,
+    "start": 61.55,
+    "end": 63.26,
+    "type": "photo",
+    "caption": "그렇다고 끊은 상담사가 손해 보지도 않아요. AI 상담은 친절도 점수에서 빼거든요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "title": "인천광역시 남동구 간석동 소재의 간석3동행정복지센터 민원실 풍경",
+     "query": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EA%B0%84%EC%84%9D3%EB%8F%99%ED%96%89%EC%A0%95%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0_%EB%AF%BC%EC%9B%90%EC%8B%A4_2024.jpg"
+    }
+   },
+   {
+    "n": 16,
+    "start": 63.26,
+    "end": 65.16,
+    "type": "photo",
+    "caption": "그럼 AI 비서를 쓰는 쪽은요? 법이나 서류 문의는 답을 듣지만, 개인정보는 직접 물어보라는 안내를 받아요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "title": "인천광역시 남동구 간석동 소재의 간석3동행정복지센터 민원실 풍경",
+     "query": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EA%B0%84%EC%84%9D3%EB%8F%99%ED%96%89%EC%A0%95%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0_%EB%AF%BC%EC%9B%90%EC%8B%A4_2024.jpg"
+    }
+   },
+   {
+    "n": 16,
+    "start": 65.16,
+    "end": 69.83,
+    "type": "flow",
+    "caption": "그럼 AI 비서를 쓰는 쪽은요? 법이나 서류 문의는 답을 듣지만, 개인정보는 직접 물어보라는 안내를 받아요.",
+    "shot": 2
+   },
+   {
+    "n": 17,
+    "start": 69.83,
+    "end": 72.17,
+    "type": "object",
+    "caption": "AI 비서 회사에는, 통화를 시작할 때 AI라고 밝히라고 권했어요. 밤 10시부터 아침 6시까진 걸지 않게 하는 걸 예로 들었고요."
+   },
+   {
+    "n": 17,
+    "start": 72.17,
+    "end": 74.1,
+    "type": "headline",
+    "caption": "AI 비서 회사에는, 통화를 시작할 때 AI라고 밝히라고 권했어요. 밤 10시부터 아침 6시까진 걸지 않게 하는 걸 예로 들었고요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Communication Headset.jpg",
+     "title": "Communication Headset",
+     "query": "File:Communication Headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Communication_Headset.jpg"
+    }
+   },
+   {
+    "n": 17,
+    "start": 74.1,
+    "end": 76.89,
+    "type": "stat",
+    "caption": "AI 비서 회사에는, 통화를 시작할 때 AI라고 밝히라고 권했어요. 밤 10시부터 아침 6시까진 걸지 않게 하는 걸 예로 들었고요.",
+    "shot": 3,
+    "asset": {
+     "from": "commons",
+     "id": "File:Government Complex Seoul Main Building.jpg",
+     "title": "Government Complex Seoul Main Building",
+     "query": "File:Government Complex Seoul Main Building.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Government_Complex_Seoul_Main_Building.jpg"
+    }
+   },
+   {
+    "n": 17,
+    "start": 76.89,
+    "end": 77.87,
+    "type": "photo",
+    "caption": "AI 비서 회사에는, 통화를 시작할 때 AI라고 밝히라고 권했어요. 밤 10시부터 아침 6시까진 걸지 않게 하는 걸 예로 들었고요.",
+    "shot": 4,
+    "asset": {
+     "from": "commons",
+     "id": "File:Government Complex Seoul Main Building.jpg",
+     "title": "Government Complex Seoul Main Building",
+     "query": "File:Government Complex Seoul Main Building.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Government_Complex_Seoul_Main_Building.jpg"
+    }
+   },
+   {
+    "n": 18,
+    "start": 77.87,
+    "end": 80.92,
+    "type": "photo",
+    "caption": "상담사 노조는 더 나아가, 처음부터 AI 전화를 거르거나 안 받을 권리를 요구해 왔어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Callcentre.jpg",
+     "title": "A very large call centre in Lakeland, FL",
+     "query": "File:Callcentre.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Callcentre.jpg"
+    }
+   },
+   {
+    "n": 18,
+    "start": 80.92,
+    "end": 83.28,
+    "type": "photo",
+    "caption": "상담사 노조는 더 나아가, 처음부터 AI 전화를 거르거나 안 받을 권리를 요구해 왔어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Testing output from call center operator headset.jpg",
+     "title": "Testing output from call center operator headset using KEMAR artificial head fixture",
+     "query": "File:Testing output from call center operator headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Testing_output_from_call_center_operator_headset.jpg"
+    }
+   },
+   {
+    "n": 19,
+    "start": 83.28,
+    "end": 85.16,
+    "type": "photo",
+    "caption": "정부는 AI 비서를 쓰는 국민의 정당한 상담 기회도 보장해야 한다고 밝혔어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Government Complex Seoul Main Building.jpg",
+     "title": "Government Complex Seoul Main Building",
+     "query": "File:Government Complex Seoul Main Building.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Government_Complex_Seoul_Main_Building.jpg"
+    }
+   },
+   {
+    "n": 19,
+    "start": 85.16,
+    "end": 87.98,
+    "type": "photo",
+    "caption": "정부는 AI 비서를 쓰는 국민의 정당한 상담 기회도 보장해야 한다고 밝혔어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "title": "인천광역시 남동구 간석동 소재의 간석3동행정복지센터 민원실 풍경",
+     "query": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EA%B0%84%EC%84%9D3%EB%8F%99%ED%96%89%EC%A0%95%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0_%EB%AF%BC%EC%9B%90%EC%8B%A4_2024.jpg"
+    }
+   },
+   {
+    "n": 20,
+    "start": 87.98,
+    "end": 90.1,
+    "type": "photo",
+    "caption": "이 기준은 법이 아니라 지침이에요. 1월 초까지 기관마다 내려가고, 민간으로도 넓힐 계획이고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Government Complex Seoul Main Building.jpg",
+     "title": "Government Complex Seoul Main Building",
+     "query": "File:Government Complex Seoul Main Building.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Government_Complex_Seoul_Main_Building.jpg"
+    }
+   },
+   {
+    "n": 20,
+    "start": 90.1,
+    "end": 92.2,
+    "type": "headline",
+    "caption": "이 기준은 법이 아니라 지침이에요. 1월 초까지 기관마다 내려가고, 민간으로도 넓힐 계획이고요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "title": "인천광역시 남동구 간석동 소재의 간석3동행정복지센터 민원실 풍경",
+     "query": "File:간석3동행정복지센터 민원실 2024.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EA%B0%84%EC%84%9D3%EB%8F%99%ED%96%89%EC%A0%95%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0_%EB%AF%BC%EC%9B%90%EC%8B%A4_2024.jpg"
+    }
+   },
+   {
+    "n": 20,
+    "start": 92.2,
+    "end": 93.88,
+    "type": "photo",
+    "caption": "이 기준은 법이 아니라 지침이에요. 1월 초까지 기관마다 내려가고, 민간으로도 넓힐 계획이고요.",
+    "shot": 3,
+    "asset": {
+     "from": "commons",
+     "id": "File:Callcentre.jpg",
+     "title": "A very large call centre in Lakeland, FL",
+     "query": "File:Callcentre.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Callcentre.jpg"
+    }
+   },
+   {
+    "n": 21,
+    "start": 93.88,
+    "end": 96.39,
+    "type": "photo",
+    "caption": "이제 상담사는, 먼저 끊어도 됩니다.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Communication Headset.jpg",
+     "title": "Communication Headset",
+     "query": "File:Communication Headset.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Communication_Headset.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "공공기관 상담사는 친절도·만족도로 평가받아 먼저 끊기 어려운데, 이제 AI가 건 전화는 먼저 끊어도 된다",
+  "gap": "어떤 AI 전화를, 왜",
+  "answer": "AI 비서 전화가 두 달 새 50배로 늘며 같은 질문 반복·개인정보 요구가 쏟아지자, 정부가 AI임을 안 밝히거나 같은 용건 세 번 이상·욕설이면 예고 후 끊어도 된다고 정했다",
+  "twist": "그런데 재난·감염병 같은 긴급 신고는 AI가 걸어도 먼저 받아야 한다",
+  "ending": "catharsis"
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "slug": "2026-12-31-sports",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 45.404,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.9,
+    "type": "clip",
+    "caption": "박건우, 계약이 1년 남았는데 새 계약을 맺었어요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "12월 29일 체결",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.9,
+    "end": 3.13,
+    "type": "photo",
+    "caption": "박건우, 계약이 1년 남았는데 새 계약을 맺었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Chanwon NC Park.jpg",
+     "title": "昌原NCパークの一塁側内野席より撮影",
+     "query": "Changwon NC Park",
+     "picked": "자동",
+     "page": "https://commons.wikimedia.org/wiki/File:Chanwon_NC_Park.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.13,
+    "end": 7.05,
+    "type": "act",
+    "caption": "지금 계약은 2027년까지, 새 계약은 2028년부터."
+   },
+   {
+    "n": 3,
+    "start": 7.05,
+    "end": 10.04,
+    "type": "clip",
+    "caption": "서른여섯 살인 올해도, 타율 3할 1리를 쳤죠.",
+    "asset": {
+     "from": "pixabay",
+     "id": 326686,
+     "title": "baseball, baseball field, ballpark, stadium",
+     "tags": "baseball, baseball field, ballpark, stadium, sports venue, aerial view, drone footage, baseball diamond, infield, pitcher's mound, home plate, grandstand, empty…",
+     "query": "baseball field empty stadium ballpark",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-326686/"
+    },
+    "pop": [
+     "3할 1리"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.04,
+    "end": 11.48,
+    "type": "clip",
+    "caption": "홈런도 20개를 쳤고요.",
+    "asset": {
+     "from": "cine",
+     "id": "bat_hit",
+     "title": "배트에 야구공이 맞는 순간이 아주 느리게 멈춰 보임",
+     "query": "bat_hit",
+     "picked": "기획"
+    },
+    "pop": [
+     "20개"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 11.48,
+    "end": 13.48,
+    "type": "swarm",
+    "caption": "새 계약은 4년 60억이에요."
+   },
+   {
+    "n": 6,
+    "start": 13.48,
+    "end": 15.85,
+    "type": "clip",
+    "caption": "그런데 왜 1년이나 먼저 붙잡았을까요?",
+    "asset": {
+     "from": "cine",
+     "id": "baseball",
+     "title": "내야 흙 위로 야구공이 날아와 크게 잡힘",
+     "query": "baseball",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 7,
+    "start": 15.85,
+    "end": 19.52,
+    "type": "map",
+    "caption": "NC는 5년 전, 두산에서 FA로 나온 박건우를 데려왔어요.",
+    "pop": [
+     "두산"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 19.52,
+    "end": 23.59,
+    "type": "place",
+    "caption": "지금 계약이 끝나면, 박건우는 다시 다른 구단과도 협상할 수 있었거든요.",
+    "pop": [
+     "다른 구단"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 23.59,
+    "end": 26.63,
+    "type": "act",
+    "caption": "그래서 시장에 나가기 전에, 미리 묶어 둔 거예요.",
+    "beat": "answer",
+    "pop": [
+     "미리"
+    ]
+   },
+   {
+    "n": 10,
+    "start": 26.63,
+    "end": 29.95,
+    "type": "scale",
+    "caption": "그런데 계약이 끝날 때, 박건우는 만 41살이에요.",
+    "beat": "twist",
+    "pop": [
+     "만 41살"
+    ]
+   },
+   {
+    "n": 11,
+    "start": 29.95,
+    "end": 35.02,
+    "type": "flow",
+    "caption": "이렇게 FA가 되기 전에 여러 해를 미리 맺는 걸, 비FA 다년계약이라고 해요.",
+    "pop": [
+     "비FA 다년계약"
+    ]
+   },
+   {
+    "n": 12,
+    "start": 35.02,
+    "end": 38.85,
+    "type": "clip",
+    "caption": "NC는 지난주, 김주원과도 10년 310억을 맺었어요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s13",
+     "title": "12월 23일 체결",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 13,
+    "start": 38.85,
+    "end": 41.29,
+    "type": "swarm",
+    "caption": "두 선수에게만 370억을 쓴 거예요.",
+    "pop": [
+     "370억"
+    ]
+   },
+   {
+    "n": 14,
+    "start": 41.29,
+    "end": 43.3,
+    "type": "clip",
+    "caption": "마흔한 살까지 이어질 이 4년은, 2028년 봄에 시작됩니다.",
+    "asset": {
+     "from": "real3d",
+     "id": "s15",
+     "title": "2028년 봄 시작",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 14,
+    "start": 43.3,
+    "end": 45.4,
+    "type": "clip",
+    "caption": "마흔한 살까지 이어질 이 4년은, 2028년 봄에 시작됩니다.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 83054,
+     "title": "baseball stadium, baseball field, baseball diamond, aerial view",
+     "tags": "baseball stadium, baseball field, baseball diamond, aerial view, drone, flyover, empty stadium, grandstand, seat, infield, outfield, green grass, sports venue, …",
+     "query": "baseball stadium aerial ballpark",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-83054/"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "계약이 아직 1년 남은 서른여섯 살 선수가 4년짜리 새 계약을 또 맺었다",
+  "gap": "왜 1년이나 먼저 붙잡았나",
+  "answer": "2027년에 계약이 끝나면 다른 구단과도 협상할 수 있어서, NC가 시장에 나가기 전에 미리 묶어 둔 것",
+  "twist": "그런데 이 계약이 끝나는 2031년, 박건우는 만 41살이다",
+  "ending": "cliffhanger"
+ }
+}

@@ -1,0 +1,517 @@
+{
+ "slug": "2026-12-31-econ-kr",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 94.633,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.32,
+    "type": "photo",
+    "caption": "SK하이닉스가 9조 원에 산 장비, 최신형이 아니에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML air freight containers in Tainan May 2025 3.jpg",
+     "title": "ASML main-deck Unit Load Device air cargo containers for transporting ASML machines, in Tainan",
+     "query": "File:ASML air freight containers in Tainan May 2025 3.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_3.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.32,
+    "end": 3.49,
+    "type": "photo",
+    "caption": "SK하이닉스가 9조 원에 산 장비, 최신형이 아니에요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML air freight containers in Tainan May 2025 2.jpg",
+     "title": "ASML main-deck Unit Load Device air cargo containers for transporting ASML machines, in Tainan",
+     "query": "File:ASML air freight containers in Tainan May 2025 2.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_2.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.49,
+    "end": 6.2,
+    "type": "photo",
+    "caption": "네덜란드 ASML과 장비 계약을 했다고, 올해 마지막 거래일에 공시했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML headquarters Veldhoven.jpg",
+     "title": "Corporate headquarters of ASML (NASDAQ:ASMLD), a supplier of lithography systems for the semiconductor industry. The off…",
+     "query": "File:ASML_headquarters_Veldhoven.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 6.2,
+    "end": 8.28,
+    "type": "screen",
+    "caption": "네덜란드 ASML과 장비 계약을 했다고, 올해 마지막 거래일에 공시했어요.",
+    "shot": 2
+   },
+   {
+    "n": 3,
+    "start": 8.28,
+    "end": 9.89,
+    "type": "photo",
+    "caption": "노광장비는 빛으로 웨이퍼에 회로를 새기는 기계예요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Silicon Wafer 20190210.jpg",
+     "title": "View of a silicon wafer with color gradients.",
+     "query": "File:Silicon Wafer 20190210.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Silicon_Wafer_20190210.jpg"
+    },
+    "pop": [
+     "노광장비"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 9.89,
+    "end": 11.46,
+    "type": "photo",
+    "caption": "노광장비는 빛으로 웨이퍼에 회로를 새기는 기계예요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg",
+     "title": "View of a silicon wafer with color gradients.",
+     "query": "File:5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 11.46,
+    "end": 15.41,
+    "type": "headline",
+    "caption": "가장 앞선 건 극자외선, EUV예요. 이번 건 한 세대 전인 심자외선, DUV고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML air freight containers in Tainan May 2025 1.jpg",
+     "title": "ASML main-deck Unit Load Device air cargo containers for transporting ASML machines, in Tainan",
+     "query": "File:ASML air freight containers in Tainan May 2025 1.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_1.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 15.41,
+    "end": 17.43,
+    "type": "photo",
+    "caption": "가장 앞선 건 극자외선, EUV예요. 이번 건 한 세대 전인 심자외선, DUV고요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML air freight containers in Tainan May 2025 1.jpg",
+     "title": "ASML main-deck Unit Load Device air cargo containers for transporting ASML machines, in Tainan",
+     "query": "File:ASML air freight containers in Tainan May 2025 1.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_1.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 17.43,
+    "end": 19.12,
+    "type": "stat",
+    "caption": "금액은 9조 원이 넘어요. 회사 전체 자산의 5%가 넘는 돈이죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Silicon Wafer 20190210.jpg",
+     "title": "View of a silicon wafer with color gradients.",
+     "query": "File:Silicon Wafer 20190210.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Silicon_Wafer_20190210.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 19.12,
+    "end": 21.6,
+    "type": "photo",
+    "caption": "금액은 9조 원이 넘어요. 회사 전체 자산의 5%가 넘는 돈이죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+     "title": "SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.",
+     "query": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg"
+    },
+    "pop": [
+     "5%"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 21.6,
+    "end": 24.62,
+    "type": "place",
+    "caption": "그런데 몇 대를 어느 공장에 들일지는 안 밝혔어요. 평균값으로 나누면 80대쯤이라는 보도가 있죠."
+   },
+   {
+    "n": 6,
+    "start": 24.62,
+    "end": 27.78,
+    "type": "photo",
+    "caption": "그런데 몇 대를 어느 공장에 들일지는 안 밝혔어요. 평균값으로 나누면 80대쯤이라는 보도가 있죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML air freight containers in Tainan May 2025 1.jpg",
+     "title": "ASML main-deck Unit Load Device air cargo containers for transporting ASML machines, in Tainan",
+     "query": "File:ASML air freight containers in Tainan May 2025 1.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_1.jpg"
+    },
+    "pop": [
+     "80대쯤"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 27.78,
+    "end": 30.64,
+    "type": "clip",
+    "caption": "그런데 이상하죠. 칩은 미세할수록 좋다는데, 왜 한 세대 전 장비를 이렇게 많이 살까요?",
+    "asset": {
+     "from": "pixabay",
+     "id": 27593,
+     "title": "processor, CPU, microprocessor, computer",
+     "tags": "processor, CPU, microprocessor, computer, chip, microchip, semiconductor, electronics, hardware, technology, circuit, contact-pin, gold-contact, macro, close-up…",
+     "query": "cpu chip pins copper semiconductor",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-27593/"
+    }
+   },
+   {
+    "n": 7,
+    "start": 30.64,
+    "end": 33.28,
+    "type": "photo",
+    "caption": "그런데 이상하죠. 칩은 미세할수록 좋다는데, 왜 한 세대 전 장비를 이렇게 많이 살까요?",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Silicon Wafer 20190210.jpg",
+     "title": "View of a silicon wafer with color gradients.",
+     "query": "File:Silicon Wafer 20190210.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Silicon_Wafer_20190210.jpg"
+    }
+   },
+   {
+    "n": 8,
+    "start": 33.28,
+    "end": 36.89,
+    "type": "clip",
+    "caption": "칩은 한 번에 찍지 않아요. 회로를 여러 층으로 쌓아 올리죠.",
+    "asset": {
+     "from": "real3d",
+     "id": "s15",
+     "title": "칩 속 회로 층",
+     "picked": "기획"
+    },
+    "pop": [
+     "여러 층"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 36.89,
+    "end": 38.82,
+    "type": "headline",
+    "caption": "층마다 빛으로 새기는데, 층마다 필요한 정밀도가 달라요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg",
+     "title": "View of a silicon wafer with color gradients.",
+     "query": "File:5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg"
+    }
+   },
+   {
+    "n": 9,
+    "start": 38.82,
+    "end": 40.39,
+    "type": "photo",
+    "caption": "층마다 빛으로 새기는데, 층마다 필요한 정밀도가 달라요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg",
+     "title": "View of a silicon wafer with color gradients.",
+     "query": "File:5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg"
+    }
+   },
+   {
+    "n": 10,
+    "start": 40.39,
+    "end": 45.11,
+    "type": "clip",
+    "caption": "가장 미세한 한두 층만 EUV로 찍고, 나머지 층은 DUV가 맡아요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s18",
+     "title": "어느 층을 무엇으로",
+     "picked": "기획"
+    },
+    "pop": [
+     "한두 층만",
+     "나머지 층"
+    ]
+   },
+   {
+    "n": 11,
+    "start": 45.11,
+    "end": 47.88,
+    "type": "photo",
+    "caption": "그런데 9조 원을 받는 곳은, 최신 EUV를 세계에서 혼자 만드는 회사예요.",
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:20080825 Veldhoven ASML DSCF0349.jpg",
+     "title": "Veldhoven, ASML",
+     "query": "File:20080825 Veldhoven ASML DSCF0349.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:20080825_Veldhoven_ASML_DSCF0349.jpg"
+    },
+    "pop": [
+     "9조 원"
+    ]
+   },
+   {
+    "n": 11,
+    "start": 47.88,
+    "end": 49.79,
+    "type": "photo",
+    "caption": "그런데 9조 원을 받는 곳은, 최신 EUV를 세계에서 혼자 만드는 회사예요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML headquarters Veldhoven.jpg",
+     "title": "Corporate headquarters of ASML (NASDAQ:ASMLD), a supplier of lithography systems for the semiconductor industry. The off…",
+     "query": "File:ASML_headquarters_Veldhoven.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg"
+    }
+   },
+   {
+    "n": 12,
+    "start": 49.79,
+    "end": 54.48,
+    "type": "map",
+    "caption": "DUV는 일본 니콘과 캐논도 만드는데, 이번에도 ASML을 골랐어요."
+   },
+   {
+    "n": 13,
+    "start": 54.48,
+    "end": 58.64,
+    "type": "swarm",
+    "caption": "같은 회사와는 올봄에도 EUV 계약을 했어요. 12조 원어치였죠. 둘을 합치면 21조 원이 넘어요."
+   },
+   {
+    "n": 13,
+    "start": 58.64,
+    "end": 60.83,
+    "type": "clip",
+    "caption": "같은 회사와는 올봄에도 EUV 계약을 했어요. 12조 원어치였죠. 둘을 합치면 21조 원이 넘어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "earth",
+     "title": "우주에서 본 지구, 동아시아가 앞으로 돌아옴",
+     "query": "earth",
+     "picked": "기획"
+    },
+    "pop": [
+     "21조 원"
+    ]
+   },
+   {
+    "n": 14,
+    "start": 60.83,
+    "end": 64.03,
+    "type": "photo",
+    "caption": "그런데 왜 지금일까요? 회사는 장비를 만들어 받기까지 걸리는 시간 때문에, 미리 계약했다고 했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML air freight containers in Tainan May 2025 2.jpg",
+     "title": "ASML main-deck Unit Load Device air cargo containers for transporting ASML machines, in Tainan",
+     "query": "File:ASML air freight containers in Tainan May 2025 2.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_2.jpg"
+    }
+   },
+   {
+    "n": 14,
+    "start": 64.03,
+    "end": 66.64,
+    "type": "clip",
+    "caption": "그런데 왜 지금일까요? 회사는 장비를 만들어 받기까지 걸리는 시간 때문에, 미리 계약했다고 했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "real3d",
+     "id": "s25",
+     "title": "장비 구매 계약",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 15,
+    "start": 66.64,
+    "end": 71.92,
+    "type": "flow",
+    "caption": "장비는 2년에 걸쳐 받고, 받을 때마다 나눠 내요. 마지막 장비는 2028년 말이고요."
+   },
+   {
+    "n": 16,
+    "start": 71.92,
+    "end": 73.92,
+    "type": "photo",
+    "caption": "그럼 메모리는 왜 더 만들까요? AI 서버가 늘면서, 고대역폭 메모리(HBM)와 일반 D램이 함께 더 필요해졌거든요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+     "title": "SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.",
+     "query": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg"
+    }
+   },
+   {
+    "n": 16,
+    "start": 73.92,
+    "end": 76.66,
+    "type": "clip",
+    "caption": "그럼 메모리는 왜 더 만들까요? AI 서버가 늘면서, 고대역폭 메모리(HBM)와 일반 D램이 함께 더 필요해졌거든요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 47221,
+     "title": "motherboard, printed-circuit-board, circuit, microchip",
+     "tags": "motherboard, printed-circuit-board, circuit, microchip, processor, semiconductor, electronics, computer, hardware, electronic-component, connector, socket, circ…",
+     "query": "circuit board chip microchip semiconductor",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-47221/"
+    }
+   },
+   {
+    "n": 16,
+    "start": 76.66,
+    "end": 79.26,
+    "type": "photo",
+    "caption": "그럼 메모리는 왜 더 만들까요? AI 서버가 늘면서, 고대역폭 메모리(HBM)와 일반 D램이 함께 더 필요해졌거든요.",
+    "shot": 3,
+    "asset": {
+     "from": "commons",
+     "id": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+     "title": "SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.",
+     "query": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg"
+    },
+    "pop": [
+     "함께"
+    ]
+   },
+   {
+    "n": 17,
+    "start": 79.26,
+    "end": 83.57,
+    "type": "flow",
+    "caption": "그래서 메모리를 더 많이 만들려면, DUV도 그만큼 더 있어야 하죠."
+   },
+   {
+    "n": 18,
+    "start": 83.57,
+    "end": 86.32,
+    "type": "photo",
+    "caption": "회사는 장비를 생산 계획에 맞춰 들인다고 했어요. 그래서 장비가 들어오는 속도를 보면, 생산을 얼마나 늘리는지 짐작할 수 있죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML air freight containers in Tainan May 2025 1.jpg",
+     "title": "ASML main-deck Unit Load Device air cargo containers for transporting ASML machines, in Tainan",
+     "query": "File:ASML air freight containers in Tainan May 2025 1.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_1.jpg"
+    }
+   },
+   {
+    "n": 18,
+    "start": 86.32,
+    "end": 88.32,
+    "type": "headline",
+    "caption": "회사는 장비를 생산 계획에 맞춰 들인다고 했어요. 그래서 장비가 들어오는 속도를 보면, 생산을 얼마나 늘리는지 짐작할 수 있죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Silicon Wafer 20190210.jpg",
+     "title": "View of a silicon wafer with color gradients.",
+     "query": "File:Silicon Wafer 20190210.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Silicon_Wafer_20190210.jpg"
+    }
+   },
+   {
+    "n": 18,
+    "start": 88.32,
+    "end": 90.99,
+    "type": "photo",
+    "caption": "회사는 장비를 생산 계획에 맞춰 들인다고 했어요. 그래서 장비가 들어오는 속도를 보면, 생산을 얼마나 늘리는지 짐작할 수 있죠.",
+    "shot": 3,
+    "asset": {
+     "from": "commons",
+     "id": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+     "title": "SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.",
+     "query": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg"
+    }
+   },
+   {
+    "n": 19,
+    "start": 90.99,
+    "end": 94.63,
+    "type": "photo",
+    "caption": "최신형은 아니어도, 칩의 나머지 층은 이 장비가 찍어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:ASML air freight containers in Tainan May 2025 3.jpg",
+     "title": "ASML main-deck Unit Load Device air cargo containers for transporting ASML machines, in Tainan",
+     "query": "File:ASML air freight containers in Tainan May 2025 3.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_3.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "큰돈을 쓰는 반도체 투자는 최신 장비에 간다고 생각하는데, SK하이닉스는 한 세대 전 장비 DUV에 9조 원을 쓴다",
+  "gap": "왜 한 세대 전 장비를",
+  "answer": "칩은 회로를 여러 층으로 새기는데, 가장 미세한 한두 층만 EUV로 찍고 나머지 층은 DUV가 맡아서 메모리를 더 만들려면 DUV도 더 필요하다",
+  "twist": "그런데 9조 원을 받는 곳은 최신 EUV를 세계에서 혼자 만드는 회사(ASML)다",
+  "ending": "mirror"
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "slug": "2026-12-31-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 79.318,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 3.27,
+    "type": "clip",
+    "caption": "챗GPT에 '부탁해'를 붙였더니, 정답이 줄었대요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "title": "AI에게 묻기",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.27,
+    "end": 6.29,
+    "type": "photo",
+    "caption": "미국 펜실베이니아주립대 연구진의 실험이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Mueller Laboratory Building at Penn State.jpg",
+     "title": "A science building on the University Park campus of the Pennsylvania State University",
+     "query": "File:Mueller Laboratory Building at Penn State.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Mueller_Laboratory_Building_at_Penn_State.jpg"
+    },
+    "pop": [
+     "펜실베이니아주립대"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.29,
+    "end": 8.86,
+    "type": "clip",
+    "caption": "수학·과학·역사 객관식 50문제를, 다섯 가지 말투로 바꿔 물었죠.",
+    "asset": {
+     "from": "pixabay",
+     "id": 1656,
+     "title": "hand, finger, typing, keyboard",
+     "tags": "hand, finger, typing, keyboard, computer, office, desk, technology, work, close-up, fast, white, data-entry, communication, business, modern, workspace, product…",
+     "query": "keyboard typing white hands",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-1656/"
+    }
+   },
+   {
+    "n": 3,
+    "start": 8.86,
+    "end": 11.13,
+    "type": "chat",
+    "caption": "수학·과학·역사 객관식 50문제를, 다섯 가지 말투로 바꿔 물었죠.",
+    "shot": 2,
+    "pop": [
+     "다섯 가지 말투"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 11.13,
+    "end": 14.9,
+    "type": "stat",
+    "caption": "아주 공손하게 물었을 땐, 80.8%를 맞혔어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Mueller Laboratory Building at Penn State.jpg",
+     "title": "A science building on the University Park campus of the Pennsylvania State University",
+     "query": "File:Mueller Laboratory Building at Penn State.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Mueller_Laboratory_Building_at_Penn_State.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 14.9,
+    "end": 18.78,
+    "type": "compare",
+    "caption": "그런데 아주 무례하게 물으면, 84.8%였죠."
+   },
+   {
+    "n": 6,
+    "start": 18.78,
+    "end": 22.11,
+    "type": "photo",
+    "caption": "오픈AI 올트먼 대표는, '부탁해'·'고마워'에 드는 전기값을 묻자 수천만 달러라고 답했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:“Sam Altman” by Village Global (Cropped).jpg",
+     "title": "Sam Altman at The Grove 2022",
+     "query": "File:“Sam Altman” by Village Global (Cropped).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%E2%80%9CSam_Altman%E2%80%9D_by_Village_Global_(Cropped).jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 22.11,
+    "end": 25.36,
+    "type": "quote",
+    "caption": "오픈AI 올트먼 대표는, '부탁해'·'고마워'에 드는 전기값을 묻자 수천만 달러라고 답했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:“Sam Altman” by Village Global (Cropped).jpg",
+     "title": "Sam Altman at The Grove 2022",
+     "query": "File:“Sam Altman” by Village Global (Cropped).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%E2%80%9CSam_Altman%E2%80%9D_by_Village_Global_(Cropped).jpg"
+    }
+   },
+   {
+    "n": 7,
+    "start": 25.36,
+    "end": 29.51,
+    "type": "clip",
+    "caption": "그럼 거칠게 물어야 할까요? 일본 와세다대 연구는 반대였어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 202987,
+     "title": "smartphone, mobile-phone, touchscreen, typing",
+     "tags": "smartphone, mobile-phone, touchscreen, typing, texting, hand, finger, communication, messaging, digital-device, technology, screen, close-up, wireless, internet…",
+     "query": "texting typing phone hands",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-202987/"
+    },
+    "pop": [
+     "반대"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 29.51,
+    "end": 32.0,
+    "type": "clip",
+    "caption": "무례하게 물으면 성능이 자주 떨어졌고, 지나치게 공손해도 나아지지 않았거든요.",
+    "asset": {
+     "from": "cine",
+     "id": "crack",
+     "title": "휴대폰이 바닥에 떨어져 화면에 금이 쫙 감",
+     "query": "crack",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 8,
+    "start": 32.0,
+    "end": 34.62,
+    "type": "headline",
+    "caption": "무례하게 물으면 성능이 자주 떨어졌고, 지나치게 공손해도 나아지지 않았거든요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Mueller Laboratory Building at Penn State.jpg",
+     "title": "A science building on the University Park campus of the Pennsylvania State University",
+     "query": "File:Mueller Laboratory Building at Penn State.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Mueller_Laboratory_Building_at_Penn_State.jpg"
+    }
+   },
+   {
+    "n": 9,
+    "start": 34.62,
+    "end": 37.57,
+    "type": "chat",
+    "caption": "가장 잘 맞는 공손함은, 언어마다 달랐고요.",
+    "pop": [
+     "언어마다"
+    ]
+   },
+   {
+    "n": 10,
+    "start": 37.57,
+    "end": 39.78,
+    "type": "photo",
+    "caption": "펜실베이니아 연구진은 올해 7월, 문제 570개로 다시 실험했죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Mueller Laboratory Building at Penn State.jpg",
+     "title": "A science building on the University Park campus of the Pennsylvania State University",
+     "query": "File:Mueller Laboratory Building at Penn State.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Mueller_Laboratory_Building_at_Penn_State.jpg"
+    }
+   },
+   {
+    "n": 10,
+    "start": 39.78,
+    "end": 42.38,
+    "type": "headline",
+    "caption": "펜실베이니아 연구진은 올해 7월, 문제 570개로 다시 실험했죠.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "chip",
+     "title": "AI 반도체와 회로 위로 신호가 흐름 (가상의 칩)",
+     "query": "chip",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 11,
+    "start": 42.38,
+    "end": 45.68,
+    "type": "quote",
+    "caption": "연구를 이끈 교수의 조언은, 기본 말투를 보통으로, 살짝 단호하게였어요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Mueller Laboratory Building at Penn State.jpg",
+     "title": "A science building on the University Park campus of the Pennsylvania State University",
+     "query": "File:Mueller Laboratory Building at Penn State.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Mueller_Laboratory_Building_at_Penn_State.jpg"
+    }
+   },
+   {
+    "n": 11,
+    "start": 45.68,
+    "end": 47.83,
+    "type": "chat",
+    "caption": "연구를 이끈 교수의 조언은, 기본 말투를 보통으로, 살짝 단호하게였어요.",
+    "shot": 2,
+    "beat": "answer",
+    "pop": [
+     "살짝 단호하게"
+    ]
+   },
+   {
+    "n": 12,
+    "start": 47.83,
+    "end": 51.08,
+    "type": "clip",
+    "caption": "그런데 말투가 더 크게 바꾼 건, 정답이 아니라 답의 길이였어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "pixabay",
+     "id": 31806,
+     "title": "computer keyboard, keyboard, blue light, backlighting",
+     "tags": "computer keyboard, keyboard, blue light, backlighting, LED, gaming, computer, key, keycap, close-up, technology, computer hardware, darkness, glow, illumination…",
+     "query": "keyboard blue light computer",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-31806/"
+    }
+   },
+   {
+    "n": 12,
+    "start": 51.08,
+    "end": 52.32,
+    "type": "chat",
+    "caption": "그런데 말투가 더 크게 바꾼 건, 정답이 아니라 답의 길이였어요.",
+    "shot": 2,
+    "beat": "twist",
+    "pop": [
+     "답의 길이"
+    ]
+   },
+   {
+    "n": 13,
+    "start": 52.32,
+    "end": 56.2,
+    "type": "stat",
+    "caption": "답의 양은, 최대 44.3%까지 달라졌어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Mueller Laboratory Building at Penn State.jpg",
+     "title": "A science building on the University Park campus of the Pennsylvania State University",
+     "query": "File:Mueller Laboratory Building at Penn State.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Mueller_Laboratory_Building_at_Penn_State.jpg"
+    }
+   },
+   {
+    "n": 14,
+    "start": 56.2,
+    "end": 58.48,
+    "type": "points",
+    "caption": "공손하게 띄워 주면 답이 길어지고, 급하게 몰아붙이면 짧아졌어요."
+   },
+   {
+    "n": 14,
+    "start": 58.48,
+    "end": 60.56,
+    "type": "chat",
+    "caption": "공손하게 띄워 주면 답이 길어지고, 급하게 몰아붙이면 짧아졌어요.",
+    "shot": 2
+   },
+   {
+    "n": 15,
+    "start": 60.56,
+    "end": 63.54,
+    "type": "flow",
+    "caption": "답이 길수록, 돌리는 계산 비용도 커지고요."
+   },
+   {
+    "n": 16,
+    "start": 63.54,
+    "end": 66.74,
+    "type": "photo",
+    "caption": "오픈AI 사용 안내도, 말투 대신 이걸 꼽아요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:1515 Third Street.jpg",
+     "title": "An office building at 1515 Third Street in the Mission Bay neighborhood of San Francisco, California. At the time this p…",
+     "query": "File:1515 Third Street.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg"
+    }
+   },
+   {
+    "n": 17,
+    "start": 66.74,
+    "end": 70.26,
+    "type": "points",
+    "caption": "할 일을 맨 앞에, 원하는 길이와 형식은 구체적으로."
+   },
+   {
+    "n": 18,
+    "start": 70.26,
+    "end": 72.37,
+    "type": "chat",
+    "caption": "다만 욕은 빼세요. 연구진도 모욕적인 말은 사용 경험을 해칠 수 있다고 적었어요."
+   },
+   {
+    "n": 18,
+    "start": 72.37,
+    "end": 75.64,
+    "type": "quote",
+    "caption": "다만 욕은 빼세요. 연구진도 모욕적인 말은 사용 경험을 해칠 수 있다고 적었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Mueller Laboratory Building at Penn State.jpg",
+     "title": "A science building on the University Park campus of the Pennsylvania State University",
+     "query": "File:Mueller Laboratory Building at Penn State.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Mueller_Laboratory_Building_at_Penn_State.jpg"
+    }
+   },
+   {
+    "n": 19,
+    "start": 75.64,
+    "end": 79.32,
+    "type": "clip",
+    "caption": "'부탁해' 자리에 넣을 말은, 욕이 아니라 '세 줄로'예요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s1",
+     "picked": "기획"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "공손하게 물어야 AI도 잘 답할 것 같은데, 아주 공손하게 물은 쪽이 오히려 덜 맞혔다",
+  "gap": "그럼 AI에게 어떻게 물어야 하나",
+  "answer": "기본 말투는 보통에서 살짝 단호하게(연구진 결론), 할 일을 맨 앞에 원하는 길이·형식을 구체적으로(오픈AI 안내)",
+  "twist": "그런데 말투가 더 크게 바꾼 건 정답이 아니라 답의 길이(최대 44.3%)였다",
+  "ending": "mirror"
+ }
+}

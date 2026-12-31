@@ -1,0 +1,580 @@
+{
+ "date": "2027-01-01",
+ "slug": "2027-01-01-sports",
+ "account": "sports",
+ "topic": "월드컵 32강 호주 감독 토니 포포비치(53)가 대표팀을 떠나 울산 HD 15대 감독으로(12/31 발표, 창단 43년 만의 첫 외국인 감독). 호주축구협회는 '우리 사람'이라며 붙잡으려 했지만 월드컵 직전 맺은 단기 계약은 3월에 끝나고, 아시안컵은 지역 안전 문제로 1월→12월 연기. 울산은 3위·김현석 감독과 한 시즌 만에 결별, 압박·빠른 전환 축구가 맞다고 봄. 그런데 그가 2014년 웨스턴 시드니로 호주 구단 첫 ACL 우승을 할 때 조별리그에서 두 번 맞붙은 팀이 울산, 4강에서 꺾은 팀이 FC서울(원정 0-0·홈 2-0) — 올해 10년 만에 K리그1 우승, 우승 확정 날 울산은 16점 뒤진 2위",
+ "niche": "sports",
+ "label": "새 감독",
+ "auto_publish": true,
+ "title_bar": "월드컵 감독이\n왜 K리그로?",
+ "story": {
+  "clash": "월드컵 32강 대표팀 감독이 협회가 붙잡는데도 대표팀을 떠나 K리그 구단으로 왔다",
+  "gap": "왜 대표팀을 떠나 울산으로 왔나",
+  "answer": "월드컵 직전 맺은 단기 계약이 3월에 끝나고 아시안컵이 12월로 밀려, 다시 계약할지 정해야 하는 갈림길에서 클럽 축구를 골랐다",
+  "twist": "그런데 그가 2014년 아시아 정상에 설 때 조별리그에서 두 번 맞붙은 팀이 바로 울산이다 (4강 상대는 올해 K리그 챔피언 FC서울)",
+  "ending": "mirror"
+ },
+ "footnote": "2026.12.31 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "월드컵 삼십이강 감독 포포비치가, 케이리그 팀으로 왔어요.",
+   "caption": "월드컵 32강 감독 포포비치가, K리그 팀으로 왔어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "soccer"
+     }
+    },
+    "title": "토니 포포비치 감독",
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "K리그로",
+     "at": [
+      0.5,
+      0.78
+     ],
+     "size": 0.55
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "K리그",
+     "src": {
+      "cine": "stamp"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "soccer"
+      }
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "울산 에이치디가 새해 전날 발표한, 창단 사십삼 년 만의 첫 외국인 감독이에요.",
+   "caption": "울산 HD가 새해 전날 발표한, 창단 43년 만의 첫 외국인 감독이에요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "soccer"
+     }
+    },
+    "title": "울산",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "place",
+     "place": "stadium",
+     "sport": "soccer",
+     "title": "12월 31일 발표",
+     "board": [
+      "울산 HD 15대 감독"
+     ],
+     "cue": "창단"
+    }
+   ],
+   "pop": "첫 외국인 감독"
+  },
+  {
+   "say": "호주 대표팀을 맡아, 북중미 월드컵 삼십이강까지 올린 감독이죠.",
+   "caption": "호주 대표팀을 맡아, 북중미 월드컵 32강까지 올린 감독이죠.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Tim Ream Australia v USA 19 June 2026-235.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "soccer"
+     }
+    },
+    "title": "2026 월드컵 미국전",
+    "focus": [
+     0.5,
+     0.45
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "soccer"
+      }
+     },
+     "cue": "32강까지",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그런데 호주축구협회는 이달 초까지도, 그를 우리 사람이라며 붙잡으려 했어요.",
+   "caption": "그런데 호주축구협회는 이달 초까지도, 그를 '우리 사람'이라며 붙잡으려 했어요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "호주축구협회",
+    "lines": [
+     "“우리 사람”",
+     "붙잡고 싶다"
+    ],
+    "highlight": "“우리 사람”",
+    "sub": "12월 초 축구 총괄 발언",
+    "bg": {
+     "commons": "File:Tim Ream Australia v USA 19 June 2026-235.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "붙잡으려",
+     "src": {
+      "cine": "mics"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "soccer"
+      }
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "울산도 사정이 있었어요. 올해 삼 위로 마치고, 김현석 감독과 한 시즌 만에 헤어졌거든요.",
+   "caption": "울산도 사정이 있었어요. 올해 3위로 마치고, 김현석 감독과 한 시즌 만에 헤어졌거든요.",
+   "visual": {
+    "type": "screen",
+    "kind": "ticker",
+    "title": "2026 K리그1 최종",
+    "text": "순위",
+    "date": "12.31",
+    "rows": [
+     {
+      "name": "1위 FC서울",
+      "value": "74",
+      "change": "",
+      "note": "승점"
+     },
+     {
+      "name": "2위 대전",
+      "value": "59",
+      "change": "",
+      "note": "승점"
+     },
+     {
+      "name": "3위 울산",
+      "value": "57",
+      "change": "",
+      "note": "승점"
+     }
+    ],
+    "source": "뉴시스 보도"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Hyundai heavy industries.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "soccer"
+      }
+     },
+     "cue": "김현석",
+     "focus": [
+      0.6,
+      0.4
+     ]
+    }
+   ],
+   "pop": "한 시즌 만에"
+  },
+  {
+   "say": "그래서 구단은 탄탄한 수비 조직과 빠른 공격 전개, 그의 축구가 울산과 맞는다고 봤고요.",
+   "caption": "그래서 구단은 탄탄한 수비 조직과 빠른 공격 전개, 그의 축구가 울산과 맞는다고 봤고요.",
+   "visual": {
+    "type": "flow",
+    "title": "울산이 본 그의 축구",
+    "steps": [
+     "탄탄한 수비 조직",
+     "선수들의 기동력",
+     {
+      "text": "빠른 공격 전개",
+      "sub": "구단 지향점과 맞음"
+     }
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "그런데 포포비치의 호주 계약은, 월드컵 직전에 맺은 짧은 계약이라 삼월이면 끝나요.",
+   "caption": "그런데 포포비치의 호주 계약은, 월드컵 직전에 맺은 짧은 계약이라 3월이면 끝나요.",
+   "visual": {
+    "type": "object",
+    "title": "호주 대표팀 계약",
+    "motion": "turntable",
+    "stage": "wood",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "감독 계약",
+       "sub": "월드컵 직전 체결",
+       "rows": [
+        [
+         "계약 끝",
+         "2027년 3월"
+        ]
+       ],
+       "stamp": "단기"
+      }
+     }
+    ],
+    "note": "보도 내용을 다시 그린 모형"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "soccer"
+      }
+     },
+     "cue": "짧은 계약이라",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    }
+   ],
+   "pop": "3월"
+  },
+  {
+   "say": "게다가 일월에 열려야 할 아시안컵은, 지역 안전 문제로 십이월로 밀렸죠.",
+   "caption": "게다가 1월에 열려야 할 아시안컵은, 지역 안전 문제로 12월로 밀렸죠.",
+   "visual": {
+    "type": "map",
+    "title": "아시안컵 개최지",
+    "countries": [
+     "SAU",
+     "AUS"
+    ],
+    "flows": [
+     {
+      "from": "AUS",
+      "to": "SAU",
+      "text": "12월로 연기",
+      "kind": "people"
+     }
+    ],
+    "note": "사우디아라비아 · 11개월 연기"
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "12월로",
+     "src": {
+      "cine": "gate"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "soccer"
+      }
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "다시 계약할지 정해야 할 갈림길에서, 그는 클럽 축구를 골랐어요. 아주 힘든 결정이었다면서요.",
+   "caption": "다시 계약할지 정해야 할 갈림길에서, 그는 클럽 축구를 골랐어요. 아주 힘든 결정이었다면서요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "soccer"
+     }
+    },
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.45,
+      0.3
+     ],
+     "size": 0.4,
+     "when": "갈림길에서"
+    }
+   },
+   "shots": [
+    {
+     "type": "place",
+     "place": "stadium",
+     "sport": "soccer",
+     "title": "클럽 축구로",
+     "board": [],
+     "cue": "골랐어요"
+    }
+   ],
+   "beat": "answer",
+   "pop": "클럽 축구"
+  },
+  {
+   "say": "그런데 그가 아시아를 제패한 이천십사 년, 두 번 맞붙은 팀이 울산이에요.",
+   "caption": "그런데 그가 아시아를 제패한 2014년, 두 번 맞붙은 팀이 울산이에요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "soccer stadium night crowd",
+     "id": 103462
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "soccer"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "cue": "두 번",
+     "kicker": "2014 ACL 조별리그",
+     "lines": [
+      "상대 팀이",
+      "울산"
+     ],
+     "highlight": "울산",
+     "sub": "감독으로 두 번 맞대결",
+     "bg": {
+      "commons": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg"
+     }
+    }
+   ],
+   "beat": "twist",
+   "pop": []
+  },
+  {
+   "say": "사강에선 에프씨서울을 꺾고, 그해 호주 구단 처음으로 아시아 챔피언이 됐죠.",
+   "caption": "4강에선 FC서울을 꺾고, 그해 호주 구단 처음으로 아시아 챔피언이 됐죠.",
+   "visual": {
+    "type": "screen",
+    "kind": "score",
+    "title": "2014 ACL 4강",
+    "score": {
+     "league": "AFC 챔피언스리그 4강",
+     "home": "웨스턴",
+     "away": "서울",
+     "h": 2,
+     "a": 0,
+     "status": "합계 2-0",
+     "events": [
+      {
+       "min": "1차전",
+       "text": "서울 원정 0-0",
+       "side": "away"
+      },
+      {
+       "min": "2차전",
+       "text": "시드니 홈 2-0",
+       "side": "home"
+      }
+     ]
+    },
+    "source": "AFC 기록"
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "아시아 챔피언",
+     "src": {
+      "cine": "trophy"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "soccer"
+      }
+     }
+    }
+   ],
+   "pop": "호주 구단 처음"
+  },
+  {
+   "say": "그 에프씨서울이 올해, 십 년 만에 케이리그 정상에 올랐어요.",
+   "caption": "그 FC서울이 올해, 10년 만에 K리그 정상에 올랐어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "soccer stadium aerial",
+     "id": 239964
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "soccer"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "place",
+     "place": "stadium",
+     "sport": "soccer",
+     "title": "2026 K리그1",
+     "board": [
+      "FC서울 우승",
+      "10년 만"
+     ],
+     "cue": "정상에"
+    }
+   ],
+   "pop": "10년 만에"
+  },
+  {
+   "say": "서울의 우승이 확정된 그날, 울산은 포항과 비기며 십육 점 뒤진 이 위였고요.",
+   "caption": "서울의 우승이 확정된 그날, 울산은 포항과 비기며 16점 뒤진 2위였고요.",
+   "visual": {
+    "type": "screen",
+    "kind": "score",
+    "title": "우승 확정 날",
+    "score": {
+     "league": "10월 24일 경기",
+     "home": "울산",
+     "away": "포항",
+     "h": 2,
+     "a": 2,
+     "status": "경기 종료"
+    },
+    "source": "한국프로축구연맹"
+   },
+   "shots": [
+    {
+     "type": "compare",
+     "cue": "16점",
+     "title": "그날 승점",
+     "items": [
+      {
+       "label": "FC서울",
+       "value": 67,
+       "text": "67"
+      },
+      {
+       "label": "울산",
+       "value": 51,
+       "text": "51"
+      }
+     ],
+     "note": "10월 24일 기준"
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "울산은 일월 십일, 베트남 하노이 전지훈련으로 새 시즌을 시작해요.",
+   "caption": "울산은 1월 10일, 베트남 하노이 전지훈련으로 새 시즌을 시작해요.",
+   "visual": {
+    "type": "map",
+    "title": "전지훈련",
+    "countries": [
+     "KOR",
+     "VNM"
+    ],
+    "places": [
+     {
+      "name": "울산",
+      "at": [
+       129.31,
+       35.54
+      ]
+     },
+     {
+      "name": "하노이",
+      "at": [
+       105.85,
+       21.03
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "from": [
+       129.31,
+       35.54
+      ],
+      "to": [
+       105.85,
+       21.03
+      ],
+      "text": "1월 10일 출국",
+      "kind": "people"
+     }
+    ],
+    "note": "2027시즌 준비"
+   },
+   "pop": []
+  },
+  {
+   "say": "십이 년 전 서울을 넘은 감독, 이제 울산에서 다시 넘어야 해요.",
+   "caption": "12년 전 서울을 넘은 감독, 이제 울산에서 다시 넘어야 해요.",
+   "visual": {
+    "type": "again",
+    "mark": {
+     "shape": "stamp",
+     "text": "다음은 서울",
+     "at": [
+      0.5,
+      0.78
+     ],
+     "size": 0.55
+    }
+   },
+   "pop": []
+  }
+ ]
+}

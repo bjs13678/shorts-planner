@@ -2298,5 +2298,71 @@
   "ratio": 9.8,
   "platform": "instagram",
   "verified": false
+ },
+ {
+  "saved_at": "2027-01-01",
+  "niche": "sports",
+  "hook": "눈으로도 못 쫓는 공 빼는 속도",
+  "hook_type": "숫자형",
+  "source_title": "1분잼",
+  "url": "https://www.youtube.com/shorts/QcjetXNo514",
+  "views": 2340581,
+  "ratio": 74.9,
+  "verified": false
+ },
+ {
+  "saved_at": "2027-01-01",
+  "niche": "sports",
+  "hook": "김병현이 공 던지다 퇴장당한 이유ㄷㄷ",
+  "hook_type": "질문형",
+  "source_title": "야구데스크",
+  "url": "https://www.youtube.com/shorts/hDPuW0ZJ2t4",
+  "views": 996778,
+  "ratio": 66.4,
+  "verified": false
+ },
+ {
+  "saved_at": "2027-01-01",
+  "niche": "tech",
+  "hook": "매번 까이는 아이폰 듀오",
+  "hook_type": "통념깨기형",
+  "source_title": "무디브",
+  "url": "https://www.youtube.com/shorts/S6fpSN6yrDA",
+  "views": 161436,
+  "ratio": 36.1,
+  "verified": false
+ },
+ {
+  "saved_at": "2027-01-01",
+  "niche": "tech",
+  "hook": "원래 투명이었다고요? 20대부터 60대까지 폰 케이스 취향 ㅋㅋ",
+  "hook_type": "스토리형",
+  "source_title": "만두고래",
+  "url": "https://www.youtube.com/shorts/yNAv8FTBIWo",
+  "views": 21842,
+  "ratio": 18.9,
+  "verified": false
+ },
+ {
+  "saved_at": "2027-01-01",
+  "niche": "ai",
+  "hook": "Free AI Course by Government of India With Certificate (2027)",
+  "hook_type": "결과먼저형",
+  "source_title": "Onlyaitools",
+  "url": "https://www.youtube.com/shorts/mzbkf5WclW8",
+  "views": 364533,
+  "ratio": 405.0,
+  "verified": false
+ },
+ {
+  "saved_at": "2027-01-01",
+  "niche": "ai",
+  "hook": "How She’s Making $51K/Month Using AI at 27 🤯💸",
+  "hook_type": "스토리형",
+  "source_title": "Robert Campbell",
+  "url": "https://www.youtube.com/shorts/_Yx6oMWmGpc",
+  "views": 521786,
+  "ratio": 254.2,
+  "verified": false
  }
 ]

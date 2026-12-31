@@ -1,0 +1,892 @@
+{
+ "date": "2026-12-31",
+ "slug": "2026-12-31-econ-pol",
+ "account": "econ",
+ "niche": "politics",
+ "label": "달라지는 제도",
+ "post_time": "18:00",
+ "auto_publish": true,
+ "topic": "정부가 12월 30일 '공공분야 AI 에이전트 전화상담 긴급 가이드라인'(행안부·고용노동부·과기정통부·중기부·개인정보위 합동): AI 비서 주간 이용자가 10월 약 2.3만→12월 약 117만(약 50배)으로 늘며 반복·장시간·개인정보 요구 전화가 쏟아지자, 공공기관 상담사가 AI임을 안 밝히거나 같은 용건 3회 이상·욕설이면 예고 후 끊을 수 있고 평가에서 불이익 없음. 단 재난·감염병 등 긴급 신고는 AI가 걸어도 우선 접수. 노조는 사전 차단·응대 거부권 요구, 정부는 AI 비서 이용 국민의 정당한 상담 기회 보장. 1월 초까지 배포, 민간 확산 계획",
+ "title_bar": "AI 비서 전화\n상담사가 끊는다?",
+ "story": {
+  "clash": "공공기관 상담사는 친절도·만족도로 평가받아 먼저 끊기 어려운데, 이제 AI가 건 전화는 먼저 끊어도 된다",
+  "gap": "어떤 AI 전화를, 왜",
+  "answer": "AI 비서 전화가 두 달 새 50배로 늘며 같은 질문 반복·개인정보 요구가 쏟아지자, 정부가 AI임을 안 밝히거나 같은 용건 세 번 이상·욕설이면 예고 후 끊어도 된다고 정했다",
+  "twist": "그런데 재난·감염병 같은 긴급 신고는 AI가 걸어도 먼저 받아야 한다",
+  "ending": "catharsis"
+ },
+ "footnote": "2026.12.30 발표·보도 기준 · 전화 화면은 보도 내용을 바탕으로 한 연출 · 3D 모형은 재구성",
+ "sources": [
+  "블로터 2026-12-30 https://www.bloter.net/news/articleView.html?idxno=682859 (5개 부처 합동, 종료 조건, 긴급 신고 예외, 평가 제외, 운영사 권고·심야 발신 제한 예시, 1월 초 배포·시행, 이용자 2.3만→117만)",
+  "서울경제 2026-12-30 https://m.sedaily.com/article/20132597 (같은 내용 세 차례 이상, 본인 확인 사항 직접 문의 안내, 법령·절차 문의 응대)",
+  "경향신문 2026-12-30 https://www.khan.co.kr/article/202612302102015/ (책임 안 묻는다, 성과 평가 불이익 금지)",
+  "민주노총 2026-12-23 https://nodong.org/statement/7956172 (708명 조사, 540명 중 480명 88.9%, 사례 두 가지, 공공 종료 권한 없음 18.2%)",
+  "경향신문 2026-12-21 https://www.khan.co.kr/article/202612210500001 (AI 비서가 이용자 대신 전화, 노조의 사전 차단·응대 거부권 요구)",
+  "헤럴드경제 2026-12-11 https://www.heraldk.com/article/2026121023190692675 (AI 에이전트를 이용하는 국민의 정당한 상담 기회 보장, 민간 확산)"
+ ],
+ "scenes": [
+  {
+   "say": "에이아이가 건 민원 전화, 상담사가 먼저 끊어도 돼요.",
+   "caption": "AI가 건 민원 전화, 상담사가 먼저 끊어도 돼요.",
+   "pop": [],
+   "visual": {
+    "type": "object",
+    "title": "AI 비서가 건 전화",
+    "stage": "dark",
+    "view": "orbit",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "ui": {
+       "title": "AI 비서 전화",
+       "sub": "공공기관 상담센터",
+       "button": "통화 종료",
+       "dark": true
+      }
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Communication Headset.jpg"
+     },
+     "cue": "상담사가",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "mark": {
+      "shape": "stamp",
+      "text": "먼저 끊기",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "size": 0.55,
+      "when": "끊어도"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "정부가 어제, 공공기관 상담사를 위한 첫 기준을 내놨어요.",
+   "caption": "정부가 어제, 공공기관 상담사를 위한 첫 기준을 내놨어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Government Complex Seoul Main Building.jpg"
+    },
+    "focus": [
+     0.6,
+     0.4
+    ],
+    "title": "12월 30일 관계부처 합동",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "assembly"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "alerts",
+     "title": "12월 30일 발표",
+     "date": "12월 30일 수요일",
+     "alerts": [
+      {
+       "app": "뉴스",
+       "title": "공공 AI 전화상담 지침",
+       "text": "상담사가 AI 전화 끊을 수 있어"
+      }
+     ],
+     "cue": "상담사를"
+    }
+   ]
+  },
+  {
+   "say": "원래 상담사는 친절도와 만족도로 평가받죠.",
+   "caption": "원래 상담사는 친절도와 만족도로 평가받죠.",
+   "visual": {
+    "type": "headline",
+    "kicker": "상담사 평가 기준",
+    "lines": [
+     "친절도",
+     "만족도"
+    ],
+    "highlight": "친절도",
+    "bg": {
+     "commons": "File:간석3동행정복지센터 민원실 2024.jpg"
+    }
+   }
+  },
+  {
+   "say": "노조 조사로는, 공공기관 상담사 열에 둘 가까이가 먼저 끊을 권한조차 없었어요.",
+   "caption": "노조 조사로는, 공공기관 상담사 열에 둘 가까이가 먼저 끊을 권한조차 없었어요.",
+   "pop": "권한조차",
+   "visual": {
+    "type": "swarm",
+    "mode": "fill",
+    "title": "공공 상담사 100명 중 18명",
+    "total": 100,
+    "part": 18,
+    "icon": "person"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Callcentre.jpg"
+     },
+     "cue": "먼저",
+     "focus": [
+      0.4,
+      0.6
+     ],
+     "mark": {
+      "shape": "x",
+      "at": [
+       0.3,
+       0.7
+      ],
+      "size": 0.4
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "servers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 요즘 걸려 오는 전화 중엔, 사람이 아닌 게 있어요.",
+   "caption": "그런데 요즘 걸려 오는 전화 중엔, 사람이 아닌 게 있어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Communication Headset.jpg"
+    },
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.3,
+      0.82
+     ],
+     "size": 0.3,
+     "when": "전화"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Testing output from call center operator headset.jpg"
+     },
+     "cue": "사람이",
+     "focus": [
+      0.82,
+      0.45
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.85,
+       0.35
+      ],
+      "size": 0.3
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "에이아이 비서한테 부탁하면, 사람 대신 기관에 전화를 걸어 주는 거죠.",
+   "caption": "AI 비서한테 부탁하면, 사람 대신 기관에 전화를 걸어 주는 거죠.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "smartphone phone finger touch screen",
+     "id": 103
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "flow",
+     "title": "AI 비서가 대신 전화",
+     "steps": [
+      "이용자가 부탁",
+      "AI 비서가 전화",
+      {
+       "text": "기관 상담사",
+       "sub": "사람 대신 AI와 통화"
+      }
+     ],
+     "cue": "사람 대신"
+    }
+   ]
+  },
+  {
+   "say": "이런 에이아이 비서를 쓰는 사람이, 두 달 새 오십 배로 늘었어요.",
+   "caption": "이런 AI 비서를 쓰는 사람이, 두 달 새 50배로 늘었어요.",
+   "pop": "50배",
+   "visual": {
+    "type": "compare",
+    "title": "AI 비서 주간 이용자",
+    "trend": "up",
+    "items": [
+     {
+      "label": "10월",
+      "value": 2.3,
+      "text": "약 2.3만"
+     },
+     {
+      "label": "12월",
+      "value": 117,
+      "text": "약 117만"
+     }
+    ],
+    "note": "주요 개인 AI 에이전트 서비스, 정부"
+   }
+  },
+  {
+   "say": "그러자 상담사들이 이상한 전화를 받기 시작했어요.",
+   "caption": "그러자 상담사들이 이상한 전화를 받기 시작했어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Callcentre.jpg"
+    },
+    "focus": [
+     0.55,
+     0.45
+    ],
+    "title": "상담센터 (자료사진)",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "servers"
+     }
+    }
+   }
+  },
+  {
+   "say": "개인정보라 안 된다고 하면, 그럼 다른 걸 묻겠다며 질문을 이어 가고요.",
+   "caption": "개인정보라 안 된다고 하면, 그럼 다른 걸 묻겠다며 질문을 이어 가고요.",
+   "visual": {
+    "type": "object",
+    "title": "노조가 모은 사례",
+    "stage": "dark",
+    "view": "orbit",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "ui": {
+       "title": "다른 걸 물을게요",
+       "sub": "개인정보 상담 불가 안내 뒤",
+       "dark": true
+      }
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Callcentre.jpg"
+     },
+     "cue": "질문을",
+     "focus": [
+      0.45,
+      0.5
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.45,
+       0.45
+      ],
+      "size": 0.3
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "servers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "목소리가 바뀌자, 제가 상담하는 게 기분이 나쁘신가요, 하고 되묻기도 했대요.",
+   "caption": "목소리가 바뀌자, '제가 상담하는 게 기분이 나쁘신가요?' 하고 되묻기도 했대요.",
+   "pop": [],
+   "visual": {
+    "type": "headline",
+    "kicker": "노조가 모은 사례",
+    "lines": [
+     "기분이",
+     "나쁘신가요?"
+    ],
+    "highlight": "나쁘신가요?",
+    "sub": "AI 비서가 상담사에게",
+    "bg": {
+     "commons": "File:Communication Headset.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Testing output from call center operator headset.jpg"
+     },
+     "cue": "되묻기도",
+     "focus": [
+      0.82,
+      0.45
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "에이아이 전화를 받아 본 상담사 열에 아홉이, 일이나 마음이 힘들어졌다고 했어요.",
+   "caption": "AI 전화를 받아 본 상담사 열에 아홉이, 일이나 마음이 힘들어졌다고 했어요.",
+   "pop": "열에 아홉",
+   "visual": {
+    "type": "swarm",
+    "mode": "fill",
+    "title": "100명 중 89명",
+    "total": 100,
+    "part": 89,
+    "icon": "person"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Communication Headset.jpg"
+     },
+     "cue": "일이나",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그래서 정부가 선을 그었어요. 에이아이라고 안 밝히거나, 같은 용건으로 세 번 이상 걸거나, 욕을 하면, 미리 알리고 끊으면 돼요.",
+   "caption": "그래서 정부가 선을 그었어요. AI라고 안 밝히거나, 같은 용건으로 세 번 이상 걸거나, 욕을 하면, 미리 알리고 끊으면 돼요.",
+   "beat": "answer",
+   "pop": [
+    "미리 알리고"
+   ],
+   "visual": {
+    "type": "headline",
+    "kicker": "정부가 그은 선",
+    "lines": [
+     "끊어도",
+     "되는 전화"
+    ],
+    "highlight": "되는 전화",
+    "bg": {
+     "commons": "File:Government Complex Seoul Main Building.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "object",
+     "title": "끊어도 되는 전화",
+     "stage": "light",
+     "view": "orbit",
+     "motion": "float",
+     "parts": [
+      {
+       "shape": "phone",
+       "color": "#2B2F37",
+       "ui": {
+        "title": "예고 후 종료",
+        "rows": [
+         [
+          "AI 고지",
+          "안 함"
+         ],
+         [
+          "같은 용건",
+          "세 번째"
+         ],
+         [
+          "욕설·폭언",
+          "있음"
+         ]
+        ],
+        "button": "통화 종료"
+       }
+      }
+     ],
+     "cue": "AI라고"
+    },
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Communication Headset.jpg"
+     },
+     "cue": "욕을",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "mark": {
+      "shape": "stamp",
+      "text": "종료 가능",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "size": 0.55
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 재난이나 감염병 같은 긴급 신고는, 에이아이가 걸어도 먼저 받아야 해요.",
+   "caption": "그런데 재난이나 감염병 같은 긴급 신고는, AI가 걸어도 먼저 받아야 해요.",
+   "beat": "twist",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "building fire smoke aerial",
+     "id": 224207
+    },
+    "fallback": {
+     "type": "photo",
+     "src": {
+      "commons": "File:심플한 구급차.jpg"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:심플한 구급차.jpg"
+     },
+     "cue": "긴급",
+     "focus": [
+      0.35,
+      0.55
+     ],
+     "title": "긴급 신고는 예외",
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.33,
+       0.5
+      ],
+      "size": 0.4
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "siren"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "받아서 바로 관계 기관에 넘겨야 하죠.",
+   "caption": "받아서 바로 관계 기관에 넘겨야 하죠.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "firefighter ladder water fire",
+     "id": 47895
+    },
+    "fallback": {
+     "type": "photo",
+     "src": {
+      "commons": "File:심플한 구급차.jpg"
+     }
+    }
+   }
+  },
+  {
+   "say": "그렇다고 끊은 상담사가 손해 보지도 않아요. 에이아이 상담은 친절도 점수에서 빼거든요.",
+   "caption": "그렇다고 끊은 상담사가 손해 보지도 않아요. AI 상담은 친절도 점수에서 빼거든요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "평가에서 빼는 것",
+    "lines": [
+     "완료율",
+     "중도 종료율",
+     "오류 민원"
+    ],
+    "highlight": "중도 종료율",
+    "bg": {
+     "commons": "File:Callcentre.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:간석3동행정복지센터 민원실 2024.jpg"
+     },
+     "cue": "친절도",
+     "title": "평가에서 제외",
+     "focus": [
+      0.4,
+      0.5
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "assembly"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그럼 에이아이 비서를 쓰는 쪽은요? 법이나 서류 문의는 답을 듣지만, 개인정보는 직접 물어보라는 안내를 받아요.",
+   "caption": "그럼 AI 비서를 쓰는 쪽은요? 법이나 서류 문의는 답을 듣지만, 개인정보는 직접 물어보라는 안내를 받아요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:간석3동행정복지센터 민원실 2024.jpg"
+    },
+    "focus": [
+     0.6,
+     0.55
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "assembly"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "flow",
+     "title": "AI 비서로 물으면",
+     "steps": [
+      {
+       "text": "법령·절차·서류",
+       "sub": "그대로 답해 줌"
+      },
+      {
+       "text": "개인정보·본인 확인",
+       "sub": "직접 문의하라고 안내"
+      }
+     ],
+     "cue": "법이나"
+    }
+   ]
+  },
+  {
+   "say": "에이아이 비서 회사에는, 통화를 시작할 때 에이아이라고 밝히라고 권했어요. 밤 열 시부터 아침 여섯 시까진 걸지 않게 하는 걸 예로 들었고요.",
+   "caption": "AI 비서 회사에는, 통화를 시작할 때 AI라고 밝히라고 권했어요. 밤 10시부터 아침 6시까진 걸지 않게 하는 걸 예로 들었고요.",
+   "visual": {
+    "type": "object",
+    "title": "AI 비서 회사에 권고",
+    "stage": "dark",
+    "view": "orbit",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "ui": {
+       "title": "AI 비서입니다",
+       "sub": "통화를 시작할 때 안내",
+       "dark": true
+      }
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "kicker": "AI 비서 회사에 권고",
+     "lines": [
+      "통화 시작에",
+      "AI라고 밝히기"
+     ],
+     "highlight": "AI라고 밝히기",
+     "bg": {
+      "commons": "File:Communication Headset.jpg"
+     },
+     "cue": "AI라고 밝히라고"
+    },
+    {
+     "type": "stat",
+     "label": "심야 발신 제한 예시",
+     "value": "22~6",
+     "unit": "시",
+     "note": "밤 10시~아침 6시",
+     "cue": "밤",
+     "bg": {
+      "commons": "File:Government Complex Seoul Main Building.jpg"
+     }
+    },
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Government Complex Seoul Main Building.jpg"
+     },
+     "cue": "예로",
+     "focus": [
+      0.6,
+      0.4
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "assembly"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "상담사 노조는 더 나아가, 처음부터 에이아이 전화를 거르거나 안 받을 권리를 요구해 왔어요.",
+   "caption": "상담사 노조는 더 나아가, 처음부터 AI 전화를 거르거나 안 받을 권리를 요구해 왔어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Callcentre.jpg"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "title": "상담사 노조 요구",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "servers"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Testing output from call center operator headset.jpg"
+     },
+     "cue": "거르거나",
+     "focus": [
+      0.82,
+      0.45
+     ],
+     "mark": {
+      "shape": "x",
+      "at": [
+       0.85,
+       0.4
+      ],
+      "size": 0.35,
+      "when": "안 받을"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "정부는 에이아이 비서를 쓰는 국민의 정당한 상담 기회도 보장해야 한다고 밝혔어요.",
+   "caption": "정부는 AI 비서를 쓰는 국민의 정당한 상담 기회도 보장해야 한다고 밝혔어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Government Complex Seoul Main Building.jpg"
+    },
+    "focus": [
+     0.55,
+     0.4
+    ],
+    "title": "정부 입장",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "assembly"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:간석3동행정복지센터 민원실 2024.jpg"
+     },
+     "cue": "정당한",
+     "focus": [
+      0.55,
+      0.5
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "assembly"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "이 기준은 법이 아니라 지침이에요. 일월 초까지 기관마다 내려가고, 민간으로도 넓힐 계획이고요.",
+   "caption": "이 기준은 법이 아니라 지침이에요. 1월 초까지 기관마다 내려가고, 민간으로도 넓힐 계획이고요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Government Complex Seoul Main Building.jpg"
+    },
+    "focus": [
+     0.6,
+     0.4
+    ],
+    "title": "법이 아닌 지침",
+    "mark": {
+     "shape": "stamp",
+     "text": "지침",
+     "at": [
+      0.6,
+      0.35
+     ],
+     "size": 0.5,
+     "when": "지침이에요"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "assembly"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "kicker": "언제부터",
+     "lines": [
+      "1월 초까지",
+      "공공기관에"
+     ],
+     "highlight": "1월 초까지",
+     "sub": "다음은 민간 상담센터",
+     "bg": {
+      "commons": "File:간석3동행정복지센터 민원실 2024.jpg"
+     },
+     "cue": "1월 초까지"
+    },
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Callcentre.jpg"
+     },
+     "cue": "민간으로도",
+     "title": "민간 상담센터 (자료사진)",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "servers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "이제 상담사는, 먼저 끊어도 됩니다.",
+   "caption": "이제 상담사는, 먼저 끊어도 됩니다.",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Communication Headset.jpg"
+    },
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "통화 종료",
+     "at": [
+      0.5,
+      0.3
+     ],
+     "size": 0.6,
+     "when": "끊어도"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,543 @@
+{
+ "slug": "2027-01-01-econ",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 98.415,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.18,
+    "type": "photo",
+    "caption": "구리 값이 하룻밤 새 18%, 미국에서 유독 뛰었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Copper cathode UMMCII Uralelectromed.jpg",
+     "title": "Copper cathode UMMCII Uralelectromed",
+     "query": "File:Copper cathode UMMCII Uralelectromed.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Copper_cathode_UMMCII_Uralelectromed.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.18,
+    "end": 3.69,
+    "type": "photo",
+    "caption": "구리 값이 하룻밤 새 18%, 미국에서 유독 뛰었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:MorenciMine3.jpg",
+     "title": "Morenci Mine, Arizona 2022",
+     "query": "File:MorenciMine3.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:MorenciMine3.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.69,
+    "end": 6.57,
+    "type": "screen",
+    "caption": "같은 구리가 런던에선 9%까지였거든요."
+   },
+   {
+    "n": 3,
+    "start": 6.57,
+    "end": 8.52,
+    "type": "stat",
+    "caption": "결국 10% 오른 채 마쳤는데, 1년 반 만에 가장 큰 하루 상승이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Sewell Museum Copper Cathode.jpg",
+     "title": "Sewell \"Museo de la Gran Minería de Cobre\": First copper cathode from El Teniente, 1985.",
+     "query": "File:Sewell Museum Copper Cathode.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Sewell_Museum_Copper_Cathode.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 8.52,
+    "end": 10.93,
+    "type": "photo",
+    "caption": "결국 10% 오른 채 마쳤는데, 1년 반 만에 가장 큰 하루 상승이에요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Foreign Secretary James Cleverly visits Zambia - 53091619105.jpg",
+     "title": "03/08/2023. Ndola, Zambia. Foreign Secretary James Cleverly visits Mimbula Copper Mine in advance of signing an MOU on c…",
+     "query": "File:Foreign Secretary James Cleverly visits Zambia - 53091619105.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Foreign_Secretary_James_Cleverly_visits_Zambia_-_53091619105.jpg"
+    },
+    "pop": [
+     "1년반만에"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 10.93,
+    "end": 12.3,
+    "type": "photo",
+    "caption": "오른 건 정련 구리. 전선과 배관, 자동차에 들어가는 구리 판과 굵은 선이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Sewell Museum Copper Cathode.jpg",
+     "title": "Sewell \"Museo de la Gran Minería de Cobre\": First copper cathode from El Teniente, 1985.",
+     "query": "File:Sewell Museum Copper Cathode.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Sewell_Museum_Copper_Cathode.jpg"
+    },
+    "pop": [
+     "정련구리"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 12.3,
+    "end": 16.18,
+    "type": "clip",
+    "caption": "오른 건 정련 구리. 전선과 배관, 자동차에 들어가는 구리 판과 굵은 선이에요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "power",
+     "title": "노을 속 송전탑, 전선으로 전기가 흐름",
+     "query": "power",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 5,
+    "start": 16.18,
+    "end": 18.58,
+    "type": "place",
+    "caption": "그런데 미국 3대 지수가 모두 내린 날, 애리조나에 광산을 가진 프리포트 주가는 12% 넘게 뛰었어요."
+   },
+   {
+    "n": 5,
+    "start": 18.58,
+    "end": 19.94,
+    "type": "photo",
+    "caption": "그런데 미국 3대 지수가 모두 내린 날, 애리조나에 광산을 가진 프리포트 주가는 12% 넘게 뛰었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:MorenciMine1.jpg",
+     "title": "A view of the Morenci Mine, Arizona 2022",
+     "query": "File:MorenciMine1.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:MorenciMine1.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 19.94,
+    "end": 22.71,
+    "type": "photo",
+    "caption": "그런데 미국 3대 지수가 모두 내린 날, 애리조나에 광산을 가진 프리포트 주가는 12% 넘게 뛰었어요.",
+    "shot": 3,
+    "asset": {
+     "from": "commons",
+     "id": "File:Freeport-McMoRan, Phoenix.jpg",
+     "title": "The Freeport-McMoRan (FCX) Center building in downtown Phoenix, Arizona. The mining company produces copper, gold, and m…",
+     "query": "File:Freeport-McMoRan, Phoenix.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Freeport-McMoRan,_Phoenix.jpg"
+    },
+    "pop": [
+     "12%"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 22.71,
+    "end": 26.47,
+    "type": "swarm",
+    "caption": "미국은 쓰는 정련 구리의 57%를 외국에서 사 와요."
+   },
+   {
+    "n": 7,
+    "start": 26.47,
+    "end": 30.33,
+    "type": "map",
+    "caption": "가장 많이 보내는 나라는 칠레, 그다음이 캐나다와 페루예요.",
+    "pop": [
+     "칠레"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 30.33,
+    "end": 32.84,
+    "type": "photo",
+    "caption": "미국 안에서 광산과 제련을 늘리려면, 허가와 물류 때문에 오래 걸리고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Morenci Mine, AZ (ASTER).jpg",
+     "title": "The Morenci open-pit copper mine in southeast Arizona is North America's leading producer of copper. In the 1860s, prosp…",
+     "query": "File:Morenci Mine, AZ (ASTER).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Morenci_Mine,_AZ_(ASTER).jpg"
+    }
+   },
+   {
+    "n": 8,
+    "start": 32.84,
+    "end": 34.76,
+    "type": "photo",
+    "caption": "미국 안에서 광산과 제련을 늘리려면, 허가와 물류 때문에 오래 걸리고요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:MorenciMine2.jpg",
+     "title": "A view of the Morenci Mine, Arizona 2022",
+     "query": "File:MorenciMine2.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:MorenciMine2.jpg"
+    }
+   },
+   {
+    "n": 9,
+    "start": 34.76,
+    "end": 37.66,
+    "type": "clip",
+    "caption": "그런데 미국 수입업체들은 거의 2년 동안, 평소보다 많이 들여와 쌓아 왔어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 23008,
+     "title": "container, port, cargo, crane",
+     "tags": "container, port, cargo, crane, container ship, harbor, shipping, logistics, freight, seaport, maritime, export, import, transport, trade, industry, dock, aerial…",
+     "query": "container port aerial export",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-23008/"
+    }
+   },
+   {
+    "n": 9,
+    "start": 37.66,
+    "end": 39.79,
+    "type": "clip",
+    "caption": "그런데 미국 수입업체들은 거의 2년 동안, 평소보다 많이 들여와 쌓아 왔어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "containers",
+     "title": "크레인이 컨테이너를 부두에 내려놓음",
+     "query": "containers",
+     "picked": "기획"
+    },
+    "pop": [
+     "평소보다많이"
+    ]
+   },
+   {
+    "n": 10,
+    "start": 39.79,
+    "end": 42.01,
+    "type": "photo",
+    "caption": "백악관은 수입에 기대는 탓에, 공급이 끊기면 흔들릴 수 있다고 봐요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:White House Lawn.jpg",
+     "title": "the white house",
+     "query": "File:White House Lawn.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:White_House_Lawn.jpg"
+    }
+   },
+   {
+    "n": 10,
+    "start": 42.01,
+    "end": 43.79,
+    "type": "photo",
+    "caption": "백악관은 수입에 기대는 탓에, 공급이 끊기면 흔들릴 수 있다고 봐요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Sewell Museum Copper Cathode.jpg",
+     "title": "Sewell \"Museo de la Gran Minería de Cobre\": First copper cathode from El Teniente, 1985.",
+     "query": "File:Sewell Museum Copper Cathode.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Sewell_Museum_Copper_Cathode.jpg"
+    }
+   },
+   {
+    "n": 11,
+    "start": 43.79,
+    "end": 45.08,
+    "type": "photo",
+    "caption": "그래서 바로 오늘부터, 수입 정련 구리에 15% 관세가 붙어요. 미국에서 캔 구리엔 안 붙고요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:La Casa Blanca en 2023.jpg",
+     "title": "Fotografía tomada en 2023 de la Casa Blanca (residencia oficial y principal centro de trabajo del presidente de los Esta…",
+     "query": "File:La Casa Blanca en 2023.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:La_Casa_Blanca_en_2023.jpg"
+    }
+   },
+   {
+    "n": 11,
+    "start": 45.08,
+    "end": 47.6,
+    "type": "photo",
+    "caption": "그래서 바로 오늘부터, 수입 정련 구리에 15% 관세가 붙어요. 미국에서 캔 구리엔 안 붙고요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Copper cathode UMMCII Uralelectromed.jpg",
+     "title": "Copper cathode UMMCII Uralelectromed",
+     "query": "File:Copper cathode UMMCII Uralelectromed.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Copper_cathode_UMMCII_Uralelectromed.jpg"
+    }
+   },
+   {
+    "n": 11,
+    "start": 47.6,
+    "end": 49.82,
+    "type": "photo",
+    "caption": "그래서 바로 오늘부터, 수입 정련 구리에 15% 관세가 붙어요. 미국에서 캔 구리엔 안 붙고요.",
+    "shot": 3,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Freeport-McMoRan Sierrita Mine (2949468056).jpg",
+     "title": "Here is a bird's eye view of a large copper mine in southern Arizona. The open pit is more than 1 mile in diameter and i…",
+     "query": "File:Freeport-McMoRan Sierrita Mine (2949468056).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Freeport-McMoRan_Sierrita_Mine_(2949468056).jpg"
+    }
+   },
+   {
+    "n": 12,
+    "start": 49.82,
+    "end": 53.99,
+    "type": "clip",
+    "caption": "그런데 이 15%, 17개월 전에 이미 적혀 있던 숫자예요.",
+    "beat": "twist",
+    "asset": {
+     "from": "real3d",
+     "id": "s22",
+     "title": "2025년 7월 문서",
+     "picked": "기획"
+    },
+    "pop": [
+     "17개월전"
+    ]
+   },
+   {
+    "n": 13,
+    "start": 53.99,
+    "end": 58.3,
+    "type": "flow",
+    "caption": "재작년 7월 구리 관세를 정할 때, 상무장관 권고로 들어 있었거든요."
+   },
+   {
+    "n": 14,
+    "start": 58.3,
+    "end": 61.99,
+    "type": "photo",
+    "caption": "다만 진짜 매길지는, 대통령이 나중에 정하기로 남겨 뒀죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:President Donald J. Trump returns from the FBI Academy (55708666659).jpg",
+     "title": "President Donald J. Trump returns from the FBI Academy in Stafford, Virginia, Thursday, December 10, 2026. (Official Whi…",
+     "query": "File:President Donald J. Trump returns from the FBI Academy (55708666659).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:President_Donald_J._Trump_returns_from_the_FBI_Academy_(55708666659).jpg"
+    }
+   },
+   {
+    "n": 15,
+    "start": 61.99,
+    "end": 64.91,
+    "type": "screen",
+    "caption": "그래서 놀란 거예요. 확정 발표는 시행 이틀 전 밤에야 나왔거든요.",
+    "pop": [
+     "이틀 전 밤"
+    ]
+   },
+   {
+    "n": 15,
+    "start": 64.91,
+    "end": 66.36,
+    "type": "photo",
+    "caption": "그래서 놀란 거예요. 확정 발표는 시행 이틀 전 밤에야 나왔거든요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:La Casa Blanca en 2023.jpg",
+     "title": "Fotografía tomada en 2023 de la Casa Blanca (residencia oficial y principal centro de trabajo del presidente de los Esta…",
+     "query": "File:La Casa Blanca en 2023.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:La_Casa_Blanca_en_2023.jpg"
+    }
+   },
+   {
+    "n": 16,
+    "start": 66.36,
+    "end": 70.25,
+    "type": "headline",
+    "caption": "한편 ING는, 관세가 구리를 더 만들진 않고, 있는 구리를 나눠 가질 뿐이라고 짚었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Copper cathode UMMCII Uralelectromed.jpg",
+     "title": "Copper cathode UMMCII Uralelectromed",
+     "query": "File:Copper cathode UMMCII Uralelectromed.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Copper_cathode_UMMCII_Uralelectromed.jpg"
+    }
+   },
+   {
+    "n": 16,
+    "start": 70.25,
+    "end": 72.06,
+    "type": "photo",
+    "caption": "한편 ING는, 관세가 구리를 더 만들진 않고, 있는 구리를 나눠 가질 뿐이라고 짚었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:MorenciMine1.jpg",
+     "title": "A view of the Morenci Mine, Arizona 2022",
+     "query": "File:MorenciMine1.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:MorenciMine1.jpg"
+    }
+   },
+   {
+    "n": 17,
+    "start": 72.06,
+    "end": 76.26,
+    "type": "map",
+    "caption": "그럼 한국은요? 한국 구리 제련을 사실상 도맡는 LS MnM은, 미국에 직접 파는 게 거의 없대요."
+   },
+   {
+    "n": 17,
+    "start": 76.26,
+    "end": 78.1,
+    "type": "clip",
+    "caption": "그럼 한국은요? 한국 구리 제련을 사실상 도맡는 LS MnM은, 미국에 직접 파는 게 거의 없대요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 23759,
+     "title": "cargo port, container, container ship, harbor",
+     "tags": "cargo port, container, container ship, harbor, crane, dock, shipping, freight, logistics, maritime, trade, export, industry, transport, water, night, aerial vie…",
+     "query": "container port night export",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-23759/"
+    }
+   },
+   {
+    "n": 18,
+    "start": 78.1,
+    "end": 82.36,
+    "type": "flow",
+    "caption": "다만 구리 중간재 수출엔 영향이 올 수 있어, 고객사를 지켜본다고 했죠."
+   },
+   {
+    "n": 19,
+    "start": 82.36,
+    "end": 85.33,
+    "type": "photo",
+    "caption": "트럼프 정부는 나라별로 협상해서, 따로 정하거나 빼 줄 수도 있다고 했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:P20260929MR-0168 (55561513053).jpg",
+     "title": "President Donald J. Trump speaks to the press with tech CEO’s outside of the West Wing Lobby, Tuesday, September 29, 202…",
+     "query": "File:P20260929MR-0168 (55561513053).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:P20260929MR-0168_(55561513053).jpg"
+    },
+    "pop": [
+     "나라별로"
+    ]
+   },
+   {
+    "n": 19,
+    "start": 85.33,
+    "end": 86.88,
+    "type": "photo",
+    "caption": "트럼프 정부는 나라별로 협상해서, 따로 정하거나 빼 줄 수도 있다고 했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Sewell Museum Copper Cathode.jpg",
+     "title": "Sewell \"Museo de la Gran Minería de Cobre\": First copper cathode from El Teniente, 1985.",
+     "query": "File:Sewell Museum Copper Cathode.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Sewell_Museum_Copper_Cathode.jpg"
+    }
+   },
+   {
+    "n": 20,
+    "start": 86.88,
+    "end": 89.36,
+    "type": "headline",
+    "caption": "상무부는 몇 주 안에, 구리로 만든 제품도 관세 목록에 더 넣자고 내놓을 예정이고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:MorenciMine2.jpg",
+     "title": "A view of the Morenci Mine, Arizona 2022",
+     "query": "File:MorenciMine2.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:MorenciMine2.jpg"
+    },
+    "pop": [
+     "몇 주 안에"
+    ]
+   },
+   {
+    "n": 20,
+    "start": 89.36,
+    "end": 91.87,
+    "type": "clip",
+    "caption": "상무부는 몇 주 안에, 구리로 만든 제품도 관세 목록에 더 넣자고 내놓을 예정이고요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "plug",
+     "title": "충전 케이블이 단자에 꽂히고 화면에 배터리가 차오름",
+     "query": "plug",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 21,
+    "start": 91.87,
+    "end": 94.98,
+    "type": "compare",
+    "caption": "관세는 내년 첫날, 두 배인 30%가 돼요."
+   },
+   {
+    "n": 22,
+    "start": 94.98,
+    "end": 98.42,
+    "type": "headline",
+    "caption": "그 전에 빠지는 나라가 나올지, 그게 다음 갈림길이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Freeport-McMoRan Sierrita Mine (2949468056).jpg",
+     "title": "Here is a bird's eye view of a large copper mine in southern Arizona. The open pit is more than 1 mile in diameter and i…",
+     "query": "File:Freeport-McMoRan Sierrita Mine (2949468056).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Freeport-McMoRan_Sierrita_Mine_(2949468056).jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "광산도 공급도 그대로인데, 미국 구리 값만 하룻밤 새 18%까지 뛰었다 (런던은 9%)",
+  "gap": "왜 미국에서 유독 뛰었나",
+  "answer": "오늘(1월 1일)부터 미국에 들어오는 정련 구리에 15% 관세가 붙고, 미국에서 캔 구리에는 붙지 않는다",
+  "twist": "그런데 이 15%는 17개월 전(2025년 7월 포고령)에 이미 적혀 있던 숫자였다",
+  "ending": "cliffhanger"
+ }
+}

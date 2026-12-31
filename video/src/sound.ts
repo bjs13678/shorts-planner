@@ -20,7 +20,7 @@ export type Cue = {at: number; sfx: string; vol: number; len?: number};
 export type Bed = {start: number; end: number; sfx: string; vol: number};
 
 // 새로 만든 소리는 mp3, 처음부터 있던 것은 wav
-const MP3 = ["whistle", "coins", "coin", "cash", "typing", "tap", "switch", "stamp", "paper", "vibrate", "boo", "heartbeat", "drumroll", "boom", "riser", "jet", "siren", "roar", "crowd", "city", "factory", "room", "rain", "clock", "rewind"];
+const MP3 = ["whistle", "coins", "coin", "cash", "typing", "tap", "switch", "stamp", "paper", "vibrate", "boo", "heartbeat", "drumroll", "boom", "riser", "jet", "siren", "roar", "crowd", "city", "factory", "room", "rain", "clock", "rewind", "clank"];
 export const sfxFile = (name: string) => `sfx/${name}.${MP3.includes(name) ? "mp3" : "wav"}`;
 
 // 장면 내내 깔리는 소리와 크기
@@ -116,19 +116,21 @@ export function beds(p: ShortProps): Bed[] {
   return out;
 }
 
-// 3D 사건 영상(cine)의 소리: 사건이 일어나는 때(hit)를 장면 안의 때로 바꿔 놓는다
-const CINE_SFX: Record<string, {sfx: string; vol: number; len?: number}> = {
+// 3D 사건 영상(cine)의 소리: 사건이 일어나는 때(hit)를 장면 안의 때로 바꿔 놓는다. also는 그 앞뒤로 한 번 더 나는 소리 (by: hit에서 떨어진 초)
+type CineSfx = {sfx: string; vol: number; len?: number};
+const CINE_SFX: Record<string, CineSfx & {also?: Array<CineSfx & {by: number}>}> = {
   gavel: {sfx: "gavel", vol: 0.6, len: 0.4}, baseball: {sfx: "hit", vol: 0.4}, basketball: {sfx: "bounce", vol: 0.45, len: 0.4}, soccer: {sfx: "kick", vol: 0.4, len: 0.4},
   stamp: {sfx: "stamp", vol: 0.95, len: 0.5}, blackout: {sfx: "switch", vol: 0.8, len: 0.5}, lock: {sfx: "hit", vol: 0.6, len: 0.6}, domino: {sfx: "boom", vol: 0.55, len: 1.2}, coins_fall: {sfx: "coins", vol: 0.7, len: 2.2}, crack: {sfx: "hit", vol: 0.7, len: 0.6},
-  siren: {sfx: "siren", vol: 0.16, len: 4}, gate: {sfx: "boom", vol: 0.55, len: 1}, vote: {sfx: "tick", vol: 0.5}, balance: {sfx: "boom", vol: 0.4, len: 0.9}, goal: {sfx: "roar", vol: 0.42, len: 3.5}, swish: {sfx: "swish", vol: 0.75}, bat_hit: {sfx: "bat", vol: 0.8}, plug: {sfx: "switch", vol: 0.7, len: 0.4},
+  siren: {sfx: "siren", vol: 0.16, len: 4}, gate: {sfx: "boom", vol: 0.55, len: 1}, vote: {sfx: "tick", vol: 0.5}, balance: {sfx: "boom", vol: 0.4, len: 0.9}, goal: {sfx: "roar", vol: 0.42, len: 3.5}, swish: {sfx: "swish", vol: 0.75}, rim_out: {sfx: "clank", vol: 0.6, len: 0.9, also: [{by: -0.64, sfx: "clank", vol: 0.85, len: 0.6}]}, bat_hit: {sfx: "bat", vol: 0.8}, plug: {sfx: "switch", vol: 0.7, len: 0.4},
 };
 function cineSounds(s: Scene, dur: number): Cue[] {
   const m = s.visual.media;
   const c = m?.cine && m.asset?.id ? CINE_SFX[String(m.asset.id)] : undefined;
   if (!m || !c || m.hit === undefined) return [];
   const {rate, skip} = cinePlay(m, dur);
-  const at = (m.hit - skip) / rate;
-  return at >= 0 && at < dur - 0.1 ? [{at: Math.max(0, at - 0.03), sfx: c.sfx, vol: c.vol, len: c.len}] : [];
+  const hit = m.hit;
+  return [...(c.also ?? []), {...c, by: 0}].map((q) => ({at: (hit + q.by - skip) / rate, sfx: q.sfx, vol: q.vol, len: q.len}))
+    .filter((q) => q.at >= 0 && q.at < dur - 0.1).map((q) => ({...q, at: Math.max(0, q.at - 0.03)}));
 }
 
 // 효과음 자리: 장면 전환 휙, 글자·카드 등장 톡, 강조 쿵

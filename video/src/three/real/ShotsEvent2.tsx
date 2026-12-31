@@ -166,8 +166,8 @@ export const Balance: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
 
 // ---------- 공이 골망을 흔듦 (골대 뒤에서 본 모습, 공 반지름 0.5) ----------
 const GOAL_HIT = 0.62;
-const useNet = (n: number) => useMemo(() => { const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 6), phys({color: "#F4F6FA", roughness: 0.6}), n); im.frustumCulled = false; im.castShadow = true; return im; }, [n]);
-const lace = (im: THREE.InstancedMesh, segs: [V3, V3][], w: number) => { segs.forEach(([a, b], i) => im.setMatrixAt(i, bar(a, b, w))); im.count = segs.length; im.instanceMatrix.needsUpdate = true; };
+export const useNet = (n: number) => useMemo(() => { const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 6), phys({color: "#F4F6FA", roughness: 0.6}), n); im.frustumCulled = false; im.castShadow = true; return im; }, [n]);
+export const lace = (im: THREE.InstancedMesh, segs: [V3, V3][], w: number) => { segs.forEach(([a, b], i) => im.setMatrixAt(i, bar(a, b, w))); im.count = segs.length; im.instanceMatrix.needsUpdate = true; };
 export const Goal: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
   const k = glide(lt, len), d = Math.max(0, lt - GOAL_HIT), maps = useMemo(ballMaps, []);
   const H: V3 = [0.35, 5.35, 0], X0 = -6.6, X1 = 2.9, TOP = 7.5, CELL = 0.5, nx = Math.round((X1 - X0) / CELL), ny = Math.round(TOP / CELL), DEEP = 2.6;
@@ -201,13 +201,18 @@ export const Goal: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
   </>);
 };
 
+// ---------- 농구 골대 (림 반지름 R, 백보드) ----------
+export const useHoop = (R: number) => {
+  const rim = useMemo(() => ({g: new THREE.TorusGeometry(R, 0.055, 24, 128), m: phys({color: "#E2491C", roughness: 0.32, clearcoat: 0.7, metalness: 0.2}), hook: new THREE.TorusGeometry(0.05, 0.014, 10, 24), bracket: new RoundedBoxGeometry(0.62, 0.16, 0.7, 4, 0.03)}), [R]);
+  const board = useMemo(() => { const W = 1536, H = 900, {c, g} = canvas(W, H); g.clearRect(0, 0, W, H); g.strokeStyle = "#fff"; g.lineWidth = 34; g.strokeRect(20, 20, W - 40, H - 40); g.lineWidth = 26; g.strokeRect(W / 2 - 250, H - 480, 500, 380); return {lines: phys({map: canvasMap(c), transparent: true, roughness: 0.4, side: THREE.DoubleSide, depthWrite: false}), glass: phys({color: "#BFD3EC", transparent: true, opacity: 0.13, roughness: 0.03, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false}), pad: phys({color: "#1B2030", roughness: 0.6})}; }, []);
+  return {rim, board};
+};
 // ---------- 농구공이 림을 통과하고 그물이 출렁 ----------
 const SWISH_HIT = 0.62;
 export const Swish: React.FC<ShotProps> = ({lt, frame, samples, len}) => {
   const k = glide(lt, len), t = lt - SWISH_HIT, tex = useBasketball(), d = Math.max(0, t), G = 12, R = 0.96, ROW = 7, DY = 0.285;
   const u = clamp(-t / SWISH_HIT), by = t < 0 ? 0.1 + 0.75 * u + 0.62 * Math.sin(u * Math.PI * 0.8) : 0.1 - 3.1 * t - 3.4 * t * t, bx = t < 0 ? -0.95 * u : 0.02, bz = t < 0 ? 1.5 * u : 0;
-  const net = useNet(12 * ROW * 2 + 20), rim = useMemo(() => ({g: new THREE.TorusGeometry(R, 0.055, 24, 128), m: phys({color: "#E2491C", roughness: 0.32, clearcoat: 0.7, metalness: 0.2}), hook: new THREE.TorusGeometry(0.05, 0.014, 10, 24), bracket: new RoundedBoxGeometry(0.62, 0.16, 0.7, 4, 0.03)}), []);
-  const board = useMemo(() => { const W = 1536, H = 900, {c, g} = canvas(W, H); g.clearRect(0, 0, W, H); g.strokeStyle = "#fff"; g.lineWidth = 34; g.strokeRect(20, 20, W - 40, H - 40); g.lineWidth = 26; g.strokeRect(W / 2 - 250, H - 480, 500, 380); return {lines: phys({map: canvasMap(c), transparent: true, roughness: 0.4, side: THREE.DoubleSide, depthWrite: false}), glass: phys({color: "#BFD3EC", transparent: true, opacity: 0.13, roughness: 0.03, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false}), pad: phys({color: "#1B2030", roughness: 0.6})}; }, []);
+  const net = useNet(12 * ROW * 2 + 20), {rim, board} = useHoop(R);
   useMemo(() => {
     const P = (j: number, i: number): V3 => {
       const a = ((i + (j % 2) * 0.5) / G) * Math.PI * 2, y0 = -0.06 - j * DY; let r = lerp(R - 0.03, 0.56, (j / ROW) ** 0.75);

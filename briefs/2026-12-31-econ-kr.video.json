@@ -1,0 +1,1499 @@
+{
+ "date": "2026-12-31",
+ "slug": "2026-12-31-econ-kr",
+ "account": "econ",
+ "niche": "market",
+ "label": "한국 기업 공시",
+ "post_time": "18:00",
+ "auto_publish": true,
+ "topic": "SK하이닉스가 12월 30일 장 마감 뒤 ASML과 9조 3135억 원(65억 3천만 유로) 규모 DUV 노광장비 계약을 공시: 최신 EUV가 아니라 한 세대 전 장비인 이유는 칩의 가장 미세한 한두 층만 EUV로 찍고 나머지 층은 DUV가 맡기 때문. 그런데 돈을 받는 ASML은 EUV를 세계에서 혼자 만드는 회사 — 올해 3월 EUV 11조 9497억 원과 합치면 21조 원 넘음. 장비 제작 기간을 고려해 미리 계약, 2028년 12월 31일까지 받을 때마다 분할 지급",
+ "title_bar": "SK하이닉스 9조\n왜 전 세대 장비?",
+ "story": {
+  "clash": "큰돈을 쓰는 반도체 투자는 최신 장비에 간다고 생각하는데, SK하이닉스는 한 세대 전 장비 DUV에 9조 원을 쓴다",
+  "gap": "왜 한 세대 전 장비를",
+  "answer": "칩은 회로를 여러 층으로 새기는데, 가장 미세한 한두 층만 EUV로 찍고 나머지 층은 DUV가 맡아서 메모리를 더 만들려면 DUV도 더 필요하다",
+  "twist": "그런데 9조 원을 받는 곳은 최신 EUV를 세계에서 혼자 만드는 회사(ASML)다",
+  "ending": "mirror"
+ },
+ "footnote": "2026.12.30 공시·보도 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "sources": [
+  "헤럴드경제 2026-12-30 https://biz.heraldcorp.com/article/10984554 (65억3000만 유로·9조3135억 원, 자산총액 176조1077억 원의 5.3%, 2028.12.31, 분할 지급, DUV는 이전 세대, 가장 미세한 층 EUV·나머지 DUV, AI 서버로 HBM·범용 D램 수요, 3월 EUV 69억1340만 유로)",
+  "지디넷코리아 2026-12-30 https://zdnet.co.kr/view/?no=20261230203239 (3월 EUV 11조9497억 원·2027.12.31, 두 계약 합계 21조2632억 원)",
+  "디일렉 2026-12-31 https://www.thelec.kr/news/articleView.html?idxno=67630 (대수·사업장 비공개, 평균 판매단가로 환산하면 약 80대)",
+  "이투데이 2026-12-30 https://www.etoday.co.kr/news/view/2667093 (장비 제작·공급 기간을 고려해 미리 계약, 생산 계획에 맞춰 2년간 나눠 도입)",
+  "ASML https://www.asml.com/en/products/duv-lithography-systems (한 칩에서 한두 층은 EUV, 나머지는 이전 기술로)",
+  "로이터(더스타) 2026-09-14 https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na (EUV는 ASML 독점, 니콘·캐논도 DUV 생산)",
+  "아시아경제 2026-12-30 https://view.asiae.co.kr/article/2026123016014043395 (올해 마지막 거래일 12월 30일)"
+ ],
+ "scenes": [
+  {
+   "say": "에스케이하이닉스가 구조 원에 산 장비, 최신형이 아니에요.",
+   "caption": "SK하이닉스가 9조 원에 산 장비, 최신형이 아니에요.",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:ASML air freight containers in Tainan May 2025 3.jpg"
+    },
+    "focus": [
+     0.62,
+     0.5
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "9조 원",
+     "at": [
+      0.62,
+      0.42
+     ],
+     "size": 0.55,
+     "when": "9조"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "containers"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:ASML air freight containers in Tainan May 2025 2.jpg"
+     },
+     "cue": "최신형이",
+     "focus": [
+      0.45,
+      0.55
+     ],
+     "mark": {
+      "shape": "x",
+      "at": [
+       0.45,
+       0.55
+      ],
+      "size": 0.5,
+      "when": "아니에요"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "containers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "네덜란드 에이에스엠엘과 장비 계약을 했다고, 올해 마지막 거래일에 공시했어요.",
+   "caption": "네덜란드 ASML과 장비 계약을 했다고, 올해 마지막 거래일에 공시했어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:ASML_headquarters_Veldhoven.jpg"
+    },
+    "title": "네덜란드 ASML 본사",
+    "focus": [
+     0.45,
+     0.4
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "earth"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "alerts",
+     "title": "마지막 거래일 공시",
+     "date": "12월 30일 수요일",
+     "alerts": [
+      {
+       "app": "증권",
+       "title": "SK하이닉스 공시",
+       "text": "ASML 노광장비 취득 결정"
+      }
+     ],
+     "cue": "올해"
+    }
+   ]
+  },
+  {
+   "say": "노광장비는 빛으로 웨이퍼에 회로를 새기는 기계예요.",
+   "caption": "노광장비는 빛으로 웨이퍼에 회로를 새기는 기계예요.",
+   "pop": "노광장비",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Silicon Wafer 20190210.jpg"
+    },
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "title": "웨이퍼",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "chip"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg"
+     },
+     "cue": "회로를",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "size": 0.3
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "chip"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "가장 앞선 건 극자외선, 이유브이예요. 이번 건 한 세대 전인 심자외선, 디유브이고요.",
+   "caption": "가장 앞선 건 극자외선, EUV예요. 이번 건 한 세대 전인 심자외선, DUV고요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "노광장비 두 종류",
+    "lines": [
+     "EUV 최신형",
+     "DUV 전 세대"
+    ],
+    "highlight": "DUV 전 세대",
+    "sub": "DUV는 파장이 더 긴 빛",
+    "bg": {
+     "commons": "File:ASML air freight containers in Tainan May 2025 1.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:ASML air freight containers in Tainan May 2025 1.jpg"
+     },
+     "cue": "심자외선",
+     "focus": [
+      0.45,
+      0.5
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.42,
+       0.45
+      ],
+      "size": 0.35
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "containers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "금액은 구조 원이 넘어요. 회사 전체 자산의 오 퍼센트가 넘는 돈이죠.",
+   "caption": "금액은 9조 원이 넘어요. 회사 전체 자산의 5%가 넘는 돈이죠.",
+   "visual": {
+    "type": "stat",
+    "label": "DUV 장비 취득 금액",
+    "value": "9.3",
+    "unit": "조 원",
+    "note": "2025년 말 자산총액의 5.3%",
+    "bg": {
+     "commons": "File:Silicon Wafer 20190210.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg"
+     },
+     "cue": "회사 전체",
+     "title": "SK하이닉스 D램",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "chip"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 몇 대를 어느 공장에 들일지는 안 밝혔어요. 평균값으로 나누면 팔십 대쯤이라는 보도가 있죠.",
+   "caption": "그런데 몇 대를 어느 공장에 들일지는 안 밝혔어요. 평균값으로 나누면 80대쯤이라는 보도가 있죠.",
+   "pop": "80대쯤",
+   "visual": {
+    "type": "place",
+    "place": "factory",
+    "title": "대수·라인 비공개",
+    "board": [
+     "대수: 공개 안 함",
+     "생산라인: 공개 안 함"
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:ASML air freight containers in Tainan May 2025 1.jpg"
+     },
+     "cue": "평균값으로",
+     "title": "평균 단가로 나눈 계산",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "containers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 이상하죠. 칩은 미세할수록 좋다는데, 왜 한 세대 전 장비를 이렇게 많이 살까요?",
+   "caption": "그런데 이상하죠. 칩은 미세할수록 좋다는데, 왜 한 세대 전 장비를 이렇게 많이 살까요?",
+   "pop": [],
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "cpu chip pins copper semiconductor",
+     "id": 27593
+    },
+    "lines": [
+     "왜 전 세대",
+     "장비를?"
+    ],
+    "highlight": "전 세대",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "chip"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Silicon Wafer 20190210.jpg"
+     },
+     "cue": "왜 한",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "mark": {
+      "shape": "stamp",
+      "text": "전 세대?",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "size": 0.55
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "chip"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "칩은 한 번에 찍지 않아요. 회로를 여러 층으로 쌓아 올리죠.",
+   "caption": "칩은 한 번에 찍지 않아요. 회로를 여러 층으로 쌓아 올리죠.",
+   "pop": "여러 층",
+   "visual": {
+    "type": "object",
+    "title": "칩 속 회로 층",
+    "stage": "dark",
+    "view": "orbit",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "cylinder",
+      "size": [
+       1.45,
+       0.08
+      ],
+      "pos": [
+       0,
+       0.04,
+       0
+      ],
+      "color": "#B9C2CF",
+      "finish": "metal"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       0.25,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       0.31,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       0.55,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       0.6100000000000001,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       0.85,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       0.9099999999999999,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       1.15,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       1.21,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       1.45,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       1.51,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       1.75,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       1.81,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       2.05,
+       0
+      ],
+      "color": "#8A63FF",
+      "finish": "gloss",
+      "group": "euv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       2.11,
+       -0.72
+      ],
+      "color": "#E9C46A",
+      "finish": "glow",
+      "group": "euv",
+      "repeat": {
+       "n": 12,
+       "step": [
+        0,
+        0,
+        0.13
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       2.35,
+       0
+      ],
+      "color": "#8A63FF",
+      "finish": "gloss",
+      "group": "euv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       2.41,
+       -0.72
+      ],
+      "color": "#E9C46A",
+      "finish": "glow",
+      "group": "euv",
+      "repeat": {
+       "n": 12,
+       "step": [
+        0,
+        0,
+        0.13
+       ]
+      }
+     }
+    ],
+    "callouts": [
+     {
+      "text": "회로 층",
+      "at": [
+       0.95,
+       1.2,
+       0.95
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "say": "층마다 빛으로 새기는데, 층마다 필요한 정밀도가 달라요.",
+   "caption": "층마다 빛으로 새기는데, 층마다 필요한 정밀도가 달라요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "층마다 다른 정밀도",
+    "lines": [
+     "아주 미세한 층",
+     "덜 미세한 층"
+    ],
+    "highlight": "아주 미세한 층",
+    "bg": {
+     "commons": "File:5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg"
+     },
+     "cue": "필요한",
+     "focus": [
+      0.35,
+      0.4
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.35,
+       0.4
+      ],
+      "size": 0.25
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "chip"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "가장 미세한 한두 층만 이유브이로 찍고, 나머지 층은 디유브이가 맡아요.",
+   "caption": "가장 미세한 한두 층만 EUV로 찍고, 나머지 층은 DUV가 맡아요.",
+   "beat": "answer",
+   "pop": [
+    "한두 층만",
+    "나머지 층"
+   ],
+   "visual": {
+    "type": "object",
+    "title": "어느 층을 무엇으로",
+    "stage": "light",
+    "view": "orbit",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "cylinder",
+      "size": [
+       1.45,
+       0.08
+      ],
+      "pos": [
+       0,
+       0.04,
+       0
+      ],
+      "color": "#B9C2CF",
+      "finish": "metal"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       0.25,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       0.31,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       0.55,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       0.6100000000000001,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       0.85,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       0.9099999999999999,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       1.15,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       1.21,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       1.45,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       1.51,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       1.75,
+       0
+      ],
+      "color": "#3E8ED0",
+      "finish": "glass",
+      "group": "duv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       1.81,
+       -0.72
+      ],
+      "color": "#CFE3F5",
+      "finish": "metal",
+      "group": "duv",
+      "repeat": {
+       "n": 6,
+       "step": [
+        0,
+        0,
+        0.29
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       2.05,
+       0
+      ],
+      "color": "#8A63FF",
+      "finish": "gloss",
+      "group": "euv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       2.11,
+       -0.72
+      ],
+      "color": "#E9C46A",
+      "finish": "glow",
+      "group": "euv",
+      "repeat": {
+       "n": 12,
+       "step": [
+        0,
+        0,
+        0.13
+       ]
+      }
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.9,
+       0.1,
+       1.9
+      ],
+      "pos": [
+       0,
+       2.35,
+       0
+      ],
+      "color": "#8A63FF",
+      "finish": "gloss",
+      "group": "euv"
+     },
+     {
+      "shape": "box",
+      "size": [
+       1.7,
+       0.02,
+       0.04
+      ],
+      "pos": [
+       0,
+       2.41,
+       -0.72
+      ],
+      "color": "#E9C46A",
+      "finish": "glow",
+      "group": "euv",
+      "repeat": {
+       "n": 12,
+       "step": [
+        0,
+        0,
+        0.13
+       ]
+      }
+     }
+    ],
+    "callouts": [
+     {
+      "text": "한두 층: EUV",
+      "at": [
+       0.95,
+       2.55,
+       0.95
+      ],
+      "group": "euv"
+     },
+     {
+      "text": "나머지 층: DUV",
+      "at": [
+       0.95,
+       1.0,
+       0.95
+      ]
+     }
+    ],
+    "joints": [
+     {
+      "group": "euv",
+      "at": 0.6,
+      "secs": 0.8,
+      "shift": [
+       0,
+       0.45,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "say": "그런데 구조 원을 받는 곳은, 최신 이유브이를 세계에서 혼자 만드는 회사예요.",
+   "caption": "그런데 9조 원을 받는 곳은, 최신 EUV를 세계에서 혼자 만드는 회사예요.",
+   "beat": "twist",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:20080825 Veldhoven ASML DSCF0349.jpg"
+    },
+    "focus": [
+     0.6,
+     0.45
+    ],
+    "title": "ASML 네덜란드 본사",
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.85,
+      0.45
+     ],
+     "size": 0.3,
+     "when": "받는"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "earth"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:ASML_headquarters_Veldhoven.jpg"
+     },
+     "cue": "세계에서",
+     "focus": [
+      0.45,
+      0.4
+     ],
+     "mark": {
+      "shape": "stamp",
+      "text": "EUV 독점",
+      "at": [
+       0.45,
+       0.75
+      ],
+      "size": 0.55
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "earth"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "디유브이는 일본 니콘과 캐논도 만드는데, 이번에도 에이에스엠엘을 골랐어요.",
+   "caption": "DUV는 일본 니콘과 캐논도 만드는데, 이번에도 ASML을 골랐어요.",
+   "pop": [],
+   "visual": {
+    "type": "map",
+    "title": "DUV 만드는 곳",
+    "places": [
+     {
+      "name": "니콘·캐논",
+      "at": [
+       139.69,
+       35.69
+      ]
+     },
+     {
+      "name": "ASML",
+      "at": [
+       5.4,
+       51.41
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "from": "KOR",
+      "to": [
+       5.4,
+       51.41
+      ],
+      "text": "9.3조 원",
+      "kind": "money"
+     }
+    ],
+    "note": "12.30 공시 기준"
+   }
+  },
+  {
+   "say": "같은 회사와는 올봄에도 이유브이 계약을 했어요. 십이조 원어치였죠. 둘을 합치면 이십일조 원이 넘어요.",
+   "caption": "같은 회사와는 올봄에도 EUV 계약을 했어요. 12조 원어치였죠. 둘을 합치면 21조 원이 넘어요.",
+   "pop": "21조 원",
+   "visual": {
+    "type": "swarm",
+    "mode": "stack",
+    "title": "올해 ASML 계약",
+    "items": [
+     {
+      "label": "3월 EUV",
+      "value": 119497,
+      "text": "11.9조"
+     },
+     {
+      "label": "12월 DUV",
+      "value": 93135,
+      "text": "9.3조"
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "cine": "earth"
+     },
+     "cue": "둘을",
+     "lines": [
+      "올해만",
+      "21조 원"
+     ],
+     "highlight": "21조 원",
+     "fallback": {
+      "type": "photo",
+      "src": {
+       "commons": "File:ASML_headquarters_Veldhoven.jpg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그런데 왜 지금일까요? 회사는 장비를 만들어 받기까지 걸리는 시간 때문에, 미리 계약했다고 했어요.",
+   "caption": "그런데 왜 지금일까요? 회사는 장비를 만들어 받기까지 걸리는 시간 때문에, 미리 계약했다고 했어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:ASML air freight containers in Tainan May 2025 2.jpg"
+    },
+    "focus": [
+     0.35,
+     0.55
+    ],
+    "title": "ASML 장비 수송 컨테이너",
+    "mark": {
+     "shape": "arrow",
+     "at": [
+      0.3,
+      0.5
+     ],
+     "size": 0.25,
+     "when": "만들어"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "containers"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "object",
+     "cue": "걸리는",
+     "title": "장비 구매 계약",
+     "stage": "light",
+     "view": "top",
+     "motion": "turntable",
+     "parts": [
+      {
+       "shape": "paper",
+       "ui": {
+        "title": "장비 구매 계약",
+        "sub": "ASML · 12월 30일 공시",
+        "rows": [
+         [
+          "금액",
+          "9조 3135억"
+         ],
+         [
+          "마지막 인도",
+          "2028년 말"
+         ],
+         [
+          "대금",
+          "받을 때마다"
+         ]
+        ],
+        "stamp": "계약"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "장비는 이 년에 걸쳐 받고, 받을 때마다 나눠 내요. 마지막 장비는 이천이십팔 년 말이고요.",
+   "caption": "장비는 2년에 걸쳐 받고, 받을 때마다 나눠 내요. 마지막 장비는 2028년 말이고요.",
+   "visual": {
+    "type": "flow",
+    "title": "대금은 이렇게",
+    "steps": [
+     "12월 30일 공시",
+     "장비 받을 때마다 지급",
+     {
+      "text": "마지막 인도",
+      "sub": "2028년 12월 31일"
+     }
+    ]
+   }
+  },
+  {
+   "say": "그럼 메모리는 왜 더 만들까요? 에이아이 서버가 늘면서, 고대역폭 메모리와 일반 디램이 함께 더 필요해졌거든요.",
+   "caption": "그럼 메모리는 왜 더 만들까요? AI 서버가 늘면서, 고대역폭 메모리(HBM)와 일반 D램이 함께 더 필요해졌거든요.",
+   "pop": "함께",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg"
+    },
+    "focus": [
+     0.5,
+     0.7
+    ],
+    "title": "SK하이닉스 D램",
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.28,
+      0.78
+     ],
+     "size": 0.3,
+     "when": "메모리는"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "chip"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "stock": "circuit board chip microchip semiconductor",
+      "id": 47221
+     },
+     "cue": "AI 서버가",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "chip"
+      }
+     }
+    },
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg"
+     },
+     "cue": "일반 D램",
+     "focus": [
+      0.5,
+      0.78
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.75,
+       0.8
+      ],
+      "size": 0.3
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "chip"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그래서 메모리를 더 많이 만들려면, 디유브이도 그만큼 더 있어야 하죠.",
+   "caption": "그래서 메모리를 더 많이 만들려면, DUV도 그만큼 더 있어야 하죠.",
+   "visual": {
+    "type": "flow",
+    "title": "생산을 늘리려면",
+    "steps": [
+     "메모리 더 만들기",
+     {
+      "text": "층마다 노광",
+      "sub": "미세한 층 EUV · 나머지 DUV"
+     },
+     "DUV도 더 필요"
+    ]
+   }
+  },
+  {
+   "say": "회사는 장비를 생산 계획에 맞춰 들인다고 했어요. 그래서 장비가 들어오는 속도를 보면, 생산을 얼마나 늘리는지 짐작할 수 있죠.",
+   "caption": "회사는 장비를 생산 계획에 맞춰 들인다고 했어요. 그래서 장비가 들어오는 속도를 보면, 생산을 얼마나 늘리는지 짐작할 수 있죠.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:ASML air freight containers in Tainan May 2025 1.jpg"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "title": "생산 계획에 맞춰 도입",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "containers"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "kicker": "다음에 볼 것",
+     "lines": [
+      "장비가",
+      "들어오는",
+      "속도"
+     ],
+     "highlight": "속도",
+     "cue": "그래서",
+     "bg": {
+      "commons": "File:Silicon Wafer 20190210.jpg"
+     }
+    },
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg"
+     },
+     "cue": "생산을",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "chip"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "최신형은 아니어도, 칩의 나머지 층은 이 장비가 찍어요.",
+   "caption": "최신형은 아니어도, 칩의 나머지 층은 이 장비가 찍어요.",
+   "pop": [],
+   "visual": {
+    "type": "again",
+    "mark": {
+     "shape": "stamp",
+     "text": "나머지 층",
+     "at": [
+      0.62,
+      0.42
+     ],
+     "size": 0.55
+    }
+   }
+  }
+ ]
+}

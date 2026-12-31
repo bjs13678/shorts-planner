@@ -1,0 +1,572 @@
+{
+ "date": "2027-01-01",
+ "slug": "2027-01-01-aitech",
+ "account": "aitech",
+ "topic": "간판 하나 없는 사진도 찍은 장소를 알려 줄 수 있다(새해 사진 보낼 때): 카메라가 찍는 순간 위치(위치 태그)를 사진 파일에 적어 둠, 집·직장 위치 노출·도둑·스토커 악용 경고(보안뉴스). 갤럭시 더보기>상세정보, 아이폰 더 보기>정보 조절로 확인. 그런데 카메라 위치를 꺼도 이미 찍은 사진엔 남음 → 아이폰 설정>개인정보 보호 및 보안>위치 서비스>카메라>안 함, 갤럭시 카메라 설정>위치 태그 끄기, 이미 찍은 아이폰 사진은 정보 조절>위치 조절>위치 없음, 공유 시 옵션>위치 끄기 → '위치가 포함되지 않음'",
+ "niche": "tech",
+ "label": "폰 꿀팁",
+ "auto_publish": true,
+ "title_bar": "새해 사진에\n같이 가는 것",
+ "story": {
+  "clash": "간판 하나 없는 사진이면 어디서 찍었는지 모른다고 믿지만, 사진이 찍은 장소를 알려 줄 수 있다",
+  "gap": "무엇이 장소를 알려 주나",
+  "answer": "카메라가 찍는 순간 그 자리 위치(위치 태그)를 사진 파일 속에 적어 둔다",
+  "twist": "그런데 카메라 위치를 꺼도, 이미 찍은 사진엔 위치가 그대로 남는다",
+  "ending": "catharsis"
+ },
+ "footnote": "2027.01.01 기준 · 메뉴 이름은 기기·버전마다 다를 수 있음 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "간판 하나 없는 사진도, 어디서 찍었는지 알려 줘요.",
+   "caption": "간판 하나 없는 사진도, 어디서 찍었는지 알려 줘요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "lock"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "어디서",
+     "src": {
+      "stock": "smartphone photo gallery night browsing",
+      "id": 169445
+     },
+     "mark": {
+      "shape": "stamp",
+      "text": "위치까지?",
+      "at": [
+       0.5,
+       0.7
+      ],
+      "size": 0.55
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "집에서 찍었으면 집, 회사에서 찍었으면 회사 위치까지요.",
+   "caption": "집에서 찍었으면 집, 회사에서 찍었으면 회사 위치까지요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "apartments"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Teheran-ro Yeongdong-daero crossing 8.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     },
+     "cue": "회사에서",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "보안뉴스는 도둑이나 스토커가 이걸 노릴 수 있다고 경고했어요.",
+   "caption": "보안뉴스는 도둑이나 스토커가 이걸 노릴 수 있다고 경고했어요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "보안뉴스 경고",
+    "lines": [
+     "집·직장 위치",
+     "노출 위험"
+    ],
+    "highlight": "노출 위험",
+    "sub": "도둑·스토커 악용 우려",
+    "bg": {
+     "commons": "File:Galaxy S26.jpg"
+    }
+   },
+   "pop": []
+  },
+  {
+   "say": "내 사진에도 있는지 지금 볼 수 있어요. 갤럭시는 사진의 더보기, 상세정보예요.",
+   "caption": "내 사진에도 있는지 지금 볼 수 있어요. 갤럭시는 사진의 더보기, 상세정보예요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Galaxy S26.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    },
+    "focus": [
+     0.5,
+     0.45
+    ]
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "settings",
+     "cue": "갤럭시는",
+     "title": "갤럭시에서",
+     "path": [
+      {
+       "title": "사진",
+       "items": [
+        "더보기"
+       ],
+       "tap": "더보기"
+      },
+      {
+       "title": "더보기",
+       "items": [
+        "상세정보"
+       ],
+       "tap": "상세정보"
+      }
+     ],
+     "note": "Android 12·11 기준"
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "아이폰은 사진을 열고 더 보기, 정보 조절이고요.",
+   "caption": "아이폰은 사진을 열고 더 보기, 정보 조절이고요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:IPhone 17 Pro 2026.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    },
+    "focus": [
+     0.5,
+     0.55
+    ]
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "settings",
+     "cue": "더 보기",
+     "title": "아이폰에서",
+     "path": [
+      {
+       "title": "사진",
+       "items": [
+        "더 보기"
+       ],
+       "tap": "더 보기"
+      },
+      {
+       "title": "더 보기",
+       "items": [
+        "정보 조절"
+       ],
+       "tap": "정보 조절"
+      }
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "애플 안내서엔, 공유할 때 찍은 장소를 빼는 방법이 따로 있을 정도예요.",
+   "caption": "애플 안내서엔, 공유할 때 찍은 장소를 빼는 방법이 따로 있을 정도예요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Apple iPhone 18 Pro & Apple iPhone 17 Pro (2026-11-13).jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    },
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "source",
+     "cue": "빼는 방법이",
+     "official": true,
+     "outlet": "Apple 지원",
+     "date": "사용 설명서",
+     "headline": "사진 앱에서 위치 메타데이터 관리하기",
+     "highlight": "위치 메타데이터",
+     "url": "https://support.apple.com/ko-kr/guide/personal-safety/ips0d7a5df82/web",
+     "bg": {
+      "commons": "File:Apple iPhone 18 Pro & Apple iPhone 17 Pro (2026-11-13).jpg"
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그런데 위치를 적어 넣은 적은 없잖아요?",
+   "caption": "그런데 위치를 적어 넣은 적은 없잖아요?",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "phone"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "pop": []
+  },
+  {
+   "say": "카메라가 찍는 순간, 그 자리 위치를 사진 파일 속에 적어 두거든요. 위치 태그예요.",
+   "caption": "카메라가 찍는 순간, 그 자리 위치를 사진 파일 속에 적어 두거든요. 위치 태그예요.",
+   "visual": {
+    "type": "object",
+    "title": "사진 파일 속",
+    "motion": "turntable",
+    "stage": "light",
+    "view": "top",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "해돋이.jpg",
+       "sub": "사진과 함께 저장",
+       "rows": [
+        [
+         "찍은 날짜",
+         "기록"
+        ],
+        [
+         "찍은 위치",
+         "기록"
+        ]
+       ],
+       "stamp": "위치"
+      }
+     }
+    ],
+    "note": "사진 속 정보를 다시 그린 모형"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Galaxy S26 series.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     },
+     "cue": "적어 두거든요",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.5,
+       0.45
+      ],
+      "size": 0.4
+     }
+    }
+   ],
+   "beat": "answer",
+   "pop": "위치 태그"
+  },
+  {
+   "say": "그런데 카메라 위치를 꺼도, 이미 찍은 사진엔 그대로 남아요.",
+   "caption": "그런데 카메라 위치를 꺼도, 이미 찍은 사진엔 그대로 남아요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:IPhone 18 Pro black rear.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    },
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "mark": {
+     "shape": "x",
+     "at": [
+      0.5,
+      0.35
+     ],
+     "size": 0.45,
+     "when": "그대로"
+    }
+   },
+   "beat": "twist",
+   "pop": "그대로 남아요"
+  },
+  {
+   "say": "그래서 할 일은 둘. 앞으로 찍을 것과 이미 찍은 것.",
+   "caption": "그래서 할 일은 둘. 앞으로 찍을 것과 이미 찍은 것.",
+   "visual": {
+    "type": "points",
+    "title": "할 일 두 가지",
+    "items": [
+     "앞으로: 카메라 위치 끄기",
+     "이미 찍은 것: 위치 빼기"
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "아이폰은 설정, 개인정보 보호 및 보안, 위치 서비스, 카메라에서 안 함을 눌러요.",
+   "caption": "아이폰은 설정, 개인정보 보호 및 보안, 위치 서비스, 카메라에서 '안 함'을 눌러요.",
+   "visual": {
+    "type": "screen",
+    "kind": "settings",
+    "title": "아이폰 카메라 위치",
+    "path": [
+     {
+      "title": "설정",
+      "items": [
+       "개인정보 보호 및 보안"
+      ],
+      "tap": "개인정보 보호 및 보안"
+     },
+     {
+      "title": "개인정보 보호 및 보안",
+      "items": [
+       "위치 서비스"
+      ],
+      "tap": "위치 서비스"
+     },
+     {
+      "title": "위치 서비스",
+      "items": [
+       "카메라"
+      ],
+      "tap": "카메라"
+     },
+     {
+      "title": "카메라",
+      "items": [
+       "안 함"
+      ],
+      "tap": "안 함"
+     }
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "갤럭시는 카메라를 열고 설정에서, 위치 태그를 꺼요.",
+   "caption": "갤럭시는 카메라를 열고 설정에서, 위치 태그를 꺼요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Galaxy S26 series.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    },
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "위치 태그를",
+     "src": {
+      "stock": "smartphone filming live concert",
+      "id": 26536
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "phone"
+      }
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "이미 찍은 아이폰 사진은, 정보 조절에서 위치 조절, 위치 없음을 누르면 지워져요.",
+   "caption": "이미 찍은 아이폰 사진은, 정보 조절에서 위치 조절, '위치 없음'을 누르면 지워져요.",
+   "visual": {
+    "type": "screen",
+    "kind": "settings",
+    "title": "이미 찍은 사진",
+    "path": [
+     {
+      "title": "정보 조절",
+      "items": [
+       "위치 조절"
+      ],
+      "tap": "위치 조절"
+     },
+     {
+      "title": "위치 조절",
+      "items": [
+       "위치 없음"
+      ],
+      "tap": "위치 없음"
+     }
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "보낼 때만 빼려면, 공유를 누르고 옵션에서 위치를 끄면 돼요.",
+   "caption": "보낼 때만 빼려면, 공유를 누르고 옵션에서 위치를 끄면 돼요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:IPhone 17 Pro (Deep Blue model).jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    },
+    "focus": [
+     0.45,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "settings",
+     "cue": "공유를",
+     "title": "공유할 때",
+     "path": [
+      {
+       "title": "공유",
+       "items": [
+        "옵션"
+       ],
+       "tap": "옵션"
+      },
+      {
+       "title": "옵션",
+       "items": [
+        "위치"
+       ],
+       "tap": "위치"
+      }
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그러면 옵션 위에 위치가 포함되지 않음이 떠요.",
+   "caption": "그러면 옵션 위에 '위치가 포함되지 않음'이 떠요.",
+   "visual": {
+    "type": "object",
+    "title": "공유 화면",
+    "motion": "float",
+    "stage": "light",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "ui": {
+       "title": "해돋이만",
+       "sub": "위치가 포함되지 않음",
+       "rows": [
+        [
+         "위치",
+         "끔"
+        ]
+       ],
+       "button": "보내기"
+      }
+     }
+    ],
+    "note": "공유 화면을 다시 그린 모형"
+   },
+   "pop": []
+  },
+  {
+   "say": "이제 사진만 가요.",
+   "caption": "이제 사진만 가요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:IPhone 18 Pro rear.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    },
+    "focus": [
+     0.45,
+     0.4
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "사진만",
+     "at": [
+      0.5,
+      0.75
+     ],
+     "size": 0.55
+    }
+   },
+   "pop": []
+  }
+ ]
+}

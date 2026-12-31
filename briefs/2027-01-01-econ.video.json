@@ -1,0 +1,818 @@
+{
+ "date": "2027-01-01",
+ "slug": "2027-01-01-econ",
+ "account": "econ",
+ "topic": "트럼프 정부가 1월 1일부터 수입 정련 구리에 15% 관세(2028년 30%): 12/31 미국 구리 선물 장중 최고 18%·종가 10%(파운드당 6.031달러), 런던은 최고 9%, 애리조나 광산을 가진 프리포트 12%대 상승. 미국은 정련 구리 57% 수입(칠레·캐나다·페루). 그런데 15%·30%는 17개월 전(2025.7.30 포고령) 상무장관 권고에 이미 적혀 있었고, 확정은 시행 이틀 전 밤. 상무부 몇 주 안에 구리 제품 추가 제안, 나라별 협상·면제 가능",
+ "niche": "market",
+ "label": "밤사이 미국",
+ "post_time": "07:00",
+ "auto_publish": true,
+ "title_bar": "구리 값이\n왜 미국만?",
+ "story": {
+  "clash": "광산도 공급도 그대로인데, 미국 구리 값만 하룻밤 새 18%까지 뛰었다 (런던은 9%)",
+  "gap": "왜 미국에서 유독 뛰었나",
+  "answer": "오늘(1월 1일)부터 미국에 들어오는 정련 구리에 15% 관세가 붙고, 미국에서 캔 구리에는 붙지 않는다",
+  "twist": "그런데 이 15%는 17개월 전(2025년 7월 포고령)에 이미 적혀 있던 숫자였다",
+  "ending": "cliffhanger"
+ },
+ "footnote": "2026.12.31 미국 마감 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "구리 값이 하룻밤 새 십팔 퍼센트, 미국에서 유독 뛰었어요.",
+   "caption": "구리 값이 하룻밤 새 18%, 미국에서 유독 뛰었어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Copper cathode UMMCII Uralelectromed.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "market_up"
+     }
+    },
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "18%↑",
+     "at": [
+      0.5,
+      0.22
+     ],
+     "size": 0.55
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:MorenciMine3.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "미국에서",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "같은 구리가 런던에선 구 퍼센트까지였거든요.",
+   "caption": "같은 구리가 런던에선 9%까지였거든요.",
+   "visual": {
+    "type": "screen",
+    "kind": "ticker",
+    "title": "12월 31일 장중",
+    "text": "구리 값 최고 상승",
+    "date": "12.31",
+    "rows": [
+     {
+      "name": "미국 구리",
+      "value": "",
+      "change": "+18%",
+      "note": "장중 최고"
+     },
+     {
+      "name": "런던 구리",
+      "value": "",
+      "change": "+9%",
+      "note": "장중 최고"
+     }
+    ],
+    "source": "NBC·CNBC 보도"
+   },
+   "pop": []
+  },
+  {
+   "say": "결국 십 퍼센트 오른 채 마쳤는데, 일 년 반 만에 가장 큰 하루 상승이에요.",
+   "caption": "결국 10% 오른 채 마쳤는데, 1년 반 만에 가장 큰 하루 상승이에요.",
+   "visual": {
+    "type": "stat",
+    "label": "미국 구리 선물 종가",
+    "value": "6.031",
+    "unit": "달러",
+    "delta": "+10%",
+    "trend": "up",
+    "note": "파운드당 · 12월 31일 마감",
+    "bg": {
+     "commons": "File:Sewell Museum Copper Cathode.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Foreign Secretary James Cleverly visits Zambia - 53091619105.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "1년 반",
+     "focus": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "pop": "1년반만에"
+  },
+  {
+   "say": "오른 건 정련 구리. 전선과 배관, 자동차에 들어가는 구리 판과 굵은 선이에요.",
+   "caption": "오른 건 정련 구리. 전선과 배관, 자동차에 들어가는 구리 판과 굵은 선이에요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Sewell Museum Copper Cathode.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "market_up"
+     }
+    },
+    "title": "정련 구리 판",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.5,
+      0.6
+     ],
+     "size": 0.45,
+     "when": "정련"
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "전선과",
+     "src": {
+      "cine": "power"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     }
+    }
+   ],
+   "pop": "정련구리"
+  },
+  {
+   "say": "그런데 미국 삼대 지수가 모두 내린 날, 애리조나에 광산을 가진 프리포트 주가는 십이 퍼센트 넘게 뛰었어요.",
+   "caption": "그런데 미국 3대 지수가 모두 내린 날, 애리조나에 광산을 가진 프리포트 주가는 12% 넘게 뛰었어요.",
+   "visual": {
+    "type": "place",
+    "place": "exchange",
+    "title": "12월 31일 마감",
+    "board": [
+     "▼ 3대 지수 모두 하락"
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:MorenciMine1.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "애리조나에",
+     "title": "애리조나 모렌시 광산",
+     "focus": [
+      0.45,
+      0.6
+     ]
+    },
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Freeport-McMoRan, Phoenix.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "프리포트",
+     "focus": [
+      0.6,
+      0.35
+     ],
+     "mark": {
+      "shape": "arrow",
+      "at": [
+       0.62,
+       0.3
+      ],
+      "size": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "say": "미국은 쓰는 정련 구리의 오십칠 퍼센트를 외국에서 사 와요.",
+   "caption": "미국은 쓰는 정련 구리의 57%를 외국에서 사 와요.",
+   "visual": {
+    "type": "swarm",
+    "mode": "fill",
+    "title": "수입 의존 57%",
+    "total": 100,
+    "part": 57,
+    "icon": "coin"
+   },
+   "pop": []
+  },
+  {
+   "say": "가장 많이 보내는 나라는 칠레, 그다음이 캐나다와 페루예요.",
+   "caption": "가장 많이 보내는 나라는 칠레, 그다음이 캐나다와 페루예요.",
+   "visual": {
+    "type": "map",
+    "title": "정련 구리 수입",
+    "countries": [
+     "USA",
+     "CAN"
+    ],
+    "places": [
+     {
+      "name": "칠레",
+      "at": [
+       -70.65,
+       -33.45
+      ]
+     },
+     {
+      "name": "페루",
+      "at": [
+       -77.04,
+       -12.05
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "from": [
+       -70.65,
+       -33.45
+      ],
+      "to": "USA",
+      "text": "1위 칠레",
+      "kind": "goods"
+     },
+     {
+      "from": "CAN",
+      "to": "USA",
+      "text": "2위 캐나다",
+      "kind": "goods"
+     },
+     {
+      "from": [
+       -77.04,
+       -12.05
+      ],
+      "to": "USA",
+      "text": "3위 페루",
+      "kind": "goods"
+     }
+    ],
+    "note": "미국 수입 순위 · CNBC 보도"
+   },
+   "pop": "칠레"
+  },
+  {
+   "say": "미국 안에서 광산과 제련을 늘리려면, 허가와 물류 때문에 오래 걸리고요.",
+   "caption": "미국 안에서 광산과 제련을 늘리려면, 허가와 물류 때문에 오래 걸리고요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Morenci Mine, AZ (ASTER).jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "market_up"
+     }
+    },
+    "title": "모렌시 광산 위성사진",
+    "focus": [
+     0.7,
+     0.35
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:MorenciMine2.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "허가와",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그런데 미국 수입업체들은 거의 이 년 동안, 평소보다 많이 들여와 쌓아 왔어요.",
+   "caption": "그런데 미국 수입업체들은 거의 2년 동안, 평소보다 많이 들여와 쌓아 왔어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "container port aerial export",
+     "id": 23008
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "containers"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "평소보다",
+     "src": {
+      "cine": "containers"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     }
+    }
+   ],
+   "pop": "평소보다많이"
+  },
+  {
+   "say": "백악관은 수입에 기대는 탓에, 공급이 끊기면 흔들릴 수 있다고 봐요.",
+   "caption": "백악관은 수입에 기대는 탓에, 공급이 끊기면 흔들릴 수 있다고 봐요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:White House Lawn.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "market_up"
+     }
+    },
+    "lines": [
+     "수입에 기대면",
+     "끊길 때 취약"
+    ],
+    "highlight": "취약",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Sewell Museum Copper Cathode.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "끊기면",
+     "title": "칠레의 구리 판",
+     "focus": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그래서 바로 오늘부터, 수입 정련 구리에 십오 퍼센트 관세가 붙어요. 미국에서 캔 구리엔 안 붙고요.",
+   "caption": "그래서 바로 오늘부터, 수입 정련 구리에 15% 관세가 붙어요. 미국에서 캔 구리엔 안 붙고요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:La Casa Blanca en 2023.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "market_up"
+     }
+    },
+    "title": "2027년 1월 1일부터",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "관세 15%",
+     "at": [
+      0.5,
+      0.45
+     ],
+     "size": 0.6,
+     "when": "오늘부터"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Copper cathode UMMCII Uralelectromed.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "수입 정련",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Freeport-McMoRan Sierrita Mine (2949468056).jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "미국에서",
+     "focus": [
+      0.5,
+      0.6
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.45,
+       0.62
+      ],
+      "size": 0.4
+     }
+    }
+   ],
+   "beat": "answer",
+   "pop": []
+  },
+  {
+   "say": "그런데 이 십오 퍼센트, 십칠 개월 전에 이미 적혀 있던 숫자예요.",
+   "caption": "그런데 이 15%, 17개월 전에 이미 적혀 있던 숫자예요.",
+   "visual": {
+    "type": "object",
+    "title": "2025년 7월 문서",
+    "motion": "turntable",
+    "stage": "wood",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "구리 관세 권고",
+       "sub": "2025.7.30 포고령",
+       "rows": [
+        [
+         "2027년부터",
+         "15%"
+        ],
+        [
+         "2028년부터",
+         "30%"
+        ]
+       ],
+       "stamp": "권고"
+      }
+     }
+    ],
+    "note": "문서 내용을 다시 그린 모형"
+   },
+   "beat": "twist",
+   "pop": "17개월전"
+  },
+  {
+   "say": "재작년 칠월 구리 관세를 정할 때, 상무장관 권고로 들어 있었거든요.",
+   "caption": "재작년 7월 구리 관세를 정할 때, 상무장관 권고로 들어 있었거든요.",
+   "visual": {
+    "type": "flow",
+    "title": "정련 구리 관세",
+    "steps": [
+     {
+      "text": "2025년 7월 권고",
+      "sub": "상무장관 · 포고령 10962"
+     },
+     "2027년 15%",
+     "2028년 30%"
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "다만 진짜 매길지는, 대통령이 나중에 정하기로 남겨 뒀죠.",
+   "caption": "다만 진짜 매길지는, 대통령이 나중에 정하기로 남겨 뒀죠.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:President Donald J. Trump returns from the FBI Academy (55708666659).jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "market_up"
+     }
+    },
+    "focus": [
+     0.6,
+     0.6
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "그래서 놀란 거예요. 확정 발표는 시행 이틀 전 밤에야 나왔거든요.",
+   "caption": "그래서 놀란 거예요. 확정 발표는 시행 이틀 전 밤에야 나왔거든요.",
+   "visual": {
+    "type": "screen",
+    "kind": "alerts",
+    "title": "밤사이 발표",
+    "date": "12월 30일 수요일",
+    "alerts": [
+     {
+      "app": "뉴스",
+      "title": "정련 구리 15% 관세",
+      "text": "1월 1일부터 시행",
+      "time": "밤"
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:La Casa Blanca en 2023.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "밤에야",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "pop": "이틀 전 밤"
+  },
+  {
+   "say": "한편 아이엔지는, 관세가 구리를 더 만들진 않고, 있는 구리를 나눠 가질 뿐이라고 짚었어요.",
+   "caption": "한편 ING는, 관세가 구리를 더 만들진 않고, 있는 구리를 나눠 가질 뿐이라고 짚었어요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "ING 분석",
+    "lines": [
+     "구리가",
+     "늘진 않는다"
+    ],
+    "highlight": "늘진 않는다",
+    "sub": "있는 구리를 나눠 가질 뿐",
+    "bg": {
+     "commons": "File:Copper cathode UMMCII Uralelectromed.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:MorenciMine1.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "나눠",
+     "focus": [
+      0.6,
+      0.6
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그럼 한국은요? 한국 구리 제련을 사실상 도맡는 엘에스 엠앤엠은, 미국에 직접 파는 게 거의 없대요.",
+   "caption": "그럼 한국은요? 한국 구리 제련을 사실상 도맡는 LS MnM은, 미국에 직접 파는 게 거의 없대요.",
+   "visual": {
+    "type": "map",
+    "title": "한국 → 미국",
+    "countries": [
+     "KOR",
+     "USA"
+    ],
+    "flows": [
+     {
+      "from": "KOR",
+      "to": "USA",
+      "text": "직접 수출 거의 없음",
+      "kind": "goods"
+     }
+    ],
+    "note": "2025년 7월 회사 설명"
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "미국에",
+     "src": {
+      "stock": "container port night export",
+      "id": 23759
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "containers"
+      }
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "다만 구리 중간재 수출엔 영향이 올 수 있어, 고객사를 지켜본다고 했죠.",
+   "caption": "다만 구리 중간재 수출엔 영향이 올 수 있어, 고객사를 지켜본다고 했죠.",
+   "visual": {
+    "type": "flow",
+    "title": "LS MnM 설명",
+    "steps": [
+     {
+      "text": "대미 수출 거의 없음",
+      "sub": "2025년 7월 회사 설명"
+     },
+     "중간재 수출엔 영향 가능",
+     "고객사 동향 주시"
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "트럼프 정부는 나라별로 협상해서, 따로 정하거나 빼 줄 수도 있다고 했어요.",
+   "caption": "트럼프 정부는 나라별로 협상해서, 따로 정하거나 빼 줄 수도 있다고 했어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:P20260929MR-0168 (55561513053).jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "market_up"
+     }
+    },
+    "focus": [
+     0.35,
+     0.4
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Sewell Museum Copper Cathode.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     },
+     "cue": "빼 줄",
+     "title": "칠레의 구리 판",
+     "focus": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "pop": "나라별로"
+  },
+  {
+   "say": "상무부는 몇 주 안에, 구리로 만든 제품도 관세 목록에 더 넣자고 내놓을 예정이고요.",
+   "caption": "상무부는 몇 주 안에, 구리로 만든 제품도 관세 목록에 더 넣자고 내놓을 예정이고요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "상무부 예고",
+    "lines": [
+     "구리 제품도",
+     "추가 예정"
+    ],
+    "highlight": "추가 예정",
+    "sub": "몇 주 안에 제안",
+    "bg": {
+     "commons": "File:MorenciMine2.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "관세 목록에",
+     "src": {
+      "cine": "plug"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "market_up"
+      }
+     }
+    }
+   ],
+   "pop": "몇 주 안에"
+  },
+  {
+   "say": "관세는 내년 첫날, 두 배인 삼십 퍼센트가 돼요.",
+   "caption": "관세는 내년 첫날, 두 배인 30%가 돼요.",
+   "visual": {
+    "type": "compare",
+    "title": "정련 구리 관세",
+    "trend": "up",
+    "items": [
+     {
+      "label": "2027년",
+      "value": 15,
+      "text": "15%"
+     },
+     {
+      "label": "2028년",
+      "value": 30,
+      "text": "30%"
+     }
+    ],
+    "note": "해마다 1월 1일부터"
+   },
+   "pop": []
+  },
+  {
+   "say": "그 전에 빠지는 나라가 나올지, 그게 다음 갈림길이에요.",
+   "caption": "그 전에 빠지는 나라가 나올지, 그게 다음 갈림길이에요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "2028년 1월 1일",
+    "lines": [
+     "15%→30%",
+     "빠질 나라는?"
+    ],
+    "highlight": "빠질 나라는?",
+    "sub": "나라별 협상이 관건",
+    "bg": {
+     "commons": "File:Freeport-McMoRan Sierrita Mine (2949468056).jpg"
+    }
+   },
+   "pop": []
+  }
+ ]
+}

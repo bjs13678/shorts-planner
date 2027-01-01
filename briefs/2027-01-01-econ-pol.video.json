@@ -1,0 +1,422 @@
+{
+ "date": "2027-01-01",
+ "slug": "2027-01-01-econ-pol",
+ "account": "econ",
+ "niche": "politics",
+ "label": "달라지는 제도",
+ "post_time": "18:00",
+ "auto_publish": true,
+ "topic": "휘발유 최고가격제 1월 1일 0시 해제(산업통상부 12/31 발표, 휘발유 수출 제한도 해제): 중동 전쟁·호르무즈 봉쇄로 2026년 3월 13일 시작, 정유사 공급가 리터당 1,724원 상한, 2·3분기 정유사 손실 보전 2조 752억 원(하루 약 103억 원). 상한을 풀었는데 국제 휘발유 값이 내려 공급가가 이미 상한보다 낮아 정부는 리터당 약 20원 하락, 2~3주 뒤 1월 중순부터 체감 예상. 그런데 경유(1,713원)·등유(1,320원) 상한은 화물차·어민·난방 부담으로 유지. 정유업계 환영·단계적 해제 기대, 정부는 중동 정세 불확실성 인정. 1월 15일 재검토",
+ "title_bar": "상한 풀린 휘발유\n왜 값이 내려가?",
+ "story": {
+  "clash": "가격 상한을 풀면 값이 오를 것 같은데, 정부는 휘발윳값이 오히려 리터당 20원쯤 내려간다고 본다",
+  "gap": "왜 내려가는지",
+  "answer": "국제 휘발유 값이 이미 많이 내려 정유사가 받을 공급값이 상한(1,724원)보다 낮아졌다",
+  "twist": "그런데 트럭이 넣는 경유와 난방용 등유는 그대로 묶여 있다",
+  "ending": "cliffhanger"
+ },
+ "footnote": "2026.12.31 정부 발표·보도 기준",
+ "sources": [
+  "파이낸셜뉴스 2026-12-31 https://www.fnnews.com/news/202612311453208957",
+  "서울신문 2027-01-01 https://www.seoul.co.kr/news/economy/2027/01/01/20270101008002",
+  "SBS 뉴스 2026-12-31 https://news.sbs.co.kr/news/endPage.do?news_id=N1008918667",
+  "네이트(뉴스) 2026-12-31 https://m.news.nate.com/view/20261231n24139",
+  "뉴시스 2026-12-24 https://www.newsis.com/view/NISX20261224_0003923100"
+ ],
+ "scenes": [
+  {
+   "say": "휘발윳값 상한이 풀렸는데, 값은 오히려 내려간대요.",
+   "caption": "휘발윳값 상한이 풀렸는데, 값은 오히려 내려간대요.",
+   "pop": [
+    "오히려"
+   ],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Filling station in South Korea.jpg"
+    },
+    "focus": [
+     0.2,
+     0.6
+    ],
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.13,
+      0.62
+     ],
+     "size": 0.3
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "oil"
+     }
+    }
+   }
+  },
+  {
+   "say": "정부가 휘발유에 씌운 최고가격이, 새해 영 시에 풀렸어요.",
+   "caption": "정부가 휘발유에 씌운 최고가격이, 새해 0시에 풀렸어요.",
+   "pop": [],
+   "visual": {
+    "type": "screen",
+    "kind": "alerts",
+    "title": "새해 첫 알림",
+    "date": "1월 1일 금요일",
+    "alerts": [
+     {
+      "app": "뉴스",
+      "title": "휘발유 최고가격제 해제",
+      "text": "1월 1일 0시부터, 수출 제한도",
+      "time": "00:00"
+     }
+    ]
+   }
+  },
+  {
+   "say": "중동 전쟁으로 기름값이 치솟자, 지난 삼월 십삼일 시작한 제도예요.",
+   "caption": "중동 전쟁으로 기름값이 치솟자, 지난 3월 13일 시작한 제도예요.",
+   "pop": [],
+   "visual": {
+    "type": "map",
+    "title": "호르무즈 해협",
+    "places": [
+     {
+      "name": "호르무즈",
+      "at": [
+       56.3,
+       26.6
+      ]
+     },
+     {
+      "name": "한국",
+      "at": [
+       126.98,
+       37.57
+      ]
+     }
+    ],
+    "countries": [
+     "KOR"
+    ],
+    "note": "2026.3.13 최고가격제 시행"
+   }
+  },
+  {
+   "say": "정유사가 파는 휘발유 값을, 리터당 천칠백이십사 원 넘게 못 받게 묶었죠.",
+   "caption": "정유사가 파는 휘발유 값을, 리터당 1,724원 넘게 못 받게 묶었죠.",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Refinery Tanks 6.jpg"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "title": "정유사 공급 값",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "oil"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "ticker",
+     "cue": "리터당",
+     "title": "휘발유 최고가격",
+     "text": "공급 상한",
+     "date": "2026",
+     "rows": [
+      {
+       "name": "휘발유",
+       "value": "1,724원",
+       "change": ""
+      }
+     ],
+     "source": "산업통상부"
+    }
+   ]
+  },
+  {
+   "say": "그 값을 지키느라, 정부가 정유사 손실을 메워 줬어요.",
+   "caption": "그 값을 지키느라, 정부가 정유사 손실을 메워 줬어요.",
+   "pop": [],
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "oil"
+    },
+    "fallback": {
+     "type": "photo",
+     "src": {
+      "commons": "File:Refinery Tanks 6.jpg"
+     }
+    }
+   }
+  },
+  {
+   "say": "하루에 백억 원이 넘는 돈이었어요.",
+   "caption": "하루에 100억 원이 넘는 돈이었어요.",
+   "pop": [
+    "하루 100억"
+   ],
+   "visual": {
+    "type": "stat",
+    "label": "정유사 손실 보전(2·3분기)",
+    "value": "20,752",
+    "unit": "억 원",
+    "note": "하루 약 103억 원 · 정부 확정",
+    "bg": {
+     "commons": "File:Refinery Tanks 6.jpg"
+    }
+   }
+  },
+  {
+   "say": "그럼 상한을 풀면, 보통은 값이 오르지 않을까요?",
+   "caption": "그럼 상한을 풀면, 보통은 값이 오르지 않을까요?",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:20150127과천주유소27.jpg"
+    },
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "oil"
+     }
+    }
+   }
+  },
+  {
+   "say": "답은 국제 휘발유 값이에요. 이미 많이 내려서, 정유사가 받을 값이 상한보다 낮아졌거든요.",
+   "caption": "답은 국제 휘발유 값이에요. 이미 많이 내려서, 정유사가 받을 값이 상한보다 낮아졌거든요.",
+   "pop": [
+    "국제 휘발유 값"
+   ],
+   "beat": "answer",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:20150127과천주유소27.jpg"
+    },
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "mark": {
+     "shape": "arrow",
+     "at": [
+      0.45,
+      0.3
+     ],
+     "size": 0.3
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "oil"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "flow",
+     "cue": "이미",
+     "title": "왜 내려가나",
+     "steps": [
+      {
+       "text": "국제 휘발유 값",
+       "sub": "중동 통항 정상화 뒤 하락"
+      },
+      {
+       "text": "공급 값",
+       "sub": "상한 1,724원보다 낮아짐"
+      },
+      "주유소 값 약 20원↓"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "그런데 트럭 경유와 난방용 등유는, 그대로 묶여 있어요.",
+   "caption": "그런데 트럭 경유와 난방용 등유는, 그대로 묶여 있어요.",
+   "pop": [
+    "그대로"
+   ],
+   "beat": "twist",
+   "visual": {
+    "type": "screen",
+    "kind": "ticker",
+    "title": "그대로인 상한",
+    "text": "리터당",
+    "date": "1.1",
+    "rows": [
+     {
+      "name": "경유",
+      "value": "1,713원",
+      "change": ""
+     },
+     {
+      "name": "등유",
+      "value": "1,320원",
+      "change": ""
+     }
+    ],
+    "source": "산업통상부"
+   }
+  },
+  {
+   "say": "화물차 운전자와 어민, 겨울 난방비 부담 때문이래요.",
+   "caption": "화물차 운전자와 어민, 겨울 난방비 부담 때문이래요.",
+   "pop": [],
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "highway cars trucks aerial traffic",
+     "id": 209542
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "oil"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "stock": "fishing boat net sea aerial",
+      "id": 182083
+     },
+     "cue": "어민",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "oil"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "정유업계는 반겼고, 경유와 등유도 풀리길 바라요.",
+   "caption": "정유업계는 반겼고, 경유와 등유도 풀리길 바라요.",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Jytim1311209.jpg"
+    },
+    "focus": [
+     0.6,
+     0.45
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "oil"
+     }
+    }
+   }
+  },
+  {
+   "say": "정부는 중동 정세가 아직 불확실하다며, 값을 지켜보겠대요.",
+   "caption": "정부는 중동 정세가 아직 불확실하다며, 값을 지켜보겠대요.",
+   "pop": [],
+   "visual": {
+    "type": "map",
+    "title": "중동 정세",
+    "places": [
+     {
+      "name": "호르무즈",
+      "at": [
+       56.3,
+       26.6
+      ]
+     }
+    ],
+    "region": "middle_east",
+    "note": "정부: 불확실성 남아"
+   }
+  },
+  {
+   "say": "내가 넣는 휘발윳값은, 일월 중순부터 내려갈 걸로 정부는 봐요.",
+   "caption": "내가 넣는 휘발윳값은, 1월 중순부터 내려갈 걸로 정부는 봐요.",
+   "pop": [
+    "1월 중순"
+   ],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Filling station in South Korea.jpg"
+    },
+    "focus": [
+     0.2,
+     0.6
+    ],
+    "mark": {
+     "shape": "arrow",
+     "at": [
+      0.13,
+      0.62
+     ],
+     "size": 0.3,
+     "when": "휘발윳값은"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "oil"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "cue": "1월 중순",
+     "kicker": "정부 예상",
+     "lines": [
+      "휘발윳값",
+      "리터당 20원↓"
+     ],
+     "highlight": "20원↓",
+     "sub": "반영까지 2~3주",
+     "bg": {
+      "commons": "File:Filling station in South Korea.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "say": "경유와 등유 상한을 풀지는, 일월 십오일에 다시 정해요.",
+   "caption": "경유와 등유 상한을 풀지는, 1월 15일에 다시 정해요.",
+   "pop": [],
+   "visual": {
+    "type": "headline",
+    "kicker": "다음 결정",
+    "lines": [
+     "1월 15일",
+     "경유·등유",
+     "풀까 둘까"
+    ],
+    "highlight": "풀까 둘까",
+    "sub": "산업통상부 재검토",
+    "bg": {
+     "commons": "File:20150127과천주유소27.jpg"
+    }
+   }
+  }
+ ]
+}

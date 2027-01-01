@@ -1,0 +1,786 @@
+{
+ "date": "2027-01-02",
+ "slug": "2027-01-02-econ",
+ "account": "econ",
+ "topic": "SK가스가 파나마 운하에서 줄 한 번 안 서려고 530만 달러(2026년 9월 1일 통과, 평소 경매 가운데 값 5만 5천 달러의 약 100배): 호르무즈 분쟁으로 미국 멕시코만~아시아 LPG 운송이 급해졌는데 운하는 하루 통과를 32척까지 줄임. 운하의 배는 빗물이 모인 호수 물로 들어 올려지기 때문(한 척에 5천만 갤런 이상). 그런데 530만 달러엔 통행료·민물 값이 빠져 있음. 11월 유역 비 75mm(평년 415mm), WMO '1950년 이후 가장 강한 엘니뇨', 12월 27일 흘수 49피트, 하파크로이드 '우회 최대 300만 달러·손님에게', JP모건 '식품 원자재 최대 9%·16개월 뒤 정점'",
+ "niche": "market",
+ "label": "밤사이 미국",
+ "post_time": "07:00",
+ "auto_publish": true,
+ "title_bar": "줄 서는 값\n530만 달러?",
+ "story": {
+  "clash": "바다와 바다를 잇는 운하인데, 물이 모자라 배를 줄이고 한국 회사가 줄 한 번에 평소의 100배를 냈다",
+  "gap": "왜 그렇게까지 내야 했나 (운하가 왜 배를 줄였나)",
+  "answer": "운하의 배는 바닷물이 아니라 빗물이 모인 호수 물로 들어 올려지는데, 그 비가 엘니뇨로 줄었다",
+  "twist": "그런데 530만 달러엔 통행료도 민물 값도 빠져 있다",
+  "ending": "mirror"
+ },
+ "footnote": "2027.01.02 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "에스케이가스가 줄 안 서려고 오백삼십만 달러를 냈어요.",
+   "caption": "SK가스가 줄 안 서려고 530만 달러를 냈어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "commons": "File:Panama Canal - at Miraflores Locks.webm",
+     "from": 3
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Kita LNG and other ships outside new Gatun Locks.agr.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     },
+     "cue": "530만",
+     "title": "가스 운반선",
+     "focus": [
+      0.3,
+      0.45
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.3,
+       0.4
+      ],
+      "size": 0.3
+     }
+    }
+   ],
+   "pop": "530만달러"
+  },
+  {
+   "say": "작년 구월, 파나마 운하 얘기예요. 안 냈어도 지나갈 순 있었지만, 최대 십일 일을 기다려야 했죠.",
+   "caption": "작년 9월, 파나마 운하 얘기예요. 안 냈어도 지나갈 순 있었지만, 최대 11일을 기다려야 했죠.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Container Ship Maersk Bogor (IMO 9394882) on Gatun Lake in Panama.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    },
+    "title": "파나마 운하",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "alerts",
+     "cue": "안 냈어도",
+     "title": "운하 대기",
+     "alerts": [
+      {
+       "app": "뉴스",
+       "title": "운하 대기 최대 11일",
+       "text": "LPG 운반선 줄 서기",
+       "time": "8월"
+      }
+     ]
+    },
+    {
+     "type": "clip",
+     "cue": "기다려야",
+     "src": {
+      "commons": "File:Panama Canal - at Miraflores Locks.webm",
+      "from": 25
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     }
+    }
+   ],
+   "pop": "11일"
+  },
+  {
+   "say": "평소 이 줄값 경매 가운데 값의 백 배 가까이예요.",
+   "caption": "평소 이 줄값 경매 가운데 값의 100배 가까이예요.",
+   "visual": {
+    "type": "compare",
+    "title": "운하 줄 서는 값",
+    "trend": "up",
+    "items": [
+     {
+      "label": "평소 가운데",
+      "value": 5.5,
+      "text": "5.5만$"
+     },
+     {
+      "label": "SK가스",
+      "value": 530,
+      "text": "530만$"
+     }
+    ],
+    "note": "평소: 2025.10~2026.2 경매 가운데 값"
+   },
+   "pop": "100배"
+  },
+  {
+   "say": "왜 그렇게 급했냐면, 호르무즈 해협 분쟁으로 중동에서 아시아로 가는 에너지가 줄었거든요.",
+   "caption": "왜 그렇게 급했냐면, 호르무즈 해협 분쟁으로 중동에서 아시아로 가는 에너지가 줄었거든요.",
+   "visual": {
+    "type": "map",
+    "title": "줄어든 중동 에너지",
+    "countries": [
+     "KOR",
+     "SAU",
+     "USA"
+    ],
+    "places": [
+     {
+      "name": "파나마",
+      "at": [
+       -79.7,
+       9.1
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "from": "SAU",
+      "to": "KOR",
+      "text": "중동 에너지↓",
+      "kind": "goods"
+     },
+     {
+      "from": "USA",
+      "to": "KOR",
+      "text": "미국 LPG",
+      "kind": "goods"
+     }
+    ],
+    "note": "2026년 8월 보도 기준"
+   },
+   "pop": []
+  },
+  {
+   "say": "그래서 미국 멕시코만과 아시아 사이, 엘피지를 나르는 일이 더 급해졌고요.",
+   "caption": "그래서 미국 멕시코만과 아시아 사이, LPG를 나르는 일이 더 급해졌고요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Herma P locking east bound Panama Canal 2016.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    },
+    "title": "파나마 운하 갑문",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "나르는 일이",
+     "src": {
+      "commons": "File:Panama Canal Timelapse- Caribbean to Pacific.webm",
+      "from": 30
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그런데 운하는 오히려, 하루에 보내는 배를 줄였어요. 구월 말엔 하루 삼십이 척까지요.",
+   "caption": "그런데 운하는 오히려, 하루에 보내는 배를 줄였어요. 9월 말엔 하루 32척까지요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Kita LNG and other ships outside new Gatun Locks.agr.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    },
+    "title": "멈춰 선 배들",
+    "focus": [
+     0.5,
+     0.45
+    ]
+   },
+   "shots": [
+    {
+     "type": "stat",
+     "cue": "9월 말엔",
+     "label": "하루 통과 배",
+     "value": "32",
+     "unit": "척",
+     "trend": "down",
+     "note": "2026년 9월 말 · 초엔 34척",
+     "bg": {
+      "commons": "File:Container Ship Maersk Bogor (IMO 9394882) on Gatun Lake in Panama.jpg"
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그런데 지난달 말부터는, 가장 큰 배가 물에 잠기는 깊이도 사십구 피트로 줄였어요.",
+   "caption": "그런데 지난달 말부터는, 가장 큰 배가 물에 잠기는 깊이도 49피트로 줄였어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Maasdam in Gatun Locks.JPG"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    },
+    "title": "12월 27일부터",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "mark": {
+     "shape": "box",
+     "at": [
+      0.5,
+      0.72
+     ],
+     "size": 0.4
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "49피트로",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     }
+    }
+   ],
+   "pop": "49피트"
+  },
+  {
+   "say": "짐을 덜 실으라는 뜻이죠. 곡물이나 비료를 실은 배는 최대 이천백 톤을 내려야 할 수 있대요.",
+   "caption": "짐을 덜 실으라는 뜻이죠. 곡물이나 비료를 실은 배는 최대 2,100톤을 내려야 할 수 있대요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "wheat harvest combine field",
+     "id": 86119
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "최대",
+     "src": {
+      "stock": "container crane sunset port",
+      "id": 129249
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     }
+    }
+   ],
+   "pop": "2,100톤"
+  },
+  {
+   "say": "바다와 바다를 잇는 운하가, 왜 배를 줄이고 짐까지 덜게 할까요?",
+   "caption": "바다와 바다를 잇는 운하가, 왜 배를 줄이고 짐까지 덜게 할까요?",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Herma P locking east bound Panama Canal 2016.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    },
+    "title": "갑문 속 배",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "왜 배를",
+     "src": {
+      "commons": "File:Miraflores Locks Panama Canal 24h time lapse.webm",
+      "from": 20
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "운하의 배는 바닷물이 아니라, 빗물이 모인 호수 물로 들어 올려지거든요.",
+   "caption": "운하의 배는 바닷물이 아니라, 빗물이 모인 호수 물로 들어 올려지거든요.",
+   "visual": {
+    "type": "flow",
+    "title": "갑문은 이렇게",
+    "steps": [
+     {
+      "text": "빗물이 호수에",
+      "sub": "가툰 호수"
+     },
+     {
+      "text": "호수 물을 갑문에",
+      "sub": "바닷물이 아님"
+     },
+     "배가 떠오름"
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Maasdam in Gatun Locks.JPG"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     },
+     "cue": "들어 올려지거든요",
+     "title": "갑문에 채운 호수 물",
+     "focus": [
+      0.5,
+      0.55
+     ],
+     "mark": {
+      "shape": "arrow",
+      "at": [
+       0.5,
+       0.7
+      ],
+      "size": 0.3
+     }
+    }
+   ],
+   "beat": "answer",
+   "pop": "빗물"
+  },
+  {
+   "say": "그런데 오백삼십만 달러엔, 민물 값도 빠져 있어요.",
+   "caption": "그런데 530만 달러엔, 민물 값도 빠져 있어요.",
+   "visual": {
+    "type": "object",
+    "title": "통과 비용",
+    "view": "top",
+    "stage": "light",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "파나마 운하",
+       "sub": "한 번 지나는 비용",
+       "rows": [
+        [
+         "줄 서는 값",
+         "530만 달러"
+        ],
+        [
+         "통행료",
+         "별도"
+        ],
+        [
+         "민물 값",
+         "별도"
+        ]
+       ],
+       "stamp": "별도"
+      }
+     }
+    ]
+   },
+   "beat": "twist",
+   "pop": "민물값"
+  },
+  {
+   "say": "배 한 척을 들어 올리는 데, 호수 물이 적어도 일억 팔천구백만 리터 들거든요.",
+   "caption": "배 한 척을 들어 올리는 데, 호수 물이 적어도 1억 8,900만 리터 들거든요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Container Ship Maersk Bogor (IMO 9394882) on Gatun Lake in Panama.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    },
+    "title": "가툰 호수",
+    "focus": [
+     0.5,
+     0.55
+    ]
+   },
+   "shots": [
+    {
+     "type": "scale",
+     "cue": "적어도",
+     "title": "배 한 척에 드는 물",
+     "items": [
+      {
+       "label": "사람 키",
+       "value": 1.7,
+       "text": "1.7m",
+       "shape": "person"
+      },
+      {
+       "label": "물 1억 8,900만L",
+       "value": 57,
+       "text": "한 변 57m",
+       "shape": "box"
+      }
+     ]
+    }
+   ],
+   "pop": "1억8,900만리터"
+  },
+  {
+   "say": "그 호수를 채우는 비가 줄었어요. 지난 십일월은 운하 기록상 가장 마른 달이었죠.",
+   "caption": "그 호수를 채우는 비가 줄었어요. 지난 11월은 운하 기록상 가장 마른 달이었죠.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Kita LNG and other ships outside new Gatun Locks.agr.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    },
+    "title": "가툰 호수",
+    "focus": [
+     0.45,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "compare",
+     "cue": "지난 11월은",
+     "title": "11월 운하 유역 비",
+     "trend": "down",
+     "items": [
+      {
+       "label": "평년",
+       "value": 415,
+       "text": "415mm"
+      },
+      {
+       "label": "2026년",
+       "value": 75,
+       "text": "75mm"
+      }
+     ],
+     "note": "평년의 18%"
+    }
+   ],
+   "pop": "가장마른달"
+  },
+  {
+   "say": "세계기상기구는 이번 엘니뇨를, 천구백오십 년 현대 관측 이후 가장 강하다고 했어요.",
+   "caption": "세계기상기구는 이번 엘니뇨를, 1950년 현대 관측 이후 가장 강하다고 했어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Container Vessel HS Mozart Gatun Lake Panama Canal 0682.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    },
+    "title": "가툰 호수",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "cue": "1950년",
+     "kicker": "세계기상기구",
+     "lines": [
+      "1950년 뒤",
+      "가장 강한",
+      "엘니뇨"
+     ],
+     "highlight": "가장 강한",
+     "sub": "2026.12.3 발표",
+     "bg": {
+      "commons": "File:Container Ship Maersk Bogor (IMO 9394882) on Gatun Lake in Panama.jpg"
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그래서 아예 돌아가면, 배 한 척이 한 번에 최대 삼백만 달러를 더 쓴다고 해운사 하파크로이드는 봐요.",
+   "caption": "그래서 아예 돌아가면, 배 한 척이 한 번에 최대 300만 달러를 더 쓴다고 해운사 하파크로이드는 봐요.",
+   "visual": {
+    "type": "map",
+    "title": "돌아가는 길",
+    "places": [
+     {
+      "name": "파나마",
+      "at": [
+       -79.7,
+       9.1
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "from": "USA",
+      "to": "KOR",
+      "text": "최대 300만$↑",
+      "kind": "money"
+     }
+    ],
+    "note": "우회·육상 운송 시 · 배 한 척 한 번"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Antwerpen Express on Gatun Lake.JPG"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     },
+     "cue": "해운사",
+     "title": "가툰 호수의 컨테이너선",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그 돈은 결국, 손님 쪽으로 넘어갈 가능성이 크다고요.",
+   "caption": "그 돈은 결국, 손님 쪽으로 넘어갈 가능성이 크다고요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "해운사 전망",
+    "lines": [
+     "늘어난 비용",
+     "손님에게로"
+    ],
+    "highlight": "손님에게로",
+    "sub": "하파크로이드 · CNBC 보도",
+    "bg": {
+     "commons": "File:Herma P locking east bound Panama Canal 2016.jpg"
+    }
+   },
+   "pop": []
+  },
+  {
+   "say": "제이피모건은 강한 엘니뇨가, 세계 식품 원자재 값을 최대 구 퍼센트 올릴 수 있다고 봤어요.",
+   "caption": "JP모건은 강한 엘니뇨가, 세계 식품 원자재 값을 최대 9% 올릴 수 있다고 봤어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Gwangjang Market, Seoul 02.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "container ship ocean wake",
+      "id": 32052
+     }
+    },
+    "title": "식품 원자재 값",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Namdaemun shopping street.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     },
+     "cue": "최대",
+     "title": "시장 물가",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "pop": "최대9%"
+  },
+  {
+   "say": "가장 높을 때는, 엘니뇨가 시작되고 십육 개월쯤 뒤고요.",
+   "caption": "가장 높을 때는, 엘니뇨가 시작되고 16개월쯤 뒤고요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "유럽중앙은행 연구 인용",
+    "lines": [
+     "식품 값",
+     "정점은",
+     "16개월 뒤"
+    ],
+    "highlight": "16개월 뒤",
+    "sub": "JP모건 · CNBC 보도",
+    "bg": {
+     "commons": "File:Container Ship Maersk Bogor (IMO 9394882) on Gatun Lake in Panama.jpg"
+    }
+   },
+   "pop": []
+  },
+  {
+   "say": "세계기상기구는 이 엘니뇨가 삼월까지 갈 가능성을 거의 백 퍼센트로 봐요.",
+   "caption": "세계기상기구는 이 엘니뇨가 3월까지 갈 가능성을 거의 100%로 봐요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "세계기상기구 전망",
+    "lines": [
+     "3월까지",
+     "거의 100%"
+    ],
+    "highlight": "거의 100%",
+    "sub": "5월까지는 80%",
+    "bg": {
+     "commons": "File:Kita LNG and other ships outside new Gatun Locks.agr.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Container Ship Maersk Bogor (IMO 9394882) on Gatun Lake in Panama.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "container ship ocean wake",
+       "id": 32052
+      }
+     },
+     "cue": "가능성을",
+     "title": "가툰 호수",
+     "focus": [
+      0.5,
+      0.45
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "줄 한 번에 오백삼십만 달러. 그 값을 매긴 건, 파나마에 오지 않은 비였어요.",
+   "caption": "줄 한 번에 530만 달러. 그 값을 매긴 건, 파나마에 오지 않은 비였어요.",
+   "visual": {
+    "type": "again",
+    "pic": 2,
+    "mark": {
+     "shape": "stamp",
+     "text": "비",
+     "at": [
+      0.62,
+      0.25
+     ],
+     "size": 0.5
+    }
+   },
+   "pop": []
+  }
+ ]
+}

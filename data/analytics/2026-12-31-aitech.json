@@ -364,5 +364,297 @@
   "answer": "기본 말투는 보통에서 살짝 단호하게(연구진 결론), 할 일을 맨 앞에 원하는 길이·형식을 구체적으로(오픈AI 안내)",
   "twist": "그런데 말투가 더 크게 바꾼 건 정답이 아니라 답의 길이(최대 44.3%)였다",
   "ending": "mirror"
- }
+ },
+ "account": "aitech",
+ "account_name": "AI·테크",
+ "topic": "챗GPT에 '부탁해'를 붙이면 정답이 줄었다는 실험(펜실베이니아주립대 2025: 아주 공손 80.8% 대 아주 무례 84.8%, GPT-4o)과 반대 결과(와세다대 2024), 2026년 7월 재실험의 결론: 말투가 더 크게 바꾼 건 답의 길이(최대 44.3%), 기본 말투는 보통에서 살짝 단호하게, 할 일을 맨 앞에",
+ "variant": "B",
+ "posted": {
+  "ig": "2026-12-31 18:02",
+  "yt": "2026-12-31 18:02"
+ },
+ "reference": [
+  {
+   "id": "ves_Ijo7Vp4",
+   "title": "Stop Saying Please to ChatGPT",
+   "channel": "Rahul Sharma",
+   "published": "2026-12-26",
+   "duration_s": 55,
+   "views": 388592,
+   "likes": 7061,
+   "comments": 38,
+   "state": "정상",
+   "url": "https://www.youtube.com/watch?v=ves_Ijo7Vp4",
+   "top_comments": [
+    {
+     "text": "Copy it guys.....\n\nSkip the pleasantries and flattery. Answer first, then explain. No filler or hedging. If I'm wrong, tell me straight.",
+     "likes": 57,
+     "at": "2026-12-28 14:22",
+     "replies": 8
+    },
+    {
+     "text": "I say it \"bro\"",
+     "likes": 13,
+     "at": "2026-12-30 03:59",
+     "replies": 0
+    },
+    {
+     "text": "Mai toh aise kehta hun \"bhai ye kar de.\"",
+     "likes": 10,
+     "at": "2026-12-30 11:50",
+     "replies": 1
+    },
+    {
+     "text": "Bro this is actually true before one time I asked him something and I was talking politely and he wasn’t giving the proper answer so I said a bad word and he gave me the proper answer the kind of answer I wanted",
+     "likes": 1,
+     "at": "2026-12-31 21:51",
+     "replies": 0
+    },
+    {
+     "text": "Some Legends use Gemini...✨ \n\n( This comment is not sponsored by Google { i wish it could } )",
+     "likes": 4,
+     "at": "2026-12-30 18:05",
+     "replies": 0
+    },
+    {
+     "text": "Ye chat gpt ka 6.3 Astra model h",
+     "likes": 1,
+     "at": "2026-12-30 09:14",
+     "replies": 0
+    },
+    {
+     "text": "Who knows if ai understands us",
+     "likes": 1,
+     "at": "2026-12-30 15:30",
+     "replies": 0
+    },
+    {
+     "text": "",
+     "likes": 1,
+     "at": "2026-12-31 01:44",
+     "replies": 0
+    },
+    {
+     "text": "Thank you sir",
+     "likes": 0,
+     "at": "2026-12-31 08:26",
+     "replies": 0
+    },
+    {
+     "text": "Good job vi",
+     "likes": 0,
+     "at": "2026-12-29 02:41",
+     "replies": 0
+    },
+    {
+     "text": "May to gali deta hu 😂",
+     "likes": 13,
+     "at": "2026-12-28 11:05",
+     "replies": 5
+    },
+    {
+     "text": "I can't be rude to chatgpt 😂",
+     "likes": 2,
+     "at": "2026-12-30 08:36",
+     "replies": 0
+    },
+    {
+     "text": "Maine ai ko shrap de diya to vo dhang se kaam karne laga 😂😂😂😂😅",
+     "likes": 1,
+     "at": "2026-12-31 16:36",
+     "replies": 0
+    },
+    {
+     "text": "_guys_",
+     "likes": 0,
+     "at": "2026-12-29 05:24",
+     "replies": 0
+    },
+    {
+     "text": "Gali deke Karwa ta hu 😂",
+     "likes": 1,
+     "at": "2026-12-30 16:18",
+     "replies": 0
+    },
+    {
+     "text": "1",
+     "likes": 0,
+     "at": "2026-12-26 16:50",
+     "replies": 0
+    },
+    {
+     "text": "I don't use chat gpt😂",
+     "likes": 0,
+     "at": "2026-12-31 09:29",
+     "replies": 0
+    },
+    {
+     "text": "Bkl jawab de >>>> jawab dedona babe",
+     "likes": 9,
+     "at": "2026-12-26 17:34",
+     "replies": 1
+    },
+    {
+     "text": "Jab ai real life me aayga na pata chal jaye ga 😂tumhare lodu laga dega",
+     "likes": 1,
+     "at": "2026-12-29 06:35",
+     "replies": 0
+    },
+    {
+     "text": "-guys-",
+     "likes": 0,
+     "at": "2026-12-29 05:25",
+     "replies": 0
+    }
+   ]
+  }
+ ],
+ "checkpoints": {
+  "d1": {
+   "at": "2027-01-01 17:07",
+   "hours_after": 23.1,
+   "yt": {
+    "url": "https://youtube.com/shorts/UBI99Z8FDrQ",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 80,
+    "state": "정상",
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/Dhm26EAJuDF/",
+    "likes": 0,
+    "comments": 0,
+    "state": "정상",
+    "check": {
+     "kind": "REELS",
+     "feed": true,
+     "file": true,
+     "copyright": "complete",
+     "copyright_hit": false,
+     "boost": true
+    },
+    "insights": {
+     "views": 17,
+     "reach": 13,
+     "saved": 0,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 5051,
+     "ig_reels_video_view_total_time": 65671,
+     "reels_skip_rate": 66.7,
+     "avg_watch_s": 5.1
+    },
+    "shown": "추천 못 받음"
+   },
+   "vs_usual": {
+    "yt": 0.0,
+    "ig": 0.14,
+    "base": {
+     "yt_views": {
+      "median": 1.5,
+      "n": 14
+     },
+     "ig_views": {
+      "median": 124.5,
+      "n": 6
+     }
+    }
+   }
+  }
+ },
+ "comments": {
+  "yt": [],
+  "ig": []
+ },
+ "gemini": {
+  "model": "gemini-flash-latest",
+  "at": "2027-01-01 17:07",
+  "ref": "ves_Ijo7Vp4",
+  "ours": "UBI99Z8FDrQ",
+  "result": {
+   "ref": {
+    "hook_0_3s": "챗GPT 화면에서 'please', 'thank you'를 입력하는 화면과 함께 'Stop saying please, it makes ChatGPT answers worse' 자막을 띄우고, 크리에이터가 마이크를 잡고 '너 챗GPT한테 플리즈, 땡큐 해?'라며 즉각 도발적인 질문을 던짐",
+    "pace": "약 2~4초마다 실화면 녹화(화면 UI 줌인), 논문 캡처, 그래프, 트윗, 설정 튜토리얼 등으로 빠르게 전환되어 템포가 매우 빠름",
+    "visuals": "상단은 실제 ChatGPT 웹 UI/논문/그래프/트윗 캡처 화면 녹화, 하단은 마이크를 잡고 말하는 크리에이터 인물 실사로 2분할 구성. UI 조작 과정(커스텀 인스트럭션 설정, 실제 프롬프트 타이핑)을 직관적으로 보여줌",
+    "text_on_screen": "상단/중앙에 핵심 경고 문구 스티커를 고정하고, 중요한 단어(수치, 프롬프트 문장, 설정 경로)를 굵은 자막 및 UI 하이라이트로 직접 강조",
+    "narration": "빠르고 확신에 찬 톤, 시청자에게 직접 말을 건네는 친근하면서도 도발적인 어투(힌디어 더빙/원어 추정)",
+    "structure": [
+     "0~6초: 훅 - 챗GPT한테 부탁하면 답변 망한다는 경고와 이유 제기",
+     "7~15초: 근거 제시 - 연구 논문(80.8% vs 84.8%) 수치 그래프 시각화",
+     "15~22초: 샘 올트먼의 실제 트윗(수천만 달러 낭비) 인용",
+     "22~38초: 실전 해결책 1 - ChatGPT 커스텀 인스트럭션(Custom instructions) 설정법 단계별 시연",
+     "38~50초: 실전 해결책 2 - 'Be blunt...' 복붙용 실전 프롬프트 팁 및 톤 설정 추천",
+     "50~54초: 엔딩 질문 - '너는 부탁해 써, 아니면 바로 본론만 말해?' 댓글 유도"
+    ],
+    "ending": "실제 프롬프트 타이핑 화면을 보여주며 '너는 플리즈를 쓰냐, 바로 본론으로 가냐'라고 질문을 던져 댓글 참여 유도",
+    "why_it_works": [
+     "단순 상식 전달에 그치지 않고, 당장 챗GPT를 켜서 따라 할 수 있는 구체적인 '커스텀 인스트럭션 문구'와 '프롬프트 템플릿'이라는 실용적 가치를 제공함",
+     "상단 실제 화면 UI 데모 + 하단 화자 리액션 구조로 신뢰도와 몰입도가 높음"
+    ]
+   },
+   "ours": {
+    "hook_0_3s": "스마트폰 목업 화면에 '부탁드려요!' 카톡형 말풍선과 '정답률 하락?' 스티커를 띄우며 차분한 AI 음성으로 '챗GPT에 부탁해를 붙였더니 정답이 줄었대요'라고 언급",
+    "pace": "약 2~4초 간격으로 씬이 바뀌지만, 건물 외관 사진(펜실베이니아 주립대)이 반복해서 재사용되고 텍스트 나열형 그래픽이 많아 체감 속도가 다소 느림",
+    "visuals": "스마트폰 채팅 그래픽, 대학교 건물 외관 스톡 사진(반복 등장), 키보드 타자 영상, 3D 바 차트, 샘 올트먼 사진 및 X 캡처, 텍스트 리스트 카드",
+    "text_on_screen": "상단에 '부탁해 붙이면 정답이 준다?' 고정 타이틀, 하단 자막바에 정자체 자막, 중앙에 수치 카드 및 텍스트 리스트",
+    "narration": "차분하고 정돈된 여성 AI 음성(TTS 추정), 감정 변화 없이 일정한 톤으로 학술 연구 내용을 설명",
+    "structure": [
+     "0~3초: 훅 - '부탁해' 붙였더니 정답이 줄었다는 연구 결과 언급",
+     "3~18초: 펜실베이니아대 연구 결과 (50문제 5개 말투, 80.8% vs 84.8%)",
+     "18~25초: 샘 올트먼의 전기세 수천만 달러 발언 소개",
+     "25~37초: 반론 제시 - 일본 와세다대 연구(무례하면 성능 하락)",
+     "37~47초: 펜실베이니아대 후속 실험(570개) 및 교수 조언(보통~살짝 단호)",
+     "47~63초: 정답률보다 답의 길이(토큰/비용 최대 44.3%)가 핵심이라는 분석",
+     "63~75초: 오픈AI 공식 가이드(할 일 맨 앞, 구체적 형식, 욕은 금지)",
+     "75~79초: 결론 - '부탁해' 대신 '세 줄로'를 넣으라는 제안"
+    ],
+    "ending": "스마트폰 화면에 '세 줄로' 스티커를 얹으며 '욕이 아니라 세 줄로예요'라고 문장으로 정리하며 끝남 (구독/댓글 질문 없음)",
+    "weak_points": [
+     {
+      "at": "0:03~0:06",
+      "scene": 2,
+      "what": "연구 소개 시작 시 펜실베이니아 주립대 건물 외관 정사진이 나오며 텐션이 급격히 학술 다큐멘터리처럼 가라앉음"
+     },
+     {
+      "at": "0:25~0:47",
+      "scene": 7,
+      "what": "미국 연구(무례가 높음) → 일본 연구 반론(무례하면 떨어짐) → 미국 재실험 등 논문 간 비교가 길어져 시청자가 혼란스럽고 늘어짐"
+     },
+     {
+      "at": "0:52~1:03",
+      "scene": 13,
+      "what": "답의 길이(44.3%)와 토큰 비용 설명이 이어지며 영상 길이가 1분 19초까지 늘어나 쇼츠 특유의 즉각성이 약화됨"
+     }
+    ]
+   },
+   "diff": {
+    "visual": [
+     "참고 영상은 실제 챗GPT 웹사이트 화면을 직접 조작(화면 녹화)하며 설정 방법과 프롬프트 입력 화면을 역동적으로 보여줌",
+     "우리 영상은 정적인 건물 사진과 목업 채팅 그래픽, 텍스트 나열 카드가 많고 실제 ChatGPT 화면 조작이나 UI 시연이 없음",
+     "참고 영상은 화자가 직접 마이크를 쥐고 시선을 끌며 54초로 타이트하게 끝낸 반면, 우리 영상은 TTS 기반의 정보 설명형으로 79초에 달해 호흡이 김"
+    ],
+    "content": [
+     "참고 영상은 '공손하면 손해'라는 명확한 한 가지 방향을 잡고 '어떻게 프롬프트/설정을 고칠 것인가'라는 행동 가이드(Actionable Tip)에 집중함",
+     "우리 영상은 미국 논문, 일본 논문, 후속 논문, 토큰 계산 비용, 오픈AI 지침까지 다루어 학술적 팩트체크와 균형감은 뛰어나지만, 쇼츠로 소비하기엔 정보량이 과다하고 결론까지 도달하는 길이 복잡함",
+     "참고 영상은 'Skip the pleasantries...', 'Be blunt...' 등 그대로 복사해 쓸 수 있는 영어 문장을 시각적으로 줬지만, 우리 영상은 마지막에 '세 줄로'라는 한 단어 제안에 그침"
+    ]
+   },
+   "fixes": {
+    "visual": [
+     "도입부(0~3초)에서 멈춰있는 채팅 목업 대신, 실제 챗GPT에 프롬프트를 치고 AI가 쓸데없이 '친절한 서두'를 길게 늘어놓는 실제 캡처 화면을 빠른 배속으로 보여주어 공감대 형성",
+     "대학교 건물 외관 사진(총 6회 이상 반복 사용됨)을 전면 제거하고, 실제 숫자 선 그래프나 핵심 키워드가 튀어나오는 키네틱 타이포그래피/인용 카드로 대체",
+     "후반부 해결책 제시 시 '할 일을 맨 앞에', '세 줄로 요약해' 같은 실제 프롬프트 작성 화면을 화면 녹화 또는 깔끔한 UI 카드로 직접 예문화해 보여주기"
+    ],
+    "content": [
+     "논문 대결 구도(미국 vs 일본 vs 후속)를 걷어내고 구성을 '1. 친절하게 쓰면 왜 손해인가(사족 증가+정답률 저하) → 2. 올트먼 발언 → 3. 바로 써먹는 3가지 프롬프트 공식'으로 단순화하여 50초 내외로 단축",
+     "엔딩에서 밋밋하게 끝내지 말고 '여러분은 챗GPT 쓸 때 감사합니다 쓰시나요? 댓글로 알려주세요' 같은 댓글 참여형 질문을 반드시 배치"
+    ]
+   }
+  }
+ },
+ "missing": []
 }

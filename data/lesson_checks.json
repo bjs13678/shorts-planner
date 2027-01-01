@@ -1,0 +1,20 @@
+{
+ "about": "우리 성과에서 얻은 교훈을 story_check.py가 편마다 검사하는 표. 칸 설명은 scripts/video/lesson_checks.py, 쓰는 법은 PLANNER.md 0.5절. 효과는 scripts/scoreboard.py가 잰다.",
+ "checks": [
+  {"id": "first-moving", "account": "all", "where": "first", "ban": ["photo", "object"], "level": "규칙", "measure": "skip", "since": "2027-01-02",
+   "why": "맨 첫 그림이 멈춘 사진이나 지은 모형이면 3초 안에 더 많이 넘긴다. 사건 3D·움직이는 진짜 영상·주인공의 행동으로 열고, 주인공 사진은 1.5초 안에 둘째 그림으로 둔다",
+   "from": "인스타에 보인 27편: 움직이는 그림 43.6%(12편) · 사진 56%(11편) · 모형 65.3%(4편). 세 계정이 같은 방향"},
+  {"id": "sports-scene2-numbers", "account": "sports", "where": "scene2", "ban": ["stat", "compare", "chart", "swarm", "screen:score"], "level": "규칙", "measure": "scene2_drop", "since": "2027-01-02",
+   "why": "둘째 장면을 점수판·숫자 화면으로 채우면 사람이 더 빨리 나간다. 주인공이 무슨 일을 겪는지 보이는 사진·행동·사건 3D로 바꾸고, 숫자는 셋째 장면 뒤로 보낸다",
+   "from": "유튜브 13편에서 1초마다 나간 사람: 숫자 화면 7.6%(6편) · 그 밖 6.0%(7편)"},
+  {"id": "aitech-first-by-itself", "account": "aitech", "where": "first", "ban_say": "혼자|저절로", "level": "규칙", "measure": "skip", "since": "2027-01-02",
+   "why": "첫 문장의 주인공이 '혼자·저절로 움직인 폰'이면 많이 넘긴다. 누구나 믿는 상식을 뒤집는 말이나 이름난 사람·제품이 겪은 일로 연다",
+   "from": "2026-12-26-aitech 73% · 2026-12-28-aitech 66.1%, 상식을 뒤집은 2026-12-25-aitech 40.2%"},
+  {"id": "first-overturned", "account": "all", "where": "first", "need_say": "졌|아니|아닌|금지|못 |독이|무효|사라|빼앗|거꾸로|오히려", "level": "가설", "measure": "skip", "since": "2027-01-02",
+   "why": "첫 문장이 '졌다·아니다·금지·못 한다'처럼 상식이 뒤집힌 결과를 말한 편을 덜 넘겼다. 좋은 소식이나 계약 소식을 그대로 알리면 많이 넘긴다",
+   "from": "가장 덜 넘긴 다섯 편이 모두 이런 말로 열었다 (31.6~40.2%). 낱말은 결과를 본 뒤에 고른 것이라 새 영상으로 확인해야 한다"},
+  {"id": "econ-first-price", "account": "econ", "where": "first", "ban_say": "주가|매출|두 배|역대 최고", "level": "가설", "measure": "skip", "since": "2027-01-02",
+   "why": "첫 문장이 주가·매출 숫자면 더 많이 넘긴다. 그 회사나 사람이 겪은 뜻밖의 일로 연다",
+   "from": "2026-12-26-econ 65% · 2026-12-30-econ 57.8%, 그 밖의 시사 5편 가운데 값 50.9%"}
+ ]
+}

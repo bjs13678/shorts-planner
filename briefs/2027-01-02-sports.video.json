@@ -1,0 +1,559 @@
+{
+ "date": "2027-01-02",
+ "slug": "2027-01-02-sports",
+ "account": "sports",
+ "topic": "레인저스 김민수(20)가 15경기 동안 못 넣던 골을 이후 6경기에서 6골(12/2 던디 유나이티드 첫 골 → 12/14 리그컵 결승 1-1서 결승골·경기 최고 선수 → 하츠·킬마녹 → 12/30 던디전 프리킥·감아차기 2골). 구단 역대 두 번째 이적료, 득점력 논란. 동료 라스킨이 켈빈그로브 공원에서 혼자 철망에 공을 차는 그를 봄('그 순간 컵을 차지할 줄 알았다'), 결승 다음 날에도 같은 공원. 레인저스 11연승·1위(셀틱과 승점 4), 1월 3일 올드펌",
+ "niche": "sports",
+ "label": "스포츠 한 장면",
+ "auto_publish": true,
+ "title_bar": "15경기 0골\n그 뒤 6경기는?",
+ "story": {
+  "clash": "비싸게 데려왔는데 15경기 동안 골이 없던 선수가, 다음 6경기에서 6골",
+  "gap": "무엇이 달라졌나",
+  "answer": "경기가 없는 날에도 혼자 공원에서 철망에 공을 차고 있었다 (동료 라스킨이 봄)",
+  "twist": "결승 최고 선수가 된 다음 날에도 그 공원에 또 나갔다",
+  "ending": "cliffhanger"
+ },
+ "footnote": "2027.01.02 기준 · 재연 장면은 보도 내용을 바탕으로 한 연출",
+ "scenes": [
+  {
+   "say": "김민수, 열다섯 경기 못 넣던 골이 갑자기 쏟아졌어요.",
+   "caption": "김민수, 15경기 못 넣던 골이 갑자기 쏟아졌어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "goal"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "soccer match night aerial",
+      "id": 376943
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "act",
+     "who": "soccer",
+     "name": "김민수",
+     "look": {
+      "hairStyle": "short",
+      "hair": "#141010"
+     },
+     "colors": {
+      "jacket": "#1B4AA8"
+     },
+     "do": "kick",
+     "reenact": true,
+     "cue": "못 넣던",
+     "place": "pitch",
+     "title": "레인저스 김민수"
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "스페인 지로나에서 스코틀랜드 레인저스로 온 스무 살이에요.",
+   "caption": "스페인 지로나에서 스코틀랜드 레인저스로 온 스무 살이에요.",
+   "visual": {
+    "type": "map",
+    "title": "지로나에서 글래스고로",
+    "places": [
+     {
+      "name": "지로나",
+      "at": [
+       2.82,
+       41.98
+      ]
+     },
+     {
+      "name": "글래스고",
+      "at": [
+       -4.25,
+       55.86
+      ]
+     }
+    ],
+    "flows": [
+     {
+      "from": [
+       2.82,
+       41.98
+      ],
+      "to": [
+       -4.25,
+       55.86
+      ],
+      "text": "스무 살 공격수",
+      "kind": "people"
+     }
+    ],
+    "note": "2026년 여름 이적"
+   },
+   "pop": []
+  },
+  {
+   "say": "레인저스가 구단 역대 두 번째로 비싼 이적료를 줬고요.",
+   "caption": "레인저스가 구단 역대 두 번째로 비싼 이적료를 줬고요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "soccer football fans crowd stadium stand",
+     "id": 165713
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "soccer match night aerial",
+      "id": 376943
+     }
+    }
+   },
+   "pop": "역대두번째"
+  },
+  {
+   "say": "그런데 골이 안 나오자, 득점력이 논란이 됐죠.",
+   "caption": "그런데 골이 안 나오자, 득점력이 논란이 됐죠.",
+   "visual": {
+    "type": "screen",
+    "kind": "alerts",
+    "title": "그때 나온 기사",
+    "date": "2026년 가을",
+    "alerts": [
+     {
+      "app": "스포츠",
+      "title": "김민수, 또 골 없이",
+      "text": "이적 뒤 득점력 논란",
+      "time": "가을"
+     }
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "십이월 초 홈에서, 열여섯 번째 경기 만에 첫 골이 나왔어요.",
+   "caption": "12월 초 홈에서, 16번째 경기 만에 첫 골이 나왔어요.",
+   "visual": {
+    "type": "place",
+    "place": "stadium",
+    "sport": "soccer",
+    "title": "16번째 경기 첫 골",
+    "board": [
+     "레인저스 3 : 0 던디U",
+     "후반 31분 첫 골"
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "그달 리그컵 결승, 동점인 채 십팔 분이 남아 있었죠.",
+   "caption": "그달 리그컵 결승, 동점인 채 18분이 남아 있었죠.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "soccer match night aerial",
+     "id": 376943
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "soccer match night aerial",
+      "id": 376943
+     }
+    }
+   },
+   "pop": []
+  },
+  {
+   "say": "그때 골키퍼 머리 위로 공을 띄워 결승골, 경기 최고 선수가 됐어요.",
+   "caption": "그때 골키퍼 머리 위로 공을 띄워 결승골, 경기 최고 선수가 됐어요.",
+   "visual": {
+    "type": "screen",
+    "kind": "score",
+    "title": "스코틀랜드 리그컵 결승",
+    "score": {
+     "league": "리그컵 결승",
+     "home": "레인저스",
+     "away": "히버니언",
+     "steps": [
+      {
+       "h": 1,
+       "a": 1,
+       "t": "18분 남음"
+      },
+      {
+       "h": 2,
+       "a": 1,
+       "t": "결승골",
+       "when": "결승골"
+      },
+      {
+       "h": 3,
+       "a": 1,
+       "t": "경기 종료",
+       "when": "최고 선수"
+      }
+     ],
+     "status": "경기 종료",
+     "events": [
+      {
+       "min": "72'",
+       "text": "김민수 결승골",
+       "side": "home"
+      }
+     ]
+    },
+    "source": "코리아타임스 보도"
+   },
+   "pop": "최고선수"
+  },
+  {
+   "say": "열다섯 경기 동안 안 들어가던 골, 뭐가 달라진 걸까요?",
+   "caption": "15경기 동안 안 들어가던 골, 뭐가 달라진 걸까요?",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "lock"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "soccer match night aerial",
+      "id": 376943
+     }
+    }
+   },
+   "pop": []
+  },
+  {
+   "say": "같은 팀 라스킨이 글래스고의 한 공원에서, 개를 산책시키다 그를 봤대요.",
+   "caption": "같은 팀 라스킨이 글래스고의 한 공원에서, 개를 산책시키다 그를 봤대요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Walk in Kelvingrove Park - geograph.org.uk - 6124997.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "soccer match night aerial",
+      "id": 376943
+     }
+    },
+    "title": "글래스고 켈빈그로브 공원",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Choice of paths, Kelvingrove Park - geograph.org.uk - 7472168.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "soccer match night aerial",
+       "id": 376943
+      }
+     },
+     "cue": "개를",
+     "title": "켈빈그로브 공원",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "라스킨 말로는, 혼자서 철망에 공을 차고 있었대요.",
+   "caption": "라스킨 말로는, 혼자서 철망에 공을 차고 있었대요.",
+   "visual": {
+    "type": "quote",
+    "speaker": "니코 라스킨",
+    "role": "레인저스 미드필더",
+    "platform": "인터뷰",
+    "date": "12.16",
+    "text": "다가가 보니 민수가 철망에 공을 차고 있었어요.",
+    "translated": true,
+    "url": "https://www.koreatimes.co.kr/sports/20261216/korean-football-fans-have-new-star-to-follow-in-europe",
+    "bg": {
+     "commons": "File:Walk in Kelvingrove Park - geograph.org.uk - 6124997.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "공을 차고",
+     "src": {
+      "stock": "soccer kick ball indoor",
+      "id": 223067
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "soccer match night aerial",
+       "id": 376943
+      }
+     }
+    }
+   ],
+   "beat": "answer",
+   "pop": "혼자서"
+  },
+  {
+   "say": "그런데 결승 최고 선수가 된 다음 날에도, 그는 그 공원에 또 나갔어요.",
+   "caption": "그런데 결승 최고 선수가 된 다음 날에도, 그는 그 공원에 또 나갔어요.",
+   "visual": {
+    "type": "act",
+    "who": "soccer",
+    "name": "김민수",
+    "look": {
+     "hairStyle": "short",
+     "hair": "#141010"
+    },
+    "colors": {
+     "jacket": "#1B4AA8"
+    },
+    "do": "walk_in",
+    "reenact": true,
+    "place": "none",
+    "title": "결승 다음 날, 그 공원"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Choice of paths, Kelvingrove Park - geograph.org.uk - 7472168.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "soccer match night aerial",
+       "id": 376943
+      }
+     },
+     "cue": "공원에",
+     "title": "켈빈그로브 공원",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "mark": {
+      "shape": "stamp",
+      "text": "다음 날도",
+      "at": [
+       0.5,
+       0.25
+      ],
+      "size": 0.55
+     }
+    }
+   ],
+   "beat": "twist",
+   "pop": "다음날에도"
+  },
+  {
+   "say": "그 뒤로도 하츠전, 킬마녹전에서 골이 이어졌고요.",
+   "caption": "그 뒤로도 하츠전, 킬마녹전에서 골이 이어졌고요.",
+   "visual": {
+    "type": "place",
+    "place": "stadium",
+    "sport": "soccer",
+    "title": "골이 이어진 두 경기",
+    "board": [
+     "레인저스 4 : 1 하츠",
+     "킬마녹 1 : 4 레인저스"
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "십이월 삼십 일 던디전. 상대 골키퍼가 드롭볼을 손으로 잡았다가 퇴장당했어요.",
+   "caption": "12월 30일 던디전. 상대 골키퍼가 드롭볼을 손으로 잡았다가 퇴장당했어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "soccer ball snow grass",
+     "id": 101791
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "soccer match night aerial",
+      "id": 376943
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "flow",
+     "cue": "드롭볼을",
+     "title": "12월 30일 던디전",
+     "steps": [
+      {
+       "text": "드롭볼로 재개",
+       "sub": "골키퍼는 프리킥인 줄"
+      },
+      {
+       "text": "박스 밖에서 손으로",
+       "sub": "김민수가 달려들자"
+      },
+      "골키퍼 퇴장"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "호루라기",
+     "at": "퇴장"
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그 프리킥을 김민수가 직접 차 넣었고, 십삼 분 뒤엔 수비 둘을 제치고 감아 찼죠.",
+   "caption": "그 프리킥을 김민수가 직접 차 넣었고, 13분 뒤엔 수비 둘을 제치고 감아 찼죠.",
+   "visual": {
+    "type": "screen",
+    "kind": "score",
+    "title": "12월 30일",
+    "score": {
+     "league": "스코틀랜드 리그",
+     "home": "레인저스",
+     "away": "던디",
+     "steps": [
+      {
+       "h": 0,
+       "a": 0,
+       "t": "전반 14분"
+      },
+      {
+       "h": 1,
+       "a": 0,
+       "t": "전반 15분",
+       "when": "차 넣었고"
+      },
+      {
+       "h": 2,
+       "a": 0,
+       "t": "전반 28분",
+       "when": "감아"
+      },
+      {
+       "h": 3,
+       "a": 0,
+       "t": "경기 종료"
+      }
+     ],
+     "status": "경기 종료"
+    },
+    "source": "스카이스포츠 보도"
+   },
+   "pop": []
+  },
+  {
+   "say": "이걸로 여섯 경기 여섯 골째예요.",
+   "caption": "이걸로 6경기 6골째예요.",
+   "visual": {
+    "type": "compare",
+    "title": "김민수의 골",
+    "items": [
+     {
+      "label": "첫 15경기",
+      "value": 0.2,
+      "text": "0골"
+     },
+     {
+      "label": "다음 6경기",
+      "value": 6,
+      "text": "6골"
+     }
+    ],
+    "note": "공식전 기준 · 12월 30일까지"
+   },
+   "pop": []
+  },
+  {
+   "say": "레인저스는 열한 경기를 내리 이기고, 1위로 한 해를 마쳤어요.",
+   "caption": "레인저스는 11경기를 내리 이기고, 1위로 한 해를 마쳤어요.",
+   "visual": {
+    "type": "place",
+    "place": "stadium",
+    "sport": "soccer",
+    "title": "2026년 마지막 경기",
+    "board": [
+     "레인저스 3 : 0 던디",
+     "11연승 · 1위"
+    ]
+   },
+   "pop": "11경기"
+  },
+  {
+   "say": "바로 뒤 2위는, 다섯 시즌 연속 우승한 셀틱이에요.",
+   "caption": "바로 뒤 2위는, 5시즌 연속 우승한 셀틱이에요.",
+   "visual": {
+    "type": "screen",
+    "kind": "ticker",
+    "title": "2026년 마지막 순위",
+    "text": "스코틀랜드 리그",
+    "date": "12.31",
+    "rows": [
+     {
+      "name": "1위 레인저스",
+      "value": "승점 51",
+      "change": ""
+     },
+     {
+      "name": "2위 셀틱",
+      "value": "승점 47",
+      "change": "",
+      "note": "5시즌 연속 우승"
+     }
+    ],
+    "source": "위키트리·스카이스포츠 보도"
+   },
+   "pop": "5시즌연속"
+  },
+  {
+   "say": "일월 삼 일, 두 팀의 올드펌 더비.",
+   "caption": "1월 3일, 두 팀의 올드펌 더비.",
+   "visual": {
+    "type": "place",
+    "place": "stadium",
+    "sport": "soccer",
+    "title": "1월 3일 올드펌",
+    "board": [
+     "레인저스 : 셀틱",
+     "아이브록스"
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "이 골 행진이 셀틱 앞에서도 이어질지, 그날 정해집니다.",
+   "caption": "이 골 행진이 셀틱 앞에서도 이어질지, 그날 정해집니다.",
+   "visual": {
+    "type": "headline",
+    "kicker": "1월 3일 올드펌",
+    "lines": [
+     "골 행진",
+     "셀틱 앞에서도?"
+    ],
+    "highlight": "셀틱 앞에서도?",
+    "sub": "레인저스 홈 아이브록스",
+    "bg": {
+     "stock": "soccer football fans crowd stadium stand",
+     "id": 165713,
+     "video": true
+    }
+   },
+   "pop": []
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import * as THREE from "three";
 import {clamp, lerp} from "../anim";
 import {useFontsReady} from "../fonts";
 import {Baseball, Basketball, SoccerBall, Trophy, useRoundedBox} from "./props";
+import {racketQuat} from "./racket";
 import {textTexture} from "./textures";
 
 export type Look = {
@@ -38,6 +39,7 @@ export type Pose = {
   brow: number; // -1 걱정 ~ 0 보통 ~ 1 단호
   smile: number; // 0 무표정 ~ 1 웃음
   look: [number, number]; // 눈동자 방향 (-1~1: 왼쪽·위 ~ 오른쪽·아래)
+  racket?: [number, number, number]; // 라켓이 뻗은 방향 (몸 기준, x는 바깥쪽)
   tool?: number; // 방망이 각도: 0 어깨에 멘 자세, 1 수평으로 휘두름, 2 반대 어깨로 넘김
 };
 
@@ -75,6 +77,7 @@ export function blend(a: Pose, b: Partial<Pose>, k: number): Pose {
     smile: lerp(a.smile, B.smile, k),
     look: mix2(a.look, B.look, k),
     tool: lerp(a.tool ?? 0, B.tool ?? 0, k),
+    racket: B.racket,
   };
 }
 
@@ -369,7 +372,7 @@ const Hair: React.FC<{look: Look}> = ({look}) => {
   );
 };
 
-export type Hold = "phone" | "paper" | "mic" | "gavel" | "bat" | "trophy" | "ball" | "baseball" | "basketball";
+export type Hold = "phone" | "paper" | "mic" | "gavel" | "bat" | "trophy" | "ball" | "baseball" | "basketball" | "paddle" | "racket" | "shuttle_racket";
 
 // 방망이 방향 (몸 기준): 0 어깨 위로 뒤를 향함 → 1 수평으로 바깥 → 2 반대 어깨 뒤로
 function batDir(tool: number, side: number) {
@@ -380,7 +383,42 @@ function batDir(tool: number, side: number) {
   return new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
 }
 
-const Item: React.FC<{item: Hold; side?: -1 | 1; tool?: number}> = ({item, side = 1, tool = 0}) => {
+// 라켓: 손잡이가 아래, 머리가 위. 탁구채는 빨강·검정 고무판, 테니스·배드민턴은 줄을 맨 타원 테
+const RacketModel: React.FC<{kind: "paddle" | "racket" | "shuttle_racket"}> = ({kind}) => {
+  const strings = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d")!;
+    g.strokeStyle = "rgba(255,255,255,0.95)";
+    g.lineWidth = 4;
+    for (let i = 8; i < 256; i += 20) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.moveTo(0, i); g.lineTo(256, i); g.stroke(); }
+    return new THREE.CanvasTexture(c);
+  }, []);
+  if (kind === "paddle") {
+    return (
+      <group>
+        <mesh position={[0, 0.02, 0]} castShadow><boxGeometry args={[0.09, 0.3, 0.07]} /><Mat c="#C99A62" rough={0.5} /></mesh>
+        {[[0.022, "#D8232F"], [-0.022, "#17181D"]].map(([z, c]) => (
+          <mesh key={c as string} position={[0, 0.44, z as number]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 1.08]} castShadow><cylinderGeometry args={[0.27, 0.27, 0.04, 36]} /><Mat c={c as string} rough={0.55} /></mesh>
+        ))}
+      </group>
+    );
+  }
+  const big = kind === "racket", rx = big ? 0.3 : 0.25, ry = big ? 0.4 : 0.32, y = big ? 0.98 : 1.0, neck = y - ry;
+  return (
+    <group>
+      <mesh position={[0, 0.02, 0]} castShadow><cylinderGeometry args={[0.05, 0.055, 0.42, 12]} /><Mat c="#1B1D24" rough={0.7} /></mesh>
+      <mesh position={[0, (0.2 + neck) / 2, 0]} castShadow><cylinderGeometry args={[big ? 0.035 : 0.02, big ? 0.04 : 0.02, neck - 0.18, 10]} /><Mat c={big ? "#E8433B" : "#DDE3EE"} rough={0.35} /></mesh>
+      <group position={[0, y, 0]} scale={[rx, ry, 1]}>
+        <mesh castShadow><torusGeometry args={[1, big ? 0.1 : 0.08, 10, 48]} /><Mat c={big ? "#E8433B" : "#F2F5FB"} rough={0.35} /></mesh>
+        <mesh><circleGeometry args={[0.98, 40]} /><meshBasicMaterial map={strings} transparent opacity={0.85} side={THREE.DoubleSide} depthWrite={false} /></mesh>
+      </group>
+    </group>
+  );
+};
+
+const Item: React.FC<{item: Hold; side?: -1 | 1; tool?: number; aim?: [number, number, number]}> = ({item, side = 1, tool = 0, aim = [0.2, 0.9, 0.3]}) => {
+  if (item === "paddle" || item === "racket" || item === "shuttle_racket") return <group quaternion={racketQuat(aim, side)}><RacketModel kind={item} /></group>;
   if (item === "bat") {
     return (
       <group quaternion={batDir(tool, side)}>
@@ -483,7 +521,7 @@ const Item: React.FC<{item: Hold; side?: -1 | 1; tool?: number}> = ({item, side 
   );
 };
 
-const Arm: React.FC<{look: Look; side: -1 | 1; a: [number, number]; sleeve: THREE.BufferGeometry; hold?: Hold; tool?: number}> = ({look, side, a, sleeve, hold, tool}) => (
+const Arm: React.FC<{look: Look; side: -1 | 1; a: [number, number]; sleeve: THREE.BufferGeometry; hold?: Hold; tool?: number; aim?: [number, number, number]}> = ({look, side, a, sleeve, hold, tool, aim}) => (
   <group position={[side * 0.72, 1.0, 0]} rotation={[a[0], 0, side * a[1]]}>
     {look.jersey ? (
       <>
@@ -515,7 +553,7 @@ const Arm: React.FC<{look: Look; side: -1 | 1; a: [number, number]; sleeve: THRE
     </mesh>
     {hold && (
       <group position={[0, -1.02, 0]} rotation={[-a[0], 0, -side * a[1], "ZYX"]}>
-        <Item item={hold} side={side} tool={tool} />
+        <Item item={hold} side={side} tool={tool} aim={aim} />
       </group>
     )}
   </group>
@@ -640,8 +678,8 @@ export const Blocky: React.FC<{look: Look; pose: Pose; hold?: Hold; holdSide?: -
             </mesh>
           </>
         )}
-        <Arm look={look} side={-1} a={pose.lArm} sleeve={sleeve} hold={holdSide === -1 ? hold : undefined} tool={pose.tool} />
-        <Arm look={look} side={1} a={pose.rArm} sleeve={sleeve} hold={holdSide === 1 ? hold : undefined} tool={pose.tool} />
+        <Arm look={look} side={-1} a={pose.lArm} sleeve={sleeve} hold={holdSide === -1 ? hold : undefined} tool={pose.tool} aim={pose.racket} />
+        <Arm look={look} side={1} a={pose.rArm} sleeve={sleeve} hold={holdSide === 1 ? hold : undefined} tool={pose.tool} aim={pose.racket} />
         {/* 목과 머리 */}
         <mesh position={[0, 1.15, 0]}>
           <boxGeometry args={[0.36, 0.1, 0.36]} />

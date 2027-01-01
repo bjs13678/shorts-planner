@@ -7,12 +7,15 @@ import type {Scene} from "../types";
 import {Blocky} from "./Blocky";
 import {act, Actor, ballOf, BALL_R, defaultHold, holdSideOf, lookOf, SHOOT_AT, SHOOT_FLIGHT, THROW_AT} from "./acting";
 import {Baseball, Basketball, courtTexture, Hoop, Prop, SoccerBall} from "./props";
+import {FIRST_HIT, isRacket, kitOf, racketLay, sportOf} from "./racket";
+import {RacketSet} from "./RacketStage";
 import {glowTexture} from "./textures";
 
 export type Slot = {actor: Actor; x: number; toward: 1 | -1; yaw: number};
 
 // 재연 장면 무대 위치·크기: 코트는 골대까지 보이게 멀리서 본다 (Overlay 이름표도 같은 값으로 맞춘다)
 export function actFrame(v: Scene["visual"]) {
+  if (isRacket(v)) return {y: racketLay(v).y, s: racketLay(v).s};
   return v.set === "court" ? {y: -1.78, s: 0.57} : {y: -1.92, s: 0.72}; // 머리가 맨 위 제목 띠(404px)에 닿지 않는 크기
 }
 
@@ -24,6 +27,11 @@ export const RIM_Y = 3.25;
 // 캐릭터 자리: 혼자면 가운데(소품이 있으면 왼쪽), 둘이면 양쪽에서 서로를 향한다
 export function actSlots(v: Scene["visual"]): Slot[] {
   const main: Actor = {who: v.who, name: v.name, do: v.do, mood: v.mood, hold: v.hold, colors: v.colors, number: v.number, look: v.look, height: v.height};
+  if (isRacket(v)) {
+    // 라켓 경기: 상대가 하는 일을 안 적었으면 같이 주고받고, 스매시를 받는 쪽은 놓친다
+    const lay = racketLay(v), other: Actor | undefined = v.with && {...v.with, do: v.with.do ?? (v.do === "smash" ? "miss" : "rally")};
+    return [{actor: main, x: lay.x, toward: 1 as const, yaw: 0}, ...(other ? [{actor: other, x: lay.x2, toward: -1 as const, yaw: 0}] : [])];
+  }
   if (v.with) {
     const close = v.do === "handshake" || v.with.do === "handshake";
     const x = close ? 0.78 : 1.0;
@@ -173,13 +181,16 @@ export const ActStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: numb
   const flashes = flashTimes(scene);
   const fl = flashes.map((f) => (lt >= f ? Math.exp(-(lt - f) * 22) : 0));
   const flash = Math.max(0, ...fl);
+  const racket = isRacket(v) ? sportOf(v) : undefined;
+  const tall = (s: Slot) => Math.min(1.2, Math.max(0.8, s.actor.height ?? 1));
   return (
-    <group>
+    <group rotation={[0, racket ? racketLay(v).turn : 0, 0]}>
+      {racket && <RacketSet v={v} theme={theme} lt={lt} a={{x: slots[0].x, hs: tall(slots[0])}} b={slots[1] && {x: slots[1].x, hs: tall(slots[1])}} shadow={shadow} />}
       {slots.map((s, i) => {
-        const a = act(s.actor, {lt, span, toward: s.toward, seed: i * 1.7}, t);
+        const a = act(s.actor, {lt, span, toward: s.toward, seed: i * 1.7, sport: racket, mine: racket ? FIRST_HIT + i * kitOf(racket).leg : undefined}, t);
         const thrown = s.actor.do === "throw" && lt >= THROW_AT;
-        const hold = thrown && !s.actor.hold ? undefined : defaultHold(s.actor);
-        const hs = Math.min(1.2, Math.max(0.8, s.actor.height ?? 1));
+        const hold = thrown && !s.actor.hold ? undefined : defaultHold(s.actor, racket);
+        const hs = tall(s);
         const ball = ballOf(s.actor, lt, s.toward, RIM_X - s.x, RIM_Y, hs);
         return (
           <group key={i} position={[s.x, 0, 0]}>
@@ -216,7 +227,7 @@ export const ActStage: React.FC<{scene: Scene; theme: Theme; lt: number; t: numb
           </group>
         </>
       )}
-      {v.prop && slots.length === 1 && (
+      {v.prop && !racket && slots.length === 1 && (
         <group position={[1.32, 2.3 + Math.sin(lt * 1.6) * 0.06, 0.1]} scale={0.5 * Math.min(1, prog(lt, 0.2, 0.5) * 1.15)}>
           <Prop name={v.prop} theme={theme} t={lt} trend={v.trend} />
         </group>

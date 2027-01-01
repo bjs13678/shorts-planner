@@ -10,6 +10,7 @@ import {clamp, rand} from "../anim";
 import {Theme} from "../theme";
 import type {Scene} from "../types";
 import {canvasTex, chartScreen, Factory, M, Many} from "./PlaceStage";
+import {isRacket} from "./racket";
 import {glowTexture} from "./textures";
 
 type V3 = [number, number, number];
@@ -22,9 +23,9 @@ const BY_WHO: Record<string, ActPlace> = {
   politician: "assembly", politician_f: "assembly", official: "press", elder: "office",
   ceo: "office", worker: "office", tech_ceo: "room", engineer: "room", host: "room", student: "room",
   investor: "exchange", reporter: "street", traveler: "street",
-  athlete_cap: "ballpark", soccer: "pitch", basketball: "arena", athlete: "arena", coach: "arena",
+  athlete_cap: "ballpark", soccer: "pitch", basketball: "arena", athlete: "arena", coach: "arena", racket: "arena",
 };
-const BY_BALL: Record<string, ActPlace> = {baseball: "ballpark", soccer: "pitch", basketball: "arena"};
+const BY_BALL: Record<string, ActPlace> = {baseball: "ballpark", soccer: "pitch", basketball: "arena", tabletennis: "arena", tennis: "arena", badminton: "arena"};
 
 // 어디에 세울까: 기획안의 place가 먼저, 없으면 하는 동작·소품·직업으로 고른다. place:"none"이면 예전처럼 빈 바탕
 export function actPlace(v: Visual): ActPlace | null {
@@ -33,12 +34,12 @@ export function actPlace(v: Visual): ActPlace | null {
   if (asked === "stadium") return BY_BALL[v.sport ?? ""] ?? BY_WHO[v.who ?? ""] ?? "arena";
   if (asked && (ACT_PLACES as readonly string[]).includes(asked)) return asked as ActPlace;
   if (v.do === "gavel") return "bench";
-  if (v.set === "court" || v.do === "shoot" || v.do === "dribble") return "arena";
+  if (v.set === "court" || v.do === "shoot" || v.do === "dribble" || isRacket(v)) return "arena";
   if (v.set === "podium") return "press";
   if (v.do === "kick") return "pitch";
   if (v.do === "swing" || v.do === "throw" || v.hold === "bat") return "ballpark";
   const ball = BY_BALL[v.sport ?? ""] ?? BY_BALL[v.prop ?? ""];
-  if (ball && ["athlete", "athlete_cap", "coach", "soccer", "basketball"].includes(v.who ?? "")) return ball;
+  if (ball && ["athlete", "athlete_cap", "coach", "soccer", "basketball", "racket"].includes(v.who ?? "")) return ball;
   if (v.set === "desk" && !(v.who ?? "").startsWith("politician")) return "office";
   return BY_WHO[v.who ?? "host"] ?? "room";
 }
@@ -300,7 +301,7 @@ const Pitch: React.FC<SP> = ({v, theme, lt}) => {
 const Arena: React.FC<SP> = ({v, theme, lt}) => {
   const dark = theme.dark;
   const floor = useMemo(() => planks(dark ? "#9C6334" : "#D9A469", dark ? "#7A4A24" : "#BC8950", [15, 3]), [dark]);
-  const cheer = v.do === "cheer" || v.hold === "trophy" ? 1.3 : ["shoot", "dribble", "swing"].includes(v.do ?? "") ? 0.8 : 0.3;
+  const cheer = v.do === "cheer" || v.hold === "trophy" ? 1.3 : ["shoot", "dribble", "swing", "smash"].includes(v.do ?? "") ? 0.8 : 0.3;
   return (
     <>
       <Ground map={floor} w={44} z0={-12} z1={12} rough={0.35} metal={0.05} />
@@ -315,7 +316,7 @@ const Arena: React.FC<SP> = ({v, theme, lt}) => {
 
 const Press: React.FC<SP> = ({v, theme}) => {
   const dark = theme.dark;
-  const sport = ["athlete", "athlete_cap", "basketball", "soccer", "coach"].includes(v.who ?? "");
+  const sport = ["athlete", "athlete_cap", "basketball", "soccer", "coach", "racket"].includes(v.who ?? "");
   const wall = useMemo(() => canvasTex(1400, 900, (g) => {
     const base = sport ? (dark ? "#16203E" : "#F4F6FB") : dark ? "#123062" : "#3F72BD";
     const l = g.createLinearGradient(0, 0, 0, 900);

@@ -6,7 +6,7 @@ import {back, clamp, easeInOut, easeOut, emWidth, prog, sceneRange, settled} fro
 import {FONT} from "./fonts";
 import {Theme, trendColor} from "./theme";
 import {MARK_LOW, MarkView, markTimes, marksOf, points} from "./Marks";
-import {ScreenCard, screenKind} from "./Screens";
+import {ScreenCard, screenKind, screenMoves} from "./Screens";
 import type {Media, Scene, ShortProps, Visual} from "./types";
 
 const W = 1080;
@@ -407,7 +407,7 @@ export const RealText: React.FC<{scene: Scene; theme: Theme; lt: number; out: nu
   const v = scene.visual;
   const fade = 1 - out;
   // 첫 장면의 카드·글자는 0초에 다 나와 있다 (그래프만은 선이 그려지는 것이 볼거리라 그대로 움직인다)
-  const lt = v.type === "chart" ? clock + (first ? 0.8 : 0) : v.type === "screen" && screenKind(v) === "settings" ? clock : settled(first, clock);
+  const lt = v.type === "chart" ? clock + (first ? 0.8 : 0) : v.type === "screen" && screenMoves(v) ? clock : settled(first, clock);
   const a = easeOut(prog(lt, 0.05, 0.3)) * fade;
   if (v.type === "photo" || v.type === "clip") {
     if (!v.media) return null;
@@ -441,7 +441,7 @@ export const RealText: React.FC<{scene: Scene; theme: Theme; lt: number; out: nu
     return (
       <div style={{opacity: fade}}>
         {v.title && <TitlePill text={v.title} a={a} theme={theme} />}
-        <ScreenCard v={v} theme={theme} lt={lt} span={scene.speech_end - scene.start} dur={dur} first={first} />
+        <ScreenCard v={v} theme={theme} scene={scene} lt={lt} span={scene.speech_end - scene.start} dur={dur} first={first} />
         <Credit text={v.source ? `자료: ${v.source}` : screenKind(v) === "settings" ? v.note ?? "설정 순서를 다시 그린 화면 · 기기마다 다를 수 있음" : "실제 화면이 아니라 다시 그린 것"} theme={theme} a={easeOut(prog(lt, 0.4, 0.4)) * fade} tag="화면 재현" />
       </div>
     );

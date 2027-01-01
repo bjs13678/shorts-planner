@@ -431,5 +431,11 @@
   "variant": "A",
   "at": "2027-01-01 16:26",
   "by": "auto"
+ },
+ "2027-01-02-econ": {
+  "status": "approved",
+  "variant": "A",
+  "at": "2027-01-02 06:16",
+  "by": "auto"
  }
 }

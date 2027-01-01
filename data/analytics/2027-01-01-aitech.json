@@ -1,0 +1,341 @@
+{
+ "slug": "2027-01-01-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 63.135,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.66,
+    "type": "clip",
+    "caption": "간판 하나 없는 사진도, 어디서 찍었는지 알려 줘요.",
+    "asset": {
+     "from": "cine",
+     "id": "lock",
+     "title": "자물쇠가 부르르 떨다 불꽃을 튀기며 터져 열리고 불빛이 파랑에서 빨강으로",
+     "query": "lock",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.66,
+    "end": 3.3,
+    "type": "clip",
+    "caption": "간판 하나 없는 사진도, 어디서 찍었는지 알려 줘요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 169445,
+     "title": "smartphone, mobile phone, cellphone, hand",
+     "tags": "smartphone, mobile phone, cellphone, hand, finger, touchscreen, scrolling, tapping, photo gallery, photograph, screen, night, darkness, low-light, technology, d…",
+     "query": "smartphone photo gallery night browsing",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-169445/"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.3,
+    "end": 4.82,
+    "type": "clip",
+    "caption": "집에서 찍었으면 집, 회사에서 찍었으면 회사 위치까지요.",
+    "asset": {
+     "from": "cine",
+     "id": "apartments",
+     "title": "해 질 녘 불 켜진 아파트 단지 위로 지나감",
+     "query": "apartments",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 4.82,
+    "end": 7.09,
+    "type": "photo",
+    "caption": "집에서 찍었으면 집, 회사에서 찍었으면 회사 위치까지요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Teheran-ro Yeongdong-daero crossing 8.jpg",
+     "title": "Crossing between Teheran-ro and Yeongdong-daero in Gangnam, Seoul.",
+     "query": "File:Teheran-ro Yeongdong-daero crossing 8.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Teheran-ro_Yeongdong-daero_crossing_8.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 7.09,
+    "end": 10.88,
+    "type": "headline",
+    "caption": "보안뉴스는 도둑이나 스토커가 이걸 노릴 수 있다고 경고했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Galaxy S26.jpg",
+     "title": "Samsung Galaxy S26。名古屋市内の家電量販店で撮影。",
+     "query": "File:Galaxy S26.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Galaxy_S26.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 10.88,
+    "end": 13.26,
+    "type": "photo",
+    "caption": "내 사진에도 있는지 지금 볼 수 있어요. 갤럭시는 사진의 더보기, 상세정보예요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Galaxy S26.jpg",
+     "title": "Samsung Galaxy S26。名古屋市内の家電量販店で撮影。",
+     "query": "File:Galaxy S26.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Galaxy_S26.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 13.26,
+    "end": 16.11,
+    "type": "screen",
+    "caption": "내 사진에도 있는지 지금 볼 수 있어요. 갤럭시는 사진의 더보기, 상세정보예요.",
+    "shot": 2
+   },
+   {
+    "n": 5,
+    "start": 16.11,
+    "end": 17.66,
+    "type": "photo",
+    "caption": "아이폰은 사진을 열고 더 보기, 정보 조절이고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone 17 Pro 2026.jpg",
+     "title": "iPhone 17 Pro Max was released on September 19, 2025. Photo locationː Timeline Apple Store - SM City Cabanatuan. Km. 112…",
+     "query": "File:IPhone 17 Pro 2026.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_2026.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 17.66,
+    "end": 19.57,
+    "type": "screen",
+    "caption": "아이폰은 사진을 열고 더 보기, 정보 조절이고요.",
+    "shot": 2
+   },
+   {
+    "n": 6,
+    "start": 19.57,
+    "end": 21.95,
+    "type": "photo",
+    "caption": "애플 안내서엔, 공유할 때 찍은 장소를 빼는 방법이 따로 있을 정도예요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Apple iPhone 18 Pro & Apple iPhone 17 Pro (2026-11-13).jpg",
+     "title": "Apple iPhone 18 Pro silver (left) & Apple iPhone 17 Pro silver (right)",
+     "query": "File:Apple iPhone 18 Pro & Apple iPhone 17 Pro (2026-11-13).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Apple_iPhone_18_Pro_%26_Apple_iPhone_17_Pro_(2026-11-13).jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 21.95,
+    "end": 23.88,
+    "type": "source",
+    "caption": "애플 안내서엔, 공유할 때 찍은 장소를 빼는 방법이 따로 있을 정도예요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Apple iPhone 18 Pro & Apple iPhone 17 Pro (2026-11-13).jpg",
+     "title": "Apple iPhone 18 Pro silver (left) & Apple iPhone 17 Pro silver (right)",
+     "query": "File:Apple iPhone 18 Pro & Apple iPhone 17 Pro (2026-11-13).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Apple_iPhone_18_Pro_%26_Apple_iPhone_17_Pro_(2026-11-13).jpg"
+    }
+   },
+   {
+    "n": 7,
+    "start": 23.88,
+    "end": 26.26,
+    "type": "clip",
+    "caption": "그런데 위치를 적어 넣은 적은 없잖아요?",
+    "asset": {
+     "from": "cine",
+     "id": "phone",
+     "title": "상표 없는 휴대폰이 돌아 화면이 켜짐",
+     "query": "phone",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 8,
+    "start": 26.26,
+    "end": 29.35,
+    "type": "clip",
+    "caption": "카메라가 찍는 순간, 그 자리 위치를 사진 파일 속에 적어 두거든요. 위치 태그예요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s13",
+     "title": "사진 파일 속",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 8,
+    "start": 29.35,
+    "end": 31.77,
+    "type": "photo",
+    "caption": "카메라가 찍는 순간, 그 자리 위치를 사진 파일 속에 적어 두거든요. 위치 태그예요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Galaxy S26 series.jpg",
+     "title": "Samsung Galaxy S26シリーズ。名古屋市内の家電量販店で撮影。",
+     "query": "File:Galaxy S26 series.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Galaxy_S26_series.jpg"
+    },
+    "pop": [
+     "위치 태그"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 31.77,
+    "end": 35.7,
+    "type": "photo",
+    "caption": "그런데 카메라 위치를 꺼도, 이미 찍은 사진엔 그대로 남아요.",
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone 18 Pro black rear.jpg",
+     "title": "iPhone 18 Pro black rear",
+     "query": "File:IPhone 18 Pro black rear.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_black_rear.jpg"
+    },
+    "pop": [
+     "그대로 남아요"
+    ]
+   },
+   {
+    "n": 10,
+    "start": 35.7,
+    "end": 39.27,
+    "type": "points",
+    "caption": "그래서 할 일은 둘. 앞으로 찍을 것과 이미 찍은 것."
+   },
+   {
+    "n": 11,
+    "start": 39.27,
+    "end": 44.97,
+    "type": "screen",
+    "caption": "아이폰은 설정, 개인정보 보호 및 보안, 위치 서비스, 카메라에서 '안 함'을 눌러요."
+   },
+   {
+    "n": 12,
+    "start": 44.97,
+    "end": 47.56,
+    "type": "photo",
+    "caption": "갤럭시는 카메라를 열고 설정에서, 위치 태그를 꺼요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Galaxy S26 series.jpg",
+     "title": "Samsung Galaxy S26シリーズ。名古屋市内の家電量販店で撮影。",
+     "query": "File:Galaxy S26 series.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Galaxy_S26_series.jpg"
+    }
+   },
+   {
+    "n": 12,
+    "start": 47.56,
+    "end": 48.73,
+    "type": "clip",
+    "caption": "갤럭시는 카메라를 열고 설정에서, 위치 태그를 꺼요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 26536,
+     "title": "smartphone, hand, livestream, concert",
+     "tags": "smartphone, hand, livestream, concert, audience, night, screen, social-media, streaming, mobile, communication, digital, connection, entertainment, performance,…",
+     "query": "smartphone filming live concert",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-26536/"
+    }
+   },
+   {
+    "n": 13,
+    "start": 48.73,
+    "end": 54.37,
+    "type": "screen",
+    "caption": "이미 찍은 아이폰 사진은, 정보 조절에서 위치 조절, '위치 없음'을 누르면 지워져요."
+   },
+   {
+    "n": 14,
+    "start": 54.37,
+    "end": 55.66,
+    "type": "photo",
+    "caption": "보낼 때만 빼려면, 공유를 누르고 옵션에서 위치를 끄면 돼요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone 17 Pro (Deep Blue model).jpg",
+     "title": "IPhone 17 Proのディープブルーモデル。名古屋市の家電量販店で撮影。",
+     "query": "File:IPhone 17 Pro (Deep Blue model).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_(Deep_Blue_model).jpg"
+    }
+   },
+   {
+    "n": 14,
+    "start": 55.66,
+    "end": 58.48,
+    "type": "screen",
+    "caption": "보낼 때만 빼려면, 공유를 누르고 옵션에서 위치를 끄면 돼요.",
+    "shot": 2
+   },
+   {
+    "n": 15,
+    "start": 58.48,
+    "end": 61.56,
+    "type": "clip",
+    "caption": "그러면 옵션 위에 '위치가 포함되지 않음'이 떠요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s23",
+     "title": "공유 화면",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 16,
+    "start": 61.56,
+    "end": 63.13,
+    "type": "photo",
+    "caption": "이제 사진만 가요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone 18 Pro rear.jpg",
+     "title": "iPhone 18 Pro rear",
+     "query": "File:IPhone 18 Pro rear.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_rear.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "간판 하나 없는 사진이면 어디서 찍었는지 모른다고 믿지만, 사진이 찍은 장소를 알려 줄 수 있다",
+  "gap": "무엇이 장소를 알려 주나",
+  "answer": "카메라가 찍는 순간 그 자리 위치(위치 태그)를 사진 파일 속에 적어 둔다",
+  "twist": "그런데 카메라 위치를 꺼도, 이미 찍은 사진엔 위치가 그대로 남는다",
+  "ending": "catharsis"
+ }
+}

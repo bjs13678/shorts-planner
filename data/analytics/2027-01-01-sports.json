@@ -1,0 +1,372 @@
+{
+ "slug": "2027-01-01-sports",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 67.484,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 2.04,
+    "type": "photo",
+    "caption": "월드컵 32강 감독 포포비치가, K리그 팀으로 왔어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "title": "Tony Popovic during United States v Australia on 19 June 2026 at the 2026 FIFA World Cup",
+     "query": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Tony_Popovic_Australia_v_USA_19_June_2026-123.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 2.04,
+    "end": 3.25,
+    "type": "clip",
+    "caption": "월드컵 32강 감독 포포비치가, K리그 팀으로 왔어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "stamp",
+     "title": "서류 위로 도장이 쾅 찍히고 빨간 자국이 남음 (자국 가운데에 mark 도장 글자를 얹기 좋다)",
+     "query": "stamp",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.25,
+    "end": 5.44,
+    "type": "photo",
+    "caption": "울산 HD가 새해 전날 발표한, 창단 43년 만의 첫 외국인 감독이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg",
+     "title": "View of Hyundai Heavy Industries’ Ulsan shipyard with its red gantry cranes, seen from Jujeon Beacon Mound on the coast …",
+     "query": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Heavy_Industries_Ulsan_Shipyard_from_Jujeon_Beacon_Mound_-_2023-07-24.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 5.44,
+    "end": 8.1,
+    "type": "place",
+    "caption": "울산 HD가 새해 전날 발표한, 창단 43년 만의 첫 외국인 감독이에요.",
+    "shot": 2,
+    "pop": [
+     "첫 외국인 감독"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 8.1,
+    "end": 10.16,
+    "type": "photo",
+    "caption": "호주 대표팀을 맡아, 북중미 월드컵 32강까지 올린 감독이죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Tim Ream Australia v USA 19 June 2026-235.jpg",
+     "title": "Tim Ream during United States v Australia on 19 June 2026 at the 2026 FIFA World Cup",
+     "query": "File:Tim Ream Australia v USA 19 June 2026-235.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Tim_Ream_Australia_v_USA_19_June_2026-235.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 10.16,
+    "end": 12.02,
+    "type": "photo",
+    "caption": "호주 대표팀을 맡아, 북중미 월드컵 32강까지 올린 감독이죠.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "title": "Tony Popovic during United States v Australia on 19 June 2026 at the 2026 FIFA World Cup",
+     "query": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Tony_Popovic_Australia_v_USA_19_June_2026-123.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 12.02,
+    "end": 15.49,
+    "type": "headline",
+    "caption": "그런데 호주축구협회는 이달 초까지도, 그를 '우리 사람'이라며 붙잡으려 했어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Tim Ream Australia v USA 19 June 2026-235.jpg",
+     "title": "Tim Ream during United States v Australia on 19 June 2026 at the 2026 FIFA World Cup",
+     "query": "File:Tim Ream Australia v USA 19 June 2026-235.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Tim_Ream_Australia_v_USA_19_June_2026-235.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 15.49,
+    "end": 16.47,
+    "type": "clip",
+    "caption": "그런데 호주축구협회는 이달 초까지도, 그를 '우리 사람'이라며 붙잡으려 했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "mics",
+     "title": "기자회견 마이크들과 터지는 플래시",
+     "query": "mics",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 5,
+    "start": 16.47,
+    "end": 19.14,
+    "type": "screen",
+    "caption": "울산도 사정이 있었어요. 올해 3위로 마치고, 김현석 감독과 한 시즌 만에 헤어졌거든요."
+   },
+   {
+    "n": 5,
+    "start": 19.14,
+    "end": 21.59,
+    "type": "photo",
+    "caption": "울산도 사정이 있었어요. 올해 3위로 마치고, 김현석 감독과 한 시즌 만에 헤어졌거든요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Hyundai heavy industries.jpg",
+     "title": "Hyundai Heavy Industries cranes and ship yard",
+     "query": "File:Hyundai heavy industries.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Hyundai_heavy_industries.jpg"
+    },
+    "pop": [
+     "한 시즌 만에"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 21.59,
+    "end": 27.13,
+    "type": "flow",
+    "caption": "그래서 구단은 탄탄한 수비 조직과 빠른 공격 전개, 그의 축구가 울산과 맞는다고 봤고요."
+   },
+   {
+    "n": 7,
+    "start": 27.13,
+    "end": 30.14,
+    "type": "clip",
+    "caption": "그런데 포포비치의 호주 계약은, 월드컵 직전에 맺은 짧은 계약이라 3월이면 끝나요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s12",
+     "title": "호주 대표팀 계약",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 7,
+    "start": 30.14,
+    "end": 32.14,
+    "type": "photo",
+    "caption": "그런데 포포비치의 호주 계약은, 월드컵 직전에 맺은 짧은 계약이라 3월이면 끝나요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "title": "Tony Popovic during United States v Australia on 19 June 2026 at the 2026 FIFA World Cup",
+     "query": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Tony_Popovic_Australia_v_USA_19_June_2026-123.jpg"
+    },
+    "pop": [
+     "3월"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 32.14,
+    "end": 35.16,
+    "type": "map",
+    "caption": "게다가 1월에 열려야 할 아시안컵은, 지역 안전 문제로 12월로 밀렸죠."
+   },
+   {
+    "n": 8,
+    "start": 35.16,
+    "end": 36.38,
+    "type": "clip",
+    "caption": "게다가 1월에 열려야 할 아시안컵은, 지역 안전 문제로 12월로 밀렸죠.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "gate",
+     "title": "진입 금지 표지가 달린 차단기가 내려와 막음",
+     "query": "gate",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 9,
+    "start": 36.38,
+    "end": 39.44,
+    "type": "photo",
+    "caption": "다시 계약할지 정해야 할 갈림길에서, 그는 클럽 축구를 골랐어요. 아주 힘든 결정이었다면서요.",
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "title": "Tony Popovic during United States v Australia on 19 June 2026 at the 2026 FIFA World Cup",
+     "query": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Tony_Popovic_Australia_v_USA_19_June_2026-123.jpg"
+    },
+    "pop": [
+     "클럽 축구"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 39.44,
+    "end": 42.11,
+    "type": "place",
+    "caption": "다시 계약할지 정해야 할 갈림길에서, 그는 클럽 축구를 골랐어요. 아주 힘든 결정이었다면서요.",
+    "shot": 2,
+    "beat": "answer"
+   },
+   {
+    "n": 10,
+    "start": 42.11,
+    "end": 44.74,
+    "type": "clip",
+    "caption": "그런데 그가 아시아를 제패한 2014년, 두 번 맞붙은 팀이 울산이에요.",
+    "beat": "twist",
+    "asset": {
+     "from": "pixabay",
+     "id": 103462,
+     "title": "soccer, football, match, stadium",
+     "tags": "soccer, football, match, stadium, sport, player, team, ball, pitch, goal, goalkeeper, crowd, fan, spectator, night, floodlight, live, competition, action, wide-…",
+     "query": "soccer stadium night crowd",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-103462/"
+    }
+   },
+   {
+    "n": 10,
+    "start": 44.74,
+    "end": 46.8,
+    "type": "headline",
+    "caption": "그런데 그가 아시아를 제패한 2014년, 두 번 맞붙은 팀이 울산이에요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg",
+     "title": "View of Hyundai Heavy Industries’ Ulsan shipyard with its red gantry cranes, seen from Jujeon Beacon Mound on the coast …",
+     "query": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Heavy_Industries_Ulsan_Shipyard_from_Jujeon_Beacon_Mound_-_2023-07-24.jpg"
+    }
+   },
+   {
+    "n": 11,
+    "start": 46.8,
+    "end": 49.86,
+    "type": "screen",
+    "caption": "4강에선 FC서울을 꺾고, 그해 호주 구단 처음으로 아시아 챔피언이 됐죠.",
+    "pop": [
+     "호주 구단 처음"
+    ]
+   },
+   {
+    "n": 11,
+    "start": 49.86,
+    "end": 51.16,
+    "type": "clip",
+    "caption": "4강에선 FC서울을 꺾고, 그해 호주 구단 처음으로 아시아 챔피언이 됐죠.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "trophy",
+     "title": "금빛 우승컵에 꽃가루가 날림",
+     "query": "trophy",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 12,
+    "start": 51.16,
+    "end": 53.67,
+    "type": "clip",
+    "caption": "그 FC서울이 올해, 10년 만에 K리그 정상에 올랐어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 239964,
+     "title": "stadium, soccer, football, aerial-view",
+     "tags": "stadium, soccer, football, aerial-view, drone, orbit, sports-venue, arena, football-field, soccer-field, green-grass, white-roof, architecture, urban, city, par…",
+     "query": "soccer stadium aerial",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-239964/"
+    },
+    "pop": [
+     "10년 만에"
+    ]
+   },
+   {
+    "n": 12,
+    "start": 53.67,
+    "end": 54.74,
+    "type": "place",
+    "caption": "그 FC서울이 올해, 10년 만에 K리그 정상에 올랐어요.",
+    "shot": 2
+   },
+   {
+    "n": 13,
+    "start": 54.74,
+    "end": 57.68,
+    "type": "screen",
+    "caption": "서울의 우승이 확정된 그날, 울산은 포항과 비기며 16점 뒤진 2위였고요."
+   },
+   {
+    "n": 13,
+    "start": 57.68,
+    "end": 59.7,
+    "type": "compare",
+    "caption": "서울의 우승이 확정된 그날, 울산은 포항과 비기며 16점 뒤진 2위였고요.",
+    "shot": 2
+   },
+   {
+    "n": 14,
+    "start": 59.7,
+    "end": 63.72,
+    "type": "map",
+    "caption": "울산은 1월 10일, 베트남 하노이 전지훈련으로 새 시즌을 시작해요."
+   },
+   {
+    "n": 15,
+    "start": 63.72,
+    "end": 67.48,
+    "type": "photo",
+    "caption": "12년 전 서울을 넘은 감독, 이제 울산에서 다시 넘어야 해요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "title": "Tony Popovic during United States v Australia on 19 June 2026 at the 2026 FIFA World Cup",
+     "query": "File:Tony Popovic Australia v USA 19 June 2026-123.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Tony_Popovic_Australia_v_USA_19_June_2026-123.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "월드컵 32강 대표팀 감독이 협회가 붙잡는데도 대표팀을 떠나 K리그 구단으로 왔다",
+  "gap": "왜 대표팀을 떠나 울산으로 왔나",
+  "answer": "월드컵 직전 맺은 단기 계약이 3월에 끝나고 아시안컵이 12월로 밀려, 다시 계약할지 정해야 하는 갈림길에서 클럽 축구를 골랐다",
+  "twist": "그런데 그가 2014년 아시아 정상에 설 때 조별리그에서 두 번 맞붙은 팀이 바로 울산이다 (4강 상대는 올해 K리그 챔피언 FC서울)",
+  "ending": "mirror"
+ }
+}

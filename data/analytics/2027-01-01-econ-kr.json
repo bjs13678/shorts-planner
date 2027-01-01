@@ -1,0 +1,372 @@
+{
+ "slug": "2027-01-01-econ-kr",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 76.176,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.26,
+    "type": "photo",
+    "caption": "손톱만 한 칩이, 한국 수출을 1조 달러 위로 올렸어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q - rear view.jpg",
+     "title": "Rear view of a Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q.",
+     "query": "File:Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q - rear view.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_8GB_DDR4-2400_ECC_Registered_RDIMM_M393A1G40EB1-CRC0Q_-_rear_view.jpg"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.26,
+    "end": 3.61,
+    "type": "clip",
+    "caption": "손톱만 한 칩이, 한국 수출을 1조 달러 위로 올렸어요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 23215,
+     "title": "container ship, cargo, shipping container, seaport",
+     "tags": "container ship, cargo, shipping container, seaport, port, cargo ship, logistics, freight, shipping, trade, import, export, crane, quay, aerial view, top-down, h…",
+     "query": "container ship top view port",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-23215/"
+    },
+    "pop": [
+     "1조 달러"
+    ]
+   },
+   {
+    "n": 2,
+    "start": 3.61,
+    "end": 5.67,
+    "type": "map",
+    "caption": "독일·미국·중국만 넘었던 선, 한국이 네 번째예요."
+   },
+   {
+    "n": 2,
+    "start": 5.67,
+    "end": 7.4,
+    "type": "photo",
+    "caption": "독일·미국·중국만 넘었던 선, 한국이 네 번째예요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Port of Incheon Pier 3 Gate.jpg",
+     "title": "Entrance to Incheon Port Pier 3, Filming while riding a bus passing in front of Inha University Hospital",
+     "query": "File:Port of Incheon Pier 3 Gate.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Port_of_Incheon_Pier_3_Gate.jpg"
+    },
+    "pop": [
+     "네 번째"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 7.4,
+    "end": 8.75,
+    "type": "photo",
+    "caption": "오늘 나온 작년 수출은 1조 1,931억 달러예요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:03 포스코터미널 CTS (1).jpg",
+     "title": "03 포스코터미널 CTS (1)",
+     "query": "File:03 포스코터미널 CTS (1).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:03_%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%84%B0%EB%AF%B8%EB%84%90_CTS_(1).jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 8.75,
+    "end": 11.09,
+    "type": "screen",
+    "caption": "오늘 나온 작년 수출은 1조 1,931억 달러예요.",
+    "shot": 2
+   },
+   {
+    "n": 4,
+    "start": 11.09,
+    "end": 15.06,
+    "type": "swarm",
+    "caption": "그런데 늘어난 수출의 4분의 3이, 반도체 한 품목이에요.",
+    "pop": [
+     "4분의 3"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 15.06,
+    "end": 18.5,
+    "type": "clip",
+    "caption": "12월 한 달은, 수출의 절반 넘게가 반도체였어요.",
+    "asset": {
+     "from": "cine",
+     "id": "chip",
+     "title": "AI 반도체와 회로 위로 신호가 흐름 (가상의 칩)",
+     "query": "chip",
+     "picked": "기획"
+    },
+    "pop": [
+     "절반"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 18.5,
+    "end": 22.68,
+    "type": "scale",
+    "caption": "그 한 달에, 작년 1년 치 반도체 수출의 절반 가까이를 팔았어요."
+   },
+   {
+    "n": 7,
+    "start": 22.68,
+    "end": 25.2,
+    "type": "photo",
+    "caption": "이 칩은 D램, 컴퓨터가 일하는 동안 잠깐 기억해 두는 칩이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:SK hynix 8 GB DDR5-4800 SO-DIMM HMCG66MEBSA092N.jpg",
+     "title": "SK hynix 8 GB DDR5-4800 SO-DIMM HMCG66MEBSA092N.",
+     "query": "File:SK hynix 8 GB DDR5-4800 SO-DIMM HMCG66MEBSA092N.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:SK_hynix_8_GB_DDR5-4800_SO-DIMM_HMCG66MEBSA092N.jpg"
+    },
+    "pop": [
+     "D램"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 25.2,
+    "end": 26.96,
+    "type": "clip",
+    "caption": "이 칩은 D램, 컴퓨터가 일하는 동안 잠깐 기억해 두는 칩이에요.",
+    "shot": 2,
+    "asset": {
+     "from": "real3d",
+     "id": "s11",
+     "title": "D램 메모리",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 8,
+    "start": 26.96,
+    "end": 29.1,
+    "type": "clip",
+    "caption": "산업부가 꼽은 까닭은 AI예요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 14900,
+     "title": "network, ethernet cable, network switch, data center",
+     "tags": "network, ethernet cable, network switch, data center, server rack, internet, data, connection, hardware, port, LED, indicator light, blue light, close-up, netwo…",
+     "query": "network cables server data center",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-14900/"
+    },
+    "pop": [
+     "AI"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 29.1,
+    "end": 32.4,
+    "type": "photo",
+    "caption": "AI 데이터센터들이, 이 메모리를 한꺼번에 찾았어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Exterior view of the main gate, Google's Taiwan data center in Xianxi, Changhua, as taken on 7 March 2021.jpg",
+     "title": "Exterior view of the main gate, Google's Taiwan data center in Xianxi, Changhua, as taken on 7 March 2021.",
+     "query": "File:Exterior view of the main gate, Google's Taiwan data center in Xianxi, Changhua, as taken on 7 March 2021.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Exterior_view_of_the_main_gate,_Google%27s_Taiwan_data_center_in_Xianxi,_Changhua,_as_taken_on_7_March_2021.jpg"
+    }
+   },
+   {
+    "n": 10,
+    "start": 32.4,
+    "end": 35.74,
+    "type": "photo",
+    "caption": "그런데 같은 칩인데, 만들어 파는 쪽은 웃었고,",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung headquarters.jpg",
+     "title": "The Samsung headquarters",
+     "query": "File:Samsung headquarters.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_headquarters.jpg"
+    }
+   },
+   {
+    "n": 11,
+    "start": 35.74,
+    "end": 39.55,
+    "type": "clip",
+    "caption": "사서 휴대폰을 만드는 쪽은, 수요가 줄었대요. 왜일까요?",
+    "asset": {
+     "from": "real3d",
+     "id": "s15",
+     "title": "휴대폰",
+     "picked": "기획"
+    },
+    "pop": [
+     "휴대폰"
+    ]
+   },
+   {
+    "n": 12,
+    "start": 39.55,
+    "end": 42.39,
+    "type": "screen",
+    "caption": "답은 칩 값이에요. 칩 하나 값이, 1년 새 여섯 배 넘게 뛰었어요.",
+    "beat": "answer",
+    "pop": [
+     "칩 값"
+    ]
+   },
+   {
+    "n": 12,
+    "start": 42.39,
+    "end": 44.12,
+    "type": "chart",
+    "caption": "답은 칩 값이에요. 칩 하나 값이, 1년 새 여섯 배 넘게 뛰었어요.",
+    "shot": 2,
+    "beat": "answer"
+   },
+   {
+    "n": 13,
+    "start": 44.12,
+    "end": 47.78,
+    "type": "clip",
+    "caption": "그런데 12월, 그 칩 값이 아홉 달 만에 처음 내려갔어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "cine",
+     "id": "coins_fall",
+     "title": "높이 쌓인 금화 탑이 와르르 무너져 앞으로 쏟아짐",
+     "query": "coins_fall",
+     "picked": "기획"
+    },
+    "pop": [
+     "처음"
+    ]
+   },
+   {
+    "n": 14,
+    "start": 47.78,
+    "end": 49.96,
+    "type": "stat",
+    "caption": "한 달 새 10% 가까이 빠졌어요.",
+    "asset": {
+     "from": "cine",
+     "id": "gold",
+     "title": "층층이 쌓인 금괴",
+     "query": "gold",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 15,
+    "start": 49.96,
+    "end": 53.95,
+    "type": "headline",
+    "caption": "조사 회사 트렌드포스는, 12월엔 사려는 곳이 주춤했대요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB - front view.jpg",
+     "title": "Front view of a Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB.",
+     "query": "File:Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB - front view.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_32GB_DDR4-2133_ECC_LRDIMM_M386A4G40DM0-CPB_-_front_view.jpg"
+    }
+   },
+   {
+    "n": 16,
+    "start": 53.95,
+    "end": 57.69,
+    "type": "screen",
+    "caption": "사는 쪽도 파는 쪽도, 내년 물량부터 따지기 시작했거든요.",
+    "pop": [
+     "내년 물량"
+    ]
+   },
+   {
+    "n": 17,
+    "start": 57.69,
+    "end": 61.47,
+    "type": "source",
+    "caption": "산업부도 12월엔, 연말에 몰아 보낸 물량이 섞였다고 했어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 29021,
+     "title": "shipping container, container yard, port, cargo",
+     "tags": "shipping container, container yard, port, cargo, freight, logistics, container handler, crane, gantry crane, transport, shipping, dock, import, export, industry…",
+     "query": "container crane port",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-29021/"
+    },
+    "pop": [
+     "연말"
+    ]
+   },
+   {
+    "n": 18,
+    "start": 61.47,
+    "end": 67.05,
+    "type": "flow",
+    "caption": "그래서 수출의 절반 가까이가 칩인 지금은, 칩 값이 흔들리면 수출 숫자도 같이 흔들려요."
+   },
+   {
+    "n": 19,
+    "start": 67.05,
+    "end": 70.08,
+    "type": "source",
+    "caption": "이 칩 값은 정부 수출 성적표에도 같이 실려요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Hyundai Opal (IMO 8705448) Busan 2006.jpg",
+     "title": "Container ship Hyundai Opal in Busan port, South Korea, 29 March 2006",
+     "query": "File:Hyundai Opal (IMO 8705448) Busan 2006.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Opal_(IMO_8705448)_Busan_2006.jpg"
+    }
+   },
+   {
+    "n": 20,
+    "start": 70.08,
+    "end": 72.43,
+    "type": "place",
+    "caption": "새해 첫 증시는 1월 4일에 열려요."
+   },
+   {
+    "n": 21,
+    "start": 72.43,
+    "end": 76.18,
+    "type": "photo",
+    "caption": "1조 달러를 올린 것도, 흔들 수 있는 것도 이 칩 값이에요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q - rear view.jpg",
+     "title": "Rear view of a Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q.",
+     "query": "File:Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q - rear view.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_8GB_DDR4-2400_ECC_Registered_RDIMM_M393A1G40EB1-CRC0Q_-_rear_view.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "수출 1조 달러라는 큰 숫자를 손톱만 한 메모리 칩 한 종류가 만들었다",
+  "gap": "그 작은 칩이 어떻게 (무엇 때문에)",
+  "answer": "AI 데이터센터 수요로 D램 칩 하나 값이 작년 평균 7.7달러에서 4분기 49달러로 여섯 배 넘게 뛰었다",
+  "twist": "그런데 12월, 그 칩 값이 아홉 달 만에 처음 내려갔다(51달러→46달러)",
+  "ending": "mirror"
+ }
+}

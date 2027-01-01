@@ -1,0 +1,717 @@
+{
+ "date": "2027-01-01",
+ "slug": "2027-01-01-econ-kr",
+ "account": "econ",
+ "niche": "market",
+ "label": "한국 수출",
+ "post_time": "18:00",
+ "auto_publish": true,
+ "topic": "한국 2026년 수출 1조 1,931억 달러(+68.2%, 11/19 정부 발표 기준 독일·미국·중국 다음 네 번째로 1조 달러): 늘어난 수출의 4분의 3이 반도체(연간 5,342억 달러, 44.8%; 12월 52.7%). 산업부가 꼽은 까닭은 AI 서버 수요와 메모리 값 — DDR5 16Gb 칩 2025 평균 7.7달러 → 2026 4분기 49달러(여섯 배 넘게). 그런데 12월 46달러로 11월 51달러보다 9.8% 내려 아홉 달 만의 첫 하락(트렌드포스: 12월 구매 주춤, 내년 물량 협상으로 관심 이동). 칩을 사서 휴대폰·디스플레이를 만드는 쪽은 수요 둔화(산업부). 새해 첫 증시 1월 4일 10시",
+ "title_bar": "손톱만 한 칩이\n어떻게 1조를?",
+ "story": {
+  "clash": "수출 1조 달러라는 큰 숫자를 손톱만 한 메모리 칩 한 종류가 만들었다",
+  "gap": "그 작은 칩이 어떻게 (무엇 때문에)",
+  "answer": "AI 데이터센터 수요로 D램 칩 하나 값이 작년 평균 7.7달러에서 4분기 49달러로 여섯 배 넘게 뛰었다",
+  "twist": "그런데 12월, 그 칩 값이 아홉 달 만에 처음 내려갔다(51달러→46달러)",
+  "ending": "mirror"
+ },
+ "footnote": "2027.01.01 발표·보도 기준 · 투자 권유가 아닌 정보 제공 목적 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "sources": [
+  "산업통상부 '2026년 12월 및 연간 수출입 동향'(네이트 게재) 2027-01-01 https://m.news.nate.com/view/20270101n08109",
+  "뉴스로드 2027-01-01 http://www.newsroad.co.kr/news/articleView.html?idxno=70623",
+  "신아일보 2027-01-01 https://www.shinailbo.co.kr/news/articleView.html?idxno=5101509",
+  "VLSI Korea 2027-01-01 https://www.vlsi.kr/en/korea-semiconductor-exports-december-2026-flash-en/",
+  "shattered.io(서울경제·트렌드포스 인용) 2027-01-01 https://shattered.io/dram-contract-prices-december-ddr5-chip-9-8-percent-nand-13-9-percent-module-flat-jan-1/",
+  "와우테일 2026-11-19 https://wowtale.net/2026/11/19/268352/",
+  "머니투데이 2026-12-30 https://www.mt.co.kr/stock/2026/12/30/2026123014330814201"
+ ],
+ "scenes": [
+  {
+   "say": "손톱만 한 칩이, 한국 수출을 일조 달러 위로 올렸어요.",
+   "caption": "손톱만 한 칩이, 한국 수출을 1조 달러 위로 올렸어요.",
+   "pop": [
+    "1조 달러"
+   ],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q - rear view.jpg"
+    },
+    "focus": [
+     0.45,
+     0.47
+    ],
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.42,
+      0.47
+     ],
+     "size": 0.28
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "chip"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "src": {
+      "stock": "container ship top view port",
+      "id": 23215
+     },
+     "cue": "한국 수출을",
+     "fallback": {
+      "type": "photo",
+      "src": {
+       "commons": "File:03 포스코터미널 CTS (1).jpg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "독일, 미국, 중국만 넘었던 선이에요. 한국이 네 번째예요.",
+   "caption": "독일·미국·중국만 넘었던 선, 한국이 네 번째예요.",
+   "pop": [
+    "네 번째"
+   ],
+   "visual": {
+    "type": "map",
+    "title": "수출 1조 달러 나라",
+    "countries": [
+     "DEU",
+     "USA",
+     "CHN",
+     "KOR"
+    ],
+    "places": [
+     {
+      "name": "한국",
+      "at": [
+       126.98,
+       37.57
+      ]
+     }
+    ],
+    "note": "2026.11.19 정부 발표 기준"
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Port of Incheon Pier 3 Gate.jpg"
+     },
+     "cue": "한국이",
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "trophy"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "오늘 나온 작년 수출은 일조 천구백삼십일억 달러예요.",
+   "caption": "오늘 나온 작년 수출은 1조 1,931억 달러예요.",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:03 포스코터미널 CTS (1).jpg"
+    },
+    "focus": [
+     0.74,
+     0.5
+    ],
+    "title": "2026년 수출",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "earth"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "ticker",
+     "cue": "1조",
+     "title": "2026년 수출",
+     "text": "연간 실적",
+     "date": "2027.1.1",
+     "rows": [
+      {
+       "name": "연간 수출",
+       "value": "1조1,931억$",
+       "change": "+68.2%"
+      }
+     ],
+     "source": "산업통상부"
+    }
+   ]
+  },
+  {
+   "say": "그런데 늘어난 수출의 사분의 삼이, 반도체 한 품목이에요.",
+   "caption": "그런데 늘어난 수출의 4분의 3이, 반도체 한 품목이에요.",
+   "pop": [
+    "4분의 3"
+   ],
+   "visual": {
+    "type": "swarm",
+    "mode": "fill",
+    "title": "늘어난 수출 중 반도체",
+    "total": 100,
+    "part": 75,
+    "icon": "coin"
+   }
+  },
+  {
+   "say": "십이월 한 달은, 수출의 절반 넘게가 반도체였어요.",
+   "caption": "12월 한 달은, 수출의 절반 넘게가 반도체였어요.",
+   "pop": [
+    "절반"
+   ],
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "chip"
+    },
+    "fallback": {
+     "type": "photo",
+     "src": {
+      "commons": "File:SK hynix 8 GB DDR5-4800 SO-DIMM HMCG66MEBSA092N.jpg"
+     }
+    }
+   }
+  },
+  {
+   "say": "그 한 달에, 작년 일 년 치 반도체 수출의 절반 가까이를 팔았어요.",
+   "caption": "그 한 달에, 작년 1년 치 반도체 수출의 절반 가까이를 팔았어요.",
+   "pop": [],
+   "visual": {
+    "type": "scale",
+    "title": "반도체 수출",
+    "items": [
+     {
+      "label": "올해 12월",
+      "value": 744.5,
+      "text": "744억$",
+      "shape": "coins"
+     },
+     {
+      "label": "작년 1년",
+      "value": 1734,
+      "text": "1,734억$",
+      "shape": "coins"
+     }
+    ]
+   }
+  },
+  {
+   "say": "이 칩은 디램, 컴퓨터가 일하는 동안 잠깐 기억해 두는 칩이에요.",
+   "caption": "이 칩은 D램, 컴퓨터가 일하는 동안 잠깐 기억해 두는 칩이에요.",
+   "pop": [
+    "D램"
+   ],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:SK hynix 8 GB DDR5-4800 SO-DIMM HMCG66MEBSA092N.jpg"
+    },
+    "focus": [
+     0.35,
+     0.3
+    ],
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.27,
+      0.2
+     ],
+     "size": 0.3,
+     "when": "D램"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "chip"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "object",
+     "cue": "잠깐",
+     "title": "D램 메모리",
+     "motion": "float",
+     "stage": "dark",
+     "view": "orbit",
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        4.4,
+        3.1,
+        0.12
+       ],
+       "pos": [
+        0,
+        1.6,
+        0
+       ],
+       "color": "#1E6B3A",
+       "finish": "matte"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.32,
+        0.35,
+        0.125
+       ],
+       "pos": [
+        -1.9,
+        0.2,
+        0
+       ],
+       "color": "#C9A74A",
+       "finish": "gold",
+       "repeat": {
+        "n": 8,
+        "step": [
+         0.36,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.32,
+        0.35,
+        0.125
+       ],
+       "pos": [
+        1.0,
+        0.2,
+        0
+       ],
+       "color": "#C9A74A",
+       "finish": "gold",
+       "repeat": {
+        "n": 3,
+        "step": [
+         0.36,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "shape": "box",
+       "size": [
+        1.1,
+        1.25,
+        0.2
+       ],
+       "pos": [
+        -1.35,
+        1.75,
+        0.12
+       ],
+       "color": "#15181E",
+       "finish": "matte",
+       "repeat": {
+        "n": 3,
+        "step": [
+         1.35,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.28,
+        0.18,
+        0.14
+       ],
+       "pos": [
+        -1.6,
+        2.85,
+        0.08
+       ],
+       "color": "#B9BCC4",
+       "finish": "metal",
+       "repeat": {
+        "n": 4,
+        "step": [
+         1.05,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.5,
+        0.3,
+        0.1
+       ],
+       "pos": [
+        1.5,
+        0.75,
+        0.08
+       ],
+       "color": "#2B2F37",
+       "finish": "matte"
+      }
+     ],
+     "callouts": [
+      {
+       "text": "D램 칩",
+       "at": [
+        -1.35,
+        1.75,
+        0.25
+       ]
+      },
+      {
+       "text": "꽂는 단자",
+       "at": [
+        -1.0,
+        0.2,
+        0.1
+       ]
+      }
+     ],
+     "note": "생김새를 단순화한 모형"
+    }
+   ]
+  },
+  {
+   "say": "산업부가 꼽은 까닭은 에이아이예요.",
+   "caption": "산업부가 꼽은 까닭은 AI예요.",
+   "pop": [
+    "AI"
+   ],
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "network cables server data center",
+     "id": 14900
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "robot"
+     }
+    }
+   }
+  },
+  {
+   "say": "에이아이 데이터센터들이, 이 메모리를 한꺼번에 찾았어요.",
+   "caption": "AI 데이터센터들이, 이 메모리를 한꺼번에 찾았어요.",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Exterior view of the main gate, Google's Taiwan data center in Xianxi, Changhua, as taken on 7 March 2021.jpg"
+    },
+    "focus": [
+     0.65,
+     0.5
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "robot"
+     }
+    }
+   }
+  },
+  {
+   "say": "그런데 같은 칩인데, 만들어 파는 쪽은 웃었고,",
+   "caption": "그런데 같은 칩인데, 만들어 파는 쪽은 웃었고,",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Samsung headquarters.jpg"
+    },
+    "focus": [
+     0.4,
+     0.4
+    ],
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "chip"
+     }
+    }
+   }
+  },
+  {
+   "say": "사서 휴대폰을 만드는 쪽은, 수요가 줄었대요. 왜일까요?",
+   "caption": "사서 휴대폰을 만드는 쪽은, 수요가 줄었대요. 왜일까요?",
+   "pop": [
+    "휴대폰"
+   ],
+   "visual": {
+    "type": "object",
+    "title": "휴대폰",
+    "motion": "turntable",
+    "stage": "light",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "ui": {
+       "title": "수요 둔화",
+       "sub": "메모리 값 상승 영향",
+       "rows": [
+        [
+         "판단",
+         "산업통상부"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "say": "답은 칩 값이에요. 칩 하나 값이, 일 년 새 여섯 배 넘게 뛰었어요.",
+   "caption": "답은 칩 값이에요. 칩 하나 값이, 1년 새 여섯 배 넘게 뛰었어요.",
+   "pop": [
+    "칩 값"
+   ],
+   "beat": "answer",
+   "visual": {
+    "type": "screen",
+    "kind": "ticker",
+    "title": "D램 칩 한 개 값",
+    "text": "DDR5 16Gb",
+    "date": "2026",
+    "rows": [
+     {
+      "name": "2025년 평균",
+      "value": "7.7달러",
+      "change": ""
+     },
+     {
+      "name": "2026년 4분기",
+      "value": "49달러",
+      "change": "+536%"
+     }
+    ],
+    "source": "산업통상부"
+   },
+   "shots": [
+    {
+     "type": "chart",
+     "cue": "여섯 배",
+     "title": "D램 칩 값(달러)",
+     "series": [
+      {
+       "label": "25년평균",
+       "value": 7.7
+      },
+      {
+       "label": "1분기",
+       "value": 29.8
+      },
+      {
+       "label": "2분기",
+       "value": 37.5
+      },
+      {
+       "label": "3분기",
+       "value": 46.5
+      },
+      {
+       "label": "4분기",
+       "value": 49.0
+      }
+     ],
+     "unit": "달러",
+     "source": "산업통상부",
+     "url": "https://m.news.nate.com/view/20270101n08109",
+     "note": "DDR5 16Gb 고정거래가격"
+    }
+   ]
+  },
+  {
+   "say": "그런데 십이월, 그 칩 값이 아홉 달 만에 처음 내려갔어요.",
+   "caption": "그런데 12월, 그 칩 값이 아홉 달 만에 처음 내려갔어요.",
+   "pop": [
+    "처음"
+   ],
+   "beat": "twist",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "coins_fall"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "domino"
+     }
+    }
+   }
+  },
+  {
+   "say": "한 달 새 십 퍼센트 가까이 빠졌어요.",
+   "caption": "한 달 새 10% 가까이 빠졌어요.",
+   "pop": [],
+   "visual": {
+    "type": "stat",
+    "label": "12월 D램 칩 값",
+    "value": "46",
+    "unit": "달러",
+    "delta": "-9.8%",
+    "trend": "down",
+    "note": "11월 51달러 · 트렌드포스 조사",
+    "bg": {
+     "cine": "gold"
+    }
+   }
+  },
+  {
+   "say": "조사 회사 트렌드포스는, 십이월엔 사려는 곳이 주춤했대요.",
+   "caption": "조사 회사 트렌드포스는, 12월엔 사려는 곳이 주춤했대요.",
+   "pop": [],
+   "visual": {
+    "type": "headline",
+    "kicker": "트렌드포스 조사",
+    "lines": [
+     "12월 칩 구매",
+     "주춤했다"
+    ],
+    "highlight": "주춤했다",
+    "sub": "2027.1.1 보도 기준",
+    "bg": {
+     "commons": "File:Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB - front view.jpg"
+    }
+   }
+  },
+  {
+   "say": "사는 쪽도 파는 쪽도, 내년 물량부터 따지기 시작했거든요.",
+   "caption": "사는 쪽도 파는 쪽도, 내년 물량부터 따지기 시작했거든요.",
+   "pop": [
+    "내년 물량"
+   ],
+   "visual": {
+    "type": "screen",
+    "kind": "alerts",
+    "title": "메모리 소식",
+    "date": "1월 1일 금요일",
+    "alerts": [
+     {
+      "app": "뉴스",
+      "title": "D램 12월 구매 주춤",
+      "text": "2027년 물량으로 관심 이동",
+      "time": "09:00"
+     }
+    ]
+   }
+  },
+  {
+   "say": "산업부도 십이월엔, 연말에 몰아 보낸 물량이 섞였다고 했어요.",
+   "caption": "산업부도 12월엔, 연말에 몰아 보낸 물량이 섞였다고 했어요.",
+   "pop": [
+    "연말"
+   ],
+   "visual": {
+    "type": "source",
+    "outlet": "뉴스로드",
+    "date": "01.01",
+    "headline": "지난해 수출 1.2조 달러…12월 반도체 수출 745억 달러 ‘역대 최대’",
+    "highlight": "745억 달러",
+    "quote": "AI 인프라 투자 확대에 따른 수요가 이어진 데다 연말 출하량이 집중된 영향이다.",
+    "url": "http://www.newsroad.co.kr/news/articleView.html?idxno=70623",
+    "bg": {
+     "stock": "container crane port",
+     "id": 29021,
+     "video": true
+    }
+   }
+  },
+  {
+   "say": "그래서 수출의 절반 가까이가 칩인 지금은, 칩 값이 흔들리면 수출 숫자도 같이 흔들려요.",
+   "caption": "그래서 수출의 절반 가까이가 칩인 지금은, 칩 값이 흔들리면 수출 숫자도 같이 흔들려요.",
+   "pop": [],
+   "visual": {
+    "type": "flow",
+    "title": "이렇게 이어져요",
+    "steps": [
+     {
+      "text": "D램 칩 값",
+      "sub": "12월 -9.8%"
+     },
+     {
+      "text": "반도체 수출",
+      "sub": "연간 수출의 44.8%"
+     },
+     "한국 수출 숫자"
+    ]
+   }
+  },
+  {
+   "say": "이 칩 값은 정부 수출 성적표에도 같이 실려요.",
+   "caption": "이 칩 값은 정부 수출 성적표에도 같이 실려요.",
+   "pop": [],
+   "visual": {
+    "type": "source",
+    "outlet": "산업통상부",
+    "date": "01.01",
+    "headline": "2026년 12월 및 연간 수출입 동향",
+    "official": true,
+    "url": "https://m.news.nate.com/view/20270101n08109",
+    "bg": {
+     "commons": "File:Hyundai Opal (IMO 8705448) Busan 2006.jpg"
+    }
+   }
+  },
+  {
+   "say": "새해 첫 증시는 일월 사일에 열려요.",
+   "caption": "새해 첫 증시는 1월 4일에 열려요.",
+   "pop": [],
+   "visual": {
+    "type": "place",
+    "place": "exchange",
+    "title": "새해 첫 거래일",
+    "board": [
+     "1월 4일 오전 10시 개장"
+    ]
+   }
+  },
+  {
+   "say": "일조 달러를 올린 것도, 흔들 수 있는 것도 이 칩 값이에요.",
+   "caption": "1조 달러를 올린 것도, 흔들 수 있는 것도 이 칩 값이에요.",
+   "pop": [],
+   "visual": {
+    "type": "again",
+    "mark": {
+     "shape": "stamp",
+     "text": "칩 값",
+     "at": [
+      0.5,
+      0.3
+     ],
+     "size": 0.55,
+     "when": "흔들 수"
+    }
+   }
+  }
+ ]
+}

@@ -30,38 +30,34 @@
    "say": "메타 안경이 판매 금지된 건, 안 산 사람 때문이에요.",
    "caption": "메타 안경이 판매 금지된 건, 안 산 사람 때문이에요.",
    "visual": {
-    "type": "photo",
+    "type": "clip",
     "src": {
-     "commons": "File:Meta Glasses - 4.jpg"
-    },
-    "focus": [
-     0.5,
-     0.45
-    ],
-    "mark": {
-     "shape": "stamp",
-     "text": "판매 금지",
-     "when": "판매"
+     "cine": "stamp"
     },
     "fallback": {
-     "type": "clip",
-     "src": {
-      "cine": "stamp"
-     }
+     "type": "hook",
+     "lines": [
+      "메타 안경",
+      "판매 금지"
+     ],
+     "highlight": "판매 금지"
     }
    },
    "shots": [
     {
-     "type": "clip",
+     "type": "photo",
      "src": {
-      "stock": "pedestrian walking city street low-angle",
-      "id": 1694
+      "commons": "File:Meta Glasses - 4.jpg"
      },
      "cue": "안 산",
+     "focus": [
+      0.5,
+      0.45
+     ],
      "fallback": {
       "type": "clip",
       "src": {
-       "cine": "earth"
+       "cine": "phone"
       }
      }
     }
@@ -563,9 +559,9 @@
     {
      "type": "clip",
      "src": {
-      "cine": "stamp"
+      "stock": "contract signing lawyer court document",
+      "id": 198890
      },
-     "title": "소송 접수",
      "cue": "막는",
      "fallback": {
       "type": "clip",
@@ -2607,7 +2603,8 @@
      ],
      "size": 0.3,
      "when": "찍힌"
-    }
+    },
+    "pic": 2
    }
   }
  ]

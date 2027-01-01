@@ -5,6 +5,7 @@
 "cue"가 있으면 그 말을 하는 순간에, 없으면 시간을 고르게 나눠 가까운 말머리에서 바뀐다. 소리와 자막은 끊기지 않고 이어진다.
 
 미러링(첫 장면을 마지막에 다시 보여 주기)은 {"type": "again"}으로 적는다. 첫 그림이 되감기와 함께 다시 나온다.
+첫 장면의 둘째 그림(움직이는 그림 다음에 나온 주인공 사진)을 다시 보여 주려면 {"type": "again", "pic": 2}로 적는다.
 장면의 "beat"는 이야기에서 맡은 자리다: "answer"(궁금증이 풀리는 장면), "twist"(풀린 바로 다음의 반전).
 
 영상을 만들 때는 그림마다 한 장면으로 펴서(flatten) 자료를 받고, 말 시각을 알게 된 뒤 자막 시각을 나눠 준다(split).
@@ -27,12 +28,15 @@ BEDS = {"crowd", "city", "factory", "room", "rain", "clock", "heartbeat", "관�
 
 def again(spec):
     """{"type": "again"}을 첫 장면의 그림으로 바꾼다 (제자리에서). 큰 글자와 옛 표시는 빼고, 새로 적은 표시만 붙인다."""
-    first = (spec["scenes"][0].get("visual") or {}) if spec.get("scenes") else {}
+    opening = spec["scenes"][0] if spec.get("scenes") else {}
+    pics = json.loads(json.dumps([v for v in [opening.get("visual"), *(opening.get("shots") if isinstance(opening.get("shots"), list) else [])] if isinstance(v, dict)] or [{}]))
     for sc in spec.get("scenes") or []:
         for v in [sc.get("visual"), *(sc.get("shots") if isinstance(sc.get("shots"), list) else [])]:
             if not isinstance(v, dict) or v.get("type") != "again":
                 continue
             mine = {k: v[k] for k in ("mark", "cue", "focus", "title") if k in v}
+            n = v.get("pic")
+            first = pics[n - 1] if isinstance(n, int) and 1 <= n <= len(pics) else pics[0]
             v.clear()
             if first.get("type") in (None, "again"):
                 v.update({"type": "message", "lines": [(spec.get("title_bar") or spec.get("topic") or "").split("\n")[0][:10]], **mine})

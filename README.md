@@ -29,6 +29,8 @@
 | `board/index.html` | 실행 보드 페이지 원본 |
 | `scripts/video/tts.py` | 장면별 내레이션 (VoiceStudio 기본 엔진 OmniVoice). `assets/voices/`의 기준 목소리를 복제해 매일 같은 목소리를 낸다. 녹음 뒤 `--tempo`로 말을 당기고, 반전 장면 앞에는 한 박자 쉼을 넣는다 |
 | `scripts/video/shots.py` | 말 하나가 이어지는 동안 바뀌는 그림(`shots`)을 그림마다 한 장면으로 풀고, 자막 속 말에 맞춰 바뀌는 시각을 정한다. 첫 장면 되감기(`again`)도 여기서 푼다 |
+| `scripts/scoreboard.py` | **우리 성과표**: 계정마다 최근 7편과 그 앞 7편, 잘 붙잡은 시작과 놓친 시작, 교훈별로 지킨 편과 어긴 편의 숫자를 보여 준다. 기획 비서가 주제를 고르기 전에 돌린다 |
+| `scripts/video/lesson_checks.py` | **교훈 검사 표** 읽기: 기획 비서가 `data/lesson_checks.json`에 넣은 교훈을 `story_check.py`가 다음 편부터 검사한다 (칸 설명은 파일 맨 위) |
 | `scripts/video/story_check.py` | **이야기 검사**: 길이, 첫 문장·첫 그림, 답·반전·결말 자리, 그림 바뀌는 빠르기, 진짜 사진 수, 3일 안 겹친 자료를 보고 '고칠 것'과 '살펴볼 것'을 알려 준다: `python3 scripts/video/story_check.py <slug>`. 게시를 막지는 않는다 |
 | `video/` | **3D 렌더러** (Remotion + Three.js). 3D 소품(동전·화살표·캔들 차트·AI 칩·휴대폰·지구본 등)이 움직이며 설명하고, 블록 캐릭터가 실제 있었던 행동을 재연하는(`act` 장면: 단상 인사·악수·서명 등, 동작은 `video/src/three/acting.ts`) 영상. 테마 `neon`, `clay`, `news`. 배경음악·효과음은 `video/public/music`, `sfx` (earshot으로 만든 무료 음원, 출처 표기 불필요) |
 | `scripts/video/assets.py` | **실제 자료** 내려받기. 영상 만들기 전에 장면의 사진·영상을 이용 조건(위키미디어 공용 PD·CC0·CC BY·CC BY-SA, Pixabay·Pexels, 공공누리 제1유형)을 다시 확인하고 받는다. 못 쓰면 그 장면은 3D로 바뀐다. 기획 때 사진 후보 찾기: `python3 scripts/video/assets.py find "검색어"` |

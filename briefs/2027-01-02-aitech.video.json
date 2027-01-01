@@ -1,0 +1,606 @@
+{
+ "date": "2027-01-02",
+ "slug": "2027-01-02-aitech",
+ "account": "aitech",
+ "topic": "멀쩡한 중고폰이 개통 안 될 수 있는 이유: 폰마다 IMEI(15자리 고유 번호)가 있고 분실·도난 신고된 폰은 이 번호로 개통이 막힌다. 판 사람이 판 뒤에 분실 신고(정부 예: 보험금)하면 산 사람 폰이 막힘(예전엔 민사 소송). 그런데 '중고폰 거래사실 확인서'(과기정통부, 2025.5.28~)가 있으면 KAIT에 차단 해제 요청 가능. 받는 법: *#06#로 IMEI → 중고단말 안심거래 누리집 분실·도난 조회 → 모델명·거래일·금액 → 두 사람 본인 확인 → 즉시 발급. 배경: 새 폰 값 인상 예고, 2025년 개인 간 중고폰 거래 681만 대(KISDI)",
+ "niche": "tech",
+ "label": "폰 꿀팁",
+ "auto_publish": true,
+ "title_bar": "멀쩡한 중고폰\n왜 막힐까?",
+ "story": {
+  "clash": "멀쩡하게 켜지는 중고폰인데 개통이 막힐 수 있다",
+  "gap": "왜 (고장도 가짜도 아닌데)",
+  "answer": "판 사람이 판 뒤에 분실 신고를 하면, IMEI로 산 사람 폰의 개통이 막힌다",
+  "twist": "그런데 거래사실 확인서가 있으면 막힌 폰을 다시 풀어 달라고 할 수 있다",
+  "ending": "mirror"
+ },
+ "footnote": "2027.01.02 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "scenes": [
+  {
+   "say": "멀쩡한 중고폰을 샀는데, 개통을 못 할 수 있어요.",
+   "caption": "멀쩡한 중고폰을 샀는데, 개통을 못 할 수 있어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "gate"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "phone hands coat street",
+      "id": 142641
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:IPhone Duo в цвете Night Sky.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "phone hands coat street",
+       "id": 142641
+      }
+     },
+     "cue": "개통을",
+     "title": "중고로 산 폰",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "mark": {
+      "shape": "stamp",
+      "text": "개통?",
+      "at": [
+       0.5,
+       0.2
+      ],
+      "size": 0.5
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "고장도 아니고 가짜 폰도 아니에요. 판 사람이 한 일 때문이죠.",
+   "caption": "고장도 아니고 가짜 폰도 아니에요. 판 사람이 한 일 때문이죠.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "phone hands coat street",
+     "id": 142641
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "phone"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "판 사람이",
+     "src": {
+      "stock": "smartphone phone hand scrolling",
+      "id": 3180
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "phone hands coat street",
+       "id": 142641
+      }
+     }
+    }
+   ],
+   "pop": "판사람"
+  },
+  {
+   "say": "새 폰 값을 올리겠다는 소식이 이어지면서, 중고폰 시장은 커지고 있어요.",
+   "caption": "새 폰 값을 올리겠다는 소식이 이어지면서, 중고폰 시장은 커지고 있어요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Iphone duo in apple nanjing east store shanghai.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "phone hands coat street",
+      "id": 142641
+     }
+    },
+    "title": "새 폰 값 인상 예고",
+    "focus": [
+     0.5,
+     0.45
+    ]
+   },
+   "shots": [
+    {
+     "type": "stat",
+     "cue": "중고폰 시장은",
+     "label": "개인 간 중고폰 거래",
+     "value": "681",
+     "unit": "만 대",
+     "trend": "up",
+     "note": "2025년 · KISDI 추정",
+     "bg": {
+      "commons": "File:Iphone duo in apple nanjing east store shanghai.jpg"
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "폰마다 아이엠이아이라는 열다섯 자리 고유 번호가 있어요. 전화 화면에 별 샵 공 육 샵을 누르면 떠요.",
+   "caption": "폰마다 IMEI라는 15자리 고유 번호가 있어요. 전화 화면에 *#06#을 누르면 떠요.",
+   "visual": {
+    "type": "object",
+    "title": "폰마다 다른 번호",
+    "view": "orbit",
+    "stage": "light",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "ui": {
+       "title": "*#06#",
+       "sub": "IMEI 15자리",
+       "rows": [
+        [
+         "IMEI",
+         "○○○○○○○○○○○○○○○"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "전화 화면에",
+     "src": {
+      "stock": "smartphone phone finger touch screen",
+      "id": 103
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "phone hands coat street",
+       "id": 142641
+      }
+     }
+    }
+   ],
+   "pop": "*#06#"
+  },
+  {
+   "say": "잃어버렸거나 도둑맞았다고 신고된 폰은, 이 번호로 개통이 막혀요.",
+   "caption": "잃어버렸거나 도둑맞았다고 신고된 폰은, 이 번호로 개통이 막혀요.",
+   "visual": {
+    "type": "flow",
+    "title": "분실폰이 막히는 길",
+    "steps": [
+     {
+      "text": "분실·도난 신고",
+      "sub": "통신사에"
+     },
+     {
+      "text": "IMEI로 등록",
+      "sub": "통합관리 시스템"
+     },
+     "다른 사람 개통 막힘"
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "그래서 사기 전에, 이 번호로 분실·도난 여부를 조회할 수 있어요.",
+   "caption": "그래서 사기 전에, 이 번호로 분실·도난 여부를 조회할 수 있어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "smartphone phone app finger hand",
+     "id": 131161
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "phone hands coat street",
+      "id": 142641
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "분실·도난",
+     "src": {
+      "cine": "servers"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "phone hands coat street",
+       "id": 142641
+      }
+     }
+    }
+   ],
+   "pop": []
+  },
+  {
+   "say": "그런데 그때 깨끗했던 폰도, 나중에 막힐 수 있어요.",
+   "caption": "그런데 그때 깨끗했던 폰도, 나중에 막힐 수 있어요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "조회 땐 깨끗",
+    "lines": [
+     "그런데",
+     "나중에",
+     "막힌다?"
+    ],
+    "highlight": "막힌다?",
+    "sub": "산 뒤에 생기는 일",
+    "bg": {
+     "commons": "File:IPhone Duo в цвете Night Sky.jpg"
+    }
+   },
+   "pop": []
+  },
+  {
+   "say": "산 뒤에, 무슨 일이 생기는 걸까요?",
+   "caption": "산 뒤에, 무슨 일이 생기는 걸까요?",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:IPhone Duo в цвете Night Sky.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "phone hands coat street",
+      "id": 142641
+     }
+    },
+    "title": "산 뒤에 생기는 일",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.5,
+      0.5
+     ],
+     "size": 0.4
+    }
+   },
+   "pop": []
+  },
+  {
+   "say": "판 사람이 팔고 나서 잃어버렸다고 신고하면, 산 사람 폰이 막히는 거예요.",
+   "caption": "판 사람이 팔고 나서 잃어버렸다고 신고하면, 산 사람 폰이 막히는 거예요.",
+   "visual": {
+    "type": "object",
+    "title": "판 뒤에 분실 신고",
+    "view": "orbit",
+    "stage": "light",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "ui": {
+       "title": "개통 불가",
+       "rows": [
+        [
+         "분실 신고",
+         "접수"
+        ],
+        [
+         "개통",
+         "차단"
+        ]
+       ],
+       "dark": true
+      }
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:IPhone Duo в цвете Night Sky.jpg"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "phone hands coat street",
+       "id": 142641
+      }
+     },
+     "cue": "산 사람 폰이",
+     "title": "산 사람의 폰",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "mark": {
+      "shape": "x",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "size": 0.45
+     }
+    }
+   ],
+   "beat": "answer",
+   "pop": "팔고나서"
+  },
+  {
+   "say": "그런데 종이 한 장이 있으면, 막힌 폰을 다시 풀 수 있어요.",
+   "caption": "그런데 종이 한 장이 있으면, 막힌 폰을 다시 풀 수 있어요.",
+   "visual": {
+    "type": "object",
+    "title": "종이 한 장",
+    "view": "top",
+    "stage": "light",
+    "motion": "float",
+    "parts": [
+     {
+      "shape": "paper",
+      "ui": {
+       "title": "거래사실 확인서",
+       "sub": "중고폰 거래",
+       "rows": [
+        [
+         "IMEI",
+         "○○○○○○"
+        ],
+        [
+         "모델명",
+         "○○○○"
+        ],
+        [
+         "거래일",
+         "○○○○"
+        ],
+        [
+         "판매자·구매자",
+         "본인 확인"
+        ]
+       ],
+       "stamp": "발급"
+      }
+     }
+    ]
+   },
+   "beat": "twist",
+   "pop": []
+  },
+  {
+   "say": "중고폰 거래사실 확인서예요. 이천이십오 년 오월, 정부가 만든 제도죠.",
+   "caption": "중고폰 거래사실 확인서예요. 2025년 5월, 정부가 만든 제도죠.",
+   "visual": {
+    "type": "headline",
+    "kicker": "과학기술정보통신부",
+    "lines": [
+     "중고폰",
+     "거래사실",
+     "확인서"
+    ],
+    "highlight": "확인서",
+    "sub": "2025년 5월 28일부터",
+    "bg": {
+     "commons": "File:IPhone Duo в цвете Night Sky.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "정부가",
+     "src": {
+      "cine": "stamp"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "phone hands coat street",
+       "id": 142641
+      }
+     }
+    }
+   ],
+   "pop": "거래사실확인서"
+  },
+  {
+   "say": "정부는 보험금을 노리고 판 뒤에 분실 신고를 하는 경우를 예로 들었어요.",
+   "caption": "정부는 보험금을 노리고 판 뒤에 분실 신고를 하는 경우를 예로 들었어요.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "coins_fall"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "phone hands coat street",
+      "id": 142641
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "clip",
+     "cue": "분실 신고를",
+     "src": {
+      "cine": "siren"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "stock": "phone hands coat street",
+       "id": 142641
+      }
+     }
+    }
+   ],
+   "pop": "보험금"
+  },
+  {
+   "say": "확인서가 없으면, 산 사람은 민사 소송까지 가야 했죠.",
+   "caption": "확인서가 없으면, 산 사람은 민사 소송까지 가야 했죠.",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "cine": "gavel"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "phone hands coat street",
+      "id": 142641
+     }
+    }
+   },
+   "pop": "민사소송"
+  },
+  {
+   "say": "확인서가 있으면, 협회에 막힌 걸 풀어 달라고 할 수 있어요.",
+   "caption": "확인서가 있으면, 협회에 막힌 걸 풀어 달라고 할 수 있어요.",
+   "visual": {
+    "type": "headline",
+    "kicker": "한국정보통신진흥협회",
+    "lines": [
+     "막힌 폰",
+     "풀어 달라고"
+    ],
+    "highlight": "풀어 달라고",
+    "sub": "확인서가 있으면",
+    "bg": {
+     "commons": "File:IPhone Duo в цвете Night Sky.jpg"
+    }
+   },
+   "pop": []
+  },
+  {
+   "say": "받으려면, 중고단말 안심거래 누리집에서 아이엠이아이로 분실·도난 여부부터 조회해요.",
+   "caption": "받으려면, 중고단말 안심거래 누리집에서 IMEI로 분실·도난 여부부터 조회해요.",
+   "visual": {
+    "type": "points",
+    "title": "확인서 받는 순서",
+    "items": [
+     "IMEI로 분실·도난 조회",
+     "모델명·거래일·금액 입력",
+     "두 사람 모두 본인 확인",
+     "바로 발급"
+    ]
+   },
+   "pop": []
+  },
+  {
+   "say": "문제가 없으면 모델명과 거래한 날, 금액을 넣고, 판 사람과 산 사람이 둘 다 본인 확인을 하면 바로 나와요.",
+   "caption": "문제가 없으면 모델명과 거래한 날, 금액을 넣고, 판 사람과 산 사람이 둘 다 본인 확인을 하면 바로 나와요.",
+   "visual": {
+    "type": "flow",
+    "title": "둘 다 해야 해요",
+    "steps": [
+     "모델명·거래일·금액",
+     "판 사람·산 사람 본인 확인",
+     "확인서 즉시 발급"
+    ]
+   },
+   "shots": [
+    {
+     "type": "object",
+     "title": "두 사람 모두",
+     "view": "orbit",
+     "stage": "light",
+     "motion": "float",
+     "parts": [
+      {
+       "shape": "phone",
+       "color": "#2B2F37",
+       "ui": {
+        "title": "본인 확인",
+        "rows": [
+         [
+          "판 사람",
+          "완료"
+         ],
+         [
+          "산 사람",
+          "완료"
+         ]
+        ],
+        "button": "확인서 발급"
+       }
+      }
+     ],
+     "cue": "판 사람과"
+    }
+   ],
+   "pop": "둘다"
+  },
+  {
+   "say": "그래서 폰을 건네받는 그 자리에서, 둘이 같이 해 두세요.",
+   "caption": "그래서 폰을 건네받는 그 자리에서, 둘이 같이 해 두세요.",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:IPhone Duo в цвете Night Sky.jpg"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "stock": "phone hands coat street",
+      "id": 142641
+     }
+    },
+    "title": "건네받는 그 자리",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "mark": {
+     "shape": "circle",
+     "at": [
+      0.5,
+      0.55
+     ],
+     "size": 0.4
+    }
+   },
+   "pop": "그자리에서"
+  },
+  {
+   "say": "멀쩡한 중고폰, 이제 막혀도 풀 수 있어요.",
+   "caption": "멀쩡한 중고폰, 이제 막혀도 풀 수 있어요.",
+   "visual": {
+    "type": "again",
+    "pic": 2,
+    "mark": {
+     "shape": "stamp",
+     "text": "확인서",
+     "at": [
+      0.5,
+      0.2
+     ],
+     "size": 0.5
+    }
+   },
+   "pop": []
+  }
+ ]
+}

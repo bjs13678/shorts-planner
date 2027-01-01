@@ -2422,5 +2422,84 @@
     "ratio": 33.7,
     "verified": false,
     "platform": "instagram"
+  },
+  {
+    "saved_at": "2027-01-02",
+    "niche": "market",
+    "hook": "한화솔루션이 하루 만에 뛴 계기, 경쟁자 중국이었어요.",
+    "hook_type": "결과먼저형",
+    "source_title": "한화솔루션 주가 하루 만에 뛴 이유, 경쟁자 중국?",
+    "url": "https://www.youtube.com/watch?v=bcFO7tof1iU",
+    "views": 200,
+    "ratio": 200.0,
+    "verified": true,
+    "own": true,
+    "slug": "2026-12-29-econ-kr"
+  },
+  {
+    "saved_at": "2027-01-02",
+    "niche": "market",
+    "hook": "미국 국방부가 마이크론 주가에 무슨 짓을 했나",
+    "hook_type": "질문형",
+    "source_title": "미장마법사 · 미국 국방부가 마이크론 주가에 무슨 짓을 했나",
+    "url": "https://www.youtube.com/shorts/u_7fF8uWtJg",
+    "views": 22428,
+    "ratio": 11.9,
+    "verified": false
+  },
+  {
+    "saved_at": "2027-01-02",
+    "niche": "tech",
+    "hook": "삼성이 버린 걸 주워 왔다는 20주년 아이폰",
+    "hook_type": "스토리형",
+    "source_title": "슥픽 · 삼성이 버린 걸 주워 왔다는 20주년 아이폰",
+    "url": "https://www.youtube.com/shorts/6VFY5yrBCUM",
+    "views": 4388795,
+    "ratio": 12.6,
+    "verified": false
+  },
+  {
+    "saved_at": "2027-01-02",
+    "niche": "tech",
+    "hook": "갤럭시 '이거' 안 켜면 계좌 싹 다 털립니다",
+    "hook_type": "경고형",
+    "source_title": "폰꿀팁 · 갤럭시 '이거' 안 켜면 계좌 싹 다 털립니다",
+    "url": "https://www.youtube.com/shorts/4PXj4y8hbwo",
+    "views": 24893,
+    "ratio": 10.1,
+    "verified": false
+  },
+  {
+    "saved_at": "2027-01-02",
+    "niche": "sports",
+    "hook": "공 하나 떨어뜨렸다가 위기에 몰린 박찬호",
+    "hook_type": "스토리형",
+    "source_title": "야구에 반하다 · 공 하나 떨어뜨렸다가 위기에 몰린 박찬호",
+    "url": "https://www.youtube.com/shorts/i05xQE4zUSA",
+    "views": 2012565,
+    "ratio": 70.9,
+    "verified": false
+  },
+  {
+    "saved_at": "2027-01-02",
+    "niche": "sports",
+    "hook": "고1 김병현이 안타 맞고도 눈을 못 뗀 고3 타자",
+    "hook_type": "스토리형",
+    "source_title": "야구 못 끊어 · 고1 김병현이 안타 맞고도 눈을 못 뗀 고3 타자 #shorts",
+    "url": "https://www.youtube.com/shorts/KS5MYt14UhI",
+    "views": 1262251,
+    "ratio": 68.3,
+    "verified": false
+  },
+  {
+    "saved_at": "2027-01-02",
+    "niche": "ai",
+    "hook": "Build Your Own Jarvis With Claude Code for FREE | OpenJarvis AI Assistant",
+    "hook_type": "결과먼저형",
+    "source_title": "Zeeshan AI · Build Your Own Jarvis With Claude Code for FREE | OpenJarvis",
+    "url": "https://www.youtube.com/shorts/l6t7x2D1YTw",
+    "views": 228314,
+    "ratio": 957.3,
+    "verified": false
   }
 ]

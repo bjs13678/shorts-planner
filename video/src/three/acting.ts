@@ -2,6 +2,7 @@
 import {back, clamp, easeIn, easeInOut, easeOut, lerp, prog} from "../anim";
 import type {ActorSpec} from "../types";
 import {blend, Hold, idle, Look, Pose, talkMouth, walk} from "./Blocky";
+import {faceOf, kitOf, RacketSport, swingOf} from "./racket";
 
 const SKIN = "#F2BD92";
 
@@ -25,6 +26,7 @@ export const LOOKS: Record<string, Look> = {
   coach: {skin: "#EBC09B", hair: "#3A3530", hairStyle: "side", jacket: "#22283A", shirt: "#E9ECF2", pants: "#22283A", shoes: "#F2F2F2"},
   basketball: {skin: SKIN, hair: "#17120F", hairStyle: "short", jacket: "#6C5CE7", shirt: "#FFFFFF", pants: "#6C5CE7", shoes: "#F4F4F4", jersey: true, shorts: true},
   soccer: {skin: SKIN, hair: "#17120F", hairStyle: "short", jacket: "#6C5CE7", shirt: "#FFFFFF", pants: "#FFFFFF", shoes: "#151515", shorts: true},
+  racket: {skin: SKIN, hair: "#17120F", hairStyle: "short", jacket: "#6C5CE7", shirt: "#FFFFFF", pants: "#1B2030", shoes: "#F4F4F4", jersey: true, shorts: true},
 };
 
 export type Mood = "calm" | "happy" | "serious" | "worried" | "angry" | "surprised";
@@ -39,11 +41,11 @@ const MOODS: Record<string, Partial<Pose>> = {
 
 export type Actor = ActorSpec;
 
-const TEAM = new Set(["host", "athlete", "basketball", "soccer"]); // 기본 옷 색이 테마 색인 외모
+const TEAM = new Set(["host", "athlete", "basketball", "soccer", "racket"]); // 기본 옷 색이 테마 색인 외모
 
 export function lookOf(a: Actor, accent: string): Look {
   const base = LOOKS[a.who ?? "host"] ?? LOOKS.host;
-  const look: Look = TEAM.has(a.who ?? "") || !LOOKS[a.who ?? ""] ? {...base, jacket: accent, shirt: a.who === "basketball" || a.who === "soccer" ? "#FFFFFF" : accent} : {...base};
+  const look: Look = TEAM.has(a.who ?? "") || !LOOKS[a.who ?? ""] ? {...base, jacket: accent, shirt: a.who === "basketball" || a.who === "soccer" || a.who === "racket" ? "#FFFFFF" : accent} : {...base};
   if (a.who === "basketball") look.pants = accent;
   if (a.who === "athlete_cap") look.cap = accent;
   if (a.number) look.number = a.number.slice(0, 2);
@@ -66,7 +68,7 @@ export function lookOf(a: Actor, accent: string): Look {
 
 // 동작 결과: 자세 + 자리 이동(x, 높이 y) + 몸 돌리기(yaw), settle은 제자리 방향으로 돌아선 정도(걸어 들어올 때 0)
 export type Acted = {pose: Pose; x: number; y: number; yaw: number; settle: number};
-type Ctx = {lt: number; span: number; toward: 1 | -1; seed: number};
+type Ctx = {lt: number; span: number; toward: 1 | -1; seed: number; sport?: RacketSport; mine?: number}; // sport·mine: 라켓 경기 종류와 내가 처음 공을 맞히는 때
 
 export const WALK = 1.3; // walk_in: 걸어 들어오는 시간
 export const GAVEL_HITS = [0.55, 0.95, 1.35]; // gavel: 의사봉이 받침에 닿는 때 (효과음도 같은 때)
@@ -94,6 +96,19 @@ function gesture(lt: number, seed: number): Partial<Pose> {
   const b = Math.max(0, Math.sin(lt * 2.6 + seed + 2.2));
   return {lArm: [-0.55 - 0.4 * a, 0.16], rArm: [-0.6 - 0.45 * b, 0.2], head: [0.03 * Math.sin(lt * 5.2 + seed), 0.08 * Math.sin(lt * 0.9 + seed), 0]};
 }
+
+// 라켓 경기: 자세는 racket.ts가 정하고 여기서는 몸에 입힌다 (공이 맞는 자리와 같은 계산을 쓴다)
+const racketAct = (doing: string) => ({lt, toward, sport = "tabletennis", mine = 0.42}: Ctx) => {
+  const k = swingOf(doing, sport, lt, mine), joy = Math.max(0, k.joy), sad = Math.max(0, -k.joy);
+  const pump = joy * (0.5 + 0.5 * Math.sin((lt - 1.6) * 9));
+  const free: [number, number] = [lerp(-0.95, -2.75, joy) + 0.5 * pump, lerp(0.45, 0.5, joy)]; // 빈손: 균형을 잡다가, 이기면 주먹을 불끈
+  const p: Partial<Pose> = {
+    hip: k.hip * (1 - joy), racket: k.dir, head: [-0.1 - k.hip * 0.5 + 0.5 * sad, toward * 0.1, 0], look: [0.4 * toward, -0.2],
+    lLeg: -0.24 - 0.3 * k.lunge * (toward === 1 ? 0 : 1), rLeg: 0.2 - 0.9 * k.lunge * (toward === 1 ? 1 : 0),
+    brow: lerp(0.6, 0.1, joy) - 1.3 * sad, smile: 0.1 + 0.9 * joy, mouth: 0.5 * pump,
+  };
+  return {p: toward === 1 ? {...p, rArm: k.arm, lArm: free} : {...p, lArm: k.arm, rArm: free}, k: 1, y: k.y - 0.03 * (1 - joy), x: toward * 0.35 * k.lunge, yaw: faceOf(toward) * (1 - 0.3 * joy) + toward * k.turn * (1 - joy), settle: 0};
+};
 
 const ACTIONS: Record<string, (c: Ctx) => {p: Partial<Pose>; k?: number; talk?: boolean; x?: number; y?: number; yaw?: number; settle?: number}> = {
   talk: ({lt, seed}) => ({p: gesture(lt, seed), talk: true}),
@@ -246,6 +261,9 @@ const ACTIONS: Record<string, (c: Ctx) => {p: Partial<Pose>; k?: number; talk?: 
     const k = easeInOut(prog(lt, SPORT_END + 0.3, TURN));
     return {p: {...gesture(lt, seed), smile: 0.9}, yaw: lerp(face, 0, k), talk: lt > SPORT_END + 0.3 + TURN};
   },
+  rally: racketAct("rally"),
+  smash: racketAct("smash"),
+  miss: racketAct("miss"),
   handshake: ({lt, toward}) => ({p: arm({smile: 0.9}, toward, [-1.2 + 0.1 * Math.sin(lt * 10) * (lt > 0.6 ? 1 : 0), -0.3]), k: easeOut(prog(lt, 0.05, 0.5))}),
 };
 
@@ -268,7 +286,8 @@ export function bballHits(a: Actor, span: number, rimY = 3.25): {bounce: number[
 }
 
 // 어떤 물건을 기본으로 드는지
-export function defaultHold(a: Actor): Hold | undefined {
+export function defaultHold(a: Actor, sport?: RacketSport): Hold | undefined {
+  if (sport && ["rally", "smash", "miss"].includes(a.do ?? "")) return kitOf(sport).hold;
   if (a.hold) return a.hold;
   if (a.do === "phone") return "phone";
   if (a.do === "hold_up") return "phone";

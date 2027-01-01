@@ -7,6 +7,7 @@ import {Apartments, Assembly, Barrels, Containers, Gavel, GoldBars, LedBoard, Mi
 import {CoinsFall, Domino, LockBreak, PhoneCrack, Stamp} from "./ShotsEvent";
 import {Balance, BatHit, Gate, Goal, Plug, Siren, Swish, Vote} from "./ShotsEvent2";
 import {RimOut} from "./ShotsEvent3";
+import {PingPong} from "./ShotsEvent4";
 import {Baseball, Basketball, Battery, Earth, Phone, RobotArm, ServerRoom, Trophy, Vaccine} from "./ShotsTech";
 import type {ShotProps} from "./kit";
 
@@ -18,5 +19,5 @@ export const SHOTS: Record<string, React.FC<ShotProps>> = {
   baseball: Baseball, basketball: Basketball, trophy: Trophy,
   // 사건이 벌어지는 장면
   stamp: Stamp, blackout: (p) => React.createElement(ServerRoom, {...p, off: true}), lock: LockBreak, domino: Domino, coins_fall: CoinsFall, crack: PhoneCrack,
-  siren: Siren, gate: Gate, plug: Plug, vote: Vote, balance: Balance, goal: Goal, swish: Swish, bat_hit: BatHit, rim_out: RimOut,
+  siren: Siren, gate: Gate, plug: Plug, vote: Vote, balance: Balance, goal: Goal, swish: Swish, bat_hit: BatHit, rim_out: RimOut, pingpong: PingPong,
 };

@@ -8,6 +8,7 @@ import {MARK_LOW, MarkView, markTimes, marksOf} from "./Marks";
 import {Credit, hasMedia, HEAD_END, MEDIA_SCENES, PILL_TOP, REAL_SCENES, RealText, sameAsTitle} from "./Real";
 import {actPlace} from "./three/ActSet";
 import {actFrame, actSlots} from "./three/ActStage";
+import {isRacket, racketSpot} from "./three/racket";
 import {teamColor} from "./three/TacticStage";
 import type {Scene, ShortProps} from "./types";
 
@@ -221,6 +222,7 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number; 
     const fr = actFrame(v);
     const px = fr.s * 304; // 무대 1칸 = 화면 픽셀
     const feet = 960 - (1.25 + fr.y - 0.3) * 304 + 12;
+    const spots = slots.map((s) => (isRacket(v) ? racketSpot(v, s.x) : {left: 540 + s.x * px, drop: 0}));
     const pill: React.CSSProperties = {fontWeight: 900, fontSize: 38, padding: "6px 20px", borderRadius: 10, whiteSpace: "nowrap"};
     return (
       <>
@@ -231,7 +233,7 @@ const SceneText: React.FC<{scene: Scene; theme: Theme; lt: number; out: number; 
         )}
         {slots.map((s, k) =>
           s.actor.name || (k === 0 && v.reenact) ? (
-            <div key={k} style={{...base, left: 540 + s.x * px, top: feet, transform: `translate(-50%, ${(1 - a) * 18}px)`, opacity: a * fade, display: "flex", gap: 8, alignItems: "center"}}>
+            <div key={k} style={{...base, left: spots[k].left, top: feet + spots[k].drop, transform: `translate(-50%, ${(1 - a) * 18}px)`, opacity: a * fade, display: "flex", gap: 8, alignItems: "center"}}>
               {v.reenact && k === 0 && <span style={{...pill, fontSize: 30, background: "#E8233B", color: "#fff"}}>재연</span>}
               {s.actor.name && <span style={{...pill, background: theme.dark ? "rgba(8,12,28,0.85)" : "#ffffff", color: theme.dark ? "#ffffff" : "#1F1A2E", border: `3px solid ${theme.accent}`, boxShadow: "0 8px 24px rgba(0,0,0,0.25)"}}>{s.actor.name}</span>}
             </div>

@@ -4,7 +4,8 @@
 import {alertAt, HUSH, leadOf, sceneRange, twistAt} from "./anim";
 import {headlineTimes} from "./Overlay";
 import {CHART_DRAW, cinePlay, SOURCE_HL_AT} from "./Real";
-import {screenKind, settingsTaps} from "./Screens";
+import {isRacket, racketHits, sportOf} from "./three/racket";
+import {scoreBeats, screenKind, settingsTaps} from "./Screens";
 import {markTimes, marksOf} from "./Marks";
 import {flashTimes} from "./three/ActStage";
 import {bballHits, GAVEL_HITS, KICK_AT, SWING_AT, THROW_AT} from "./three/acting";
@@ -121,7 +122,9 @@ type CineSfx = {sfx: string; vol: number; len?: number};
 const CINE_SFX: Record<string, CineSfx & {also?: Array<CineSfx & {by: number}>}> = {
   gavel: {sfx: "gavel", vol: 0.6, len: 0.4}, baseball: {sfx: "hit", vol: 0.4}, basketball: {sfx: "bounce", vol: 0.45, len: 0.4}, soccer: {sfx: "kick", vol: 0.4, len: 0.4},
   stamp: {sfx: "stamp", vol: 0.95, len: 0.5}, blackout: {sfx: "switch", vol: 0.8, len: 0.5}, lock: {sfx: "hit", vol: 0.6, len: 0.6}, domino: {sfx: "boom", vol: 0.55, len: 1.2}, coins_fall: {sfx: "coins", vol: 0.7, len: 2.2}, crack: {sfx: "hit", vol: 0.7, len: 0.6},
-  siren: {sfx: "siren", vol: 0.16, len: 4}, gate: {sfx: "boom", vol: 0.55, len: 1}, vote: {sfx: "tick", vol: 0.5}, balance: {sfx: "boom", vol: 0.4, len: 0.9}, goal: {sfx: "roar", vol: 0.42, len: 3.5}, swish: {sfx: "swish", vol: 0.75}, rim_out: {sfx: "clank", vol: 0.6, len: 0.9, also: [{by: -0.64, sfx: "clank", vol: 0.85, len: 0.6}]}, bat_hit: {sfx: "bat", vol: 0.8}, plug: {sfx: "switch", vol: 0.7, len: 0.4},
+  siren: {sfx: "siren", vol: 0.16, len: 4}, gate: {sfx: "boom", vol: 0.55, len: 1}, vote: {sfx: "tick", vol: 0.5}, balance: {sfx: "boom", vol: 0.4, len: 0.9}, goal: {sfx: "roar", vol: 0.42, len: 3.5}, swish: {sfx: "swish", vol: 0.75}, rim_out: {sfx: "clank", vol: 0.6, len: 0.9, also: [{by: -0.64, sfx: "clank", vol: 0.85, len: 0.6}]},
+  // 탁구: 1.6초마다 되풀이 (건너편이 침 → 내 쪽에 튐 → 내가 침 → 건너편에 튐)
+  pingpong: {sfx: "tabletick", vol: 0.6, len: 0.15, also: [-1, 0, 1, 2].flatMap((n) => [{by: n * 1.6 - 0.6, sfx: "paddle", vol: 0.32, len: 0.16}, ...(n ? [{by: n * 1.6, sfx: "tabletick", vol: 0.6, len: 0.15}] : []), {by: n * 1.6 + 0.2, sfx: "paddle", vol: 0.75, len: 0.16}, {by: n * 1.6 + 0.8, sfx: "tabletick", vol: 0.3, len: 0.15}])}, bat_hit: {sfx: "bat", vol: 0.8}, plug: {sfx: "switch", vol: 0.7, len: 0.4},
 };
 function cineSounds(s: Scene, dur: number): Cue[] {
   const m = s.visual.media;
@@ -194,6 +197,14 @@ export function cues(p: ShortProps): Cue[] {
       if (acts.includes("swing")) out.push({at: start + SWING_AT - 0.01, sfx: "bat", vol: 0.6, len: 0.5});
       if (acts.includes("throw")) out.push({at: start + THROW_AT - 0.05, sfx: "whoosh_soft", vol: 0.45});
       const span = s.speech_end - s.start;
+      if (isRacket(v)) {
+        // 라켓 경기: 라켓에 맞는 소리와 탁구대·바닥에 튀는 소리 (종목마다 다르다)
+        const [beat, land] = {tabletennis: ["paddle", "tabletick"], tennis: ["tennis", "tennisbounce"], badminton: ["racket", ""]}[sportOf(v)], smash = v.do === "smash";
+        const r = racketHits(v, end - start - 0.1);
+        r.hit.forEach((h) => out.push({at: start + h.t - 0.01, sfx: beat, vol: smash ? 0.95 : (h.far ? 0.3 : 0.6) * (h.t < 1.2 ? 1 : 0.6), len: 0.33}));
+        if (land) r.bounce.forEach((t) => out.push({at: start + t - 0.01, sfx: land, vol: smash ? 0.6 : t < 1.2 ? 0.4 : 0.25, len: 0.24}));
+        if (smash) out.push({at: start + r.hit[0].t - 0.24, sfx: "whoosh_soft", vol: 0.5}, {at: start + r.hit[0].t + 0.35, sfx: "roar", vol: 0.28, len: 2.4});
+      }
       const hits = bballHits({do: v.do}, span);
       hits.bounce.forEach((h) => out.push({at: start + h - 0.01, sfx: "bounce", vol: v.do === "dribble" ? 0.4 : 0.5, len: 0.4}));
       hits.swish.forEach((h) => out.push({at: start + h - 0.03, sfx: "swish", vol: 0.6, len: 0.4}));
@@ -238,6 +249,15 @@ export function cues(p: ShortProps): Cue[] {
       if (kind === "ticker") {
         (v.rows ?? []).slice(0, 6).forEach((_, k) => out.push({at: start + 0.35 + k * 0.22, sfx: "pop", vol: 0.4}));
         out.push({at: start + 0.4, sfx: "tick", vol: 0.22, len: 0.9});
+      } else if (kind === "score" && scoreBeats(s).length) {
+        // 점수가 바뀔 때마다 똑, 동점·역전에는 쿵과 함성
+        scoreBeats(s).forEach((b, k, all) => {
+          if (!k) return;
+          const big = b.turn === "tie" || b.turn === "flip";
+          out.push({at: start + b.at, sfx: "tick", vol: 0.34, len: 0.35});
+          if (big || k === all.length - 1) out.push({at: start + b.at + 0.1, sfx: "hit", vol: big ? 0.5 : 0.36});
+          if (big && sports) out.push({at: start + b.at + 0.1, sfx: "roar", vol: 0.24, len: 2.2});
+        });
       } else if (kind === "score") {
         out.push({at: start + 0.5, sfx: "tick", vol: 0.25, len: 0.8});
         out.push({at: start + 1.35, sfx: "hit", vol: 0.45});

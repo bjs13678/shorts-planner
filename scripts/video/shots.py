@@ -22,6 +22,14 @@ MAX_EXTRA = 3
 MIN_SHOT = 0.7  # 이보다 짧은 그림은 뺀다 (초)
 # 글자를 읽어야 하는 그림이 적어도 떠 있을 시간 (2026-12-26 로또 편의 알림 화면이 1.0초, 큰 글자가 1.4초 만에 지나감)
 READ = {"flow": 2.2, "points": 2.0, "quote": 2.0, "screen": 1.7, "headline": 1.7, "compare": 1.7, "source": 1.7, "chart": 1.7, "stat": 1.4}
+
+
+def read_time(v):
+    """이 그림을 다 읽는 데 드는 시간(초). 점수가 차례로 바뀌는 점수판은 바뀌는 수만큼 더 든다."""
+    steps = ((v or {}).get("score") or {}).get("steps") if isinstance((v or {}).get("score"), dict) else None
+    return 1.2 + 0.7 * min(5, len(steps)) if isinstance(steps, list) and len(steps) > 1 else READ.get((v or {}).get("type"), 0)
+
+
 KEEP = 0.9      # 그 시간을 내주는 앞 그림에 남겨 둘 시간
 BEDS = {"crowd", "city", "factory", "room", "rain", "clock", "heartbeat", "관중", "거리", "공장", "웅성거림", "비", "시계", "심장"}
 
@@ -110,9 +118,9 @@ def split(tm, group):
     for k in range(len(cuts) - 1, 0, -1):   # 글자 화면이 읽기 전에 지나가면 조금 앞 말머리에서 바꾼다
         t, sc = cuts[k]
         end = cuts[k + 1][0] if k + 1 < len(cuts) else b
-        need = READ.get((sc.get("visual") or {}).get("type"), 0)
+        need = read_time(sc.get("visual"))
         if end - t < need:
-            low = cuts[k - 1][0] + max(KEEP, READ.get((cuts[k - 1][1].get("visual") or {}).get("type"), 0))
+            low = cuts[k - 1][0] + max(KEEP, read_time(cuts[k - 1][1].get("visual")))
             heads = [round(w["s"] - 0.04, 3) for w in words if low <= w["s"] - 0.04 < t]
             cuts[k] = (max((h for h in heads if end - h >= need), default=min(heads, default=t)), sc)
     out = []

@@ -48,6 +48,7 @@ ABOUT = {
     "assembly": "국회|의원|법|정부|의회|장관|대통령|총리|여당|야당|여야|정치|본회의|상원|하원|예산",
     "soccer": "축구|골|리그|월드컵|대표팀|공격수|미드필더|수비수|감독|이적",
     "baseball": "야구|투수|타자|홈런|승|이닝|타율|평균자책|구단|메이저|KBO|FA",
+    "pingpong": "탁구|랠리",
     "basketball": "농구|슛|리바운드|득점|NBA|KBL|가드|센터|코트",
 }
 # 농구 슛: 들어간 그림(swish)과 빗나간 그림(rim_out)을 거꾸로 쓰지 않게
@@ -132,6 +133,70 @@ def wrong_shot(spec):
             if "rim_out" in names and made and not miss:
                 out.append((i, "rim_out", "swish"))
     return out
+
+
+RACKET = {"tabletennis": "탁구", "tennis": "테니스", "badminton": "배드민턴"}
+
+
+def wrong_racket(spec):
+    """라켓 경기 그림이 이야기의 종목과 다른 곳: [(장면 번호, 그림 종목, 이야기 종목)]. 공원 탁구 영상을 경기 이야기에 쓴 곳도 같이."""
+    text = " ".join([str(spec.get("topic") or ""), str(spec.get("title_bar") or "")] + [sc.get("caption") or sc.get("say", "") for sc in spec.get("scenes") or []])
+    told = {k for k, w in RACKET.items() if w in text}
+    out = []
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        for x in [sc.get("visual") or {}, *(sc.get("shots") or [])]:
+            if not isinstance(x, dict):
+                continue
+            doing = {x.get("do"), (x.get("with") or {}).get("do")} & {"rally", "smash", "miss"}
+            sport = x.get("sport") or "tabletennis"
+            if x.get("type") == "act" and doing and told and sport not in told:
+                out.append((i, RACKET.get(sport, sport), "·".join(RACKET[k] for k in sorted(told))))
+            if (x.get("src") or {}).get("id") == 199833 and spec.get("account") == "sports":
+                out.append((i, "공원에서 탁구 치는 영상", "선수 경기(pingpong이나 act rally·smash를 쓴다)"))
+    return out
+
+
+def flow_of(v):
+    """점수가 차례로 바뀌는 점수판의 단계들 (아니면 빈 목록)."""
+    s = v.get("score") if isinstance(v.get("score"), dict) else {}
+    return [x for x in s.get("steps") or [] if isinstance(x, dict)] if len(s.get("steps") or []) > 1 else []
+
+
+FLOW = re.compile(r"동점|역전|뒤집|추격|따라잡|쫓아|좁혔|좁혀|앞서다|앞서던|내리\s*\S*\s*(내줬|따냈|이겼|졌)")
+
+
+def wrong_score(spec):
+    """점수판이 말과 어긋나거나 있을 수 없는 점수인 곳, 점수 흐름을 말하면서 멈춘 그림을 쓴 곳: ([고칠 것], [살펴볼 것])."""
+    bad, look = [], []
+    for i, sc in enumerate(spec.get("scenes") or [], 1):
+        cap = sc.get("caption") or sc.get("say", "")
+        pics = [x for x in [sc.get("visual") or {}, *(sc.get("shots") or [])] if isinstance(x, dict)]
+        flows = [(x, flow_of(x)) for x in pics if flow_of(x)]
+        for x, st in flows:
+            s, pts = x["score"], [(p.get("h"), p.get("a")) for p in st]
+            if len(st) > 5:
+                bad.append(f"장면 {i}: 점수 단계가 {len(st)}개다. 다섯 개까지만 보인다")
+            if not all(isinstance(h, int) and isinstance(a, int) for h, a in pts):
+                bad.append(f"장면 {i}: 점수 단계의 h·a는 숫자여야 한다")
+                continue
+            if any(b[0] < a[0] or b[1] < a[1] for a, b in zip(pts, pts[1:])):
+                bad.append(f"장면 {i}: 점수가 줄어드는 단계가 있다 {pts}")
+            if any(a == b for a, b in zip(pts, pts[1:])):
+                bad.append(f"장면 {i}: 점수가 그대로인 단계가 있다 {pts}. 바뀐 순간만 넣는다")
+            if any(s.get(k) not in (None, v, str(v)) for k, v in zip(("h", "a"), pts[-1])):
+                bad.append(f"장면 {i}: 마지막 단계 {pts[-1]}와 최종 점수 {s.get('h')}:{s.get('a')}가 다르다")
+            for p in st:
+                if isinstance(p.get("when"), str) and flat(p["when"]) not in flat(cap):
+                    bad.append(f"장면 {i}: 점수 단계의 when \"{p['when']}\"가 자막에 없다")
+                if len(str(p.get("t") or "")) > 8:
+                    look.append(f"장면 {i}: 점수 단계의 때 \"{p['t']}\"가 8자를 넘어 작게 나온다")
+            gaps = {abs(h - a) for h, a in pts}
+            for m in re.finditer(r"(\d+)\s*(?:점|골|게임|세트)\s*(?:차|앞|뒤|이나 앞|이나 뒤|까지 앞|까지 벌)", cap):
+                if int(m.group(1)) not in gaps:
+                    bad.append(f"장면 {i}: 말은 \"{m.group(0)}\"인데 점수판의 점수 차는 {sorted(gaps)}이다")
+        if spec.get("account") == "sports" and FLOW.search(cap) and not flows and any(x.get("type") == "screen" and isinstance(x.get("score"), dict) or (x.get("src") or {}).get("cine") in ("domino", "balance") for x in pics):
+            look.append(f"장면 {i}: 점수가 바뀌는 이야기({FLOW.search(cap).group(0)})를 멈춘 점수판이나 빗댄 3D로 보여 준다. 그때그때의 점수를 확인했으면 score.steps로 차례로 바뀌게 한다")
+    return bad, look
 
 
 def timing(spec):
@@ -399,13 +464,13 @@ def check(spec, slug, brief=""):
 
     # 그림
     kinds = [p[4].get("type") for p in pics]
-    long = [p for p in pics if p[3] - p[2] > (6.3 if p[4].get("type") in SLOW or p[4].get("kind") == "settings" or p[4].get("joints") or p[4].get("reveal") else 4.2)]
+    long = [p for p in pics if p[3] - p[2] > (6.3 if p[4].get("type") in SLOW or p[4].get("kind") == "settings" or flow_of(p[4]) or p[4].get("joints") or p[4].get("reveal") else 4.2)]
     if long:
         bad.append("한 그림이 너무 오래 머문다: " + ", ".join(f"장면 {p[0]}{f'의 {p[1]}번째' if p[1] > 1 else ''}({p[4].get('type')} 약 {p[3] - p[2]:.1f}초)" for p in long) + ". shots로 나눈다")
     short = [p for p in pics if p[3] - p[2] < 1.0]
     if short:
         look.append("너무 빨리 지나가 못 알아볼 그림: " + ", ".join(f"장면 {p[0]}의 {p[1]}번째(약 {p[3] - p[2]:.1f}초)" for p in short))
-    quick = [p for p in pics if 1.0 <= p[3] - p[2] < shots.READ.get(p[4].get("type"), 0) - 0.05]
+    quick = [p for p in pics if 1.0 <= p[3] - p[2] < shots.read_time(p[4]) - 0.05]
     if quick:
         look.append("글자를 다 읽기 전에 지나가는 화면: " + ", ".join(f"장면 {p[0]}의 {p[1]}번째({p[4].get('type')} 약 {p[3] - p[2]:.1f}초)" for p in quick) + ". cue를 더 앞의 말로 옮긴다")
     for i, k, m in unseen(spec, pics):
@@ -477,6 +542,9 @@ def check(spec, slug, brief=""):
         bad.append(f"장면 {i}: 뒤에 깐 창고 영상 {name}이 그 말과 상관없다. 말에 나온 것의 사진·영상으로 바꾼다")
     for i, had, want in wrong_shot(spec):
         bad.append(f"장면 {i}: " + ("빗나간 슛을 말하는데 공이 들어가는 영상" if had == "swish" else "들어간 슛을 말하는데 공이 튕겨 나오는 영상") + f"({had})이 나온다. {want}로 바꾼다")
+    bad += [f"장면 {i}: 그림은 {a}인데 이야기는 {b}이다 (act의 sport를 맞춘다)" for i, a, b in wrong_racket(spec)]
+    b, l = wrong_score(spec)
+    bad, look = bad + b, look + l
     names = json.loads((ROOT / "video/public/cine/cine.json").read_text(encoding="utf-8"))
     for x in raw:
         for s in src_of(x):

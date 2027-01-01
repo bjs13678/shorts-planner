@@ -25,7 +25,7 @@ export type ActorSpec = {
   name?: string; // 이름표 (직함이나 이름)
   do?: string; // 동작 (three/acting.ts의 ACTIONS)
   mood?: string; // calm | happy | serious | worried | angry | surprised
-  hold?: "phone" | "paper" | "mic" | "gavel" | "bat" | "trophy" | "ball";
+  hold?: "phone" | "paper" | "mic" | "gavel" | "bat" | "trophy" | "ball" | "paddle" | "racket" | "shuttle_racket";
   number?: string; // 선수 등번호 (가슴에 표시, 2자리 이내)
   colors?: {jacket?: string; tie?: string; hair?: string; cap?: string};
   look?: LookSpec; // 외모 세부 (who 위에 덮어씀)
@@ -82,7 +82,8 @@ export type GeoAt = string | [number, number]; // 나라 코드(KOR)·나라 이
 export type MapPlace = {name?: string; at: GeoAt};
 export type MapFlow = {from: GeoAt; to: GeoAt; text?: string; kind?: "money" | "goods" | "people" | "data"};
 export type ScreenRow = {name: string; value: string; change?: string; note?: string};
-export type ScoreSpec = {home: string; away: string; h: number | string; a: number | string; status?: string; league?: string; events?: Array<{min?: string; text: string; side?: "home" | "away"}>};
+export type ScoreStep = {h: number; a: number; t?: string; when?: string}; // 경기 흐름의 한 순간: 점수, 그때(3쿼터 끝), 바뀌는 말(자막 속 말)
+export type ScoreSpec = {home: string; away: string; h?: number | string; a?: number | string; status?: string; league?: string; steps?: ScoreStep[]; unit?: string; events?: Array<{min?: string; text: string; side?: "home" | "away"}>};
 export type AlertSpec = {app?: string; title: string; text?: string; time?: string};
 export type ChartMark = {i: number; text: string};
 
@@ -151,7 +152,7 @@ export type Visual = ActorSpec & {
   // act 장면: 인물 뒤에 세울 곳 (three/ActSet.tsx의 ACT_PLACES, 비우면 하는 일에 맞게 자동, none이면 빈 바탕)
   place?: "exchange" | "stadium" | "factory" | "assembly" | "ballpark" | "pitch" | "arena" | "press" | "bench" | "office" | "room" | "street" | "none";
   board?: string[]; // place: 전광판 글자 (거래소 시세 줄, 경기장 점수판, 의사당 화면)
-  sport?: "soccer" | "baseball" | "basketball"; // place stadium: 경기장 종류
+  sport?: "soccer" | "baseball" | "basketball" | "tabletennis" | "tennis" | "badminton"; // place stadium: 경기장 종류, act rally·smash: 라켓 경기 종류
   kind?: "ticker" | "score" | "alerts" | "settings"; // screen: 시세판·점수판·알림·설정 화면
   rows?: ScreenRow[]; // screen ticker
   score?: ScoreSpec; // screen score

@@ -4,8 +4,9 @@
 import React from "react";
 import {alertAt, back, clamp, easeInOut, easeOut, emWidth, prog} from "./anim";
 import {FONT} from "./fonts";
+import {wordAt} from "./Marks";
 import {DOWN, Theme, UP} from "./theme";
-import type {SettingsItem, SettingsPage, Visual} from "./types";
+import type {Scene, SettingsItem, SettingsPage, Visual} from "./types";
 
 const W = 1080;
 const base: React.CSSProperties = {fontFamily: FONT, position: "absolute", letterSpacing: "-0.02em", wordBreak: "keep-all"};
@@ -92,8 +93,104 @@ const TickerScreen: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme
   );
 };
 
+// ---- 점수가 차례로 바뀌는 점수판 (score.steps): 15점 앞서다 동점이 되고 뒤집히는 흐름을 말에 맞춰 보여 준다 ----
+export type ScoreBeat = {at: number; h: number; a: number; t?: string; gap: number; turn: "start" | "tie" | "flip" | "more"};
+// 점수가 바뀌는 때(장면 시작부터의 초): when이 있으면 그 말을 하는 순간, 없으면 말하는 동안 고르게. 그림과 소리가 같이 쓴다
+export function scoreBeats(s: Scene): ScoreBeat[] {
+  const steps = (s.visual.score?.steps ?? []).slice(0, 5);
+  const n = steps.length;
+  if (n < 2) return [];
+  const whole = s.end - s.start;
+  const last = Math.max(0.75, Math.min(((s.speech_end || s.end) - s.start) * (n === 2 ? 0.45 : 0.78), whole - 0.9));
+  const at: number[] = [0];
+  for (let i = 1; i < n; i++) {
+    const w = steps[i].when ? wordAt(s, steps[i].when as string) : null;
+    const want = w !== null ? w - 0.04 : n === 2 ? last : 0.75 + ((last - 0.75) * (i - 1)) / (n - 2);
+    at.push(Math.max(want, at[i - 1] + (i === 1 ? 0.6 : 0.55)));
+  }
+  for (let i = n - 1, end = whole - 0.6; i > 0; i--, end = at[i + 1] - 0.4) at[i] = Math.max(0.3, Math.min(at[i], end));
+  let lead = 0;
+  return steps.map((x, i) => {
+    const gap = x.h - x.a;
+    const turn = i === 0 ? "start" : gap === 0 ? "tie" : lead !== 0 && Math.sign(gap) !== lead ? "flip" : "more";
+    if (gap !== 0) lead = Math.sign(gap);
+    return {at: at[i], h: x.h, a: x.a, t: x.t, gap, turn};
+  });
+}
+
+const ScoreFlow: React.FC<{v: Visual; theme: Theme; scene: Scene; lt: number; first?: boolean}> = ({v, theme, scene, lt, first}) => {
+  const s = v.score!;
+  const c = palette(theme);
+  const beats = scoreBeats(scene);
+  const unit = s.unit ?? "점", even = ["점", "골"].includes(unit) ? "동점" : "동률";
+  const k = beats.reduce((m, b, i) => (lt >= b.at ? i : m), 0);
+  const now = beats[k];
+  const was = beats[Math.max(0, k - 1)];
+  const len = clamp(((beats[k + 1]?.at ?? now.at + 2) - now.at) * 0.6, 0.25, 0.7); // 다음 점수가 오기 전에 다 센다
+  const go = k ? easeOut(prog(lt, now.at, len)) : 1;
+  const mix = (x: number, y: number) => x + (y - x) * go;
+  const colors = {home: theme.accent, away: theme.dark ? "#8FA3CC" : "#6C7BA0"};
+  const most = Math.max(1, ...beats.map((b) => Math.abs(b.gap)));
+  const gap = mix(was.gap, now.gap);
+  const bump = back(prog(lt, now.at, 0.4), 2.2);
+  const word = k === 0 && !now.h && !now.a ? "" : now.turn === "tie" ? even : now.turn === "flip" ? `역전! ${Math.abs(now.gap)}${unit} 차` : now.gap === 0 ? even : `${Math.abs(now.gap)}${unit} 차`;
+  const hot = now.turn === "tie" || now.turn === "flip";
+  const Side: React.FC<{name: string; color: string; side: "home" | "away"}> = ({name, color, side}) => {
+    const up = (side === "home" ? now.h - was.h : now.a - was.a) * (k ? 1 : 0);
+    const shown = Math.round(side === "home" ? mix(was.h, now.h) : mix(was.a, now.a));
+    const hit = up > 0 ? Math.max(0, 1 - Math.abs(go - 0.5) * 2) : 0;
+    const fly = prog(lt, now.at, 1.1);
+    return (
+      <div style={{width: 400, textAlign: "center", position: "relative"}}>
+        <div style={{display: "inline-flex", alignItems: "center", gap: 14, maxWidth: 400}}>
+          <span style={{width: 62, height: 62, borderRadius: 99, background: color, color: "#fff", fontWeight: 900, fontSize: 32, display: "flex", alignItems: "center", justifyContent: "center", flex: "none"}}>{name.slice(0, 1)}</span>
+          <span style={{fontWeight: 900, fontSize: Math.min(50, 310 / Math.max(1, emWidth(name))), color: c.ink, whiteSpace: "nowrap"}}>{name}</span>
+        </div>
+        <div style={{marginTop: 4, fontWeight: 900, fontSize: shown > 99 ? 190 : 230, lineHeight: 1.08, color: hit > 0.05 ? color : c.ink, fontVariantNumeric: "tabular-nums", letterSpacing: "-0.05em", transform: `scale(${1 + 0.1 * hit})`}}>{shown}</div>
+        {up > 0 && fly < 1 && <div style={{position: "absolute", right: side === "home" ? -6 : 4, top: 112 - 38 * easeOut(fly), padding: "4px 18px", borderRadius: 99, background: color, color: "#fff", fontWeight: 900, fontSize: 44, opacity: clamp((1 - fly) * 3)}}>+{up}</div>}
+      </div>
+    );
+  };
+  const chip = Math.min(210, 850 / beats.length);
+  return (
+    <Tilt lt={first ? lt + 1 : lt} top={v.title ? 524 : 476}>
+      <div style={{background: c.card, borderRadius: 40, padding: "30px 36px 34px", boxShadow: c.shadow}}>
+        <div style={{display: "flex", alignItems: "center", justifyContent: "center", gap: 18, height: 60}}>
+          {s.league && <span style={{fontWeight: 800, fontSize: 32, color: c.sub, whiteSpace: "nowrap"}}>{s.league}</span>}
+          {now.t && <span style={{fontWeight: 900, fontSize: 36, color: "#fff", background: UP, padding: "6px 24px", borderRadius: 99, whiteSpace: "nowrap", transform: `scale(${k ? 0.8 + 0.2 * bump : 1})`}}>{now.t}</span>}
+        </div>
+        <div style={{display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 20}}>
+          <Side name={s.home} color={colors.home} side="home" />
+          <span style={{fontWeight: 900, fontSize: 110, color: c.sub, marginTop: 50}}>:</span>
+          <Side name={s.away} color={colors.away} side="away" />
+        </div>
+        {/* 줄다리기 막대: 앞선 쪽으로 점수 차만큼 뻗는다 */}
+        <div style={{position: "relative", height: 34, borderRadius: 99, background: c.line, marginTop: 26, overflow: "hidden"}}>
+          <div style={{position: "absolute", top: 0, bottom: 0, left: gap >= 0 ? `${50 - 50 * (gap / most)}%` : "50%", width: `${(50 * Math.abs(gap)) / most}%`, background: gap >= 0 ? colors.home : colors.away}} />
+          <div style={{position: "absolute", top: 0, bottom: 0, left: "50%", width: 6, marginLeft: -3, background: c.ink}} />
+        </div>
+        <div style={{textAlign: "center", marginTop: 16, height: 74}}>
+          <span style={{display: "inline-block", fontWeight: 900, fontSize: hot ? 60 : 50, lineHeight: 1.2, color: hot ? UP : c.ink, transform: `scale(${k ? 0.7 + 0.3 * bump : 1})`, whiteSpace: "nowrap"}}>{word}</span>
+        </div>
+        <div style={{display: "flex", justifyContent: "center", gap: 12, marginTop: 18, borderTop: `2px solid ${c.line}`, paddingTop: 22}}>
+          {beats.map((b, i) => {
+            const on = i <= k;
+            return (
+              <div key={i} style={{width: chip, textAlign: "center", padding: "10px 0", borderRadius: 20, background: i === k ? c.line : "transparent", opacity: on ? 1 : 0.22}}>
+                <div style={{fontWeight: 900, fontSize: Math.min(40, chip / 4.6), color: c.ink, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap"}}>{on ? `${b.h}:${b.a}` : "·"}</div>
+                <div style={{marginTop: 2, fontWeight: 700, fontSize: Math.min(30, chip / Math.max(4, emWidth(b.t ?? "") + 0.5)), color: c.sub, whiteSpace: "nowrap", minHeight: 38}}>{b.t ?? ""}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </Tilt>
+  );
+};
+
 const ScoreScreen: React.FC<{v: Visual; theme: Theme; lt: number}> = ({v, theme, lt}) => {
-  const s = v.score;
+  const end = v.score?.steps?.slice(-1)[0];
+  const s = v.score && {...v.score, h: v.score.h ?? end?.h ?? 0, a: v.score.a ?? end?.a ?? 0};
   if (!s) return null;
   const c = palette(theme);
   const ended = /종료|끝|FT/i.test(s.status ?? "");
@@ -330,8 +427,12 @@ const SettingsScreen: React.FC<{v: Visual; theme: Theme; lt: number; span: numbe
 
 export const screenKind = (v: Visual) => v.kind ?? (v.path ? "settings" : v.score ? "score" : v.alerts ? "alerts" : "ticker");
 
-export const ScreenCard: React.FC<{v: Visual; theme: Theme; lt: number; span: number; dur: number; first?: boolean}> = ({v, theme, lt, span, dur, first}) => {
+// 첫 장면이어도 0초에 다 나와 있지 않고 말에 맞춰 움직이는 화면
+export const screenMoves = (v: Visual) => screenKind(v) === "settings" || (screenKind(v) === "score" && (v.score?.steps?.length ?? 0) > 1);
+
+export const ScreenCard: React.FC<{v: Visual; theme: Theme; scene: Scene; lt: number; span: number; dur: number; first?: boolean}> = ({v, theme, scene, lt, span, dur, first}) => {
   const kind = screenKind(v);
+  if (kind === "score" && screenMoves(v)) return <ScoreFlow v={v} theme={theme} scene={scene} lt={lt} first={first} />;
   if (kind === "score") return <ScoreScreen v={v} theme={theme} lt={lt} />;
   if (kind === "alerts") return <AlertsScreen v={v} theme={theme} lt={lt} dur={dur} />;
   if (kind === "settings") return <SettingsScreen v={v} theme={theme} lt={lt} span={span} first={first} />;

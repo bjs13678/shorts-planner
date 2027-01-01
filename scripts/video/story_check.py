@@ -14,6 +14,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import lesson_checks  # noqa: E402
 import shots  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -299,11 +300,11 @@ def check(spec, slug, brief=""):
             bad.append(f"첫 문장에 주인공 이름({', '.join(sorted(names))})이 없다. 이름과 뒤집힌 결과를 같이 말하며 연 편은 평균 83~87%까지 봤고, 팀·기록으로 연 편은 35~45%였다")
     t0 = v0.get("type")
     if t0 in ("message", "points", "compare", "chart", "chat", "swarm", "flow"):
-        bad.append(f"첫 그림이 {t0}다. 진짜 사진+표시, 사건 3D, 움직이는 물건, 사람 행동 중에서 고른다")
+        bad.append(f"첫 그림이 {t0}다. 사건 3D(창고 영상), 주인공의 행동(act), 확인해 둔 진짜 영상 중에서 고른다")
     elif t0 in TEXTY and not v0.get("bg") and not v0.get("photo"):
         bad.append(f"첫 그림이 뒤에 사진이 없는 글자 화면({t0})이다")
-    elif t0 in ("clip", "photo") and "stock" in (v0.get("src") or {}):
-        bad.append("첫 그림이 스톡 자료다. 주인공의 진짜 사진이나 사건 3D로 바꾼다")
+    elif t0 == "photo" and "stock" in (v0.get("src") or {}):
+        bad.append("첫 그림이 스톡 사진이다. 움직이는 영상(사건 3D·확인해 둔 영상)으로 열고, 주인공의 진짜 사진은 둘째 그림으로 둔다")
     if t0 in ("clip", "photo") and v0.get("lines"):
         bad.append("첫 그림 위에 큰 글자(lines)가 있다. 큰 제목이 이미 위에 떠 있으니 뺀다")
     if len(pics) > 1 and pics[0][3] > 3.5:
@@ -506,10 +507,20 @@ def check(spec, slug, brief=""):
         if same:
             bad.append(f"{s}에서 쓴 자료를 또 쓴다: {', '.join(same)}")
 
+    # 우리 성과에서 얻은 교훈 (data/lesson_checks.json). 글로만 적어 둔 교훈은 여러 번 어겼다
+    rules, wrong = lesson_checks.load()
+    bad += wrong
+    for c in rules:
+        why = lesson_checks.broken(c, spec) if slug[:10] >= c.get("since", "") else None
+        if why:
+            (bad if c.get("level") == "규칙" else look).append(f"[교훈 {c['id']}] {lesson_checks.SPOT[c['where']]}에 {why}. {c['why']} (근거: {c.get('from', '없음')})")
+
     if brief:
         for h in ("## 이야기 설계", "## 되물을 질문", "## 첫 문장 후보"):
             if h not in brief:
                 bad.append(f"브리프에 '{h[3:]}' 칸이 없다")
+        if slug[:10] >= "2027-01-02" and not re.search(r"우리 기록\s*:\s*\S", brief):
+            bad.append("브리프 '왜 이 주제인가'에 '우리 기록:' 줄이 없다. python3 scripts/scoreboard.py를 돌려 잘 붙잡은 우리 편과 놓친 편에서 무엇을 같게·다르게 했는지 적는다")
         rows = asked(brief)
         if "## 되물을 질문" in brief and len(rows) < 6:
             look.append(f"되물을 질문이 {len(rows)}개다. 이야기를 들은 사람이 이어서 물을 것을 6개 넘게 적고 답을 찾는다")

@@ -180,58 +180,64 @@
    "channel": "이득수첩",
    "published": "2026-12-25",
    "duration_s": 55,
-   "views": 129333,
-   "likes": 2101,
-   "comments": 36,
+   "views": 147516,
+   "likes": 2358,
+   "comments": 46,
    "state": "정상",
    "url": "https://www.youtube.com/watch?v=MAr0lG-_EPs",
    "top_comments": [
     {
      "text": "말을 천천히 얘기\n해주지 그랬어요\n못 알아 듣겠어요",
-     "likes": 50,
+     "likes": 58,
      "at": "2026-12-26 01:51",
      "replies": 3
     },
     {
      "text": "말이 너무 빨라서 못 알아듣겠어요",
-     "likes": 36,
+     "likes": 41,
      "at": "2026-12-27 06:09",
      "replies": 2
     },
     {
      "text": "무슨말인지 알아들을수가 없어요",
-     "likes": 15,
+     "likes": 17,
      "at": "2026-12-27 15:21",
      "replies": 0
     },
     {
      "text": "말이 너무 빠르네요",
-     "likes": 27,
+     "likes": 29,
      "at": "2026-12-26 11:26",
      "replies": 0
     },
     {
      "text": "말이 너무 빨라",
-     "likes": 15,
+     "likes": 17,
      "at": "2026-12-27 16:42",
      "replies": 0
     },
     {
      "text": "못알아 듣겠다",
-     "likes": 15,
+     "likes": 17,
      "at": "2026-12-27 00:18",
      "replies": 0
     },
     {
      "text": "긴급상황때는 쉽게 112로 가게 해야합니다",
-     "likes": 8,
+     "likes": 10,
      "at": "2026-12-27 04:06",
      "replies": 0
     },
     {
      "text": "복잡하네",
-     "likes": 13,
+     "likes": 16,
      "at": "2026-12-27 05:25",
+     "replies": 0
+    },
+    {
+     "text": "무섭네요",
+     "likes": 14,
+     "at": "2026-12-25 12:36",
      "replies": 0
     },
     {
@@ -241,9 +247,9 @@
      "replies": 0
     },
     {
-     "text": "무섭네요",
-     "likes": 12,
-     "at": "2026-12-25 12:36",
+     "text": "들으라는건지?",
+     "likes": 8,
+     "at": "2026-12-26 06:29",
      "replies": 0
     },
     {
@@ -253,15 +259,15 @@
      "replies": 0
     },
     {
+     "text": "무슨말인지?",
+     "likes": 7,
+     "at": "2026-12-26 20:00",
+     "replies": 1
+    },
+    {
      "text": "뭔 말을 이렇게 3배속으로 빨리 하는지 듣다가 짜증나네ㅡ",
      "likes": 6,
      "at": "2026-12-27 11:21",
-     "replies": 0
-    },
-    {
-     "text": "들으라는건지?",
-     "likes": 8,
-     "at": "2026-12-26 06:29",
      "replies": 0
     },
     {
@@ -277,18 +283,6 @@
      "replies": 0
     },
     {
-     "text": "무슨말인지?",
-     "likes": 7,
-     "at": "2026-12-26 20:00",
-     "replies": 1
-    },
-    {
-     "text": "그냥 112로 전화하는 게 빠르겠어요.",
-     "likes": 1,
-     "at": "2026-12-29 06:15",
-     "replies": 0
-    },
-    {
      "text": "사진첨부..? 는 없는데????",
      "likes": 3,
      "at": "2026-12-27 04:22",
@@ -301,9 +295,15 @@
      "replies": 0
     },
     {
-     "text": "나도 몬알아먹겄네",
+     "text": "ㅡㅡ ;;설정하고 공유하기눌렀더니 바로 문자날라가서 놀라게 했네  112로는 연락됐을까봐 식겁했네요 설명으로 설정하려들지말고 화면 보면서 하믄데여",
+     "likes": 0,
+     "at": "2027-01-01 19:48",
+     "replies": 0
+    },
+    {
+     "text": "그냥 112로 전화하는 게 빠르겠어요.",
      "likes": 1,
-     "at": "2026-12-28 13:53",
+     "at": "2026-12-29 06:15",
      "replies": 0
     }
    ]
@@ -314,8 +314,8 @@
    "channel": "리코it",
    "published": "2026-12-27",
    "duration_s": 45,
-   "views": 51768,
-   "likes": 645,
+   "views": 69629,
+   "likes": 763,
    "comments": 1,
    "state": "정상",
    "url": "https://www.youtube.com/watch?v=zNQtGOsrjWs",
@@ -380,6 +380,75 @@
      },
      "ig_views": {
       "median": 125,
+      "n": 5
+     }
+    }
+   }
+  },
+  "d3": {
+   "at": "2027-01-02 17:03",
+   "hours_after": 71.0,
+   "yt": {
+    "url": "https://youtube.com/shorts/Mu-2uOI3PSs",
+    "views": 6,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 30,
+    "state": "정상",
+    "analytics": {
+     "views": 1,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 7,
+     "averageViewPercentage": 24.1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)",
+    "traffic": {
+     "YT_SEARCH": 1
+    },
+    "searches": {}
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhkSLyehXYt/",
+    "likes": 0,
+    "comments": 0,
+    "state": "정상",
+    "check": {
+     "kind": "REELS",
+     "feed": true,
+     "file": true,
+     "copyright": "complete",
+     "copyright_hit": false,
+     "boost": true
+    },
+    "insights": {
+     "views": 116,
+     "reach": 104,
+     "saved": 0,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 4962,
+     "ig_reels_video_view_total_time": 516074,
+     "reels_skip_rate": 70.9,
+     "avg_watch_s": 5.0
+    },
+    "shown": "보임"
+   },
+   "vs_usual": {
+    "yt": 1.5,
+    "ig": 0.92,
+    "base": {
+     "yt_views": {
+      "median": 4,
+      "n": 13
+     },
+     "ig_views": {
+      "median": 126,
       "n": 5
      }
     }

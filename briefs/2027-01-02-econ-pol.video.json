@@ -1,0 +1,650 @@
+{
+ "date": "2027-01-02",
+ "slug": "2027-01-02-econ-pol",
+ "account": "econ",
+ "niche": "politics",
+ "label": "달라지는 제도",
+ "post_time": "18:00",
+ "auto_publish": true,
+ "topic": "2027년 1월 1일부터 국민연금 납부 이력이 없는 18세(2009년생부터)에게 생애 첫 1개월분 보험료(약 4만 2천 원)를 국가가 지원: 추후납부(추납)는 한 번이라도 보험료를 낸 이력이 있어야 해서, 첫 한 달이 나중에 학업·군 복무로 비운 기간을 채울 자격이 된다(그동안은 부모가 대신 내 준 집만). 그런데 신청해야 받는다(18~26세, 지사·홈페이지·앱): 복지부는 청년층 부정적 여론 고려, 국민의힘 이소희 의원은 '부모가 제도를 모르는 청년은 누가 챙기느냐', 10월 12일 사전신청 3,082건 중 75.1%가 부모 등 대리. 2026.4.23 본회의 찬성 178·반대 1",
+ "title_bar": "열여덟 살 연금\n나라가 왜 내죠?",
+ "story": {
+  "clash": "소득이 없어 국민연금을 안 내는 18살에게 나라가 보험료를 내 준다, 그것도 딱 한 달 치",
+  "gap": "왜 한 달 치를 내 주나",
+  "answer": "추납은 전에 한 번이라도 보험료를 낸 적이 있어야 할 수 있어서, 그 첫 한 달이 나중에 대학·군대로 비운 기간을 채울 자격이 된다",
+  "twist": "그런데 가만있으면 안 준다, 직접 신청해야 받는다",
+  "ending": "catharsis"
+ },
+ "footnote": "2027.01.02 보도 기준 · 3D 모형은 공개 자료를 바탕으로 한 재구성",
+ "sources": [
+  "뉴시스 2026-04-23 https://www.newsis.com/view/NISX20260423_0003604251 (국민연금법 본회의 통과, 2027.1.1부터 납부 이력 없는 18세 첫 1개월분 약 4만2000원, 18~26세 신청, 이미 이력 있으면 가입 기간 1개월 산입, 첫 이력 뒤 학업·군 복무 기간 추납, 가입 기간 늘려 수령액 높임)",
+  "경향신문 2026-07-22 https://www.khan.co.kr/article/202607221456001 (추납은 과거에 보험료를 한 번이라도 낸 이력이 있어야, 현행 추납이 부모 경제력·정보력에 따라 출발선을 갈라놓는다는 지적, 자동 지급 아님·신청해야)",
+  "더팩트 2026-10-14 https://news.tf.co.kr/read/life/2376243.htm (이소희 의원 발언, 10월 12일 사전신청 3,082건 중 부모 등 대리 2,314건 75.1%, 복지부 '청년층의 부정적 여론을 고려')",
+  "참여연대 의정감시센터 https://watch.peoplepower21.org/BillDetail/2217931 (2026-04-23 제434회 제7차 본회의 국민연금법 일부개정법률안(대안) 찬성 178·반대 1·기권 0, 국민의힘 찬성 42)",
+  "연합뉴스(수플 게재) 2026-07-22 https://supple.kr/news/cmrv67nlx003z62k2wbfnkl69 (정보력이 빠른 부모들이 자녀가 만 18세가 되는 달에 첫 보험료를 대신 납부, 2025년 12월 강남 3구 18세 가입률 10.6%·전국 3.7%, 보건복지부 자료)"
+ ],
+ "scenes": [
+  {
+   "say": "소득이 없어 못 내는 연금, 열여덟 살은 나라가 내 줘요.",
+   "caption": "소득이 없어 못 내는 연금, 18살은 나라가 내 줘요.",
+   "pop": [],
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "coins falling spinning",
+     "id": 126332
+    },
+    "fallback": {
+     "type": "photo",
+     "src": {
+      "commons": "File:Ministry of Health and Welfare(South Korea).JPG"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Ministry of Health and Welfare(South Korea).JPG"
+     },
+     "cue": "18살은",
+     "title": "보건복지부",
+     "focus": [
+      0.5,
+      0.55
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "size": 0.4,
+      "when": "나라가"
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "coin"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "딱 한 달 치, 사만 이천 원쯤이에요.",
+   "caption": "딱 한 달 치, 4만 2천 원쯤이에요.",
+   "pop": "한 달 치",
+   "visual": {
+    "type": "object",
+    "title": "생애 첫 보험료 지원",
+    "stage": "light",
+    "view": "top",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "paper",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "ui": {
+       "title": "첫 보험료 지원",
+       "rows": [
+        [
+         "대상",
+         "2009년생부터"
+        ],
+        [
+         "금액",
+         "약 4만 2천 원"
+        ],
+        [
+         "기간",
+         "딱 한 달 치"
+        ]
+       ],
+       "sub": "2027년 1월 1일부터",
+       "stamp": "국가지원"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "say": "고작 한 달 치로, 뭐가 달라질까요?",
+   "caption": "고작 한 달 치로, 뭐가 달라질까요?",
+   "pop": [],
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "coins box pile",
+     "id": 51722
+    },
+    "lines": [
+     "고작",
+     "한 달 치로?"
+    ],
+    "highlight": "한 달 치로?",
+    "fallback": {
+     "type": "photo",
+     "src": {
+      "commons": "File:Ministry of Health and Welfare(South Korea).JPG"
+     }
+    }
+   }
+  },
+  {
+   "say": "그런데 이 첫 보험료, 그동안은 정보 빠른 부모들이 자녀 대신 내 왔어요.",
+   "caption": "그런데 이 첫 보험료, 그동안은 정보 빠른 부모들이 자녀 대신 내 왔어요.",
+   "pop": "부모",
+   "visual": {
+    "type": "clip",
+    "src": {
+     "stock": "piggy bank saving",
+     "id": 93550
+    },
+    "fallback": {
+     "type": "photo",
+     "src": {
+      "commons": "File:Ministry of Health and Welfare(South Korea).JPG"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "alerts",
+     "cue": "부모들이",
+     "title": "그동안 나온 기사",
+     "date": "2026년 7월",
+     "alerts": [
+      {
+       "app": "뉴스",
+       "title": "18살 연금 재테크",
+       "text": "부모가 첫 보험료를 대신 납부"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "서울 강남 삼 구의 열여덟 살 가입률은, 전국 평균의 세 배쯤이었죠.",
+   "caption": "서울 강남 3구의 18살 가입률은, 전국 평균의 세 배쯤이었죠.",
+   "pop": "세 배",
+   "visual": {
+    "type": "compare",
+    "title": "18살 국민연금 가입률",
+    "items": [
+     {
+      "label": "전국 평균",
+      "value": 3.7,
+      "text": "3.7%"
+     },
+     {
+      "label": "강남 3구",
+      "value": 10.6,
+      "text": "10.6%"
+     }
+    ],
+    "note": "2025년 12월 · 보건복지부 자료"
+   }
+  },
+  {
+   "say": "소득도 없는 자녀 연금을 왜 낼까요? 국민연금은 가입 기간이 길수록, 나중에 받는 돈이 늘거든요.",
+   "caption": "소득도 없는 자녀 연금을 왜 낼까요? 국민연금은 가입 기간이 길수록, 나중에 받는 돈이 늘거든요.",
+   "pop": "가입 기간",
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:Ministry of Health and Welfare(South Korea).JPG"
+    },
+    "title": "보건복지부",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "lines": [
+     "왜 낼까?"
+    ],
+    "highlight": "왜 낼까?",
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "battery"
+     }
+    }
+   },
+   "shots": [
+    {
+     "type": "flow",
+     "cue": "국민연금은",
+     "title": "국민연금 계산",
+     "steps": [
+      "보험료 낸 달",
+      "가입 기간이 길수록",
+      {
+       "text": "받는 연금 ↑",
+       "sub": "노후에 매달 받는 돈"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "그런데 대학 다니고 군대 가면, 낼 소득이 없는 때가 길죠.",
+   "caption": "그런데 대학 다니고 군대 가면, 낼 소득이 없는 때가 길죠.",
+   "pop": "빈칸",
+   "visual": {
+    "type": "object",
+    "title": "내 가입 기록",
+    "stage": "light",
+    "view": "top",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "paper",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "ui": {
+       "title": "내 가입 기록",
+       "rows": [
+        [
+         "대학",
+         "빈칸"
+        ],
+        [
+         "군 복무",
+         "빈칸"
+        ],
+        [
+         "첫 직장",
+         "납부 시작"
+        ]
+       ],
+       "sub": "예시"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "say": "이 빈칸은 나중에 보험료를 내서 채울 수 있어요. 추후납부, 줄여서 추납이에요. 단, 조건이 하나 있어요.",
+   "caption": "이 빈칸은 나중에 보험료를 내서 채울 수 있어요. 추후납부, 줄여서 추납이에요. 단, 조건이 하나 있어요.",
+   "pop": "추납",
+   "visual": {
+    "type": "flow",
+    "title": "추후납부(추납)",
+    "steps": [
+     {
+      "text": "못 낸 기간",
+      "sub": "학업·군 복무 등"
+     },
+     "나중에 보험료 내기",
+     {
+      "text": "가입 기간으로 인정",
+      "sub": "그만큼 연금이 늘어남"
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:국회의사당 20190219.jpg"
+     },
+     "cue": "단,",
+     "title": "조건 하나",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "mark": {
+      "shape": "circle",
+      "at": [
+       0.5,
+       0.4
+      ],
+      "size": 0.35
+     },
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "battery"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "전에 한 번이라도, 보험료를 낸 적이 있어야 해요.",
+   "caption": "전에 한 번이라도, 보험료를 낸 적이 있어야 해요.",
+   "beat": "answer",
+   "pop": "한 번이라도",
+   "visual": {
+    "type": "object",
+    "title": "추납의 조건",
+    "stage": "light",
+    "view": "top",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "paper",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "ui": {
+       "title": "내 가입 기록",
+       "rows": [
+        [
+         "18살",
+         "1개월 납부"
+        ],
+        [
+         "대학",
+         "추납 가능"
+        ],
+        [
+         "군 복무",
+         "추납 가능"
+        ]
+       ],
+       "sub": "예시",
+       "stamp": "첫 칸"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "say": "그런데 가만있으면 안 줘요. 직접 신청해야 받아요.",
+   "caption": "그런데 가만있으면 안 줘요. 직접 신청해야 받아요.",
+   "beat": "twist",
+   "pop": [],
+   "visual": {
+    "type": "photo",
+    "src": {
+     "commons": "File:국회의사당 20190219.jpg"
+    },
+    "title": "국회의사당",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "mark": {
+     "shape": "stamp",
+     "text": "신청해야",
+     "at": [
+      0.5,
+      0.72
+     ],
+     "size": 0.55,
+     "when": "신청해야"
+    },
+    "fallback": {
+     "type": "clip",
+     "src": {
+      "cine": "mics"
+     }
+    }
+   }
+  },
+  {
+   "say": "보건복지부는 신청 방식으로 한 까닭을, 청년층의 부정적 여론을 고려했다고 밝혔어요.",
+   "caption": "보건복지부는 신청 방식으로 한 까닭을, 청년층의 부정적 여론을 고려했다고 밝혔어요.",
+   "pop": [],
+   "visual": {
+    "type": "quote",
+    "speaker": "보건복지부",
+    "role": "국정감사 답변",
+    "platform": "국정감사",
+    "date": "2026.10",
+    "text": "청년층의 부정적 여론을 고려했다",
+    "url": "https://news.tf.co.kr/read/life/2376243.htm",
+    "bg": {
+     "commons": "File:Ministry of Health and Welfare(South Korea).JPG"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Ministry of Health and Welfare(South Korea).JPG"
+     },
+     "cue": "고려했다고",
+     "title": "보건복지부",
+     "focus": [
+      0.5,
+      0.55
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "mics"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "국민의힘 이소희 의원은, 부모가 제도를 모르는 청년은 누가 챙기느냐고 물었어요.",
+   "caption": "국민의힘 이소희 의원은, 부모가 제도를 모르는 청년은 누가 챙기느냐고 물었어요.",
+   "pop": [],
+   "visual": {
+    "type": "quote",
+    "speaker": "이소희",
+    "role": "국민의힘 의원",
+    "platform": "국정감사",
+    "date": "2026.10",
+    "text": "부모가 제도를 모르는 청년은 누가 챙기느냐",
+    "url": "https://news.tf.co.kr/read/life/2376243.htm",
+    "bg": {
+     "commons": "File:Republic of Korea capitol.jpg"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Republic of Korea capitol.jpg"
+     },
+     "cue": "챙기느냐고",
+     "title": "국회의사당",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "mics"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "실제로 시월 사전신청을 보면, 넷 중 셋은 부모 등이 대신 신청했어요.",
+   "caption": "실제로 10월 사전신청을 보면, 넷 중 셋은 부모 등이 대신 신청했어요.",
+   "pop": "넷 중 셋",
+   "visual": {
+    "type": "swarm",
+    "mode": "fill",
+    "title": "사전신청 100건 중 75건 대리",
+    "total": 100,
+    "part": 75,
+    "icon": "person"
+   }
+  },
+  {
+   "say": "이 제도를 만든 까닭도, 부모 형편에 따라 출발선이 갈린다는 거였는데요.",
+   "caption": "이 제도를 만든 까닭도, 부모 형편에 따라 출발선이 갈린다는 거였는데요.",
+   "pop": [],
+   "visual": {
+    "type": "headline",
+    "kicker": "제도를 만든 까닭",
+    "lines": [
+     "부모 형편 따라",
+     "갈리던",
+     "출발선"
+    ],
+    "highlight": "출발선",
+    "sub": "정부가 든 이유",
+    "bg": {
+     "commons": "File:Ministry of Health and Welfare(South Korea).JPG"
+    }
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:국회의사당 20190219.jpg"
+     },
+     "cue": "출발선이",
+     "title": "국회의사당",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "mics"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "신청은 열여덟 살부터 스물여섯 살 사이, 공단 지사나 홈페이지, 앱에서 해요.",
+   "caption": "신청은 18살부터 26살 사이, 공단 지사나 홈페이지·앱에서 해요.",
+   "pop": [],
+   "visual": {
+    "type": "object",
+    "title": "신청하는 곳",
+    "stage": "light",
+    "motion": "float",
+    "view": "push",
+    "parts": [
+     {
+      "shape": "phone",
+      "color": "#2B2F37",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "ui": {
+       "title": "첫 보험료 지원",
+       "sub": "18~26살에 신청",
+       "rows": [
+        [
+         "지사",
+         "방문 신청"
+        ],
+        [
+         "홈페이지·앱",
+         "온라인 신청"
+        ]
+       ],
+       "button": "신청하기"
+      }
+     }
+    ]
+   },
+   "shots": [
+    {
+     "type": "screen",
+     "kind": "alerts",
+     "cue": "공단",
+     "title": "신청하는 곳",
+     "date": "18~26살",
+     "alerts": [
+      {
+       "app": "메시지",
+       "title": "첫 보험료 지원 신청",
+       "text": "공단 지사·홈페이지·앱"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "이 법은 작년 사월, 반대 단 한 표로 국회를 통과했어요.",
+   "caption": "이 법은 작년 4월, 반대 단 한 표로 국회를 통과했어요.",
+   "pop": "단 한 표",
+   "visual": {
+    "type": "place",
+    "place": "assembly",
+    "title": "2026년 4월 23일",
+    "board": [
+     "국민연금법 개정",
+     "찬성 178 · 반대 1"
+    ]
+   },
+   "shots": [
+    {
+     "type": "photo",
+     "src": {
+      "commons": "File:Republic of Korea capitol.jpg"
+     },
+     "cue": "국회를",
+     "title": "국회의사당",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "fallback": {
+      "type": "clip",
+      "src": {
+       "cine": "mics"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "그 첫 한 달, 이제 나라가 내 줍니다.",
+   "caption": "그 첫 한 달, 이제 나라가 내 줍니다.",
+   "pop": [],
+   "visual": {
+    "type": "object",
+    "title": "생애 첫 보험료",
+    "stage": "light",
+    "view": "top",
+    "motion": "turntable",
+    "parts": [
+     {
+      "shape": "paper",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "ui": {
+       "title": "첫 보험료",
+       "rows": [
+        [
+         "내는 곳",
+         "국가"
+        ],
+        [
+         "금액",
+         "약 4만 2천 원"
+        ]
+       ],
+       "sub": "2009년생부터",
+       "stamp": "납부완료"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

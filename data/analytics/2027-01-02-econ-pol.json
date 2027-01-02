@@ -1,0 +1,367 @@
+{
+ "slug": "2027-01-02-econ-pol",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 70.903,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.82,
+    "type": "clip",
+    "caption": "소득이 없어 못 내는 연금, 18살은 나라가 내 줘요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 126332,
+     "title": "coin, euro, money, currency",
+     "tags": "coin, euro, money, currency, cash, savings, finance, economy, wealth, budget, falling, rolling, spinning, slow-motion, red-background, close-up, metal, change, …",
+     "query": "coins falling spinning",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-126332/"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.82,
+    "end": 3.6,
+    "type": "photo",
+    "caption": "소득이 없어 못 내는 연금, 18살은 나라가 내 줘요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "title": "Ministry of Health and Welfare @Government Complex Sejong #10",
+     "query": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Ministry_of_Health_and_Welfare(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.6,
+    "end": 6.03,
+    "type": "clip",
+    "caption": "딱 한 달 치, 4만 2천 원쯤이에요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s3",
+     "title": "생애 첫 보험료 지원",
+     "picked": "기획"
+    },
+    "pop": [
+     "한 달 치"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 6.03,
+    "end": 8.14,
+    "type": "clip",
+    "caption": "고작 한 달 치로, 뭐가 달라질까요?",
+    "asset": {
+     "from": "pixabay",
+     "id": 51722,
+     "title": "coin, euro, currency, money",
+     "tags": "coin, euro, currency, money, cash, metal, copper, brass, gold-colored, pile, falling, pouring, collection, savings, finance, wealth, close-up, machine, tray, mo…",
+     "query": "coins box pile",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-51722/"
+    }
+   },
+   {
+    "n": 4,
+    "start": 8.14,
+    "end": 10.72,
+    "type": "clip",
+    "caption": "그런데 이 첫 보험료, 그동안은 정보 빠른 부모들이 자녀 대신 내 왔어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 93550,
+     "title": "piggy bank, coin, saving, savings",
+     "tags": "piggy bank, coin, saving, savings, money, finance, hand, deposit, thrift, personal finance, banking, budget, investment, ceramic, coin slot, wooden table, close…",
+     "query": "piggy bank saving",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-93550/"
+    }
+   },
+   {
+    "n": 4,
+    "start": 10.72,
+    "end": 12.5,
+    "type": "screen",
+    "caption": "그런데 이 첫 보험료, 그동안은 정보 빠른 부모들이 자녀 대신 내 왔어요.",
+    "shot": 2,
+    "pop": [
+     "부모"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 12.5,
+    "end": 17.15,
+    "type": "compare",
+    "caption": "서울 강남 3구의 18살 가입률은, 전국 평균의 세 배쯤이었죠.",
+    "pop": [
+     "세 배"
+    ]
+   },
+   {
+    "n": 6,
+    "start": 17.15,
+    "end": 19.34,
+    "type": "photo",
+    "caption": "소득도 없는 자녀 연금을 왜 낼까요? 국민연금은 가입 기간이 길수록, 나중에 받는 돈이 늘거든요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "title": "Ministry of Health and Welfare @Government Complex Sejong #10",
+     "query": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Ministry_of_Health_and_Welfare(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 6,
+    "start": 19.34,
+    "end": 23.24,
+    "type": "flow",
+    "caption": "소득도 없는 자녀 연금을 왜 낼까요? 국민연금은 가입 기간이 길수록, 나중에 받는 돈이 늘거든요.",
+    "shot": 2,
+    "pop": [
+     "가입 기간"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 23.24,
+    "end": 26.83,
+    "type": "clip",
+    "caption": "그런데 대학 다니고 군대 가면, 낼 소득이 없는 때가 길죠.",
+    "asset": {
+     "from": "real3d",
+     "id": "s10",
+     "title": "내 가입 기록",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 8,
+    "start": 26.83,
+    "end": 31.96,
+    "type": "flow",
+    "caption": "이 빈칸은 나중에 보험료를 내서 채울 수 있어요. 추후납부, 줄여서 추납이에요. 단, 조건이 하나 있어요.",
+    "pop": [
+     "추납"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 31.96,
+    "end": 33.73,
+    "type": "photo",
+    "caption": "이 빈칸은 나중에 보험료를 내서 채울 수 있어요. 추후납부, 줄여서 추납이에요. 단, 조건이 하나 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:국회의사당 20190219.jpg",
+     "title": "국회의사당 20190219",
+     "query": "File:국회의사당 20190219.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%82%AC%EB%8B%B9_20190219.jpg"
+    }
+   },
+   {
+    "n": 9,
+    "start": 33.73,
+    "end": 36.85,
+    "type": "clip",
+    "caption": "전에 한 번이라도, 보험료를 낸 적이 있어야 해요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s13",
+     "title": "추납의 조건",
+     "picked": "기획"
+    },
+    "pop": [
+     "한 번이라도"
+    ]
+   },
+   {
+    "n": 10,
+    "start": 36.85,
+    "end": 40.03,
+    "type": "photo",
+    "caption": "그런데 가만있으면 안 줘요. 직접 신청해야 받아요.",
+    "beat": "twist",
+    "asset": {
+     "from": "commons",
+     "id": "File:국회의사당 20190219.jpg",
+     "title": "국회의사당 20190219",
+     "query": "File:국회의사당 20190219.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%82%AC%EB%8B%B9_20190219.jpg"
+    }
+   },
+   {
+    "n": 11,
+    "start": 40.03,
+    "end": 43.98,
+    "type": "quote",
+    "caption": "보건복지부는 신청 방식으로 한 까닭을, 청년층의 부정적 여론을 고려했다고 밝혔어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "title": "Ministry of Health and Welfare @Government Complex Sejong #10",
+     "query": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Ministry_of_Health_and_Welfare(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 11,
+    "start": 43.98,
+    "end": 45.4,
+    "type": "photo",
+    "caption": "보건복지부는 신청 방식으로 한 까닭을, 청년층의 부정적 여론을 고려했다고 밝혔어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "title": "Ministry of Health and Welfare @Government Complex Sejong #10",
+     "query": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Ministry_of_Health_and_Welfare(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 12,
+    "start": 45.4,
+    "end": 49.09,
+    "type": "quote",
+    "caption": "국민의힘 이소희 의원은, 부모가 제도를 모르는 청년은 누가 챙기느냐고 물었어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Republic of Korea capitol.jpg",
+     "title": "국회의사당의 전경",
+     "query": "File:Republic of Korea capitol.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_capitol.jpg"
+    }
+   },
+   {
+    "n": 12,
+    "start": 49.09,
+    "end": 50.53,
+    "type": "photo",
+    "caption": "국민의힘 이소희 의원은, 부모가 제도를 모르는 청년은 누가 챙기느냐고 물었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Republic of Korea capitol.jpg",
+     "title": "국회의사당의 전경",
+     "query": "File:Republic of Korea capitol.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_capitol.jpg"
+    }
+   },
+   {
+    "n": 13,
+    "start": 50.53,
+    "end": 55.2,
+    "type": "swarm",
+    "caption": "실제로 10월 사전신청을 보면, 넷 중 셋은 부모 등이 대신 신청했어요.",
+    "pop": [
+     "넷 중 셋"
+    ]
+   },
+   {
+    "n": 14,
+    "start": 55.2,
+    "end": 57.71,
+    "type": "headline",
+    "caption": "이 제도를 만든 까닭도, 부모 형편에 따라 출발선이 갈린다는 거였는데요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "title": "Ministry of Health and Welfare @Government Complex Sejong #10",
+     "query": "File:Ministry of Health and Welfare(South Korea).JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Ministry_of_Health_and_Welfare(South_Korea).JPG"
+    }
+   },
+   {
+    "n": 14,
+    "start": 57.71,
+    "end": 59.65,
+    "type": "photo",
+    "caption": "이 제도를 만든 까닭도, 부모 형편에 따라 출발선이 갈린다는 거였는데요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:국회의사당 20190219.jpg",
+     "title": "국회의사당 20190219",
+     "query": "File:국회의사당 20190219.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%82%AC%EB%8B%B9_20190219.jpg"
+    }
+   },
+   {
+    "n": 15,
+    "start": 59.65,
+    "end": 62.19,
+    "type": "object",
+    "caption": "신청은 18살부터 26살 사이, 공단 지사나 홈페이지·앱에서 해요."
+   },
+   {
+    "n": 15,
+    "start": 62.19,
+    "end": 64.72,
+    "type": "screen",
+    "caption": "신청은 18살부터 26살 사이, 공단 지사나 홈페이지·앱에서 해요.",
+    "shot": 2
+   },
+   {
+    "n": 16,
+    "start": 64.72,
+    "end": 67.06,
+    "type": "place",
+    "caption": "이 법은 작년 4월, 반대 단 한 표로 국회를 통과했어요.",
+    "pop": [
+     "단 한 표"
+    ]
+   },
+   {
+    "n": 16,
+    "start": 67.06,
+    "end": 68.45,
+    "type": "photo",
+    "caption": "이 법은 작년 4월, 반대 단 한 표로 국회를 통과했어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Republic of Korea capitol.jpg",
+     "title": "국회의사당의 전경",
+     "query": "File:Republic of Korea capitol.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_capitol.jpg"
+    }
+   },
+   {
+    "n": 17,
+    "start": 68.45,
+    "end": 70.9,
+    "type": "object",
+    "caption": "그 첫 한 달, 이제 나라가 내 줍니다."
+   }
+  ]
+ },
+ "story": {
+  "clash": "소득이 없어 국민연금을 안 내는 18살에게 나라가 보험료를 내 준다, 그것도 딱 한 달 치",
+  "gap": "왜 한 달 치를 내 주나",
+  "answer": "추납은 전에 한 번이라도 보험료를 낸 적이 있어야 할 수 있어서, 그 첫 한 달이 나중에 대학·군대로 비운 기간을 채울 자격이 된다",
+  "twist": "그런데 가만있으면 안 준다, 직접 신청해야 받는다",
+  "ending": "catharsis"
+ }
+}

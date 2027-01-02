@@ -1,0 +1,402 @@
+{
+ "slug": "2027-01-02-econ-kr",
+ "timeline": {
+  "source": "render",
+  "variant": "A",
+  "duration": 75.668,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.42,
+    "type": "place",
+    "caption": "G20 1등 코스피, 종목 열에 일곱은 떨어졌어요."
+   },
+   {
+    "n": 1,
+    "start": 1.42,
+    "end": 3.37,
+    "type": "photo",
+    "caption": "G20 1등 코스피, 종목 열에 일곱은 떨어졌어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea exchange.JPG",
+     "title": "부산광역시 동구에 있는 한국거래소",
+     "query": "File:Korea exchange.JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_exchange.JPG"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.37,
+    "end": 4.56,
+    "type": "clip",
+    "caption": "종목을 줄 세우면, 한가운데 종목이 1년 새 13.7% 내렸어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 308077,
+     "title": "stock market, finance, trading, investment",
+     "tags": "stock market, finance, trading, investment, laptop, chart, graph, analysis, hand, writing, pencil, desk, report, market data, business, economy, financial analy…",
+     "query": "stock chart analysis desk",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-308077/"
+    }
+   },
+   {
+    "n": 2,
+    "start": 4.56,
+    "end": 8.03,
+    "type": "photo",
+    "caption": "종목을 줄 세우면, 한가운데 종목이 1년 새 13.7% 내렸어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Yeouido September 2021.jpg",
+     "title": "Yeouido has many skyscrapers.",
+     "query": "File:Yeouido September 2021.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Yeouido_September_2021.jpg"
+    },
+    "pop": [
+     "13.7%"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 8.03,
+    "end": 10.75,
+    "type": "screen",
+    "caption": "코스닥은 아예 15.8% 떨어졌죠."
+   },
+   {
+    "n": 4,
+    "start": 10.75,
+    "end": 13.45,
+    "type": "headline",
+    "caption": "코스피조차 6월 꼭대기보다 43% 낮게, 한 해를 마쳤고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea exchange.JPG",
+     "title": "부산광역시 동구에 있는 한국거래소",
+     "query": "File:Korea exchange.JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_exchange.JPG"
+    },
+    "pop": [
+     "43%"
+    ]
+   },
+   {
+    "n": 4,
+    "start": 13.45,
+    "end": 15.0,
+    "type": "photo",
+    "caption": "코스피조차 6월 꼭대기보다 43% 낮게, 한 해를 마쳤고요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Spring in Yeouido 2020.jpg",
+     "title": "A view of Yeouido in the spring of 2020. Parc1 Tower was completed.",
+     "query": "File:Spring in Yeouido 2020.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Spring_in_Yeouido_2020.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 15.0,
+    "end": 16.3,
+    "type": "photo",
+    "caption": "외국인은 코스피에서, 262조 원어치를 팔았어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Yeouido September 2021.jpg",
+     "title": "Yeouido has many skyscrapers.",
+     "query": "File:Yeouido September 2021.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Yeouido_September_2021.jpg"
+    }
+   },
+   {
+    "n": 5,
+    "start": 16.3,
+    "end": 18.54,
+    "type": "place",
+    "caption": "외국인은 코스피에서, 262조 원어치를 팔았어요.",
+    "shot": 2
+   },
+   {
+    "n": 6,
+    "start": 18.54,
+    "end": 20.94,
+    "type": "photo",
+    "caption": "그런데도 지수는 어떻게 1등을 했을까요? 코스피는 종목 수가 아니라 회사 몸값으로 계산해요. 큰 회사일수록 지수를 크게 움직이죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Hangang Bus 63 Building 20250918 (03).jpg",
+     "title": "Hangang Bus September 18, 2025 Hangang River, Seoul Ministry of culture, sports and Tourism Official Photographer : Lee …",
+     "query": "File:Hangang Bus 63 Building 20250918 (03).jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Hangang_Bus_63_Building_20250918_(03).jpg"
+    }
+   },
+   {
+    "n": 6,
+    "start": 20.94,
+    "end": 26.43,
+    "type": "flow",
+    "caption": "그런데도 지수는 어떻게 1등을 했을까요? 코스피는 종목 수가 아니라 회사 몸값으로 계산해요. 큰 회사일수록 지수를 크게 움직이죠.",
+    "shot": 2,
+    "pop": [
+     "회사 몸값"
+    ]
+   },
+   {
+    "n": 7,
+    "start": 26.43,
+    "end": 29.96,
+    "type": "clip",
+    "caption": "이 해엔 AI 데이터센터용 메모리가, 불티나게 팔렸어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 14907,
+     "title": "network switch, ethernet cable, network cable, server rack",
+     "tags": "network switch, ethernet cable, network cable, server rack, network equipment, ethernet port, LED indicator, blinking light, data center, internet, LAN, network…",
+     "query": "network cables server",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-14907/"
+    },
+    "pop": [
+     "메모리"
+    ]
+   },
+   {
+    "n": 8,
+    "start": 29.96,
+    "end": 34.58,
+    "type": "compare",
+    "caption": "메모리를 만드는 한 회사는, 석 달 영업이익이 1년 새 7배 넘게 뛰었죠.",
+    "pop": [
+     "7배"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 34.58,
+    "end": 38.64,
+    "type": "swarm",
+    "caption": "1년 새 늘어난 코스피 몸값, 열에 아홉이 딱 두 회사 몫이었어요. 삼성전자와 SK하이닉스요.",
+    "beat": "answer",
+    "pop": [
+     "열에 아홉"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 38.64,
+    "end": 41.13,
+    "type": "photo",
+    "caption": "1년 새 늘어난 코스피 몸값, 열에 아홉이 딱 두 회사 몫이었어요. 삼성전자와 SK하이닉스요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung headquarters.jpg",
+     "title": "The Samsung headquarters",
+     "query": "Samsung Town",
+     "picked": "자동",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_headquarters.jpg"
+    }
+   },
+   {
+    "n": 10,
+    "start": 41.13,
+    "end": 42.96,
+    "type": "clip",
+    "caption": "그런데 개인이 사들인 돈도, 96%가 이 두 회사였어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "real3d",
+     "id": "s16",
+     "title": "개인 순매수",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 10,
+    "start": 42.96,
+    "end": 45.22,
+    "type": "clip",
+    "caption": "그런데 개인이 사들인 돈도, 96%가 이 두 회사였어요.",
+    "shot": 2,
+    "beat": "twist",
+    "asset": {
+     "from": "pixabay",
+     "id": 191303,
+     "title": "smartphone, mobile trading, financial market, candlestick chart",
+     "tags": "smartphone, mobile trading, financial market, candlestick chart, stock chart, currency, investment, finance, trader, hand, touchscreen, market analysis, price m…",
+     "query": "stock chart phone trading",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-191303/"
+    }
+   },
+   {
+    "n": 11,
+    "start": 45.22,
+    "end": 47.77,
+    "type": "screen",
+    "caption": "개인은 연초부터 8월까지, 이 두 회사를 103조 원어치 샀어요."
+   },
+   {
+    "n": 11,
+    "start": 47.77,
+    "end": 49.63,
+    "type": "photo",
+    "caption": "개인은 연초부터 8월까지, 이 두 회사를 103조 원어치 샀어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung headquarters.jpg",
+     "title": "The Samsung headquarters",
+     "query": "Samsung Town",
+     "picked": "자동",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_headquarters.jpg"
+    }
+   },
+   {
+    "n": 12,
+    "start": 49.63,
+    "end": 53.05,
+    "type": "headline",
+    "caption": "9월부터 연말까지는, 거꾸로 20조 원어치를 팔았고요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Samsung headquarters.jpg",
+     "title": "The Samsung headquarters",
+     "query": "Samsung Town",
+     "picked": "자동",
+     "page": "https://commons.wikimedia.org/wiki/File:Samsung_headquarters.jpg"
+    }
+   },
+   {
+    "n": 13,
+    "start": 53.05,
+    "end": 56.98,
+    "type": "screen",
+    "caption": "연말 두 회사 주가는, 6월 꼭대기보다 절반 넘게 낮았어요.",
+    "pop": [
+     "절반"
+    ]
+   },
+   {
+    "n": 14,
+    "start": 56.98,
+    "end": 60.7,
+    "type": "stat",
+    "caption": "이제 두 회사 몸값이 코스피의 43.8%예요. 두 회사가 흔들리면, 코스피도 같이 흔들리죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea exchange.JPG",
+     "title": "부산광역시 동구에 있는 한국거래소",
+     "query": "File:Korea exchange.JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_exchange.JPG"
+    }
+   },
+   {
+    "n": 14,
+    "start": 60.7,
+    "end": 63.26,
+    "type": "clip",
+    "caption": "이제 두 회사 몸값이 코스피의 43.8%예요. 두 회사가 흔들리면, 코스피도 같이 흔들리죠.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "crack",
+     "title": "휴대폰이 바닥에 떨어져 화면에 금이 쫙 감",
+     "query": "crack",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 15,
+    "start": 63.26,
+    "end": 65.0,
+    "type": "clip",
+    "caption": "그래서 지수가 올랐다는 말과 내 계좌가 올랐다는 말은, 다를 수 있어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 272639,
+     "title": "man, trader, stock market, trading",
+     "tags": "man, trader, stock market, trading, laptop, chart, finance, investment, stress, worry, loss, declining, business, computer, analysis, risk, close-up, eyeglasses…",
+     "query": "stock loss stress chart",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-272639/"
+    }
+   },
+   {
+    "n": 15,
+    "start": 65.0,
+    "end": 67.8,
+    "type": "headline",
+    "caption": "그래서 지수가 올랐다는 말과 내 계좌가 올랐다는 말은, 다를 수 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea exchange.JPG",
+     "title": "부산광역시 동구에 있는 한국거래소",
+     "query": "File:Korea exchange.JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_exchange.JPG"
+    }
+   },
+   {
+    "n": 16,
+    "start": 67.8,
+    "end": 69.98,
+    "type": "photo",
+    "caption": "새해 첫 장은 1월 4일 월요일, 평소보다 한 시간 늦게 열려요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Korea exchange.JPG",
+     "title": "부산광역시 동구에 있는 한국거래소",
+     "query": "File:Korea exchange.JPG",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Korea_exchange.JPG"
+    }
+   },
+   {
+    "n": 16,
+    "start": 69.98,
+    "end": 71.81,
+    "type": "screen",
+    "caption": "새해 첫 장은 1월 4일 월요일, 평소보다 한 시간 늦게 열려요.",
+    "shot": 2
+   },
+   {
+    "n": 17,
+    "start": 71.81,
+    "end": 75.67,
+    "type": "headline",
+    "caption": "올해도 두 회사가 끌고 갈지, 4일 첫 장부터 다시 셉니다.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Spring in Yeouido 2020.jpg",
+     "title": "A view of Yeouido in the spring of 2020. Parc1 Tower was completed.",
+     "query": "File:Spring in Yeouido 2020.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Spring_in_Yeouido_2020.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "코스피가 G20 대표지수 중 가장 많이 올랐는데, 코스피 종목 열에 일곱은 한 해 동안 떨어졌다",
+  "gap": "누가 지수를 올렸나",
+  "answer": "코스피는 회사 몸값(시가총액)을 더해 계산하는데, 1년 새 늘어난 몸값의 열에 아홉이 삼성전자·SK하이닉스 두 회사 몫이었다",
+  "twist": "그런데 개인이 코스피에서 사들인 돈(순매수)도 96%가 이 두 회사였다",
+  "ending": "cliffhanger"
+ }
+}

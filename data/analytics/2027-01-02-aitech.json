@@ -1,0 +1,415 @@
+{
+ "slug": "2027-01-02-aitech",
+ "timeline": {
+  "source": "render",
+  "variant": "B",
+  "duration": 78.785,
+  "scenes": [
+   {
+    "n": 1,
+    "start": 0,
+    "end": 1.86,
+    "type": "clip",
+    "caption": "멀쩡한 중고폰을 샀는데, 개통을 못 할 수 있어요.",
+    "asset": {
+     "from": "cine",
+     "id": "gate",
+     "title": "진입 금지 표지가 달린 차단기가 내려와 막음",
+     "query": "gate",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 1,
+    "start": 1.86,
+    "end": 3.28,
+    "type": "photo",
+    "caption": "멀쩡한 중고폰을 샀는데, 개통을 못 할 수 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo в цвете Night Sky.jpg",
+     "title": "iPhone Duo в цвете Night Sky",
+     "query": "File:IPhone Duo в цвете Night Sky.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5_Night_Sky.jpg"
+    }
+   },
+   {
+    "n": 2,
+    "start": 3.28,
+    "end": 5.62,
+    "type": "clip",
+    "caption": "고장도 아니고 가짜 폰도 아니에요. 판 사람이 한 일 때문이죠.",
+    "asset": {
+     "from": "pixabay",
+     "id": 142641,
+     "title": "man, smartphone, mobile-phone, texting",
+     "tags": "man, smartphone, mobile-phone, texting, typing, hand, touchscreen, communication, technology, coat, beige, wristwatch, close-up, outdoors, urban, glass-building…",
+     "query": "phone hands coat street",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-142641/"
+    }
+   },
+   {
+    "n": 2,
+    "start": 5.62,
+    "end": 7.32,
+    "type": "clip",
+    "caption": "고장도 아니고 가짜 폰도 아니에요. 판 사람이 한 일 때문이죠.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 3180,
+     "title": "smartphone, scrolling, touchscreen, mobile phone",
+     "tags": "smartphone, scrolling, touchscreen, mobile phone, social media, hand, black nail polish, app, digital device, internet, communication, technology, top-down view…",
+     "query": "smartphone phone hand scrolling",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-3180/"
+    },
+    "pop": [
+     "판사람"
+    ]
+   },
+   {
+    "n": 3,
+    "start": 7.32,
+    "end": 9.94,
+    "type": "photo",
+    "caption": "새 폰 값을 올리겠다는 소식이 이어지면서, 중고폰 시장은 커지고 있어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:Iphone duo in apple nanjing east store shanghai.jpg",
+     "title": "​在上海Apple南京东路店内展示的iPhone Duo。",
+     "query": "File:Iphone duo in apple nanjing east store shanghai.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Iphone_duo_in_apple_nanjing_east_store_shanghai.jpg"
+    }
+   },
+   {
+    "n": 3,
+    "start": 9.94,
+    "end": 11.98,
+    "type": "stat",
+    "caption": "새 폰 값을 올리겠다는 소식이 이어지면서, 중고폰 시장은 커지고 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "commons",
+     "id": "File:Iphone duo in apple nanjing east store shanghai.jpg",
+     "title": "​在上海Apple南京东路店内展示的iPhone Duo。",
+     "query": "File:Iphone duo in apple nanjing east store shanghai.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:Iphone_duo_in_apple_nanjing_east_store_shanghai.jpg"
+    }
+   },
+   {
+    "n": 4,
+    "start": 11.98,
+    "end": 16.82,
+    "type": "clip",
+    "caption": "폰마다 IMEI라는 15자리 고유 번호가 있어요. 전화 화면에 *#06#을 누르면 떠요.",
+    "asset": {
+     "from": "real3d",
+     "id": "s7",
+     "title": "폰마다 다른 번호",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 4,
+    "start": 16.82,
+    "end": 19.54,
+    "type": "clip",
+    "caption": "폰마다 IMEI라는 15자리 고유 번호가 있어요. 전화 화면에 *#06#을 누르면 떠요.",
+    "shot": 2,
+    "asset": {
+     "from": "pixabay",
+     "id": 103,
+     "title": "smartphone, touchscreen, finger, hand",
+     "tags": "smartphone, touchscreen, finger, hand, tapping, scrolling, mobile phone, device, technology, communication, browsing, reading, display, screen, white, desk, clo…",
+     "query": "smartphone phone finger touch screen",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-103/"
+    },
+    "pop": [
+     "*#06#"
+    ]
+   },
+   {
+    "n": 5,
+    "start": 19.54,
+    "end": 23.73,
+    "type": "flow",
+    "caption": "잃어버렸거나 도둑맞았다고 신고된 폰은, 이 번호로 개통이 막혀요."
+   },
+   {
+    "n": 6,
+    "start": 23.73,
+    "end": 25.64,
+    "type": "clip",
+    "caption": "그래서 사기 전에, 이 번호로 분실·도난 여부를 조회할 수 있어요.",
+    "asset": {
+     "from": "pixabay",
+     "id": 131161,
+     "title": "smartphone, mobile phone, touchscreen, hand",
+     "tags": "smartphone, mobile phone, touchscreen, hand, finger, scrolling, tapping, messaging, text message, chat, application, technology, communication, close-up, indoor…",
+     "query": "smartphone phone app finger hand",
+     "picked": "기획",
+     "page": "https://pixabay.com/videos/id-131161/"
+    }
+   },
+   {
+    "n": 6,
+    "start": 25.64,
+    "end": 28.09,
+    "type": "clip",
+    "caption": "그래서 사기 전에, 이 번호로 분실·도난 여부를 조회할 수 있어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "servers",
+     "title": "불빛 깜빡이는 서버실 복도를 걸어 들어감",
+     "query": "servers",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 7,
+    "start": 28.09,
+    "end": 31.97,
+    "type": "headline",
+    "caption": "그런데 그때 깨끗했던 폰도, 나중에 막힐 수 있어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo в цвете Night Sky.jpg",
+     "title": "iPhone Duo в цвете Night Sky",
+     "query": "File:IPhone Duo в цвете Night Sky.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5_Night_Sky.jpg"
+    }
+   },
+   {
+    "n": 8,
+    "start": 31.97,
+    "end": 34.14,
+    "type": "photo",
+    "caption": "산 뒤에, 무슨 일이 생기는 걸까요?",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo в цвете Night Sky.jpg",
+     "title": "iPhone Duo в цвете Night Sky",
+     "query": "File:IPhone Duo в цвете Night Sky.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5_Night_Sky.jpg"
+    }
+   },
+   {
+    "n": 9,
+    "start": 34.14,
+    "end": 36.94,
+    "type": "clip",
+    "caption": "판 사람이 팔고 나서 잃어버렸다고 신고하면, 산 사람 폰이 막히는 거예요.",
+    "beat": "answer",
+    "asset": {
+     "from": "real3d",
+     "id": "s14",
+     "title": "판 뒤에 분실 신고",
+     "picked": "기획"
+    },
+    "pop": [
+     "팔고나서"
+    ]
+   },
+   {
+    "n": 9,
+    "start": 36.94,
+    "end": 39.03,
+    "type": "photo",
+    "caption": "판 사람이 팔고 나서 잃어버렸다고 신고하면, 산 사람 폰이 막히는 거예요.",
+    "shot": 2,
+    "beat": "answer",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo в цвете Night Sky.jpg",
+     "title": "iPhone Duo в цвете Night Sky",
+     "query": "File:IPhone Duo в цвете Night Sky.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5_Night_Sky.jpg"
+    }
+   },
+   {
+    "n": 10,
+    "start": 39.03,
+    "end": 42.89,
+    "type": "clip",
+    "caption": "그런데 종이 한 장이 있으면, 막힌 폰을 다시 풀 수 있어요.",
+    "beat": "twist",
+    "asset": {
+     "from": "real3d",
+     "id": "s16",
+     "title": "종이 한 장",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 11,
+    "start": 42.89,
+    "end": 46.3,
+    "type": "headline",
+    "caption": "중고폰 거래사실 확인서예요. 2025년 5월, 정부가 만든 제도죠.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo в цвете Night Sky.jpg",
+     "title": "iPhone Duo в цвете Night Sky",
+     "query": "File:IPhone Duo в цвете Night Sky.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5_Night_Sky.jpg"
+    }
+   },
+   {
+    "n": 11,
+    "start": 46.3,
+    "end": 47.6,
+    "type": "clip",
+    "caption": "중고폰 거래사실 확인서예요. 2025년 5월, 정부가 만든 제도죠.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "stamp",
+     "title": "서류 위로 도장이 쾅 찍히고 빨간 자국이 남음 (자국 가운데에 mark 도장 글자를 얹기 좋다)",
+     "query": "stamp",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 12,
+    "start": 47.6,
+    "end": 49.51,
+    "type": "clip",
+    "caption": "정부는 보험금을 노리고 판 뒤에 분실 신고를 하는 경우를 예로 들었어요.",
+    "asset": {
+     "from": "cine",
+     "id": "coins_fall",
+     "title": "높이 쌓인 금화 탑이 와르르 무너져 앞으로 쏟아짐",
+     "query": "coins_fall",
+     "picked": "기획"
+    },
+    "pop": [
+     "보험금"
+    ]
+   },
+   {
+    "n": 12,
+    "start": 49.51,
+    "end": 52.1,
+    "type": "clip",
+    "caption": "정부는 보험금을 노리고 판 뒤에 분실 신고를 하는 경우를 예로 들었어요.",
+    "shot": 2,
+    "asset": {
+     "from": "cine",
+     "id": "siren",
+     "title": "빨간 경광등이 돌며 빛이 훑고 지나감",
+     "query": "siren",
+     "picked": "기획"
+    }
+   },
+   {
+    "n": 13,
+    "start": 52.1,
+    "end": 55.61,
+    "type": "clip",
+    "caption": "확인서가 없으면, 산 사람은 민사 소송까지 가야 했죠.",
+    "asset": {
+     "from": "cine",
+     "id": "gavel",
+     "title": "의사봉이 내려와 받침을 치고 멈춤",
+     "query": "gavel",
+     "picked": "기획"
+    },
+    "pop": [
+     "민사소송"
+    ]
+   },
+   {
+    "n": 14,
+    "start": 55.61,
+    "end": 59.1,
+    "type": "headline",
+    "caption": "확인서가 있으면, 협회에 막힌 걸 풀어 달라고 할 수 있어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo в цвете Night Sky.jpg",
+     "title": "iPhone Duo в цвете Night Sky",
+     "query": "File:IPhone Duo в цвете Night Sky.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5_Night_Sky.jpg"
+    }
+   },
+   {
+    "n": 15,
+    "start": 59.1,
+    "end": 65.16,
+    "type": "points",
+    "caption": "받으려면, 중고단말 안심거래 누리집에서 IMEI로 분실·도난 여부부터 조회해요."
+   },
+   {
+    "n": 16,
+    "start": 65.16,
+    "end": 68.4,
+    "type": "flow",
+    "caption": "문제가 없으면 모델명과 거래한 날, 금액을 넣고, 판 사람과 산 사람이 둘 다 본인 확인을 하면 바로 나와요."
+   },
+   {
+    "n": 16,
+    "start": 68.4,
+    "end": 72.33,
+    "type": "object",
+    "caption": "문제가 없으면 모델명과 거래한 날, 금액을 넣고, 판 사람과 산 사람이 둘 다 본인 확인을 하면 바로 나와요.",
+    "shot": 2,
+    "pop": [
+     "둘다"
+    ]
+   },
+   {
+    "n": 17,
+    "start": 72.33,
+    "end": 75.71,
+    "type": "photo",
+    "caption": "그래서 폰을 건네받는 그 자리에서, 둘이 같이 해 두세요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo в цвете Night Sky.jpg",
+     "title": "iPhone Duo в цвете Night Sky",
+     "query": "File:IPhone Duo в цвете Night Sky.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5_Night_Sky.jpg"
+    },
+    "pop": [
+     "그자리에서"
+    ]
+   },
+   {
+    "n": 18,
+    "start": 75.71,
+    "end": 78.78,
+    "type": "photo",
+    "caption": "멀쩡한 중고폰, 이제 막혀도 풀 수 있어요.",
+    "asset": {
+     "from": "commons",
+     "id": "File:IPhone Duo в цвете Night Sky.jpg",
+     "title": "iPhone Duo в цвете Night Sky",
+     "query": "File:IPhone Duo в цвете Night Sky.jpg",
+     "picked": "기획",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_Duo_%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5_Night_Sky.jpg"
+    }
+   }
+  ]
+ },
+ "story": {
+  "clash": "멀쩡하게 켜지는 중고폰인데 개통이 막힐 수 있다",
+  "gap": "왜 (고장도 가짜도 아닌데)",
+  "answer": "판 사람이 판 뒤에 분실 신고를 하면, IMEI로 산 사람 폰의 개통이 막힌다",
+  "twist": "그런데 거래사실 확인서가 있으면 막힌 폰을 다시 풀어 달라고 할 수 있다",
+  "ending": "mirror"
+ }
+}

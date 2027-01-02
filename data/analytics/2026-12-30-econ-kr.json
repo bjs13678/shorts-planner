@@ -682,15 +682,15 @@
    "channel": "경제판다",
    "published": "2026-12-23",
    "duration_s": 80,
-   "views": 109074,
-   "likes": 2091,
-   "comments": 48,
+   "views": 110815,
+   "likes": 2109,
+   "comments": 51,
    "state": "정상",
    "url": "https://www.youtube.com/watch?v=5wYJ23p8oMo",
    "top_comments": [
     {
      "text": "이젠 오르자 쫌.. ㅠㅠ",
-     "likes": 36,
+     "likes": 37,
      "at": "2026-12-24 01:07",
      "replies": 1
     },
@@ -702,7 +702,7 @@
     },
     {
      "text": "오를겁니다  저도 버티고있어요",
-     "likes": 18,
+     "likes": 19,
      "at": "2026-12-25 11:29",
      "replies": 0
     },
@@ -725,6 +725,12 @@
      "replies": 0
     },
     {
+     "text": "올라가자",
+     "likes": 3,
+     "at": "2026-12-26 11:03",
+     "replies": 0
+    },
+    {
      "text": "그런데 애널 사기꾼은.. 삼성과 SK하이닉스가 공급을 줄여서 가격을 올렸데.. 그런 사기꾼을 믿는 투자자들이 늘어나는게 안타까운 현실.. 그런 놈은. 허위정보 유포로.. 처벌받아야 하는데..",
      "likes": 4,
      "at": "2026-12-26 12:41",
@@ -734,12 +740,6 @@
      "text": "15년 가자 ㅑㅑ",
      "likes": 2,
      "at": "2026-12-27 20:07",
-     "replies": 0
-    },
-    {
-     "text": "올라가자",
-     "likes": 2,
-     "at": "2026-12-26 11:03",
      "replies": 0
     },
     {
@@ -755,9 +755,9 @@
      "replies": 0
     },
     {
-     "text": "웃음기가 떠나지를 않네",
+     "text": "메모리 가격떨어지면 위약금물고 나가리",
      "likes": 0,
-     "at": "2026-12-28 00:05",
+     "at": "2027-01-01 21:02",
      "replies": 0
     },
     {
@@ -767,9 +767,21 @@
      "replies": 0
     },
     {
-     "text": "이미 내가 아는 정보는 의미가 없다.",
+     "text": "웃음기가 떠나지를 않네",
      "likes": 0,
-     "at": "2026-12-25 22:35",
+     "at": "2026-12-28 00:05",
+     "replies": 0
+    },
+    {
+     "text": "회사가 돈을 잘벌어도 그게 주주에게 환원되지 않으면 주가는 오를 이유를 못찾는다는걸 배웠네.  지나치게 싼 주식이면 경영권도 빼앗길수있어야 장난질을 못할텐데.",
+     "likes": 0,
+     "at": "2026-12-31 22:41",
+     "replies": 0
+    },
+    {
+     "text": "중소 협력업체 돈 제대로 주고 회사운영해 주세요\n반도체 중소업체 영업이익 적자!!!!",
+     "likes": 0,
+     "at": "2027-01-01 08:57",
      "replies": 0
     },
     {
@@ -779,33 +791,21 @@
      "replies": 0
     },
     {
-     "text": "월봉 보니 50만원 근처에서 기다릴께😊",
-     "likes": 0,
-     "at": "2026-12-26 13:24",
-     "replies": 0
-    },
-    {
      "text": "에이전트와 피지컬은 갯수상한이 없거든",
      "likes": 0,
      "at": "2026-12-25 09:37",
      "replies": 0
     },
     {
+     "text": "월봉 보니 50만원 근처에서 기다릴께😊",
+     "likes": 0,
+     "at": "2026-12-26 13:24",
+     "replies": 0
+    },
+    {
      "text": "삼성과 한국은 26년넘게 매년 최대위기라 함.  연말이 되면 늘 기록 갱신. 그렇게 한국은 26년간 살아남았네요.",
      "likes": 0,
      "at": "2026-12-26 18:05",
-     "replies": 0
-    },
-    {
-     "text": "아무리 실적이 좋아도\n환원이 적고 \n기업 재투자가\n천문학적으로 커진다면 \n그게 또 고무줄 이라면 \n주주는 호구 되는지라 \n이게 투명하게 고정 또는 \n명시 돼야 \n기업이 투명해지는 것이다\n그전엔 주가는 안오른다",
-     "likes": 0,
-     "at": "2026-12-28 07:18",
-     "replies": 0
-    },
-    {
-     "text": "힘들어도 참고 견디고 기다리자고\n홧팅입니다",
-     "likes": 0,
-     "at": "2026-12-29 03:42",
      "replies": 0
     }
    ]
@@ -862,6 +862,71 @@
      },
      "ig_views": {
       "median": 135.0,
+      "n": 6
+     }
+    }
+   }
+  },
+  "d3": {
+   "at": "2027-01-02 17:16",
+   "hours_after": 71.2,
+   "yt": {
+    "url": "https://youtube.com/shorts/q1V29QL0d0Y",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "duration_s": 121,
+    "state": "정상",
+    "analytics": {
+     "views": 0,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0
+    },
+    "retention_note": "이탈 곡선 데이터가 아직 없음 (조회가 적으면 유튜브가 만들지 않음)"
+   },
+   "ig": {
+    "url": "https://www.instagram.com/reel/DhkSRaHuXOp/",
+    "likes": 0,
+    "comments": 0,
+    "state": "정상",
+    "check": {
+     "kind": "REELS",
+     "feed": true,
+     "file": true,
+     "copyright": "complete",
+     "copyright_hit": false,
+     "boost": true
+    },
+    "insights": {
+     "views": 2,
+     "reach": 2,
+     "saved": 0,
+     "shares": 0,
+     "likes": 0,
+     "comments": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 1977,
+     "ig_reels_video_view_total_time": 3955,
+     "reels_skip_rate": 100,
+     "avg_watch_s": 2.0
+    },
+    "shown": "추천 못 받음"
+   },
+   "vs_usual": {
+    "yt": 0.0,
+    "ig": 0.01,
+    "base": {
+     "yt_views": {
+      "median": 1,
+      "n": 35
+     },
+     "ig_views": {
+      "median": 136.5,
       "n": 6
      }
     }
